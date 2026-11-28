@@ -1,0 +1,21 @@
+content-type application/json
+{'id': 'msg_2206b3f2c0017Nf4bRz2kKiX8L', 'finish': None, 'completed': None, 'parts': [('tool', 'shell', 'running')]}
+{'id': 'msg_2206b2f210010y4db73CEnKixN', 'finish': 'tool-calls', 'completed': 1795840229147, 'parts': [('reasoning', ''), ('tool', 'edit', 'completed')]}
+{'id': 'msg_2206b2281001wW8PB2vo3neFq4', 'finish': 'tool-calls', 'completed': 1795840225042, 'parts': [('tool', 'read', 'completed')]}
+{'id': 'msg_2206b065a001w2iUhffzxLlwXI', 'finish': 'tool-calls', 'completed': 1795840221809, 'parts': [('tool', 'shell', 'completed')]}
+{'id': 'msg_2206af9340015pdcArr5V5xAz3', 'finish': 'tool-calls', 'completed': 1795840214603, 'parts': [('reasoning', ''), ('tool', 'edit', 'completed')]}
+{'id': 'msg_2206aec47001mMhG3HwR7MRikE', 'finish': 'tool-calls', 'completed': 1795840211235, 'parts': [('tool', 'read', 'completed')]}
+{'id': 'msg_2206ac36c0014kHQ1xLr9Zznua', 'finish': 'tool-calls', 'completed': 1795840207928, 'parts': [('reasoning', ''), ('tool', 'shell', 'completed')]}
+{'id': 'msg_2206ab692001jsoR7yp8k6mRpJ', 'finish': 'tool-calls', 'completed': 1795840197467, 'parts': [('tool', 'shell', 'completed')]}
+{'id': 'msg_2206aa618001Eqe5Zw0LXIyTE7', 'finish': 'tool-calls', 'completed': 1795840194179, 'parts': [('reasoning', ''), ('tool', 'write', 'completed')]}
+{'id': 'msg_2206a97730012d04itNLb0MSZh', 'finish': 'tool-calls', 'completed': 1795840189959, 'parts': [('tool', 'shell', 'completed')]}
+{'id': 'msg_2206a82e8001Qrahkw95k7R37U', 'finish': 'tool-calls', 'completed': 1795840186211, 'parts': [('reasoning', ''), ('tool', 'write', 'completed')]}
+{'id': 'msg_2206a4f0d0017BDcBHCYr4raqp', 'finish': 'tool-calls', 'completed': 1795840180952, 'parts': [('reasoning', ''), ('text', '纭浜嗘牴鍥狅細`_wait_for_reply` 鐢ㄣ€屾秷鎭潯鏁般€嶅垽鏂柊鍥炲锛屼絾 API 鐨?`limit=100` 浼氬湪闀?), ('tool', 'shell', 'completed')]}
+{'id': 'msg_2206a3b2500121CX44TdtQgVZW', 'finish': 'tool-calls', 'completed': 1795840167673, 'parts': [('reasoning', ''), ('tool', 'shell', 'completed'), ('tool', 'shell', 'completed')]}
+{'id': 'msg_2206a243d001MzbHVY66zawozX', 'finish': 'tool-calls', 'completed': 1795840162579, 'parts': [('reasoning', ''), ('text', '鍙戠幇涓や釜鍏抽敭闂锛氬巻鍙叉棩蹇楅噷澶氭鍑虹幇 **900 绉掕秴鏃?*鍜?**浼氳瘽 404**锛坄#oc new` 鍚庢棫浠诲姟浠嶅紩鐢?), ('tool', 'read', 'completed'), ('tool', 'shell', 'completed')]}
+{'id': 'msg_22069fd1e0014enZikYDcM6pFA', 'finish': 'tool-calls', 'completed': 1795840156719, 'parts': [('reasoning', ''), ('tool', 'grep', 'completed'), ('tool', 'grep', 'completed'), ('tool', 'read', 'completed')]}
+{'id': 'msg_22069f1b60012YQK31dzMpRM9b', 'finish': 'tool-calls', 'completed': 1795840146700, 'parts': [('tool', 'read', 'completed'), ('tool', 'read', 'completed'), ('tool', 'read', 'completed'), ('tool', 'read', 'completed')]}
+{'id': 'msg_22069e5850013T6Y3V6xCPvsa8', 'finish': 'tool-calls', 'completed': 1795840143781, 'parts': [('reasoning', ''), ('tool', 'read', 'completed')]}
+{'id': 'msg_22069dbd9001h4e0J0amDeoweY', 'finish': 'tool-calls', 'completed': 1795840140659, 'parts': [('tool', 'read', 'completed')]}
+{'id': 'msg_22069d1a2001YnJdGVjsSGeRZj', 'finish': 'tool-calls', 'completed': 1795840138184, 'parts': [('reasoning', ''), ('tool', 'read', 'completed'), ('tool', 'read', 'completed')]}
+{'id': 'msg_22069bc8e001RI6JIOMw0W50xo', 'finish': 'tool-calls', 'completed': 1795840135570, 'parts': [('reasoning', ''), ('text', '鎴戝厛缁欑粨璁猴細鎴戜細鍏堝畾浣嶅苟璇绘噦鐜版湁鐨?astrbot-opencode 妗ユ帴鎻掍欢锛屽啀閽堝"浜ゆ祦鏇存柟渚?鍋氬叿浣撲紭鍖栵紙鏇存竻鏅扮殑'), ('tool', 'read', 'completed')]}

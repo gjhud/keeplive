@@ -1,0 +1,7 @@
+import 操作进度 2/2：本地状态已核对，全程只读未改数据。
+
+做了什么：运行 diag_import_state.py 读取卡表与存储目录，结果写入 C:\Users\Administrator\AppData\Local\Temp\2\opencode\import_state_report.txt。
+
+发现了什么：卡表 C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json 共 1646 张，来源 Fards 公开卡表，meta.count=1646；当前 DIY- 临时 ID 0 张；缩略图目录 deck_card_thumbs 有 4 张 JPG；卡表自动备份 19 份，最新 deck_cards.json.bak.20261128_181210；pending_imports.json 为空，temp_import_ids.json 不存在（无待确认草稿）；默认视觉模型 openai-responses/Sage-S2.1-Flash，最多尝试 3 个可用图模。
+
+下一步：直接给完整用法、命令模板与验证方式。

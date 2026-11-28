@@ -1,0 +1,111 @@
+bilikards 插件「搜索卡牌」重点解析
+================================================================
+解析时间：2026-11-28；以当前源码与本机 1656 张运行时卡表为准。
+
+一、结论
+- 搜索卡牌的核心是 manual_deck.search_cards：空格分词、全部条件 AND、数值精确匹配、其余标签去空格小写子串匹配、精确命中优先排序。
+- 聊天侧 kards s 取全量匹配后按 15 张/页分页，文字清单与卡图拼图分两条消息发送，# / 下一页 / next 翻页，状态按 sender_id 保留 300 秒。
+- 出图由 deck_image.render_search_grid 完成：5 列网格、标题带关键词/总数/页码、SHA1 缓存到 deck_images 目录并做 60 秒清理。
+- 网页侧不调用 search_cards：web_api.get_catalog 返回全量卡牌和筛选字典，前端自行过滤。
+- 实测 1656 张卡表：数值语法 14 组全部按预期解析；「德国 坦克」「6K」「闪击」「DIY」等查询均返回合理结果；空格不敏感验证通过。
+
+二、涉及文件与职责
+- data/plugins/bilikards/manual_deck.py
+  · compact_text（37-40）：NFKC 归一化、转小写、删所有空白。
+  · card_tag_text（780-851）：为每张卡生成可搜索标签串，含卡牌ID、中文名、英文名、导入ID、别名、阵营原文与中文、类型原文与中文、单位子类中文、稀有度原文与中文、费用/行动/攻击/防御的多种写法、关键字原文与中文标签、描述、视觉识别附加标签。
+  · _parse_stat_token（854-933）：数值条件解析。
+  · search_cards（936-1005）：主搜索；limit<=0 表示不截断。
+  · find_cards（1054-1120）：名称/别名/描述的精确→前缀→包含回退；deep=True 追加描述与关键字中文标签。
+  · card_catalog（1008-1051）：网页端全量卡牌数据（含 tags 字段）。
+- data/plugins/bilikards/main.py
+  · SearchPage（56-67）：query、ids、page、expires_at；pages 属性按 15 张向上取整。
+  · _manual_search（551-577）：取全量、回退、建状态、发第一页。
+  · _send_search_page（511-549）：文字清单 + 卡图拼图，分两条消息。
+  · search_next_page（579-606）：# / 下一页 / next 翻页监听与过期检查。
+  · tool_card_search（1564-1572）：LLM 工具直接复用 _manual_search。
+- data/plugins/bilikards/deck_image.py
+  · render_search_grid（1043-1106）：拼图渲染与缓存；SEARCH_COLS=5，GAP=14，MARGIN=36，LABEL_H=48，HEADER_H=78。
+  · _draw_search_tile（976-1041）：单卡缩略图、费用、阵营色与中文名。
+- data/plugins/bilikards/web_api.py
+  · get_catalog（56-89）：网页端卡牌目录与阵营/类型/稀有度/关键字筛选字典。
+- data/config/bilikards_config.json
+  · send_pics 控制是否附带卡图拼图；当前为 true。
+
+三、查询语法
+1. 空格分隔多个条件，所有条件必须同时满足（AND）。
+2. 数值精确条件（_parse_stat_token 实测结果）：
+   '6K'           -> [('cost', 6)]
+   '6K2'          -> [('cost', 6), ('operation', 2)]
+   '5/4'          -> [('attack', 5), ('defense', 4)]
+   '3/5/4'        -> [('cost', 3), ('attack', 5), ('defense', 4)]
+   '6K/5/4'       -> [('cost', 6), ('attack', 5), ('defense', 4)]
+   '6K2/5/4'      -> [('cost', 6), ('operation', 2), ('attack', 5), ('defense', 4)]
+   '费用6' -> cost 6；'6费' -> cost 6；'攻击5' / '5攻' -> attack 5；
+   '行动2' / 'op=2' -> operation 2；'atk:5' -> attack 5；'defense4' -> defense 4。
+   中文别名来自 _STAT_FIELDS：cost（费用/花费/费/cost/kredits/kredit）、operation（行动费用/行动/operationcost/operation/op）、attack（攻击力/攻击/攻/atk/attack）、defense（防御力/防御/防/def/defense/血）。
+3. 其余词为自由标签：对卡名、英文名、卡牌ID、导入ID、别名、阵营、类型、稀有度、关键字、描述等做 compact_text 子串匹配。
+4. 卡名忽略空格：'155毫米榴弹炮1917' 命中卡片 '155 毫米榴弹炮 1917'（实测命中导入 ID '01'）。
+5. 是否为数值条件由 _parse_stat_token 判定；'坦克'、'德国' 这类普通词返回空解析，走标签匹配。
+
+四、匹配与排序流程（search_cards）
+1. 输入 NFKC 归一化、去首尾空白、转小写。
+2. 逐词调用 _parse_stat_token：能解析的进 stats，其余进 free。
+3. 遍历 deck_code.CARDS：先用 _card_stat 精确比较全部 stats，任一不符跳过。
+4. 生成该卡 tag 文本并 compact_text，任一 free 词不在标签中则跳过。
+5. 计分：第一个 free 词精确等于中文名/英文名/卡牌ID/导入ID/任一别名 → score 0；以中文名或英文名开头 → score 1；其余 → score 2。
+6. 排序键 (score, FACTION_ORDER, 费用, 中文名)。FACTION_ORDER：Germany 0、Britain 1、Japan 2、Soviet 3、USA 4、France 5、Italy 6、Poland 7、Finland 8、Anzac 9、Neutral 10、未知 99。
+7. limit<=0 返回全部，否则截断。
+
+五、聊天侧流程
+1. 命令别名：kards s / search / 搜索 / 查卡；私聊直发，群聊需 @ 或唤醒前缀；网络命令 3 秒冷却。
+2. 无参数时输出用法提示。
+3. 先 search_cards(name, limit=0)；无结果再 find_cards(name, limit=0, deep=True)；仍无结果清除该 sender 的旧分页状态并回「没找到卡牌」。
+4. 状态 SearchPage(query, ids, page=1, expires_at=now+600) 存入 _search_pages[sender_id]，ids 为全量匹配。
+5. 每页取 15 个导入 ID，_search_items 拼出 id/card_id/name/faction/cost，文字列出 15 条并提示翻页。
+6. send_pics=true 时调用 render_search_grid 出图；渲染失败自动降级为纯文字。文字和图片分两条消息发，规避 QQ 官方 C2C 富媒体 msg_type=7 混排丢图问题。
+7. send_pics=false 时只发文字。
+8. 翻页监听读取 event.message_obj.message_str，剥掉一个前缀（#、／、/），然后判断剩余文本是否为 # / 下一页 / next；过期提示重新搜索，最后一页提示重搜换词。
+9. LLM 工具 kards_card_search(query) 与聊天命令走同一函数。
+
+六、出图细节
+- 5 列网格，卡图尺寸按 WIDTH=1200 与 margin/gap 推导，图片比例 702/500。
+- 单卡：有本地缩略图则用 _local_thumb 取图并圆角裁剪；无图则画占位框，显示 KARDS、卡名与卡牌 ID。
+- 每格底部显示费用（金色）、阵营中文前 4 字（阵营色）、截断后的中文名。
+- 图片标题「卡牌搜索 · <关键词>」，副标题「本页 N 张 · 共 M 张 · 第 P 页 · KARDS」。
+- 输出 JPEG 到 data/plugin_data/bilikards/deck_images/search_<sha1>.jpg，哈希含 query/page/limit/卡ID 列表，quality=93，随后 _cleanup(IMAGE_CACHE_DIR, 60) 清理超过 60 秒的旧图。
+
+七、网页侧差异
+- web_api 路由 manual/catalog 返回 card_catalog()：每张卡带 tags 字段，另附 factions/types/rarities/keywords/fix_fields 筛选字典。
+- 前端（views/manual_deck/index.html）按名称中/英/卡牌ID、别名、关键字/描述三个独立搜索框，加阵营/类型/稀有度筛选和费用/攻击/防御范围筛选，自行过滤；无筛选时列出全部卡牌。
+- 因此网页端支持「范围筛选」，聊天端只支持「精确数值」；这是两侧最重要的行为差异。
+
+八、实测结果（脚本 verify_search.py）
+- deck_code.CARDS 数量：1656。
+- '德国 坦克' 前 5：4j=Pak 36 反坦克炮、ux=Sd Kfz 10 PaK 38、4A=Sd KFz 222、wE=Sd Kfz 250/9、xo=一号坦克 A 型。
+- '6K' 前 5：3V=88 毫米高射炮、3Z=Do 217、43=Fw 190 A 百舌鸟、3Y=Me 163 彗星、nB=喷气机原型机；全量 99 张。
+- '6K2' 前 5：3V=88 毫米高射炮、3Z=Do 217、43=Fw 190 A 百舌鸟、4x=四号坦克 F2 型、Ct=第 119 掷弹兵团。
+- '5/4' 前 5：gU=Fw 190 A-3/U3、3Z=Do 217、nB=喷气机原型机、w7=RAF 野马、1R=台风 Mk Ib。
+- '闪击' 前 5：oP=闪击战法、ux=Sd Kfz 10 PaK 38、4A=Sd KFz 222、4v=二号坦克 A 型、xp=第 30 步兵团。
+- 'DIY' 前 5：DIY-hO0ovl=海火 Mk XV、DIY-01=第 580 步兵团、DIY-04=第580步兵团、DIY-94FDAE3E=安全保证、DIY-MsC0Hh=Y 部。
+- '不存在卡牌XYZ'：search_cards 与 find_cards(deep=True) 均无结果。
+- '坦克' 全量 198 张；'德国' 全量 278 张。
+- find_cards('DIY', deep=False/True) 均返回 ['DIY-hO0ovl']（精确前缀桶优先）。
+
+九、风险与注意事项
+1. 翻页边界风险：search_next_page 会先剥掉一个 # / ／ / 前缀再判断文本。若 message_obj.message_str 恰好是单独一个 '#'，剥掉后变成空字符串，不会翻页；若是 '##' 或 '/#'（唤醒前缀 + '#'），剥掉一个后剩 '#'，可正常翻页。本机 wake_prefix 配置为 ['/', '#', '??']，因此群聊通常发 '/#' 或 '##' 可翻页；README 写的「发送 #」在私聊单字符场景下可能无效。该结论为代码逻辑推导，未做真实 QQ 端到端发消息验证。
+2. 分页状态按 sender_id 不按 session_id：同一 sender 在群聊和私聊的搜索状态会互相覆盖，翻页可能跳到另一会话的结果。
+3. 聊天端数值条件为精确值（cost=6、attack=5），不是范围；需要范围请用网页端筛选。
+4. find_cards 回退把整串查询当成一个 compact 词，因此多词组合（如「德国 坦克」）只有在 search_cards 无结果时才回退，且回退后通常也匹配不到，属预期行为。
+5. search_cards 每次调用 load_aliases() 读 card_aliases.json；高频调用会有轻微 IO 开销。
+6. 搜索拼图缓存清理阈值是 60 秒（IMAGE_CACHE_DIR），不是 10 分钟；分页状态 TTL 才是 300 秒。
+7. 卡图缩略图目录当前只有 13 个文件，大量卡的卡图靠按需下载；搜索拼图中未命中本地图的卡会显示占位框，不影响文字结果。
+
+十、验证命令
+查看本报告：
+  Get-Content 'C:\Users\Administrator\Documents\默认项目\bilikards_search_report.txt' -Encoding UTF8
+重跑搜索实测：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_search.py'
+查看实测输出：
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\bilikards_search_verify.txt' -Encoding UTF8
+卡组码单元测试（与搜索无关，回归用）：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m unittest discover -s 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests' -v

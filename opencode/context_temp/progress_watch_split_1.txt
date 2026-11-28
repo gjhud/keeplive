@@ -1,0 +1,7 @@
+长回复分图进度 1/3：查清了糊的原因，能改，不用你做任何设置。
+
+做了什么：读了 data/plugins/watchmode 的 main.py、render.py、_conf_schema.json 与 data/config/watchmode_config.json，确认图片是怎样生成的。
+
+发现了什么：所有纯文本回复（含我的长回复、push_msg.py 推送的进度）都被 watchmode 拦截，按 session 收集后合并成「一张」图发出；当前配置 image_size=2、font_size=28、allow_grow=true，文本越多画布越高，QQ 再按屏幕缩放，字就越糊。render.py 本身支持自动增高不截断，但没有任何「按行数拆成多张」的逻辑，所以 2000 字会挤成一张长图。
+
+下一步：我先备份，再给 watchmode 加一个可配置的 max_lines_per_image，超长文本自动拆成多张 1:5 图，同一条消息里并列发出，不截断、不丢字；随后热重载并用 2000 字样本验证。

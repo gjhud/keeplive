@@ -1,0 +1,7 @@
+GitHub 身份记录进度 1/2：已记录邮箱。
+
+做了什么：把 3845830599@qq.com 写入 C:\Users\Administrator\Documents\默认项目\github_identity.txt，标注用途与实测环境。
+
+发现了什么：本机 git 不在 PATH、全盘无 git.exe、~/.ssh 不存在，因此无法计算或比对 SHA256 SSH 指纹。邮箱不是指纹本身，GitHub 指纹格式为 SHA256:<base64>。
+
+下一步：推送环境结论与安装 git 后的配置命令。"

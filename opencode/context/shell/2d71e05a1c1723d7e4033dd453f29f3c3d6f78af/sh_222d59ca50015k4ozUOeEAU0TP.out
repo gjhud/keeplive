@@ -1,0 +1,63 @@
+{
+  "enabled": true,
+  "service_url": "http://127.0.0.1:28894",
+  "password": "",
+  "location": "C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ",
+  "title": "AstrBot ? OpenCode",
+  "allowed_senders": [
+    "9409958429924D11CEF91CC938C59FE5"
+  ],
+  "bridge_all": false,
+  "question_forward": true,
+  "system_hint": "������ͨ�� QQ ����Э������ֻ���������￴����Ϣ���޷���������;������Ϣ�������أ�\n1. �������У�ÿ���ظ���ͷ����һ�仰�������ۻ򱾲�������ٽ���ԭ����ϸ�ڡ�\n2. �ֲ��ƽ����������ɿ���֤�Ĳ��裬�������ö�����Ϣ�����㱨��ÿ������������ʲô / ������ʲô / ��һ���������һ������һ������Ҫ�ܵ����\n3. �������ȣ�ȫ�����ģ�·�������������ר�����ʱ���ԭ�ġ�\n4. ��ִ�����������ֱ�����е�������������룬д������·����������Щ�ļ����Լ������֤��\n5. ������������ı�ԭ�����������ضϡ���ʡ�ԡ�����д�������������ơ�\n6. �����ʣ�������κ����⣬��Ҫ��ȷ�ϣ������û���ѡ���⣬���Ѿ����׻ظ��û���ȱ��Ϣֱ�Ӱ�����������ƽ���\n7. ���鹹���޷���֤�Ľ��Ҫ������������ա�",
+  "timeout_seconds": 900,
+  "reply_prefix": "��OpenCode��",
+  "push_limit": 0,
+  "stream_steps": true,
+  "progress_seconds": 20,
+  "progress_delay": 15,
+  "progress_prefix": "�����ȡ�",
+  "queue_notice": true
+}
+
+
+{
+  "kards_uid": "2127596945",
+  "max_items": 5,
+  "cache_ttl": 300,
+  "send_pics": true,
+  "max_pics_per_item": 9,
+  "deck_image": true,
+  "vision_provider_id": "openai-responses/Sage-S2.1-Flash"
+}
+
+{
+    "enabled_by_default": false,
+    "image_size": 2,
+    "font_size": 28,
+    "min_font_size": 16,
+    "margin": 40,
+    "line_spacing": 1.4,
+    "font_path": "",
+    "allowed_senders": [],
+    "allow_grow": true,
+    "max_lines_per_image": 12,
+    "question_prefixes": ["����𸴡�"],
+    "question_image_size": 720,
+    "question_font_size": 32,
+    "question_min_font_size": 14,
+    "question_margin": 48,
+    "question_line_spacing": 1.5
+}
+
+{
+    "enabled_by_default": false,
+    "image_size": 1080,
+    "font_size": 36,
+    "min_font_size": 16,
+    "margin": 64,
+    "line_spacing": 1.4,
+    "font_path": "",
+    "allowed_senders": []
+}
+

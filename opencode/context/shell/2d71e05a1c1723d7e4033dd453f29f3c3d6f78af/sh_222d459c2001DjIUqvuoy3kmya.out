@@ -1,0 +1,111 @@
+# AstrBot ����ű���������ʧ�� WebUI �˿ڼ���ʱ�Զ�����
+# �÷���powershell.exe -NoProfile -WindowStyle Hidden -File keepalive_astrbot.ps1
+
+$ErrorActionPreference = 'Continue'
+
+$Root          = $PSScriptRoot
+$AstrbotExe    = Join-Path $env:USERPROFILE '.local\bin\astrbot.exe'
+$KeepAliveLog  = Join-Path $Root 'keepalive.log'
+$OutLog        = Join-Path $Root 'astrbot.log'
+$ErrLog        = Join-Path $Root 'astrbot.err.log'
+$CheckInterval = 10   # ��������룩
+$UnhealthyMax  = 3    # �����ڵ��˿��������������ٴκ�ǿ������
+
+$script:UnhealthyCount = 0
+
+function Write-KeepAliveLog {
+    param([string]$Message)
+    $line = '[{0}] {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Message
+    Add-Content -Path $KeepAliveLog -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
+}
+
+function Get-AstrbotProcesses {
+    # ֻƥ�� astrbot �� CLI ��������python / astrbot.exe���������������� PowerShell
+    @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -in @('python.exe', 'astrbot.exe') -and
+        $_.CommandLine -like '*astrbot.exe*' -and
+        $_.CommandLine -match '\brun\b'
+    })
+}
+
+function Test-PortListening {
+    [bool](Get-NetTCPConnection -LocalPort 6185 -State Listen -ErrorAction SilentlyContinue)
+}
+
+function Stop-AstrbotProcesses {
+    foreach ($p in (Get-AstrbotProcesses)) {
+        try { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
+    }
+    Start-Sleep -Seconds 3
+}
+
+function Start-Astrbot {
+    if (-not (Test-Path $AstrbotExe)) {
+        Write-KeepAliveLog "�����Ҳ��� astrbot.exe ($AstrbotExe)"
+        return
+    }
+    # ��־���� 5MB ʱ�鵵��������������
+    if ((Test-Path $OutLog) -and ((Get-Item $OutLog).Length -gt 5MB)) {
+        $archive = Join-Path $Root ('astrbot-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+        Move-Item $OutLog $archive -Force -ErrorAction SilentlyContinue
+    }
+    $env:PATH = "$env:USERPROFILE\.local\bin;$env:USERPROFILE\AppData\Roaming\uv\tools\astrbot\Scripts;$env:PATH"
+    try {
+        $proc = Start-Process -FilePath $AstrbotExe -ArgumentList 'run' `
+            -WorkingDirectory $Root `
+            -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
+            -WindowStyle Hidden -PassThru
+        Write-KeepAliveLog "������ AstrBot��PID=$($proc.Id)"
+    } catch {
+        Write-KeepAliveLog "����ʧ�ܣ�$($_.Exception.Message)"
+    }
+}
+
+Write-KeepAliveLog "����ű������������ ${CheckInterval}s"
+
+while ($true) {
+    try {
+        $procs = Get-AstrbotProcesses
+        if ($procs.Count -eq 0) {
+            Write-KeepAliveLog 'δ��⵽ AstrBot ���̣���������...'
+            Start-Astrbot
+            $script:UnhealthyCount = 0
+            Start-Sleep -Seconds 15   # �ȴ�������ɣ���������������
+        } elseif (-not (Test-PortListening)) {
+            $script:UnhealthyCount++
+            if ($script:UnhealthyCount -ge $UnhealthyMax) {
+                Write-KeepAliveLog "WebUI �˿� 6185 ���� $UnhealthyMax ������Ӧ��ǿ������..."
+                Stop-AstrbotProcesses
+                Start-Astrbot
+                $script:UnhealthyCount = 0
+                Start-Sleep -Seconds 15
+            }
+        } else {
+            $script:UnhealthyCount = 0
+        }
+    } catch {
+        Write-KeepAliveLog "����쳣��$($_.Exception.Message)"
+    }
+    Start-Sleep -Seconds $CheckInterval
+}
+
+
+GitHub ���ݼ�¼
+================================================================
+���䣺3845830599@qq.com
+��;��GitHub �ֿ��ύ���� / SSH ��������
+��¼ʱ�䣺2026-11-28
+
+����������״��ʵ�⣩��
+- git ���� PATH��C:\ ȫ������δ�ҵ� git.exe
+- C:\Users\Administrator\.ssh �����ڣ�û�б��� SSH ��Կ
+- ����޷������ȶ� SHA256 SSH ָ�ƣ��û��ṩ�����䲻��ָ�Ʊ�����
+  GitHub �� SSH ָ�Ƹ�ʽΪ SHA256:<base64>������ GitHub �˻� SSH keys ҳ��鿴��
+
+������ִ�������װ git �󣩣�
+  git config --global user.email "3845830599@qq.com"
+  git config --global user.name "<��� GitHub �û���>"
+  ssh-keygen -t ed25519 -C "3845830599@qq.com"
+  ssh-keygen -lf ~/.ssh/id_ed25519.pub -E sha256
+
+

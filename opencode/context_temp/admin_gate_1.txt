@@ -1,0 +1,7 @@
+管理员权限改造 1/4：已定位所有需要管控的入口，方案确定。
+
+做了什么：通读 bilikards\main.py 的命令分发与 LLM 工具，确认会改动卡表/数据的入口共 5 个——_manual_import、_manual_set_id、_manual_fix、_confirm_draft、_cancel_draft；聊天端 `#kards import/setid/fix`、纯文本「同意/取消」、以及 LLM 工具 kards_import / kards_setid / kards_fix / kards_confirm / kards_cancel 全部汇聚到这 5 个方法。
+
+发现了什么：AstrBot 提供 event.is_admin()；当前运行配置 data\cmd_config.json 的 admins_id 已包含管理员 sender id 9409958429924D11CEF91CC938C59FE5；插件本身此前完全没有权限判断。另外发现文档写了 kards confirm / kards cancel，但命令分发里实际没有这两个子命令，只有纯文本「同意/取消」和 LLM 工具可用，这次一并补上。
+
+下一步：先备份，再实现管理员判定 + 审核队列内核；非管理员调用不直接生效，改为生成审核编号，由管理员用 approve/reject 批准或驳回。

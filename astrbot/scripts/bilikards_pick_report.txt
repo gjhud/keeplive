@@ -1,0 +1,72 @@
+bilikards 新增功能：#第N个 单独发送卡图 + JSON
+================================================================
+完成时间：2026-11-28；以当前源码与本机 1656 张卡表为准。
+
+一、结论
+- 用户发送 `#第N个` 后，插件从最近一次 kards s 搜索结果中取第 N 张卡，单独发送一张大尺寸卡图，并附带该卡的完整 JSON 信息。
+- 优先按当前页序号（1-15），超出本页时按全部结果序号；支持 `#第N个`、`##第N个`、`/#第N个`。
+- 原 `#` 翻页、`下一页`、`next` 以及 `同意` 草稿确认逻辑完全不受影响。
+- 8 个模拟用例全部通过；py_compile 通过；7 个原有单元测试通过；插件热重载成功。
+
+二、改动文件（绝对路径）
+1. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_image.py
+   - 在文件末尾新增常量 SINGLE_CARD_W=760、SINGLE_IMG_H=round(760*702/500)=1067、SINGLE_HEADER_H=92、SINGLE_FOOTER_H=82。
+   - 新增函数 render_single_card(item, query="", index=0, total=0) -> Path：
+     · 用 _local_thumb(card_id) 从 deck_card_thumbs / deck_card_cache 取本地缓存图，命中则圆角裁剪为 760x1067 居中大图；未命中则画带阵营色的占位框，显示 KARDS、卡名与卡牌 ID。
+     · 标题「卡牌搜索 · 单卡 · <query>」，副标题「第 N 个 · 共 M 张 · KARDS」，底部显示费用、阵营中文、卡名。
+     · 输出 data/plugin_data/bilikards/deck_images/single_<sha1>.jpg，quality=93，调用 _cleanup(IMAGE_CACHE_DIR, 60) 清理旧图。
+2. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+   - _send_search_page：文字列表由「- 卡名」改为「1. 卡名」「2. 卡名」…「15. 卡名」，便于用户知道 N。
+   - 新增 _send_single_card(event, state, number)：按当前页/全量定位 import_id，发送文字说明 → 单卡图 → 完整 JSON；send_pics=false 时只发文字与 JSON；渲染失败降级为仅 JSON；越界与过期都有明确提示。
+   - 新增 @filter.event_message_type(PRIVATE|GROUP) 监听 search_pick_card：循环剥掉任意顺序的 # / ／ / 前缀，正则 `第\s*(\d+)\s*个` 匹配；不匹配直接返回，不干扰其他监听。
+   - 修复：最初按固定顺序 # → ／ → / 剥前缀，导致 /#第16个 只剥掉 / 后留下 #、匹配失败；已改为 while 循环剥任意顺序前缀。
+3. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\README.md
+   - 在搜索段落补充 #第N个 的用法说明。
+4. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\help.txt
+   - 在 kards s 帮助行下补充「发 #第N个 单独看第 N 张卡的卡图+JSON」。
+
+三、使用方式
+1. 先搜索：`kards s 6K`（也可 search / 搜索 / 查卡）。
+2. 结果列表带 1. 2. 3. … 序号，每页 15 张，状态保留 5 分钟。
+3. 私聊发 `#第1个`；群聊因唤醒前缀配置 ['/', '#', '??']，可发 `/#第1个` 或 `##第1个`。
+4. 收到三条消息：卡名说明、单卡大图、完整 JSON。
+5. 发 `#` / `下一页` / `next` 仍可翻页，翻页后 `#第N个` 按新页序号取卡。
+
+四、JSON 信息字段（来自 manual_deck.card_catalog()，实测 19 个键）
+id、card_id、name、name_en、faction、faction_cn、type、type_cn、rarity、rarity_cn、cost、operation、attack、defense、description、keywords、keywords_cn、aliases、tags。
+示例首卡 id=3V、card_id=88_mm_flak、name=88 毫米高射炮、name_en=88 mm FLAK、faction=Germany、cost=6。
+
+五、验证结果（verify_pick.py）
+- 用例 1 #第1个：3 条消息；文字「搜索「6K」本页第 1 个：88 毫米高射炮（6K · 德国）」；图片路径 single_d3bf8bdf4316f9eb.jpg；JSON 可解析，19 键。
+- 用例 2 ##第2个：3 条消息；首条「搜索「6K」本页第 2 个：Do 217（6K · 德国）」。
+- 用例 3 /#第16个：3 条消息；首条「搜索「6K」全部结果第 16 个：野猫 A 型（6K · 德国）」；JSON id=Co。（修复前为 0 条，已修复）
+- 用例 4 越界 #第0个 / #第999个：各 1 条「序号超出范围：搜索「6K」共 20 张，本页 15 张」。
+- 用例 5 单独 #：0 条消息，不触发新监听，翻页仍归原监听。
+- 用例 6 状态过期：1 条「搜索结果已过期，请重新发送 kards s 关键词」。
+- 用例 7 send_pics=false：2 条消息（文字 + JSON），无图片。
+- 用例 8 直接渲染：图片 1200x1277 像素、181231 字节。
+- py_compile：main.py 与 deck_image.py 通过。
+- 单元测试：Ran 7 tests ... OK。
+- 热重载：Dashboard /api/plugin/reload 返回 200 ok；日志 15:49:10 显示 Plugin bilikards (1.0.0) 重新加载、21 个 kards_* 工具重新注册、Manual deck Web API routes registered。
+
+六、风险与假设
+1. 真实 QQ 端到端发消息未执行：Dashboard 推送 API 只能推消息，不能模拟用户上行触发插件监听。因此「用户实际发 #第1个 后机器人回复」未做真机验证；代码路径已用 stub event 完整模拟。
+2. 日志未显式打印 search_pick_card 的注册行（只看到旧的 search_next_page 被移除），因此监听注册依据为装饰器与插件成功加载，非日志直接证据。
+3. 单卡图使用本地缓存缩略图；当前 1656 张卡中 deck_card_cache 约 1646 个文件，少量卡可能只显示占位框，不影响 JSON 信息。
+4. 搜索状态按 sender_id 保存，群聊与私聊同一 sender 会共享/覆盖分页状态；#第N个 也按 sender_id 取状态。
+5. 未缓存的单卡图首次生成会写盘到 deck_images，60 秒后可能被清理；重复请求会重新渲染，属正常行为。
+6. JSON 信息直接来自运行时卡表 card_catalog()，导入新卡后即时生效，无需重启。
+
+七、验证命令
+查看报告：
+  Get-Content 'C:\Users\Administrator\Documents\默认项目\bilikards_pick_report.txt' -Encoding UTF8
+重跑模拟验证：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_pick.py'
+查看验证输出：
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_pick.txt' -Encoding UTF8
+语法检查：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py' 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_image.py'
+热重载：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+回归测试：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m unittest discover -s 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests' -v

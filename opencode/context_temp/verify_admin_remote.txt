@@ -1,0 +1,13 @@
+BRANCH_SHA dbb65ac61a25e7192b1f4aa274de77862a1d5153
+COMMIT_MSG Add admin permission gate and review queue for card table mutations
+COMMIT_FILES 5
+  modified CHANGELOG.md
+  modified README.md
+  modified data_paths.py
+  modified help.txt
+  modified main.py
+MAIN_HAS_GATE True
+MAIN_HAS_REVIEW True
+MAIN_HAS_TOOLS True
+DATA_HAS_REVIEW_FILE True
+README_HAS_SECTION True

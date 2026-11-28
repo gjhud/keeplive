@@ -1,0 +1,7 @@
+提示词注明配色已完成（2/2）。
+
+做了什么：opencode_bridge/main.py 新增 _image_policy() 并加入 _full_prompt()，HELP 交流约定同步；py_compile 通过，验证 _full_prompt 含白底黑字/红底白字/前缀识别四项全 True，桥接插件热重载返回 200 ok。
+
+发现了什么：配色规则与 question_forward 开关无关，始终附加到每次任务的提示词中。注意当前已进行的会话上下文不会回溯更新，新规则对后续任务生效。
+
+下一步：后续任务中的 OpenCode 会按此约定输出。"

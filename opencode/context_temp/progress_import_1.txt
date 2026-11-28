@@ -1,0 +1,7 @@
+import 操作进度 1/2：命令与完整流程已梳理完。
+
+做了什么：读完 main.py 的 _manual_import / _import_card_image / _confirm_draft / _cancel_draft / confirm_draft_message，web_api.py 的 recognize_card，manual_deck.py 的 import_cards，以及帮助文本与 LLM 工具 kards_import。
+
+发现了什么：import 有四条路径——① kards import（空）生成两位 base62 临时短码，发图先出草稿，同意后才写正式卡表；② kards import <ID> 指定 ID，60 秒内同会话发的图逐张识别并直接写入；③ kards import <JSON/数组/文件名> 直接导入结构化数据；④ 同一条命令附图直接识别。识别链路是视觉模型检测卡图坐标→本地裁剪→逐张识别字段→写 deck_cards.json 并自动备份。
+
+下一步：核对本地卡表、缩略图、待确认草稿与配置状态，再给完整用法。

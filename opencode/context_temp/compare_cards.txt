@@ -1,0 +1,4 @@
+OLD_COUNT 1647 NEW_COUNT 1646
+REMOVED_IN_LIVE ['DIY-MsC0Hh']
+ADDED_IN_LIVE []
+REMOVED_ROW DIY-MsC0Hh ["IMG_1795269757341_png", "Y 部", "Y 部", "Britain", "order", "Elite", 5, 0, 0, 0, "对所有敌方目标造成2点伤害，每有1个友方喷火，造成的伤害+1。", [], ["AOE", "伤害", "喷火联动"]]

@@ -1,0 +1,7 @@
+重点解析「搜索卡牌」进度 1/4：代码路径已定位。
+
+做了什么：grep 定位 manual_deck.py、main.py、deck_image.py、web_api.py 中与搜索相关的全部函数。
+
+发现了什么：搜索分三层。匹配层是 manual_deck.search_cards（多条件 AND + 精确/前缀/模糊排序）与 find_cards（名称/别名/描述深度回退）；聊天层是 main.py 的 kards s 分发、SEARCH_PAGE_SIZE=15 分页、TTL=600 秒、# 翻页监听；出图层是 deck_image.render_search_grid（SHA1 缓存、60 秒清理）。网页端不调用 search_cards，而是拉全量 card_catalog 后在前端过滤。
+
+下一步：逐行核对匹配规则与数值过滤语法，并用实际卡表跑几组查询验证。

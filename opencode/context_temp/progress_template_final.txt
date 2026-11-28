@@ -1,0 +1,11 @@
+真实 KARDS 模板素材已接入完成（最终）。
+
+做了什么：新增 data/plugins/bilikards/assets/kards_builder/（55 个文件，2.6 MB，来自非官方粉丝项目 KARDS-Card-Builder）与 data/plugins/bilikards/card_template.py；改造 diy_card.py 优先用真实模板出图，素材缺失自动回退自绘。聊天命令和网页编辑器都自动生效，无需改用法。
+
+发现了什么：py_compile 通过、unittest 7 项 OK、热重载 200 ok、Web 路由出图 218237 字节且尺寸 500×702、聊天模拟全通过。内存已控制：字体缓存上限 128 条，首次渲染峰值 38.9 MB，预热后 0.34 MB；没有常驻服务、没有下载模型。
+
+风险说明：素材属于非官方粉丝项目的官方游戏美术，限个人非商业使用；若要公开推到 GitHub 或商业用途，需先确认授权或移除素材，移除后插件会回退自绘。已在 README/CHANGELOG 写明。
+
+聊天用法不变：#kards diy 名=闪电部队 阵营=德国 类型=坦克 稀有度=精英 费=3 攻=4 防=2 描述=闪击
+
+下一步：无阻塞；GitHub 尚未同步。

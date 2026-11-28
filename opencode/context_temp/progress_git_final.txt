@@ -1,0 +1,7 @@
+GitHub 身份记录已完成（2/2）。
+
+做了什么：邮箱 3845830599@qq.com 已记录到 C:\Users\Administrator\Documents\默认项目\github_identity.txt，并写入安装 git 后的配置与指纹查看命令。
+
+发现了什么：本机无 git、无 SSH 密钥，所以没有做 git config，也没有生成密钥或改动任何现有配置；SHA256 SSH 指纹无法在此环境核对，需你在 GitHub 账户 SSH keys 页面查看 SHA256: 开头的值。
+
+下一步：如需实际配置 git/SSH，先安装 git，再按记录文件里的命令执行。"

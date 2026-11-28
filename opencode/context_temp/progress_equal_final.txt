@@ -1,0 +1,9 @@
+等号兼容已完成。
+
+做了什么：改造 data/plugins/bilikards/main.py 的 _diy_parse_fields()，分隔符兼容 =、全角 ＝、英文 : 和中文 ：，两侧允许空格；值可加引号保留空格，不加引号也能读到下一个字段或行尾。同步更新 README.md、CHANGELOG.md，备份在 C:\Users\Administrator\Desktop\备份\diy_equal_20261128_200111。
+
+发现了什么：7 组写法解析全部正确，包括「名 ＝ 闪电部队　阵营 ： 德国　费 : 3」和「描述=闪击 部署时抽一张牌 阵营=德国」；用已知字段别名做前瞻边界，避免描述里的冒号被误判。py_compile 通过、unittest 7 项 OK、插件热重载 200 ok。
+
+聊天里可直接用：#kards diy 名＝闪电部队 阵营：德国 费 : 3
+
+下一步：无阻塞，GitHub 尚未同步。

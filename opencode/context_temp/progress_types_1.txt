@@ -1,0 +1,7 @@
+类型识别清单进度 1/2：已读完三处类型定义。
+
+做了什么：核对 main.py（聊天字段解析 _TYPE_VALUE_ALIASES）、deck_code.py（TYPE_CN）、card_template.py（CARD_TYPE_ALIASES / UNIT_FILE）、diy_card.py（自绘兜底 TYPE_CN）、views/diy_editor/index.html（网页下拉选项）。
+
+发现了什么：正式类型只有 7 种——infantry 步兵、tank 坦克、artillery 火炮、fighter 战斗机、bomber 轰炸机、order 指令、countermeasure 反制。聊天端额外识别炮兵/炮/火箭炮/自行火炮/反坦克炮/榴弹炮→artillery、歼击机/战机→fighter、轰炸→bomber、反制牌→countermeasure、指令牌→order。渲染端另有一层中文别名兜底，未知类型回退步兵而非反制。
+
+下一步：跑端到端实测，逐个输入类型值，记录解析结果与真实模板文件，避免只凭代码推断。

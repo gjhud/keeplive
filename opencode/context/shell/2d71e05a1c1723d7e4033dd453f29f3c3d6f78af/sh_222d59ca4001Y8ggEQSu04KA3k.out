@@ -1,0 +1,13 @@
+git.exe : git: 'auth' is not a git command. See 'git --help'.
+����λ�� ��:1 �ַ�: 1
++ & 'C:\Program Files\Git\cmd\git.exe' auth status 2>&1 | Out-String; G ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (git: 'auth' is ...e 'git --help'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+The most similar commands are
+	push
+	status
+
+

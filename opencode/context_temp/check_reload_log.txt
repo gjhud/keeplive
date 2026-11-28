@@ -1,0 +1,40 @@
+[15:49:09.908] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (49)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (48)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (47)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (46)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (45)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (44)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (43)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (42)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (41)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (40)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (39)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (38)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (37)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (36)
+[15:49:09.924] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (35)
+[15:49:09.939] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+[15:49:10.294] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[15:49:10.310] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[15:49:10.310] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[15:49:10.326] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[15:49:10.336] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[15:49:10.342] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[15:49:10.358] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[15:49:10.362] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[15:49:10.374] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[15:49:10.387] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[15:49:10.390] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[15:49:10.390] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[15:49:10.414] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[15:49:10.422] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[15:49:10.422] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[15:49:10.439] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[15:49:10.439] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[15:49:10.456] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[15:49:10.464] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[15:49:10.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[15:49:10.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[15:49:10.486] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (1.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+[15:49:10.486] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[15:49:10.486] [bilikards] [INFO] [bilikards.web_api:1008]: Manual deck Web API routes registered

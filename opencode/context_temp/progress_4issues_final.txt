@@ -1,0 +1,11 @@
+四个问题全部修复完成并热重载生效。
+
+做了什么：
+1) 类型「炮兵」：main.py 新增类型别名映射（炮兵/炮/火炮/火箭炮等 → artillery），card_template.py 加兜底，未知类型不再落到反制模板而是回退步兵。
+2) 保存提示：_diy_render() 加 caption 参数，提示文字与卡图合在同一条 chain 消息（Plain + Image）；模式内修改、save、show、命令建卡都改了。
+3) 效果字号：上一轮已改，本轮复核通过，未重复修改。
+4) 标点变单引号：根因是 _draw_body() 用了 anchor="lt"，把中文标点墨迹顶到行首顶部；已去掉，恢复默认基线，标点回到行底。
+
+发现了什么：类型=炮兵 解析出 artillery、模板 artillery.png、保存值 artillery；模式内每次修改只回 1 条消息且 parts 为 Plain+Image；「中」墨迹从 y=604 起、「，」从 y=619 起，标点不再像单引号。py_compile 通过、unittest 7 项 OK、热重载 200 ok、Web 路由短/长描述出图 215053/231973 字节且不同。备份 C:\Users\Administrator\Desktop\备份\four_issues_20261128_222052。
+
+下一步：无阻塞；GitHub 尚未同步。

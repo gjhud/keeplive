@@ -1,0 +1,57 @@
+
+Name                            Mode   Length
+----                            ----   ------
+.venv                           d-----       
+data                            d-----       
+plugin_backups                  d-----       
+.astrbot                        -a---- 0     
+astrbot.err.log                 -a---- 93    
+astrbot.lock                    -a---- 0     
+astrbot.log                     -a---- 19837 
+astrbot_last100.log             -a---- 41579 
+batch_download_cards.py         -a---- 4794  
+batch_download_with_progress.py -a---- 5926  
+bilikards_pick_report.txt       -a---- 6906  
+bilikards_report.txt            -a---- 4656  
+bilikards_report_v2.txt         -a---- 9479  
+bilikards_search_report.txt     -a---- 10503 
+bilikards_sole_report.txt       -a---- 4597  
+bilikards_ttl_report.txt        -a---- 4151  
+bilikards_webdbl_report.txt     -a---- 6629  
+bot_persona.txt                 -a---- 1688  
+card_ids.txt                    -a---- 6593  
+diy_cleanup_report.txt          -a---- 748   
+error_log.txt                   -a---- 13293 
+extract_card_ids.py             -a---- 644   
+github_identity.txt             -a---- 792   
+github_pubkey_clean.txt         -a---- 81    
+github_ssh_key.txt              -a---- 518   
+keepalive.log                   -a---- 3968  
+keepalive.pid                   -a---- 6     
+keepalive_astrbot.ps1           -a---- 3524  
+rotate-logs.log                 -a---- 57819 
+rotate-logs.ps1                 -a---- 7886  
+simple_batch_download.py        -a---- 3386  
+simple_test.py                  -a---- 926   
+start_astrbot.ps1               -a---- 202   
+test_batch_download.py          -a---- 3181  
+test_card_download.py           -a---- 1970  
+test_deck_image.py              -a---- 1193  
+test_download_strategy.py       -a---- 4276  
+test_font.py                    -a---- 1453  
+test_image_render.py            -a---- 1623  
+test_render_detailed.py         -a---- 2249  
+test_search.py                  -a---- 1258  
+test_wrapper.py                 -a---- 2539  
+
+
+
+
+Name           
+----           
+bilikards      
+opencode_bridge
+watchmode      
+
+
+

@@ -1,0 +1,7 @@
+管理员权限改造 2/4：权限判定与审核队列内核已写好，语法校验通过。
+
+做了什么：改动 data\plugins\bilikards\main.py 与 data_paths.py。新增 _load_admin_ids（读 data\cmd_config.json 的 admins_id）、_is_admin（event.is_admin() 或管理员 sender id）、admin_reviews.json 审核队列的读写与审核编号 RV-xxxxxx、_require_admin 门禁、_ReviewEvent 回放事件；5 个会改数据的入口 _manual_import / _manual_set_id / _manual_fix / _confirm_draft / _cancel_draft 全部接入门禁，非管理员只入队不执行。附图导入在入队时先用 commit=False 识别并保存草稿条目，批准后直接写入，避免管理员重新发图。
+
+发现了什么：kards fix 的「查看字段」是只读操作，已保留为所有人可用，只拦截真正改值的调用；kards confirm / kards cancel 之前只在帮助文本里存在、命令分发里缺失，这次已补上真实分发。py_compile 通过。
+
+下一步：接入审核列表/批准/驳回命令与 LLM 工具，更新帮助与文档，然后跑回归和热重载。

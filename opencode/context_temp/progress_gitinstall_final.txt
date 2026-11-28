@@ -1,0 +1,7 @@
+安装 Git 与 SSH 密钥已完成（3/3）。
+
+做了什么：Git v2.56.1 已装到 C:\Program Files\Git；全局 user.email 已设为 3845830599@qq.com；生成 ED25519 密钥对并计算 SHA256 指纹。
+
+发现了什么：SHA256 指纹为 SHA256:gMmRC8uz5jS00xpUaxXchWhUevXX8cD25X19ZJl8P1w；公钥为 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGs13aCvwVUjdjyw6fyUAA2nO5nN1DsBfNqGs3YjYwk7 3845830599@qq.com；已写入 C:\Users\Administrator\Documents\默认项目\github_ssh_key.txt。user.name 仍未设置（未猜用户名）。
+
+下一步：把公钥添加到 GitHub SSH keys；连接测试 ssh -T git@github.com 需在你添加公钥后执行。"

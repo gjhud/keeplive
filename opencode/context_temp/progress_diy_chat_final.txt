@@ -1,0 +1,15 @@
+聊天调用 DIY 已完成（2/2）。
+
+做了什么：新增 #kards diy 子命令和同名 llm_tool kards_diy；支持字段=值、JSON、list、show <ID>、save，以及同条消息附图或先命令后图片作为卡图。改动文件：data/plugins/bilikards/main.py、README.md、CHANGELOG.md；备份在 C:\Users\Administrator\Desktop\备份\diy_chat_20261128_193523。
+
+发现了什么：py_compile 通过、unittest 7 项全 OK、插件重载 200 ok；异步模拟事件实测 help/list/render/save/show/错误提示全部正常，渲染出图成功，测试数据已清理（diy_cards.json 为 0 张）。字段中文标签正确映射到 Germany/tank/Elite 等英文 ID。
+
+聊天怎么调用：
+#kards diy 查看帮助
+#kards diy list 列出已保存
+#kards diy 名=闪电部队 阵营=德国 类型=坦克 稀有度=精英 费=3 攻=4 防=2 描述=闪击 直接出图
+#kards diy save 名=测试卡 阵营=美国 费=2 保存并出图
+#kards diy show DIY-01 按 ID 渲染
+也可以直接对机器人说“用 kards_diy 画一张阵营德国的坦克卡”，它会调用同名工具。
+
+下一步：本地全部完成；GitHub 尚未同步。"})

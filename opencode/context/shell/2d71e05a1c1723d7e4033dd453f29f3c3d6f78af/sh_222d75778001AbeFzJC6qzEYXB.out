@@ -1,0 +1,15 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\keepalive_stage FILES 628 MB 88.2
+
+COPIED 628
+SKIPPED 2041
+REDACTIONS 6
+TOTAL_FILES 628
+TOTAL_MB 88.2
+
+COPIED_LIST
+astrbot/config/bilikards_backup_config.json
+astrbot/config/bilikards_config.json
+astrbot/config/opencode_bridge_config.json
+astrbot/config/watch_mode_config.json
+astrbot/config/watchmode_config.json
+

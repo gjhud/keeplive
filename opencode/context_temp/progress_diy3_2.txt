@@ -1,0 +1,7 @@
+三个问题进度 2/3：代码已改完并实测通过。
+
+做了什么：在 main.py 新增 _diy_exit() 统一退出逻辑（先做最后一次防御性保存，再回执卡名/ID/继续编辑命令）；diy_mode_message 支持单独发 退出/exit/结束/quit/bye/退出diy（含 #、/ 前缀）直接退出；新增 kards diy last 继续最近一张、kards diy new 强制新建；帮助文本同步。改动前备份 C:\Users\Administrator\Desktop\备份\diy_exit_art_20261128_224515。
+
+发现了什么：8 种退出写法全部 active=False 且只回一条消息，回执写明卡片名与 ID；编辑后退出保存内容为「飞虎队/战斗机/描述=测试，标点。」；kards diy last 能恢复并继续写入 defense=5；附图以 data:image/png;base64 存进 diy_cards.json，_diy_art 解码回 (12,8) 图像成功。py_compile 通过。
+
+下一步：更新 README/CHANGELOG，跑完整回归与热重载，最后汇总插画存储机制。

@@ -1,0 +1,7 @@
+写入机器人人格已完成（2/2）。
+
+做了什么：把人格全文写入 C:\Users\Administrator\Documents\默认项目\bot_persona.txt，并通过 POST http://127.0.0.1:6185/api/persona/update 更新 default 人格；修改前已备份旧人格文本与整个 data_v4.db 到 C:\Users\Administrator\Desktop\备份\（文件名带时间戳 20261128_180602）。
+
+发现了什么：读回验证 VERIFY_EXACT=True，存储长度 635 与源文件一致；含 bilikards 与完整插件路径，旧「长期任务助理」文案已不存在。原文中空白的插件路径按实际路径补为 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards。
+
+下一步：AstrBot 的 default 人格即时生效，机器人按新人设回复。若需换回旧人格，用备份目录里的文本重新调用同一接口即可。

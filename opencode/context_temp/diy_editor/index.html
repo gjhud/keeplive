@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DIY 卡编辑器 · 原型</title>
+<style>
+  body { margin: 0; background: #12161c; color: #e8e4d8; font: 14px/1.5 "Microsoft YaHei", sans-serif; }
+  .wrap { display: flex; gap: 24px; padding: 24px; max-width: 1100px; margin: auto; }
+  .form { flex: 1; display: grid; grid-template-columns: 90px 1fr; gap: 10px 12px; align-items: center; }
+  .form h2 { grid-column: 1 / -1; margin: 0 0 8px; color: #d8b45a; }
+  label { color: #9fa9b8; }
+  input, select, textarea { width: 100%; box-sizing: border-box; background: #1d2430; color: #e8e4d8;
+    border: 1px solid #394454; border-radius: 4px; padding: 6px 8px; }
+  textarea { height: 84px; resize: vertical; }
+  .actions { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 8px; }
+  button { background: #d8b45a; color: #171a1f; border: 0; border-radius: 4px; padding: 8px 18px; cursor: pointer; font-weight: bold; }
+  button.ghost { background: #2b3442; color: #e8e4d8; }
+  .preview { width: 500px; text-align: center; }
+  .preview img { width: 400px; border-radius: 8px; border: 2px solid #394454; background: #000; }
+  #msg { color: #f0b450; min-height: 20px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="form">
+    <h2>DIY 卡牌编辑器（独立原型）</h2>
+    <label>ID</label><input id="id" placeholder="DIY-01">
+    <label>中文名</label><input id="name" value="测试卡">
+    <label>英文名</label><input id="name_en" value="TEST CARD">
+    <label>阵营</label><select id="faction">
+      <option value="Germany">德国</option><option value="Britain">英国</option>
+      <option value="Japan">日本</option><option value="Soviet">苏联</option>
+      <option value="USA">美国</option><option value="France" selected>法国</option>
+      <option value="Italy">意大利</option><option value="Poland">波兰</option>
+      <option value="Finland">芬兰</option><option value="Anzac">澳新军团</option>
+      <option value="Neutral">中立</option>
+    </select>
+    <label>类型</label><select id="card_type">
+      <option value="infantry" selected>步兵</option><option value="tank">坦克</option>
+      <option value="artillery">火炮</option><option value="fighter">战斗机</option>
+      <option value="bomber">轰炸机</option><option value="order">指令</option>
+      <option value="countermeasure">反制</option>
+    </select>
+    <label>稀有度</label><select id="rarity">
+      <option value="Standard">普通</option><option value="Limited">限定</option>
+      <option value="Special" selected>特殊</option><option value="Elite">精英</option>
+      <option value="Token">衍生牌</option>
+    </select>
+    <label>费用</label><input id="cost" type="number" value="3">
+    <label>攻击</label><input id="attack" type="number" value="2">
+    <label>防御</label><input id="defense" type="number" value="4">
+    <label>描述</label><textarea id="description">部署：抽 1 张牌。每有 1 个友方单位，获得 +1+1。</textarea>
+    <label>关键词</label><input id="keywords" placeholder="闪击, 守护">
+    <label>卡图</label><input id="art" type="file" accept="image/*">
+    <div class="actions">
+      <button id="do-render">渲染预览</button>
+      <button id="do-save" class="ghost">保存</button>
+      <button id="do-list" class="ghost">已保存列表</button>
+    </div>
+  </div>
+  <div class="preview">
+    <img id="preview" alt="预览区">
+    <div id="msg"></div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let artData = "";
+
+$("art").addEventListener("change", async () => {
+  const file = $("art").files[0];
+  if (!file) return;
+  artData = await new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+  $("msg").textContent = "卡图已载入，点击渲染预览";
+});
+
+function spec() {
+  const num = (id) => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
+  return {
+    id: $("id").value.trim(), name: $("name").value.trim(), name_en: $("name_en").value.trim(),
+    faction: $("faction").value, card_type: $("card_type").value, rarity: $("rarity").value,
+    cost: num("cost"), attack: num("attack"), defense: num("defense"),
+    description: $("description").value.trim(),
+    keywords: $("keywords").value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+  };
+}
+
+async function call(path, body) {
+  const res = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body)});
+  return res.json();
+}
+
+$("do-render").addEventListener("click", async () => {
+  $("msg").textContent = "渲染中…";
+  const r = await call("/api/render", {spec: spec(), art: artData});
+  if (!r.ok) { $("msg").textContent = "失败：" + r.error; return; }
+  $("preview").src = r.image;
+  $("msg").textContent = "预览 500×702";
+});
+
+$("do-save").addEventListener("click", async () => {
+  const r = await call("/api/save", {spec: spec(), art: artData});
+  $("msg").textContent = r.ok ? "已保存 " + r.id : "失败";
+});
+
+$("do-list").addEventListener("click", async () => {
+  const res = await fetch("/api/list");
+  const data = await res.json();
+  $("msg").textContent = "已保存：" + data.cards.map(c => c.id).join(", ");
+});
+</script>
+</body>
+</html>

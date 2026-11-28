@@ -1,0 +1,37 @@
+管理员权限改造完成：import 及关联调用已加管理员门禁，非管理员进入审核队列；已提交并推送到 gjhud/astrbot_plugin_bili_kards，远端 SHA dbb65ac。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\bilikards_admin_gate_20261128_233609，含 main.py、data_paths.py、_conf_schema.json、README.md、CHANGELOG.md、help.txt。
+2. 改动文件（均在 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards）：
+   - main.py：新增 _load_admin_ids / _is_admin / 审核队列读写 / _require_admin / _find_admin_review / _admin_review_notice / _ReviewEvent；对 _manual_import、_manual_set_id、_manual_fix、_confirm_draft、_cancel_draft 五个入口加门禁；新增 kards review / approve / reject 与对应 LLM 工具 kards_review / kards_approve / kards_reject；补上文档写了但漏实现的 kards confirm / kards cancel 分发；更新 HELP_TEXT。
+   - data_paths.py：新增 ADMIN_REVIEW_FILE = DATA_DIR / "admin_reviews.json"。
+   - README.md / help.txt / CHANGELOG.md：同步权限说明、审核流程与更新日志。
+3. 提交推送：本地 clone C:\Users\Administrator\AppData\Local\Temp\2\opencode\bilikards_upstream，提交 dbb65ac「Add admin permission gate and review queue for card table mutations」，5 文件 450 行新增，push 输出 8f744c1..dbb65ac main -> main，工作区干净。
+
+发现了什么：
+- 管理员判定两处任一命中即可：event.is_admin()，或 data\cmd_config.json 的 admins_id（当前含 9409958429924D11CEF91CC938C59FE5）。因此你自己的用法完全不变。
+- 非管理员调用不会写卡表，只生成 RV- 编号并存进 data\plugin_data\bilikards\admin_reviews.json；管理员用 kards review 查看、kards approve <编号> 批准、kards reject <编号> 驳回。批准时按原提交者 sender id 与 session id 回放。
+- 附图导入在提交时就以 commit=False 识别并保存草稿条目，批准后直接写入，管理员不用重发图。
+- kards fix <卡牌> 查看字段是只读，所有人可用；只有带新值的修改才审核。
+- 插件页面的 manual/cards/import 与 manual/cards/import-image 走 AstrBot 仪表盘登录鉴权，本身仅管理员可达，不走 QQ 审核队列，已在 README 写明。
+- 实测修掉两个缺陷：审核编号大小写不一致导致查不到；批准回放事件被二次门禁拦截导致重新入队。
+
+验证结果：
+- py_compile：通过。
+- unittest discover -s C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests -v：Ran 7 tests，OK。
+- 离线验证 C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_gate.py：PASS 22 / FAIL 0，结果文件 verify_admin_gate.txt。
+- bilikards 热重载：200 ok。
+- diy_cards.json 仍是原始 飞虎队 / DIY-01，未被测试污染。
+- GitHub API 复核：main 分支 SHA dbb65ac61a25e7192b1f4aa274de77862a1d5153；MAIN_HAS_GATE / MAIN_HAS_REVIEW / MAIN_HAS_TOOLS / DATA_HAS_REVIEW_FILE / README_HAS_SECTION 全部 True；结果文件 C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_remote.txt。
+
+可直接运行的验证命令：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_gate.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_gate.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_remote.txt' -Encoding UTF8
+$g='C:\Program Files\Git\cmd\git.exe'
+$p='C:\Users\Administrator\AppData\Local\Temp\2\opencode\bilikards_upstream'
+& $g -C $p log -2 --oneline
+& $g -C $p status --short --branch
+
+下一步：无需阻塞。日常用法不变；若群里有人触发 import 类命令，你发 kards review 会看到待审编号，再决定 approve 或 reject。仓库地址：https://github.com/gjhud/astrbot_plugin_bili_kards

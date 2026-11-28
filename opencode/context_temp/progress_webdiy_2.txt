@@ -1,0 +1,7 @@
+方案已调整为使用真实模板素材。
+
+做了什么：确认你要的是网上现成的 KARDS 卡面模板素材，而非纯代码绘制。选定 KARDS-Card-Builder（单文件 HTML + Templates + Fonts，非商业 fan 项目，基于 1939 Games Community Content Policy）。
+
+发现了什么：仓库 zip 约 7 MB，含单位模板、国家/兵种横幅、稀有度标记和对应字体；这些正是自绘拿不到的部分。之前 webfetch 与 raw 直连不稳，但 GitHub API 与 zip 下载可用。
+
+下一步：下载 zip，只提取 Templates 与 Fonts，检查尺寸与体积；渲染器按需单张加载，用完释放，控制运存。

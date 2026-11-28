@@ -1,0 +1,24 @@
+POST /api/session/{sessionID}/prompt :: Send message
+   param sessionID in=path
+   body {"application/json": {"schema": {"type": "object", "properties": {"id": {"anyOf": [{"$ref": "#/components/schemas/Session.Message.ID"}, {"type": "null"}], "description": "Sending the same ID again returns the original item instead of adding a second one, so retries are safe. Reusing it in another session or for another kind of item fails with 409."}, "text": {"type": "string"}, "files": {"type": "array", "items": {"$ref": "#/components/schemas/PromptInput.FileAttachment"}}, "agents": {"type": "array", "items": {"$ref": "#/components/schemas/Prompt.AgentAttachment"}}, "skills": {"type": "array", "items": {"$ref": "#/components/schemas/PromptInput.SkillAttachment"}}, "metadata": {"type": "object", "description": "Stored on the message. The model doesn't see it."}, "delivery": {"anyOf": [{"$r
+GET /api/permission/request :: List pending permission requests
+   param location in=query
+GET /api/permission/saved :: List saved permissions
+   param projectID in=query
+PATCH /api/permission/saved/{id} :: Update saved permission
+   param id in=path
+   body {"application/json": {"schema": {"type": "object", "properties": {"action": {"anyOf": [{"type": "string"}, {"type": "null"}]}, "resource": {"anyOf": [{"type": "string"}, {"type": "null"}]}}, "additionalProperties": false}}}
+DELETE /api/permission/saved/{id} :: Remove saved permission
+   param id in=path
+POST /api/session/{sessionID}/permission :: Create permission request
+   param sessionID in=path
+   body {"application/json": {"schema": {"type": "object", "properties": {"id": {"anyOf": [{"$ref": "#/components/schemas/Permission.ID"}, {"type": "null"}]}, "action": {"type": "string"}, "resources": {"type": "array", "items": {"type": "string"}}, "save": {"type": "array", "items": {"type": "string"}}, "metadata": {"type": "object"}, "source": {"$ref": "#/components/schemas/Permission.Source"}, "agent": {"anyOf": [{"$ref": "#/components/schemas/Agent.ID"}, {"type": "null"}]}}, "required": ["action", "resources"], "additionalProperties": false}}}
+GET /api/session/{sessionID}/permission :: List session permission requests
+   param sessionID in=path
+GET /api/session/{sessionID}/permission/{requestID} :: Get permission request
+   param sessionID in=path
+   param requestID in=path
+POST /api/session/{sessionID}/permission/{requestID}/reply :: Reply to pending permission request
+   param sessionID in=path
+   param requestID in=path
+   body {"application/json": {"schema": {"type": "object", "properties": {"decision": {"$ref": "#/components/schemas/Permission.Reply"}, "message": {"anyOf": [{"type": "string"}, {"type": "null"}]}}, "required": ["decision"], "additionalProperties": false}}}

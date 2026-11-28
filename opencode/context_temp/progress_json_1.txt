@@ -1,0 +1,7 @@
+搜卡 JSON 精简进度 1/3：改动完成。
+
+做了什么：main.py 第 682 行把完整 catalog 输出改为三字段 brief（稀有度/ID/国家），值优先取中文 rarity_cn / faction_cn，回退英文原值。
+
+发现了什么：降级分支构造的 catalog 里 rarity 与 faction 已是中文映射，所以 brief 在两条路径都正确；id 用 catalog.id 或 import_id 兜底。
+
+下一步：语法检查 + 模拟验证字段数，再热重载。"

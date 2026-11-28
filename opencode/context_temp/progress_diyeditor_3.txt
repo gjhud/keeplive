@@ -1,0 +1,7 @@
+DIY 编辑器进度 3/4：路由已实测可用。
+
+做了什么：重载 bilikards 后探测接口路径，确认正确前缀是 /api/plug/bilikards（先前误用 /api/plugin 导致 405/404）。在正确路径下 GET manual/catalog、GET manual/diy/list、POST manual/diy/render 全部返回 200，render 返回 PNG base64 数据。
+
+发现了什么：路由注册与页面嵌入都生效；405/404 是路径写错，不是代码问题。渲染器输出 500×702 PNG，插件页 views/diy_editor/index.html 已就位（5860 字节）。
+
+下一步：用正确路径完整验证 save/list 并清理验证写入的测试设计，再推送完成汇报。"})

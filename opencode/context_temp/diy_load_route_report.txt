@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "name": "步兵第 1005 团",
+  "import_id": "9y",
+  "has_art": true,
+  "spec_name": "步兵第 1005 团",
+  "json_keys": [
+    "attack",
+    "card_id",
+    "card_type",
+    "defense",
+    "description",
+    "faction",
+    "import_id",
+    "keywords",
+    "kredits",
+    "name_en",
+    "name_zh",
+    "operation_cost",
+    "rarity",
+    "tags"
+  ],
+  "art_prefix": "data:image/webp;base64,UklGRsRlAABXRUJQVlA4ILhlAADwywGdASqQA"
+}

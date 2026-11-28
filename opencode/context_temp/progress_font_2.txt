@@ -1,0 +1,7 @@
+字体生成进度 2/3：模型识别已完成。
+
+做了什么：用视觉模型分析现有卡图（155_c_modle_1917.webp 等）的字体风格，走 /responses 接口并放大输出预算后拿到完整结果。
+
+发现了什么：模型建议最接近的 Windows 字体依次是 simhei.ttf、msyhbd.ttc、Dengb.ttf，与插件当前用 SimHei 的约定一致；第一次 /chat/completions 返回 content=null、/responses 默认预算导致 incomplete，调到 4000 后 completed。
+
+下一步：用 fontTools 把选定字体派生为项目自带 TTF（含官方中文名称与用途说明），接入 diy_card.py 并验证。"})

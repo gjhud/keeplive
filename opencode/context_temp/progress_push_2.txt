@@ -1,0 +1,7 @@
+仓库推送进度 2/4：版本已统一升到 2.0.0。
+
+做了什么：备份到 C:\Users\Administrator\Desktop\备份\bilikards_v200_20261128_231029（metadata.yaml、main.py、README.md、help.txt、CHANGELOG.md、web_api.py）；metadata.yaml 的 version、main.py 的 @register 版本串、README.md 两处版本说明、help.txt 版本号全部改为 2.0.0；CHANGELOG.md 顶部新增 v2.0.0 发布条目，汇总 DIY 编辑器、单卡续编、退出、本地卡读取、插画变换、import 识别、类型排版修复与搜索体验等增量。
+
+发现了什么：全目录复核 v1.0.0 只剩两类合理残留——update_log\2026-11-21.txt 是历史发布记录，CHANGELOG 新条目里是「从 v1.0.0 升至 v2.0.0」的说明文字，没有遗漏的运行版本串。
+
+下一步：把源码同步到 clone，排除 assets / fonts / __pycache__，然后 commit 并 push。

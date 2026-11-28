@@ -1,0 +1,7 @@
+新增需求「单结果直接发单卡图+JSON」已完成（4/4）。
+
+做了什么：main.py 的 _manual_search 增加单结果分支，_send_single_card 增加 sole 文案；README.md 与 help.txt 同步说明；deck_image.py 复用上次新增的 render_single_card。热重载成功，7 个原有单元测试通过。
+
+发现了什么：唯一命中发 3 条消息（唯一命中文字+单卡图+19 字段 JSON），多命中 6K 仍发拼图分页（99 张/7 页），无结果提示不变。完整报告在 C:\Users\Administrator\Documents\默认项目\bilikards_sole_report.txt。
+
+下一步：直接用 kards s 155毫米榴弹炮1917 验证单结果直发；真实 QQ 上行消息未做端到端实测，已作为风险写入报告。

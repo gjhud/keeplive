@@ -1,0 +1,41 @@
+=== 卡表规模 ===
+deck_code.CARDS 数量: 1656
+
+=== _parse_stat_token 语法解析 ===
+'6K'           -> [('cost', 6)]
+'6K2'          -> [('cost', 6), ('operation', 2)]
+'5/4'          -> [('attack', 5), ('defense', 4)]
+'3/5/4'        -> [('cost', 3), ('attack', 5), ('defense', 4)]
+'6K/5/4'       -> [('cost', 6), ('attack', 5), ('defense', 4)]
+'6K2/5/4'      -> [('cost', 6), ('operation', 2), ('attack', 5), ('defense', 4)]
+'费用6'          -> [('cost', 6)]
+'6费'           -> [('cost', 6)]
+'攻击5'          -> [('attack', 5)]
+'5攻'           -> [('attack', 5)]
+'行动2'          -> [('operation', 2)]
+'op=2'         -> [('operation', 2)]
+'atk:5'        -> [('attack', 5)]
+'defense4'     -> [('defense', 4)]
+'坦克'           -> []
+'德国'           -> []
+
+=== search_cards 实查（limit=5）===
+'德国 坦克': 命中前 5=['4j=Pak 36 反坦克炮', 'ux=Sd Kfz 10 PaK 38', '4A=Sd KFz 222', 'wE=Sd Kfz 250/9', 'xo=一号坦克 A 型']
+'6K': 命中前 5=['3V=88 毫米高射炮', '3Z=Do 217', '43=Fw 190 A 百舌鸟', '3Y=Me 163 彗星', 'nB=喷气机原型机']
+'6K2': 命中前 5=['3V=88 毫米高射炮', '3Z=Do 217', '43=Fw 190 A 百舌鸟', '4x=四号坦克 F2 型', 'Ct=第 119 掷弹兵团']
+'5/4': 命中前 5=['gU=Fw 190 A-3/U3', '3Z=Do 217', 'nB=喷气机原型机', 'w7=RAF 野马', '1R=台风 Mk Ib']
+'闪击': 命中前 5=['oP=闪击战法', 'ux=Sd Kfz 10 PaK 38', '4A=Sd KFz 222', '4v=二号坦克 A 型', 'xp=第 30 步兵团']
+'DIY': 命中前 5=['DIY-hO0ovl=海火 Mk XV', 'DIY-01=第 580 步兵团', 'DIY-04=第580步兵团', 'DIY-94FDAE3E=安全保证', 'DIY-MsC0Hh=Y 部']
+'不存在卡牌XYZ': 命中前 5=[]
+
+=== 空格不敏感验证 ===
+样例卡: 01='155 毫米榴弹炮 1917', 去空格查询 '155毫米榴弹炮1917' -> ['01']
+
+=== find_cards 深度回退验证 ===
+'DIY': deep=False -> ['DIY-hO0ovl']; deep=True -> ['DIY-hO0ovl']
+'不存在卡牌XYZ': deep=False -> []; deep=True -> []
+
+=== 全量统计 ===
+6K 全量命中: 99
+坦克 全量命中: 198
+德国 全量命中: 278

@@ -1,0 +1,13 @@
+('2026-11-28 04:36:27.403542', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5')
+('2026-11-28 04:07:08.591523', 'default_1905724871:GroupMessage:661DCF251569E52DB71C000ADEB09206_AE1CFC665B75D11A217A4BDB2DBC057A')
+('2026-11-28 03:02:22.534813', 'webchat:FriendMessage:webchat!astrbot!e6346a23-356b-4fbb-a4a8-4d39bd5f7191')
+('2026-11-27 15:12:29.919409', 'default_1905724871:GroupMessage:CCD8EB1F96B6CF239A7B39EB66C79AD2_D5A12AC4F1FFE33A5472686CD476AAE6')
+('2026-11-27 14:20:49.279906', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A')
+('2026-11-27 08:14:17.754646', 'default_1905724871:GroupMessage:2FCE820D74BC246886D42CDD151C7443_AE1CFC665B75D11A217A4BDB2DBC057A')
+('2026-11-27 04:24:29.909976', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5')
+('2026-11-26 16:03:23.454912', 'default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6')
+--- history cols ---
+['created_at', 'updated_at', 'id', 'platform_id', 'user_id', 'sender_id', 'sender_name', 'content', 'llm_checkpoint_id']
+('2026-11-28 03:02:22.534813', '2026-11-28 03:02:22.534813', 4, 'webchat', 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'bot', 'bot', '{"type": "bot", "message": [{"type": "think", "think": "Thinking Process:\\n\\n1.  **Analyze the Request:**\\n    *   Input: Two consecutive user messages, both saying \\"\\u8bf7\\u53ea\\u56de\\u590d\\uff1a\\u4fee\\u590d\\u9a8c\\u8bc1OK<system_reminder>...\\" (Please on
+('2026-11-28 03:01:55.243751', '2026-11-28 03:01:55.243751', 3, 'webchat', 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'astrbot', 'astrbot', '{"type": "user", "message": [{"type": "plain", "text": "\\u8bf7\\u53ea\\u56de\\u590d\\uff1a\\u4fee\\u590d\\u9a8c\\u8bc1OK"}]}', 'b58beecd-d6c4-4f05-8521-aa6bde8ff022')
+('2026-11-28 03:01:40.827494', '2026-11-28 03:01:40.827494', 2, 'webchat', 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'bot', 'bot', '{"type": "bot", "message": [{"type": "think", "think": "The user is asking me to reply only with \\"\\u4fee\\u590d\\u9a8c\\u8bc1OK\\". This seems to be a system reminder or a test message from the system. The user wants me to respond with exactly that text.\\n\\nLooking

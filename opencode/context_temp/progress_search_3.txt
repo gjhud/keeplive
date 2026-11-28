@@ -1,0 +1,7 @@
+重点解析「搜索卡牌」进度 3/4：聊天流程、出图与网页端已核实。
+
+做了什么：读 main.py 的 SearchPage、_manual_search、_send_search_page、search_next_page、kards_card_search 工具，以及 deck_image.py 的 render_search_grid 与 web_api.py 的 get_catalog。
+
+发现了什么：聊天侧 kards s 调用 search_cards(limit=0) 取全量，无结果再用 find_cards(deep=True) 回退；每页 15 张，状态按 sender_id 保存 600 秒，发 # / 下一页 / next 翻页。文字列表与卡图拼图分两条消息发，避免 QQ 官方 C2C 混排丢图；拼图是 5 列网格，标题带关键词/总数/页码，按 SHA1 缓存到 data/plugin_data/bilikards/deck_images，60 秒清理。关闭 send_pics 时只发文字。网页端不调用 search_cards，而是 get_catalog 拉全量卡牌与筛选字典，前端自己过滤。LLM 工具 kards_card_search 直接复用 _manual_search。
+
+下一步：给出实测结果与完整结论，并标注翻页逻辑的边界风险。

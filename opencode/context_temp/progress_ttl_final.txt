@@ -1,0 +1,7 @@
+新增需求「监听仅维持5分钟」已完成（4/4）。
+
+做了什么：main.py 的 SEARCH_PAGE_TTL 由 600 改为 300；README.md 改为「搜索状态保留 5 分钟」；同步修正 4 份历史报告里的 10 分钟/600 秒描述。热重载成功，7 个原有单元测试通过。
+
+发现了什么：新建状态实际剩余 299.871 秒；过期时提示并清除状态；未过期时 #第1个 正常发 3 条消息；PENDING_IMPORT_TTL=60 与 DEFAULT_CACHE_TTL=300 未受影响。完整报告在 C:\Users\Administrator\Documents\默认项目\bilikards_ttl_report.txt。
+
+下一步：搜索后 5 分钟内可用 # 翻页或 #第N个，超时需重新 kards s。真实 QQ 上行消息未做端到端实测，已写入风险。

@@ -1,0 +1,11 @@
+DIY 载入本地卡最终汇报：功能已全部完成并热重载生效。
+
+做了什么：
+1) 聊天端新增 kards diy load <卡名/ID>（别名 读取/载入/加载/读卡/from），先发本地卡原始 JSON，再发「JSON + 卡图」同条预览，存为新 DIY-NN 并进入模式，后续照常增量编辑。
+2) 网页编辑器新增「读取 JSON + 卡图」按钮与只读 JSON 框，载入后自动填表并渲染预览。
+3) web_api 新增 local_card_design / diy_load 路由与共用 _local_card_art_url，只读本地卡图不联网。
+4) README.md / CHANGELOG.md 已同步。
+
+发现了什么：本地卡表 1646 张，deck_card_cache 有 1646 个 .webp 整卡图（400×562）；按 card_id「1005th_rifles」命中「步兵第 1005 团」(9y)，has_art=True，卡图 data URL 约 34771 字符；中文名「V-1 飞行炸弹」也命中；不存在名字明确报错。Web 路由返回 ok=true + 14 个 JSON 字段；网页实际内容含 do-load/card-json/manual/diy/load。py_compile OK、unittest 7 项 OK、verify_diy_exit / verify_4issues 全过、热重载 200 ok。diy_cards.json 仍是原有「飞虎队 / DIY-01」COUNT 1。备份 C:\Users\Administrator\Desktop\备份\diy_localcard_20261128_225616。
+
+下一步：插画调整比例沿用现有 art_scale / 插画=~z，等你发具体比例后设为载入默认值，无需改结构。GitHub 仍未同步。

@@ -1,0 +1,27 @@
+=== web_api.local_card_design by card_id ===
+found=True name=步兵第 1005 团 import_id=9y has_art=True
+art_prefix=data:image/webp;base64,UklGRsRlAABXRUJQVlA4ILhlAAD
+spec={"name": "步兵第 1005 团", "name_en": "1005th RIFLES", "faction": "Soviet", "card_type": "infantry", "rarity": "Standard", "cost": 4, "attack": 5, "defense": 3, "description": "被敌方指令指向时，抽 1 张牌。", "keywords": ["ambush"], "operation_cost": 1, "source_card_id": "1005th_rifles", "source_import_id": "9y"}
+json_keys=['attack', 'card_id', 'card_type', 'defense', 'description', 'faction', 'import_id', 'keywords', 'kredits', 'name_en', 'name_zh', 'operation_cost', 'rarity', 'tags']
+
+=== web_api.local_card_design by Chinese name ===
+query=V-1 飞行炸弹 found=True name=V-1 飞行炸弹 import_id=f3 has_art=True
+
+=== missing card ===
+found=False error=本地卡表没找到：绝对不存在的卡abc
+
+=== chat: kards diy load 1005th_rifles ===
+replies=2
+plain: 本地卡表 JSON： | { |   "import_id": "9y", |   "card_id": "1005th_rifles", |   "name_zh": "步兵第 1005 团", |   "name_en": "1005th RIFLES", |   "faction": "Soviet", |   "card_type": "infantry", |   "rarity": "Standard", |   "kredits": 4, |   "operation_cost": 1, |   "attack": 5, |   "defense": 3, |   "description": "被敌方指令指向时，抽 1 张牌。"
+chain parts: ['Plain', 'Image']
+caption: ['已从本地卡表载入「步兵第 1005 团」（9y）→ DIY-01\n已附带本地卡图：1005th_rifles\n已进入 DIY 模式，后续每条消息都修改并保存这张卡；单独发「退出」或 kards diy exit 退出']
+mode_active=True
+saved_cards=1
+saved_id=DIY-01 name=步兵第 1005 团 source_card_id=1005th_rifles
+saved_art_prefix=data:image/webp;base64,UklGRsRlAABXRUJQVlA4IL len=34771
+
+=== in-mode edit after load ===
+replies=1
+after_edit={"name": "步兵第 1005 团", "name_en": "1005th RIFLES", "faction": "Soviet", "card_type": "infantry", "rarity": "Standard", "cost": 4, "attack": 5, "defense": 9, "description": "改过的描述", "keywords": ["ambush"], "operation_cost": 1, "source_card_id": "1005th_rifles", "source_import_id": "9y", "id": "DIY-01"}
+
+RESTORED_STORE

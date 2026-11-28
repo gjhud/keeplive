@@ -1,0 +1,27 @@
+FOUND C:\Users\Administrator\AppData\Local\Temp\2\opencode
+
+Name                     Mode  
+----                     ----  
+bilikards_upstream       d-----
+diy_editor               d-----
+kards_builder_ref        d-----
+live_match               d-----
+plugin_state             d-----
+watch_split_imgs         d-----
+add_known_hosts.py       -a----
+admin_gate_1.txt         -a----
+admin_gate_2.txt         -a----
+admin_gate_3.txt         -a----
+admin_gate_4.txt         -a----
+admin_gate_final.txt     -a----
+all_api.txt              -a----
+analyze_card_font.py     -a----
+analyze_card_font2.py    -a----
+analyze_card_rect.py     -a----
+analyze_imgs.py          -a----
+analyze_template.py      -a----
+art_offset_default.png   -a----
+art_offset_left1_up9.png -a----
+
+
+

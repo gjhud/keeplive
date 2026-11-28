@@ -1,0 +1,15 @@
+404 http://127.0.0.1:6185/api/plugin/bilikards/manual/card-image?card_id=aa_barrage
+    {"status":"error","message":"Not Found"}
+404 http://127.0.0.1:6185/bilikards/manual/card-image?card_id=aa_barrage
+    <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 · WebUI 文件缺失 / WebUI files are missing</title><style>*{box-
+404 http://127.0.0.1:6185/astrbot_plugin_bili_kards/manual/card-image?card_id=aa_barrage
+    <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 · WebUI 文件缺失 / WebUI files are missing</title><style>*{box-
+404 http://127.0.0.1:6185/api/plugin/page/bilikards/manual/card-image?card_id=aa_barrage
+    {"status":"error","message":"Not Found"}
+404 http://127.0.0.1:6185/api/plugin/astrbot_plugin_bili_kards/manual/card-image?card_id=aa_barrage
+    {"status":"error","message":"Not Found"}
+404 http://127.0.0.1:6185/api/plugin/page/astrbot_plugin_bili_kards/manual/card-image?card_id=aa_barrage
+    {"status":"error","message":"Not Found"}
+
+=== bridge-sdk.js (7323 chars) ===
+    apiGet(endpoint, params) {

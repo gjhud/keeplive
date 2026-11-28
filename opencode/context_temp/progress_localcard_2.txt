@@ -1,0 +1,7 @@
+DIY 载入本地卡进度 2/3：聊天与网页两条入口都跑通了。
+
+做了什么：web_api.py 新增 _local_card_art_url / local_card_design / diy_load 路由；main.py 新增 kards diy load 子命令；views/diy_editor/index.html 加「读取 JSON + 卡图」按钮与只读 JSON 框。
+
+发现了什么：按 card_id「1005th_rifles」查询返回「步兵第 1005 团」，import_id=9y，has_art=True，卡图来自 deck_card_cache 的 .webp（data URL 34771 字符）；按中文名「V-1 飞行炸弹」也能查到。聊天 load 回 2 条消息：完整 JSON + Plain/Image 合一的预览，保存为 DIY-01 并进入模式，之后改「防=9 描述=改过的描述」正常落盘。Web 路由 POST /api/plug/bilikards/manual/diy/load 返回 ok=true、name、art 与 14 个 JSON 字段。热重载 200 ok。
+
+下一步：补 README/CHANGELOG，跑完整回归；插画比例保持 art_scale 可调，等你发具体比例再设默认值。

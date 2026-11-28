@@ -1,0 +1,9 @@
+CONFIG max_lines_per_image=12 image_size=2 font_size=28
+OLD_SINGLE_IMAGE_SIZE (1280, 3966)
+SOURCE chars=2278 lines=51
+CHUNKS 5
+CHUNK_LINE_COUNTS [12, 12, 12, 12, 3]
+LOSSLESS True
+IMAGE_SIZES [(1280, 924), (1280, 1080), (1280, 1080), (1280, 1080), (1280, 378)]
+MAX_IMAGE_HEIGHT 1080
+FILES ['page_01.png', 'page_02.png', 'page_03.png', 'page_04.png', 'page_05.png']

@@ -1,0 +1,25 @@
+REPO full_name=gjhud/astrbot_plugin_bili_kards
+REPO private=False
+REPO default_branch=main
+REPO html_url=https://github.com/gjhud/astrbot_plugin_bili_kards
+
+CLONE_GITIGNORE
+__pycache__/
+*.py[cod]
+data/
+picture/
+root/
+deck_cards.json.bak.*
+*.sqlite3
+
+ONLY_IN_CLONE []
+ONLY_IN_LIVE ['CHANGELOG.md', '__pycache__', 'assets', 'card_template.py', 'diy_card.py', 'fonts']
+
+DIFFERING_FILES
+  .gitignore clone=83 live=76
+  README.md clone=23360 live=31892
+  deck_cards.json clone=273302 live=273090
+  main.py clone=73904 live=97104
+  DIR tests only_clone=[] only_live=['__pycache__/test_deck_code.cpython-312.pyc']
+  DIR views only_clone=[] only_live=['diy_editor/index.html']
+  web_api.py clone=38950 live=44795

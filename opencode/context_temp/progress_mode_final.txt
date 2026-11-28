@@ -1,0 +1,12 @@
+DIY 连续出图模式已完成并热重载生效。
+
+做了什么：data/plugins/bilikards/main.py 新增 _diy_mode 会话状态与 diy_mode_message 事件钩子。用法：
+#kards diy                 进入模式，后续直接发字段就出图
+名=闪电部队 阵营=德国 类型=坦克 费=3 攻=4 防=2 描述=闪击
+#kards diy exit            退出模式（退出/quit 也行）
+#kards diy help            查看完整用法
+附图会作为卡图；群聊按会话+发送者隔离，多人互不干扰。kards diy 字段=值 / save / show 出图后也会自动进入模式。备份在 C:\Users\Administrator\Desktop\备份\diy_mode_20261128_204342。
+
+发现了什么：13 项模拟测试全通过（进入/连续字段/JSON/#前缀/命令跳过/退出忽略/字段命令自动进模式/help与list不进模式/错误提示/纯图片出图）；py_compile 通过、unittest 7 项 OK、热重载 200 ok、Web 路由 200 且出图 218433 字节 / 500×702。README 与 CHANGELOG 已更新。
+
+下一步：无阻塞；GitHub 尚未同步。"

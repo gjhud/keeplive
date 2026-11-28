@@ -1,0 +1,7 @@
+全量备份仓库 1/4：目标仓库与范围已确认，发现必须脱敏。
+
+做了什么：枚举了工作区与三插件目录，查了 GitHub 仓库列表和大小。三个插件是 bilikards、opencode_bridge、watchmode。GitHub 上与你说的 keepalive 对应的是 gjhud/keeplive（拼写是 keeplive，不是 keepalive），当前是 public 空仓库，default branch main，我会推到这个仓库。
+
+发现了什么：体量分布如下——AstrBot 本体 474.5MB、npm 全局 opencode-ai 609.5MB（其中 opencode.exe 单文件 203MB，超过 GitHub 100MB 单文件上限）、项目工作区 179.5MB、OpenCode 上下文 ~62MB、三插件源码 13.7MB。按你的授权舍弃 AstrBot 本体；opencode 只存安装包元信息与还原命令，不存 203MB 二进制。更关键的是发现明文密钥：data\cmd_config.json 里有 QQ secret、WebUI 密码、jwt_secret；~/.config\opencode\service.json 里有 password；项目根目录 github_ssh_key.txt 是私钥；Temp 脚本里有 9 个文件含真实 key/token。仓库是 public，所以私钥文件直接排除，其余配置在 staging 阶段统一替换为 <REDACTED>，并写明恢复方式。
+
+下一步：生成脱敏 staging 快照，排除本体、node_modules 二进制、素材授权文件、私钥与缓存，写 README / MANIFEST / RESTORE 文档。

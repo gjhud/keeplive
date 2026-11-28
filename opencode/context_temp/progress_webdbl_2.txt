@@ -1,0 +1,7 @@
+新增需求「网页端双击卡牌后下方显示卡图」进度 2/4：正在落代码。
+
+做了什么：确定用后端新端点 manual/card-image 返回 base64 data URL，前端通过已有 get() 封装调用，避免拼接 API 绝对路径。
+
+发现了什么：卡牌库行元素是 .row[data-id]，单击加卡由 data-add 按钮承担，因此给 .row 绑定 dblclick 不会干扰加卡；卡图文件在 data/plugin_data/bilikards/deck_card_thumbs/<card_id>.jpg，_vet 卡有回退规则。
+
+下一步：改 web_api.py 注册端点，改 index.html 加预览区、样式与双击事件，然后验证。

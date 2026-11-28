@@ -1,0 +1,79 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_backup.txt LINES 76
+
+SIZE C:\Users\Administrator\Documents\Ĭ����Ŀ files=2473 bytes=188235502 MB=179.5
+SIZE C:\Users\Administrator\AppData\Local\Temp\2\opencode files=634 bytes=24422627 MB=23.3
+SIZE C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins files=118 bytes=14327593 MB=13.7
+SIZE C:\Users\Administrator\Documents\Ĭ����Ŀ\data\config files=5 bytes=2623 MB=0.0
+SIZE C:\Users\Administrator\Documents\Ĭ����Ŀ\.venv files=16 bytes=124275 MB=0.1
+SIZE C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot files=36305 bytes=497599858 MB=474.5
+SIZE C:\Users\Administrator\AppData\Roaming\npm files=11 bytes=639087152 MB=609.5
+SIZE C:\Users\Administrator\.config\opencode files=1 bytes=64 MB=0.0
+SIZE C:\Users\Administrator\.local\share\opencode files=30 bytes=64939708 MB=61.9
+SIZE C:\Users\Administrator\.cache\opencode files=2 bytes=7839744 MB=7.5
+
+LIST C:\Users\Administrator\.config\opencode exists=True
+  f service.json 64
+LIST C:\Users\Administrator\.local\share\opencode exists=True
+  d log
+  f opencode.db 46530560
+  f opencode.db-shm 65536
+  f opencode.db-wal 17889072
+  d repos
+  d shell
+LIST C:\Users\Administrator\.cache\opencode exists=True
+  d bin
+LIST C:\Users\Administrator\AppData\Roaming\npm\node_modules exists=True
+  d opencode-ai
+
+TOP_LEVEL_PROJECT
+  f .astrbot
+  d .venv
+  f astrbot.err.log
+  f astrbot.lock
+  f astrbot.log
+  f astrbot_last100.log
+  f batch_download_cards.py
+  f batch_download_with_progress.py
+  f bilikards_pick_report.txt
+  f bilikards_report.txt
+  f bilikards_report_v2.txt
+  f bilikards_search_report.txt
+  f bilikards_sole_report.txt
+  f bilikards_ttl_report.txt
+  f bilikards_webdbl_report.txt
+  f bot_persona.txt
+  f card_ids.txt
+  d data
+  f diy_cleanup_report.txt
+  f error_log.txt
+  f extract_card_ids.py
+  f github_identity.txt
+  f github_pubkey_clean.txt
+  f github_ssh_key.txt
+  f keepalive.log
+  f keepalive.pid
+  f keepalive_astrbot.ps1
+  d plugin_backups
+  f rotate-logs.log
+  f rotate-logs.ps1
+  f simple_batch_download.py
+  f simple_test.py
+  f start_astrbot.ps1
+  f test_batch_download.py
+  f test_card_download.py
+  f test_deck_image.py
+  f test_download_strategy.py
+  f test_font.py
+  f test_image_render.py
+  f test_render_detailed.py
+  f test_search.py
+  f test_wrapper.py
+
+CONFIG_FILES
+  bilikards_backup_config.json 214
+  bilikards_config.json 209
+  opencode_bridge_config.json 1521
+  watch_mode_config.json 208
+  watchmode_config.json 471
+REPO gjhud/keeplive private=False size=0 default=main
+

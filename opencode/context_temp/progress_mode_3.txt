@@ -1,0 +1,7 @@
+DIY 模式进度 3/3：功能已写好，13 项模拟测试全通过。
+
+做了什么：main.py 新增 _diy_mode 会话状态与 diy_mode_message 事件钩子；`kards diy` 无参数进入模式，`kards diy 字段=值` / save / show 出图后也自动进入模式，后续消息直接当字段出图；`kards diy exit`（或退出/quit）退出。模式内附图自动当卡图，命令消息不会被重复处理。
+
+发现了什么：模拟测试覆盖进入、连续字段、JSON、带 # 前缀字段、命令跳过、退出后忽略、字段命令自动进模式、help/list 不进模式、错误字段提示、纯图片出图，共 13 项全部通过；py_compile 通过。
+
+下一步：跑完整回归、热重载生效，并更新 README/CHANGELOG。"

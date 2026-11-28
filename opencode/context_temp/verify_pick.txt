@@ -1,0 +1,39 @@
+=== 测试准备 ===
+搜索 6K 取前 20 张，首张=3V，第 16 张=Co
+
+=== 用例 1：#第1个 ===
+消息数=3
+plain: 搜索「6K」本页第 1 个：88 毫米高射炮（6K · 德国）
+chain image: {'__image_path__': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\bilikards\\deck_images\\single_d3bf8bdf4316f9eb.jpg'}
+plain: {
+  "id": "3V",
+  "card_id": "88_mm_flak",
+  "name": "88 毫米高射炮",
+  "name_en": "88 mm FLAK",
+  "faction": "Germany",
+  "f...
+JSON 可解析: id=3V, name=88 毫米高射炮, keys=19
+
+=== 用例 2：##第2个 ===
+消息数=3；首条=搜索「6K」本页第 2 个：Do 217（6K · 德国）
+
+=== 用例 3：/#第16个（超出本页，按全量） ===
+消息数=3；首条=搜索「6K」全部结果第 16 个：黑桃 A 师（6K · 德国）
+JSON id=Co
+
+=== 用例 4：越界 #第0个 / #第999个 ===
+#第0个: 消息数=1；内容=序号超出范围：搜索「6K」共 20 张，本页 15 张
+#第999个: 消息数=1；内容=序号超出范围：搜索「6K」共 20 张，本页 15 张
+
+=== 用例 5：单独 # 不触发新监听 ===
+消息数=0（应为 0，翻页由原监听处理）
+
+=== 用例 6：状态过期 ===
+消息数=1；内容=搜索结果已过期，请重新发送 kards s 关键词
+
+=== 用例 7：send_pics=false ===
+消息数=2（应为 2：文字+JSON）
+
+=== 用例 8：直接渲染单卡图 ===
+图片路径=C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_images\single_d3bf8bdf4316f9eb.jpg
+尺寸=(1200, 1277)，字节=181231

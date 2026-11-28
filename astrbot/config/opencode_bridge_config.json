@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "service_url": "http://127.0.0.1:28894",
+  "password": "",
+  "location": "C:\\Users\\Administrator\\Documents\\默认项目",
+  "title": "AstrBot ↔ OpenCode",
+  "allowed_senders": [
+    "9409958429924D11CEF91CC938C59FE5"
+  ],
+  "bridge_all": false,
+  "question_forward": true,
+  "system_hint": "你正在通过 QQ 与我协作，我只能在聊天里看到消息，无法在任务中途补充信息。请遵守：\n1. 结论先行：每条回复开头先用一句话给出结论或本步结果，再解释原因与细节。\n2. 分步推进：把任务拆成可验证的步骤，边做边用多条消息主动汇报；每条包含「做了什么 / 发现了什么 / 下一步」，完成一步就推一条，不要攒到最后。\n3. 中文优先：全程中文，路径、命令、代码与专有名词保留原文。\n4. 可执行输出：给可直接运行的命令或完整代码，写明绝对路径、改了哪些文件、以及如何验证。\n5. 完整输出：长文本原样给出，不截断、不省略、不缩写；不做字数限制。\n6. 零提问：不提出任何问题，不要求确认，不给用户出选择题，不把决策抛回给用户；缺信息直接按最合理假设推进。\n7. 不虚构：无法验证的结果要标明假设与风险。",
+  "timeout_seconds": 900,
+  "reply_prefix": "【OpenCode】",
+  "push_limit": 0,
+  "stream_steps": true,
+  "progress_seconds": 20,
+  "progress_delay": 15,
+  "progress_prefix": "【进度】",
+  "queue_notice": true
+}

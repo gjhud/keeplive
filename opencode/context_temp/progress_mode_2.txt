@@ -1,0 +1,7 @@
+DIY 模式进度 2/3：接入点已确认。
+
+做了什么：确认 main.py 已有全局用户状态（_pending_import/_search_pages）和通用事件钩子（import_pending_card_image、search_next_page），可直接复用同一机制。
+
+发现了什么：现有 _manual_diy() 的无参数分支是「显示帮助」，`#kards diy 字段=值` 渲染一次就结束；事件钩子会跳过含 kards 的命令消息，避免重复处理。
+
+下一步：备份 main.py/README.md/CHANGELOG.md，把无参数 diy 改成进入模式，并新增模式内消息钩子；exit 退出。"

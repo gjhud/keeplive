@@ -1,0 +1,7 @@
+仓库推送进度 3/4：已 commit 并 push 成功。
+
+做了什么：把本地插件源码同步到 C:\Users\Administrator\AppData\Local\Temp\2\opencode\bilikards_upstream，共复制 30 个文件，跳过 85 项 __pycache__ / .pyc / assets / fonts；.gitignore 增加 assets/ 与 fonts/ 忽略及原因注释。提交 8f744c1「Release v2.0.0: DIY editor, local card load, import and rendering fixes」，11 个文件变更、2021 行新增，已推送 origin/main，输出 85eb47b..8f744c1 main -> main，本地工作区干净且与 origin/main 同步。
+
+发现了什么：卡表从仓库的 1647 张同步为本地 1646 张，差异是一张临时导入卡 DIY-MsC0Hh（Y 酱），本地已清理，同步过去是预期结果。
+
+下一步：从 GitHub API 侧复核远端分支 SHA、版本号与新文件是否真的到位。

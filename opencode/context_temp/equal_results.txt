@@ -1,0 +1,14 @@
+CASE 名=闪电部队 阵营=德国 类型=坦克 稀有度=精英 费=3 攻=4 防=2 关键词=闪击,守护
+RESULT {"name": "闪电部队", "faction": "Germany", "card_type": "tank", "rarity": "Elite", "cost": 3, "attack": 4, "defense": 2, "keywords": ["闪击", "守护"]} ERR 
+CASE 名 ＝ 闪电部队　阵营 ＝ 德国　费 ＝ 3
+RESULT {"name": "闪电部队", "faction": "Germany", "cost": 3} ERR 
+CASE 名＝闪电部队 阵营：德国 类型：坦克 费：3
+RESULT {"name": "闪电部队", "faction": "Germany", "card_type": "tank", "cost": 3} ERR 
+CASE name: Lightning Forces faction: Germany cost: 3
+RESULT {"name": "Lightning Forces", "faction": "Germany", "cost": 3} ERR 
+CASE 名=闪电部队 描述="闪击 部署时抽一张牌" 阵营=德国
+RESULT {"name": "闪电部队", "description": "闪击 部署时抽一张牌", "faction": "Germany"} ERR 
+CASE 名=闪电部队 描述=闪击 部署时抽一张牌 阵营=德国
+RESULT {"name": "闪电部队", "description": "闪击 部署时抽一张牌", "faction": "Germany"} ERR 
+CASE {"name":"测试卡","faction":"USA","cost":2}
+RESULT {"name": "测试卡", "faction": "USA", "cost": 2} ERR 

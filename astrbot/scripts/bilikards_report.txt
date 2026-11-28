@@ -1,0 +1,36 @@
+【bilikards 插件代码解析 1/4】
+版本 v1.0.0，作者 Fma，适配 AstrBot >=4.25，仓库 github.com/gjhud/astrbot_plugin_bili_kards。定位：KARDS 社区助手，把 B 站动态/视频、卡组码解析、手动组卡、卡图识别集成进 QQ 聊天和 AstrBot 仪表盘。
+
+一、目录与职责（约 20 个源文件，源码约 280KB）
+· main.py（51KB）：入口。@register 注册 BiliKards(Star)，只有一个命令 kards，用 GreedyStr 收全部参数，靠子命令别名集合分发（news/now/deck/s/alias/import/fix/setid/add/del/list/clear/show/setmain/setally）。网络命令 3 秒冷却，纯本地卡组操作免冷却。
+· dynamic_fetch.py：B 站动态抓取。buvid3 预热 + wbi 签名（MIXIN_KEY_ENC_TAB），feed/space 取时间线，opus/detail、view 补全被截断的全文，解析正文、图片、链接。
+· bili_fetch.py：B 站通用只读接口（视频搜索等），带签名失效重试。
+· media_cache.py：动态配图下载、URL 哈希去重、按动态 ID 归档、拼长图。
+===SPLIT===
+【bilikards 插件代码解析 2/4】
+· deck_code.py：卡组码核心。归一化（容忍缺 %%、全角符号、空格）→ base64/varint 解码 → 短码反查卡表 → 结构校验（总 40 张含总部、主国≥28、盟国≤12、同名超稀有度上限告警）→ 输出文字卡表。
+· deck_image.py：Pillow 渲染两张图——卡图墙（固定 8×5=40 格）+ 信息图（费用曲线、单位/指令/反计统计、平均费用、稀有度、校验提示、完整卡组码）。
+· manual_deck.py（52KB，最大）：手动卡组、SQLite 按用户隔离、别名库、卡牌搜索筛选、字段修正、新卡导入、合成卡组码。
+· web_api.py（32KB）：注册 11 个面板 API（/api/v1/plugins/extensions/bilikards/manual/*），含卡图 OCR 识别（调视觉模型，3 个候选依次回退）。
+· card_crop.py：卡图裁剪与多卡切分；data_paths.py：运行时数据统一到 data/plugin_data/bilikards，首次导入迁移旧数据并复制 1647 张卡的种子卡表；views/manual_deck/index.html（52KB）是组卡单页前端。
+
+二、关键实现
+1. 卡组码：未收录短码不报错，标记「未收录」并写入 warnings；手动卡组用固定规则合成导入码，直接复用现有解码器与渲染器。
+2. 用户隔离：聊天键 chat:{平台}:{sender_id}，网页键 web:{面板用户名}，共用 manual_decks.sqlite3；别名库全局共享。
+===SPLIT===
+【bilikards 插件代码解析 3/4】
+3. 卡图识别导入：Web API 收 data URL → Pillow 转 JPEG（最长边 1600）→ card_crop 裁剪 → 选视觉模型（默认 Gemma-4-31B-IT，失败回退 MiMo-V2.6-Flash / Agents-A1，超时 75 秒）→ 提取 JSON → 写卡表并保存缩略图。QQ 私聊支持「先发指令后发图」，5 分钟 TTL，状态持久化到 pending_imports.json，防止插件重载吞图。
+4. 卡牌更新：导入前自动备份 deck_cards.json，已有卡按 cardId/名称更新且未给字段保留原值，新卡生成 DIY- 临时 ID，可用 kards setid 改永久两字符码。
+5. 限流与容错：网络命令 3 秒冷却；视频搜索 Semaphore(3)；动态默认 300 秒内存缓存，B 站失败回退旧缓存，图片生成失败降级为纯文字卡表。
+
+三、这台 Windows 机器上的注意点
+1. deck_image.py 硬编码 Linux 字体路径 /usr/share/fonts/truetype/wqy/wqy-zenhei.ttc，Windows 找不到会回退 Pillow 默认字体，生成的图片中文会是方块。建议把 FONT_PATH 改为 C:\Windows\Fonts\msyh.ttc。
+===SPLIT===
+【bilikards 插件代码解析 4/4】
+2. README 与代码不一致：文档写「动态按 200 字拆段 + 白色占位图」，但 main.py 1221-1243 已改为「一条动态一条消息 + 多图拼长图」，README 未同步更新。
+3. 安全：card_thumb 与 _clean_card_id 对 card_id 做了字母数字/下划线/连字符白名单校验，路径穿越风险已规避；Web API 走 AstrBot 面板鉴权。
+4. 默认视觉模型 openai_1/Gemma-4-31B-IT 需要你在 AstrBot 里配置对应 provider，否则卡图识别会回退失败；但卡牌搜索与卡组码解析完全离线，不依赖网络。
+5. 依赖 Pillow（AstrBot 环境已装）；B 站配图需外网，网络不通时自动退化为纯文字。
+
+四、结论
+结构清晰、模块边界明确，运行时数据与代码分离，缓存回退、模型回退、失败降级等容错设计比较完整。最重的两个模块是 manual_deck.py 和 web_api.py（合计约 84KB），面板端整套组卡与识别流程都在那里。主要待改点是 Windows 字体路径和过时的 README。

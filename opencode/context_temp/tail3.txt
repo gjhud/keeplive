@@ -1,0 +1,14 @@
+[13:12:35.971] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_watch_off from plugin watchmode (55)
+[13:12:35.971] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_watch_toggle from plugin watchmode (54)
+[13:12:35.971] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_watch_help from plugin watchmode (53)
+[13:12:35.987] [Core] [INFO] [star.star_manager:1131]: Loading plugin watchmode ...
+[13:12:36.038] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+[13:12:36.051] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+[13:12:36.058] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+[13:12:36.068] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+[13:12:36.083] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+[13:12:36.083] [Core] [INFO] [star.star_manager:1215]: Plugin watchmode (1.0.0) by OpenCode: 手表模式：开启后拦截机器人及插件发送的纯文本消息，把同一批文本合并渲染成一张
+横向 1:5 白底图片（高:长 = 1:5）后发送。使用 /watch 开关，/watch status 查看状态。
+
+[13:12:36.083] [Core] [INFO] [star.base:44]: Plugin watchmode log level: INFO.
+[13:12:36.083] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)

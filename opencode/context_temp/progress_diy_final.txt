@@ -1,0 +1,7 @@
+删除 DIY 测试卡已完成（2/2）。
+
+做了什么：运行卡表删 10 张 DIY 卡（1646→1646 但内容已换），插件种子卡表删 1 张，别名删 1 条，待导入清空，缩略图删 4 张；meta.count 同步为 1646。详细清单在 C:\Users\Administrator\Documents\默认项目\diy_cleanup_report.txt，备份在 C:\Users\Administrator\Desktop\备份\diy_cleanup_20261128_185815。
+
+发现了什么：删除后复查运行卡表与种子卡表 DIY 均为 0，别名仅剩 iW，pending_imports 为空；卡组数据库无 DIY 引用。bilikards 重载返回 200 ok，py_compile 通过，unittest 7 项全 OK。历史 .bak 备份未动，保留回退能力。
+
+下一步：GitHub 仓库里的种子卡表未同步，本次只改本地；需要同步时告诉我。

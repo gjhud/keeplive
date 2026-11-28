@@ -1,0 +1,38 @@
+=== standalone exit words ===
+退出         active=False replies=1 text=已退出 DIY 模式，卡片 DIY-01「未命名」已保存 | 继续编辑：kards diy show DIY-01 或 kards diy last | 新建另一张：kards diy new
+exit       active=False replies=1 text=已退出 DIY 模式，卡片 DIY-02「未命名」已保存 | 继续编辑：kards diy show DIY-02 或 kards diy last | 新建另一张：kards diy new
+结束         active=False replies=1 text=已退出 DIY 模式，卡片 DIY-03「未命名」已保存 | 继续编辑：kards diy show DIY-03 或 kards diy last | 新建另一张：kards diy new
+quit       active=False replies=1 text=已退出 DIY 模式，卡片 DIY-04「未命名」已保存 | 继续编辑：kards diy show DIY-04 或 kards diy last | 新建另一张：kards diy new
+bye        active=False replies=1 text=已退出 DIY 模式，卡片 DIY-05「未命名」已保存 | 继续编辑：kards diy show DIY-05 或 kards diy last | 新建另一张：kards diy new
+退出diy      active=False replies=1 text=已退出 DIY 模式，卡片 DIY-06「未命名」已保存 | 继续编辑：kards diy show DIY-06 或 kards diy last | 新建另一张：kards diy new
+#退出        active=False replies=1 text=已退出 DIY 模式，卡片 DIY-07「未命名」已保存 | 继续编辑：kards diy show DIY-07 或 kards diy last | 新建另一张：kards diy new
+/exit      active=False replies=1 text=已退出 DIY 模式，卡片 DIY-08「未命名」已保存 | 继续编辑：kards diy show DIY-08 或 kards diy last | 新建另一张：kards diy new
+
+=== edit then standalone exit ===
+exit text: 已退出 DIY 模式，卡片 DIY-09「飞虎队」已保存 | 继续编辑：kards diy show DIY-09 或 kards diy last | 新建另一张：kards diy new
+active after exit: False
+stored: [{"id": "DIY-01"}, {"id": "DIY-02"}, {"id": "DIY-03"}, {"id": "DIY-04"}, {"id": "DIY-05"}, {"id": "DIY-06"}, {"id": "DIY-07"}, {"id": "DIY-08"}, {"name": "飞虎队", "card_type": "fighter", "description": "测试，标点。", "id": "DIY-09"}]
+
+=== kards diy last resumes most recent ===
+replies=1 active=True
+caption: 
+after edit stored: [{"id": "DIY-01"}, {"id": "DIY-02"}, {"id": "DIY-03"}, {"id": "DIY-04"}, {"id": "DIY-05"}, {"id": "DIY-06"}, {"id": "DIY-07"}, {"id": "DIY-08"}, {"name": "飞虎队", "card_type": "fighter", "description": "测试，标点。", "defense": 5, "id": "DIY-09"}]
+
+=== kards diy new creates a fresh card ===
+text: 已进入 DIY 模式，正在编辑 DIY-10
+模式内每条消息只修改这张卡，并自动保存，例如：
+名=闪电部队 阵营=德国 类型=坦克 费=3 攻=4 防=2 描述=闪击
+直接附图可当卡图；也可用 JSON：{"name":"测试卡","cost":2}
+kards diy help 查看用法
+stored ids: ['DIY-01', 'DIY-02', 'DIY-03', 'DIY-04', 'DIY-05', 'DIY-06', 'DIY-07', 'DIY-08', 'DIY-09', 'DIY-10']
+
+=== art storage round-trip ===
+art stored in diy_cards.json: True (len=118)
+art decode failed: AttributeError("module 'bilikards.web_api' has no attribute '_decode_diy_art'")
+
+RESTORED_STORE [
+  {
+    "name": "飞虎队",
+    "id": "DIY-01"
+  }
+]

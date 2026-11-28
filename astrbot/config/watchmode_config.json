@@ -1,0 +1,20 @@
+{
+  "enabled_by_default": false,
+  "image_size": 2,
+  "font_size": 28,
+  "min_font_size": 16,
+  "margin": 40,
+  "line_spacing": 1.4,
+  "font_path": "",
+  "allowed_senders": [],
+  "allow_grow": true,
+  "max_lines_per_image": 12,
+  "question_prefixes": [
+    "【需答复】"
+  ],
+  "question_image_size": 720,
+  "question_font_size": 32,
+  "question_min_font_size": 14,
+  "question_margin": 48,
+  "question_line_spacing": 1.5
+}

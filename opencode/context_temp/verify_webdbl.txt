@@ -1,0 +1,18 @@
+=== 静态检查：index.html ===
+预览容器 id="card-preview": True
+图片 id="card-preview-img": True
+关闭按钮 id="btn-close-card-preview": True
+showCardPreview 函数: True
+双击绑定: True
+新端点调用: True
+说明文案: True
+静态检查全部通过：True
+
+=== 静态检查：web_api.py ===
+card_image_data 定义：True
+manual/card-image 路由：True
+
+=== 选一个本地缩略图 ===
+缩略图数量：13
+使用 card_id=aa_barrage
+HTTP 错误：404

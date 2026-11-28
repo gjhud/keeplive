@@ -1,0 +1,2 @@
+[14:57:12.782] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+支持网页手动卡组、卡牌搜索与别名库、卡图识别导入新卡、衍生牌拦截和按用户隔离卡组。

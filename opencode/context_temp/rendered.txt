@@ -1,0 +1,9 @@
+【需答复】 需要你确认输出目录
+• 输出目录（key=path，类型=string）
+  写绝对路径
+• 模式（key=mode，类型=multiselect，可多选）
+  选项：a=A、b=B
+• 数量（key=count，类型=integer）
+  默认：2
+• 确认（key=ok，类型=boolean）
+直接回复即可：#oc 答案 <内容>；多字段用 字段名=值，分号隔开；也可直接发 JSON。

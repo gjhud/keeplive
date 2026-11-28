@@ -1,0 +1,7 @@
+Git 身份配置进度 1/2：用户名已设置。
+
+做了什么：git config --global user.name gjhud，确认全局配置为 user.name=gjhud、user.email=3845830599@qq.com。
+
+发现了什么：之前未设的 user.name 已补齐，Git 提交身份完整。下一步实测 SSH 连接 GitHub，确认公钥添加生效。
+
+下一步：ssh -T git@github.com 验证。"

@@ -1,0 +1,5 @@
+stored art prefix: data:image/png;base64,iVBORw0KGgoA
+decoded image: True size=(12, 8)
+decode via main field path uses web_api._diy_art(entry['art'])
+DIY art stored inside diy_cards.json as base64 data URL
+imported card art stored as JPEG in deck_card_thumbs/<card_id>.jpg

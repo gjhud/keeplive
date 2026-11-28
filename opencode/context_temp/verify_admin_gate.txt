@@ -1,0 +1,31 @@
+PASS _is_admin configured sender
+PASS _is_admin event flag
+PASS _is_admin ordinary sender
+PASS non-admin queues review :: RV-6CC574
+PASS review sender preserved :: 1234567890abcdef
+PASS review persisted
+PASS review detail :: demo payload
+PASS admin bypasses queue
+PASS notice has id
+PASS notice tells approve
+PASS non-admin setid blocked :: 【管理员审核】设置永久 ID需要管理员权限，已提交审核
+审核编号：RV-7BD0FF
+提交内容：Xx Yy
+管理员批准：kards approve RV-7BD0FF
+管理员驳回：kards reject RV-7BD0FF
+查看待审：kards review
+PASS admin setid executed :: [('Xx', 'Yy')]
+PASS setid review queued :: ['RV-C1BC32']
+PASS non-admin cannot list reviews :: 审核列表仅管理员可用
+PASS admin sees review :: 待审核 1 条：
+- RV-C1BC32 [设置永久 ID] 提交者 1234567890abcdef：Aa Bb
+批准：kards approve <编号>；驳回：kards reject <编号>
+PASS approve case-insensitive :: 已批准审核 RV-C1BC32
+已设置永久 ID：demo
+Aa → Bb
+PASS approve replay used original args :: [('Aa', 'Bb')]
+PASS approve marked status
+PASS double approve rejected :: 审核 RV-C1BC32 已处理（approved）
+PASS reject works :: 已驳回审核 RV-3D52D8，卡表与草稿均未改动
+PASS reject marked status
+PASS fix read-only helper intact

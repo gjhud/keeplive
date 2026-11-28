@@ -1,0 +1,7 @@
+聊天调用 DIY 进度 1/2：方案已定。
+
+做了什么：确认聊天端命令统一走 #kards <子命令>，图片用 Image 组件发送，现有单卡图用 Image.fromFileSystem 输出。
+
+发现了什么：DIY 目前只有网页入口，聊天没有命令；需要新增 kards diy 子命令和同名 llm_tool，才能让机器人也能通过工具调用。
+
+下一步：备份 main.py/README.md/CHANGELOG.md 后插入命令、帮助文本和工具，再验证。"})

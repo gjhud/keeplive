@@ -1,0 +1,25 @@
+DELETED 11 items (mtime < 2026-11-28 20:00:00):
+  OK | 2026-11-28 19:50:04 | FILE | font_20261128_195004 bytes
+  OK | 2026-11-28 19:35:23 | FILE | diy_chat_20261128_193523 bytes
+  OK | 2026-11-28 19:31:30 | FILE | diy_editor_20261128_193130 bytes
+  OK | 2026-11-28 18:58:15 | FILE | diy_cleanup_20261128_185815 bytes
+  OK | 2026-11-28 18:54:39 | FILE | bilikards_diy bytes
+  OK | 2026-11-28 18:43:59 | FILE | data_v4_20261128_184359.db bytes
+  OK | 2026-11-28 18:43:59 | FILE | persona_default_20261128_184359.txt bytes
+  OK | 2026-11-28 18:06:02 | FILE | data_v4_20261128_180602.db bytes
+  OK | 2026-11-28 18:06:02 | FILE | persona_default_20261128_180602.txt bytes
+  OK | 2026-11-28 00:02:36 | FILE | watchmode bytes
+  OK | 2026-11-28 00:02:24 | FILE | bilikards bytes
+
+REMAINING 9 items:
+  2026-11-28 22:20:52 | DIR | four_issues_20261128_222052
+  2026-11-28 22:12:14 | DIR | ordername_descsize_20261128_221214
+  2026-11-28 21:39:38 | DIR | art_format_20261128_213938
+  2026-11-28 21:11:48 | DIR | art_offset_20261128_211148
+  2026-11-28 20:55:33 | DIR | diy_smart_mode_20261128_205533
+  2026-11-28 20:43:42 | DIR | diy_mode_20261128_204342
+  2026-11-28 20:36:36 | DIR | num_shift_20261128_203636
+  2026-11-28 20:22:28 | DIR | template_assets_20261128_202228
+  2026-11-28 20:01:11 | DIR | diy_equal_20261128_200111
+
+LATEST four_issues_20261128_222052

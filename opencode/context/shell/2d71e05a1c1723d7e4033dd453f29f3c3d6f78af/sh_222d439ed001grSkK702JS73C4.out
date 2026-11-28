@@ -1,0 +1,20 @@
+& : �޷�����C:\Users\Administrator\AppData\Local\Temp\2\opencode\python.exe����ʶ��Ϊ cmdlet���������ű��ļ�������г����
+���ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�
+����λ�� ��:1 �ַ�: 3
++ & 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\python.exe' - ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Admini...code\python.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+Name              
+----              
+bilikards_upstream
+diy_editor        
+kards_builder_ref 
+live_match        
+plugin_state      
+watch_split_imgs  
+
+
+

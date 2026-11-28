@@ -1,0 +1,7 @@
+新增需求「网页端双击卡牌后下方显示卡图」已完成（4/4）。
+
+做了什么：web_api.py 新增 manual/card-image 端点（含 deck_card_cache 回退）；index.html 新增下方预览区、样式、关闭按钮、showCardPreview 与 .row 的 dblclick 绑定。修复了初版只查 13 张 thumbs 导致大多数卡无图的问题。热重载成功，7 个原有单元测试通过。
+
+发现了什么：静态检查 7/7 通过；handler 直调 6 项通过——thumbs 返回 JPEG data URL、cache 返回 WebP data URL、catalog 首卡有图、空卡返回空图、非法 ID 返回 400、ROUTES 16 条含新端点。HTTP 直连探测 404 是 bridge-sdk.js 走 postMessage 通道所致，不是功能问题。完整报告在 C:\Users\Administrator\Documents\默认项目\bilikards_webdbl_report.txt。
+
+下一步：在网页端卡牌库双击任意卡牌即可看下方卡图；真实浏览器点击未端到端实测，已作为风险写入报告。"

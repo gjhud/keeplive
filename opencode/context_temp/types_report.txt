@@ -1,0 +1,81 @@
+=== CARD TYPE RECOGNITION (end-to-end: chat field parse -> template render) ===
+
+INPUT | PARSED | NORMALIZED | TEMPLATE
+----------------------------------------------------------------------
+infantry | infantry | infantry | infantry.png
+tank | tank | tank | tank.png
+artillery | artillery | artillery | artillery.png
+fighter | fighter | fighter | fighter.png
+bomber | bomber | bomber | bomber.png
+order | order | order | order.png
+countermeasure | countermeasure | countermeasure | countermeasure.png
+步兵 | infantry | infantry | infantry.png
+坦克 | tank | tank | tank.png
+火炮 | artillery | artillery | artillery.png
+战斗机 | fighter | fighter | fighter.png
+轰炸机 | bomber | bomber | bomber.png
+指令 | order | order | order.png
+反制 | countermeasure | countermeasure | countermeasure.png
+炮兵 | artillery | artillery | artillery.png
+炮 | artillery | artillery | artillery.png
+火箭炮 | artillery | artillery | artillery.png
+自行火炮 | artillery | artillery | artillery.png
+反坦克炮 | artillery | artillery | artillery.png
+榴弹炮 | artillery | artillery | artillery.png
+歼击机 | fighter | fighter | fighter.png
+战斗机 | fighter | fighter | fighter.png
+战机 | fighter | fighter | fighter.png
+轰炸 | bomber | bomber | bomber.png
+反制牌 | countermeasure | countermeasure | countermeasure.png
+指令牌 | order | order | order.png
+骑兵 | 骑兵 | infantry | infantry.png
+补给 | 补给 | infantry | infantry.png
+炮兵营 | 炮兵营 | infantry | infantry.png
+炮兵连 | 炮兵连 | infantry | infantry.png
+未知类型 | 未知类型 | infantry | infantry.png
+artilleryman | artilleryman | infantry | infantry.png
+tank destroyer | tank destroyer | infantry | infantry.png
+
+=== deck_code.TYPE_CN (canonical keys -> labels) ===
+  infantry         -> 步兵
+  tank             -> 坦克
+  artillery        -> 火炮
+  fighter          -> 战斗机
+  bomber           -> 轰炸机
+  order            -> 指令
+  countermeasure   -> 反制
+
+=== main.py _TYPE_VALUE_ALIASES (chat extra aliases) ===
+  炮兵         -> artillery
+  炮          -> artillery
+  火炮         -> artillery
+  火箭炮        -> artillery
+  自行火炮       -> artillery
+  反坦克炮       -> artillery
+  榴弹炮        -> artillery
+  歼击机        -> fighter
+  战斗机        -> fighter
+  战机         -> fighter
+  轰炸         -> bomber
+  反制牌        -> countermeasure
+  指令牌        -> order
+
+=== card_template.py CARD_TYPE_ALIASES (renderer fallback) ===
+  炮兵         -> artillery
+  炮          -> artillery
+  火炮         -> artillery
+  步兵         -> infantry
+  坦克         -> tank
+  战斗机        -> fighter
+  轰炸机        -> bomber
+  指令         -> order
+  反制         -> countermeasure
+
+=== web editor dropdown values (views/diy_editor/index.html) ===
+  infantry         -> 步兵
+  tank             -> 坦克
+  artillery        -> 火炮
+  fighter          -> 战斗机
+  bomber           -> 轰炸机
+  order            -> 指令
+  countermeasure   -> 反制

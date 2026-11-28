@@ -1,0 +1,7 @@
+DIY 模式升级进度 2/4：源码依据已找到。
+
+做了什么：查了 KARDS-Card-Builder 的 index.html，确认上游默认卡名字号：单位 47（nameAreaWidth 255，中心 x≈332，y=73），指令/反制 40（maxWidth 410，y=466，top 基线，深色 #44474d）。当前实现单位固定 22、非指令 22 且用了浅色，明显偏小且颜色不对。
+
+发现了什么：web_api.py 已有 _load_diy_cards() 与 DIY_CARDS_FILE，可直接复用做每次修改自动保存；DIY 卡存在 data/plugin_data/bilikards/diy_cards.json，不碰正式卡表。
+
+下一步：先渲染改字号前的基线用于像素对比，再备份并改造单卡模式与字号。"

@@ -1,0 +1,39 @@
+import base64
+import hashlib
+import hmac
+import json
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(r"C:\Users\Administrator\Documents\默认项目")
+cfg = json.loads((ROOT / "data" / "cmd_config.json").read_text(encoding="utf-8-sig"))
+secret = str(cfg["dashboard"]["jwt_secret"])
+username = str(cfg["dashboard"].get("username") or "astrbot")
+
+
+def b64url(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
+header = b64url(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+payload = b64url(json.dumps({"username": username, "exp": int(time.time()) + 3600}, separators=(",", ":")).encode())
+sig = b64url(hmac.new(secret.encode(), f"{header}.{payload}".encode(), hashlib.sha256).digest())
+token = f"{header}.{payload}.{sig}"
+
+UMO = "default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5"
+text = (
+    "搜索出图已再改一版：日志确认卡图组件已经放进消息链（[图片]），文件也正常，"
+    "但 QQ 私聊把「文字+图片」混排在一条富媒体消息里可能不显示图。"
+    "现在改成文字一条、卡图单独一条发送，AstrBot 已重启。"
+    "请再发一次 `kards s 78` 看能否收到卡图网格。"
+)
+body = json.dumps({"umo": UMO, "message": [{"type": "plain", "text": text}]}, ensure_ascii=False).encode("utf-8")
+req = urllib.request.Request(
+    "http://127.0.0.1:6185/api/v1/im/messages",
+    data=body,
+    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json; charset=utf-8"},
+    method="POST",
+)
+with urllib.request.urlopen(req, timeout=30) as resp:
+    print(resp.status, resp.read().decode("utf-8")[:200])

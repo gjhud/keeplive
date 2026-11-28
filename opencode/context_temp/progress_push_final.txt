@@ -1,0 +1,7 @@
+bilikards 推送到仓库已完成（2/2）。
+
+做了什么：克隆远端保留历史，覆盖本地 22 项文件，git add/commit/push 成功。
+
+发现了什么：远端 HEAD 已从 90eb00e 更新为 85eb47b，git ls-remote 二次确认一致；提交为 Update bilikards: card search pick, sole-hit, 5min TTL, JSON fields, no-bg art, web preview, image colors，10 个文件实质变更（1443 增 / 159 删），其余 15 个仅换行符差异未被记为内容变更。
+
+下一步：仓库已是本地版本；本地运行中的插件未改动，无需重载。"

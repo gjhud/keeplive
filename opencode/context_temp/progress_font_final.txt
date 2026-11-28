@@ -1,0 +1,11 @@
+模型生成 TTF 字体已完成（最终）。
+
+做了什么：用视觉模型 Sage-S2.1-Flash 分析现有 KARDS 卡图，得出字体风格结论并推荐 simhei.ttf、msyhbd.ttc、Dengb.ttf；据此生成并打包两个衍生 TTF 到 data/plugins/bilikards/fonts/：kards_card_font.ttf（中文，内部名 KARDS Card Font）与 kards_card_number.ttf（数字，内部名 KARDS Card Number），并用 font_profile.json 记录完整分析依据。diy_card.py 已改为优先加载自带字体。
+
+发现了什么：模型只能识别风格、不能输出字体二进制，因此采用「模型识别 → 选最接近系统字体 → fontTools 改名衍生」的可执行方案，已在 font_profile.json 和 CHANGELOG 中如实标注。验证全部通过：字体内部名正确、渲染器确实加载自带字体、出图 500×702、py_compile 通过、unittest 7 项 OK、热重载 200 ok。
+
+改了哪些文件：data/plugins/bilikards/diy_card.py、README.md、CHANGELOG.md；新增 data/plugins/bilikards/fonts/font_profile.json、kards_card_font.ttf、kards_card_number.ttf。备份：C:\Users\Administrator\Desktop\备份\font_20261128_195004。
+
+怎么验证：运行 C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_font_final.py，输出应包含 KARDS Card Font / KARDS Card Number 与 RENDER_OK 24994 (500, 702)。
+
+下一步：纯英文卡图翻译成中文属于附加功能，尚未实现；当前先看自带字体效果，需要时再接入翻译通道。GitHub 尚未同步。

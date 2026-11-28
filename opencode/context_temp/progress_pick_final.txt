@@ -1,0 +1,7 @@
+新增需求「#第N个 单独发卡图+JSON」已完成（4/4）。
+
+做了什么：改了 4 个文件——deck_image.py 新增 render_single_card；main.py 新增 _send_single_card 与 search_pick_card 监听、搜索列表加序号；README.md 与 help.txt 补用法。修复了 /#第N个 混合前缀解析 bug。热重载成功，7 个原有单元测试通过，8 个模拟用例全部通过。
+
+发现了什么：#第1个 正确输出文字+1200x1277 单卡图+19 字段 JSON；/#第16个 正确按全量结果取第 16 张；越界、过期、关闭图片、单独 # 不误触发均符合预期。完整报告在 C:\Users\Administrator\Documents\默认项目\bilikards_pick_report.txt。
+
+下一步：可直接用 kards s 6K 后发 #第1个 验证。真实 QQ 上行消息未做端到端实测，日志也未显式打印新 handler 注册行，这两点已作为风险写入报告。

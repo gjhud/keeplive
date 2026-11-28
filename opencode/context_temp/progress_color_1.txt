@@ -1,0 +1,7 @@
+进度/需答复图片配色进度 1/2：代码已改。
+
+做了什么：watchmode/render.py 恢复进度默认 BACKGROUND=(255,255,255)，新增 QUESTION_BACKGROUND=(255,0,0)、QUESTION_TEXT=(255,255,255)、QUESTION_PREFIX="【需答复】"；render_text_image 新增可选 background 参数，内部按文本前缀自动选背景与字色。
+
+发现了什么：调用方无需改动，_render 走白底黑字，_render_question 因文本带 【需答复】 前缀自动变红底白字；allow_grow 与不截断逻辑不变。
+
+下一步：生成两张测试图采样像素确认，再热重载。"

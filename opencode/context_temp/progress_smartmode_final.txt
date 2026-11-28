@@ -1,0 +1,17 @@
+DIY 单卡编辑模式已完成并热重载生效。
+
+做了什么：
+1) data/plugins/bilikards/main.py：一次进入只编一张卡，模式内每条消息做增量修改并立即保存到 data/plugin_data/bilikards/diy_cards.json；退出时卡片保留。
+2) data/plugins/bilikards/card_template.py：按 KARDS-Card-Builder 源码校准卡名字号——单位 47、指令/反制 40，指令卡名改用深色 #44474d。
+3) README.md / CHANGELOG.md 已更新。备份：C:\Users\Administrator\Desktop\备份\diy_smart_mode_20261128_205533。
+
+用法示例：
+#kards diy                    新建一张卡并进入模式
+名=闪电部队 阵营=德国 类型=坦克 费=3 攻=4 防=2
+描述=闪击，部署时抽一张牌      ← 继续补字段，前面的字段保留，每次自动保存
+#kards diy exit               退出，卡片保留
+#kards diy show <ID>          继续编辑某张已保存的卡
+
+发现了什么：11 项模拟测试全通过、unittest 7 项 OK、热重载 200 ok、Web 路由 200 且出图 223183 字节 / 500×702；卡名字号像素对比单位 526→2830、指令 0→1660，确实变大且颜色可见。
+
+下一步：无阻塞；GitHub 尚未同步。"

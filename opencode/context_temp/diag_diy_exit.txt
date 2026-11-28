@@ -1,0 +1,34 @@
+STEP 1: kards diy
+  replies=1
+STORE after enter -> [{"id": "DIY-01"}]
+STEP 2: in-mode edit 名=测试 类型=炮兵 描述=你好，世界
+  replies=1
+STORE after edit -> [{"name": "测试", "card_type": "artillery", "description": "你好，世界", "id": "DIY-01"}]
+STEP 3: standalone 退出
+  replies=1
+  plain 没识别到字段，发送 kards diy 查看用法
+KARDS DIY 卡编辑器（一次进模式只编一张卡，每次修改自动保存）
+kards diy                              新建一张卡并进入模式
+kards diy exit                         退出模式（卡片已保存
+  MODE_STILL_ACTIVE True
+STORE after standalone 退出 -> [{"name": "测试", "card_type": "artillery", "description": "你好，世界", "id": "DIY-01"}]
+STEP 4: kards diy exit
+  replies=1
+  plain 已退出 DIY 模式，卡片 DIY-01 已保存
+  MODE_STILL_ACTIVE False
+STORE after command exit -> [{"name": "测试", "card_type": "artillery", "description": "你好，世界", "id": "DIY-01"}]
+STEP 5: kards diy list
+  plain 已保存 1 张 DIY 卡：
+DIY-01 | 测试 |  火炮
+继续编辑某张：kards diy show <ID>
+STEP 6: kards diy show DIY-01
+  replies=1
+PATHS:
+  DIY_CARDS_FILE = C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\diy_cards.json
+  THUMB_DIR = C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_card_thumbs
+  THUMB_COUNT 4
+    aa_barrage.jpg 54887 bytes
+    ab.jpg 54887 bytes
+    media_image_20261127100539826_a1a4.jpg 33985 bytes
+    media_image_20261127113405465_cdc2.jpg 62790 bytes
+RESTORED_STORE

@@ -1,0 +1,175 @@
+
+    
+    
+    [22:36:32.812] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  > [22:36:32.812] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ??��???: ['astrbot_execute_shell']
+  > [22:36:32.812] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ??��????astrbot_execute_shell????????{'command'
+: '
+> Get-ChildItem -Path "C:\\Users\\Administrator\\Documents\\??????" -Filter "*requirements*" -ErrorAction SilentlyConti
+nu
+  e | Select-Object FullName'}
+  > [22:36:33.134] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: Command co
+mp
+  leted with exit code 0 (wall time: 0.31s).
+    Output:
+    
+   "AstrBot|plugin|dependency|requirement" -Context 3,3', 'timeout': 30}
+  
+  
+  
+  [22:36:39.119] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: [����] [ͼƬ]
+> [22:36:39.376] [bilikards] [INFO] [bilikards.main:1055]: Card image import started: sender=CD4D435437B969BE1141018466
+35F3FD id=media_image_20261126223639372_b351
+  [22:36:41.149] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:36:41.149] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:36:41.149] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_shell']
+  [22:36:44.975] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:36:44.975] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:36:44.975] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_shell']
+> [22:36:44.975] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '
+Get-ChildItem -Path "C:\\Users\\Administrator\\.local" -Filter "*astrbot*" -ErrorAction SilentlyContinue | Select-Objec
+t FullName'}
+  [22:36:45.287] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: Command comp
+leted with exit code 0 (wall time: 0.31s).
+  Output:
+  
+> [22:36:46.695] [bilikards] [WARN] [v4.29.4] [bilikards.web_api:641]: Card image recognition via openai-responses/Sage
+-S2.1-Flash failed: û��ʶ����������ƣ��뻻һ�Ÿ������Ŀ�ͼ
+  [22:36:46.701] [Core] [INFO] [respond.stage:237]: Prepare to send - ��һֱͦ�õġ�/CD4D435437B969BE114101846635F3FD: ��ͼ��
+��ʧ�ܣ��Ӿ�ģ��ʶ��ʧ�ܣ����Ժ����Ի���� vision_provider_id��openai-responses/Sage-S2.1-Flash��û��ʶ����������ƣ��뻻һ�Ÿ������Ŀ�ͼ��
+  [22:36:51.787] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:36:51.787] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:03.909] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:37:03.909] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:03.909] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_file_write_tool']
+> [22:37:03.909] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_file_write_tool` Result: File writt
+en successfully: C:\Users\Administrator\Documents\Ĭ����Ŀ\test_render_detailed.py
+  [22:37:07.041] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:37:07.041] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:07.041] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_shell']
+> [22:37:07.041] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '
+uv run --with pillow test_render_detailed.py 2>&1', 'timeout': 30}
+  [22:37:08.086] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] [AI] ����/227CB5338AE2
+5CCB278758C5508EAB2C: ��AI�����붼ը�ˣ�������Ѷ���Ǵ���ȫ��ץ���Ͱ�
+  [22:37:09.496] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: [������Ϣ(: ��ͨ�������벻Υ��)] <@9409958429924D11CEF91CC938C59FE5> δ�����˿��δ�������ԣ����
+  [22:37:17.074] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id
+": "sh_2e4bf5387efb41a8", "pid": 3876, "status": "running", "stdout": "", "stderr": "", "exit_code": null, "cursor": 0,
+ "has_more": false, "session_closed": false}
+  [22:37:26.937] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: [������Ϣ(: === ��Ϣ 1 ===
+  [��Ϣ����]   onp��
+  
+  
+  [22:37:27.494] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:27.494] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_shell_session']
+  [22:37:27.494] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'p
+oll', 'session_id': 'sh_2e4bf5387efb41a8', 'yield_time_ms': 30000}
+> [22:37:27.494] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_shell_session` Result: {"session_id
+": "sh_2e4bf5387efb41a8", "pid": 3876, "status": "running", "stdout": "uv : Downloading pillow (6.9MiB)\n����λ�� ��:1 �
+ַ�: 1\n+ uv run --with pillow test_render_detailed.py 2>&1\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + 
+CategoryInfo          : NotSpecified: (Downloading pillow (6.9MiB):String) [], RemoteException\n    + FullyQualifiedErr
+orId : NativeCommandError\n \n", "stderr": "", "exit_code": null, "cursor": 318, "has_more": false, "session_closed": f
+alse}
+  [22:37:30.925] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: [����] [ͼƬ]
+> [22:37:31.214] [bilikards] [INFO] [bilikards.main:1055]: Card image import started: sender=CD4D435437B969BE1141018466
+35F3FD id=media_image_20261126223731214_7da0
+  [22:37:32.369] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:37:32.369] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:32.369] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_shell_session']
+  [22:37:32.369] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'p
+oll', 'session_id': 'sh_2e4bf5387efb41a8', 'yield_time_ms': 60000}
+  [22:37:37.069] [Core] [WARN] [v4.29.4] [booters.local:479]: Managed local shell session timed out: session_id=sh_2e4b
+f5387efb41a8 pid=3876
+  [22:37:37.069] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_shell_session` Result: {"session_id
+": "sh_2e4bf5387efb41a8", "pid": 3876, "status": "timed_out", "stdout": "", "stderr": "", "exit_code": 1, "cursor": 318
+, "has_more": false, "session_closed": true}
+> [22:37:40.757] [bilikards] [WARN] [v4.29.4] [bilikards.web_api:641]: Card image recognition via openai-responses/Sage
+-S2.1-Flash failed: û��ʶ����������ƣ��뻻һ�Ÿ������Ŀ�ͼ
+  [22:37:40.757] [Core] [INFO] [respond.stage:237]: Prepare to send - ��һֱͦ�õġ�/CD4D435437B969BE114101846635F3FD: ��ͼ��
+��ʧ�ܣ��Ӿ�ģ��ʶ��ʧ�ܣ����Ժ����Ի���� vision_provider_id��openai-responses/Sage-S2.1-Flash��û��ʶ����������ƣ��뻻һ�Ÿ������Ŀ�ͼ��
+  [22:37:46.064] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:37:46.064] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:46.064] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_shell']
+> [22:37:46.064] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '
+cd C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ; python test_render_detailed.py', 'timeout': 30}
+  [22:37:46.481] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: Command comp
+leted with exit code 1 (wall time: 0.42s).
+  Output:
+  python : �޷�����python����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·��
+  ��ȷ��Ȼ������һ�Ρ�
+  ����λ�� ��:1 �ַ�: 43
+> + cd C:\Users\Administrator\Documents\Ĭ����Ŀ; python test_render_detailed ...
+  +                                           ~~~~~~
+>     + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+>     + FullyQualifiedErrorId : CommandNotFoundException
+   
+  
+  [22:37:50.859] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: [������Ϣ(: === ��Ϣ 1 ===
+  [��Ϣ����]   ʲô��
+  [��Ϣ����] ������Ϣ
+  [22:37:58.674] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:37:58.674] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:37:58.674] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_python']
+> [22:37:59.371] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_python` Result: error: Trac
+eback (most recent call last):
+    File "<string>", line 13, in <module>
+>   File "C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins\bilikards\deck_image.py", line 23, in <module>
+      from . import data_paths, deck_code
+> ImportError: attempted relative import with no known parent package
+  
+  [22:38:01.886] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ��һֱͦ�õġ�/CD4D435437B9
+69BE114101846635F3FD: �����Ⱥ���˷��Ľ�ͼ
+  [22:38:10.737] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11C
+EF91CC938C59FE5:  [ͼƬ]
+  [22:38:10.866] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:38:10.866] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:38:10.866] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_file_write_tool']
+  [22:38:10.866] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_file_write_tool` Result: File writt
+en successfully: C:\Users\Administrator\Documents\Ĭ����Ŀ\test_wrapper.py
+> [22:38:11.430] [bilikards] [INFO] [bilikards.main:1055]: Card image import started: sender=9409958429924D11CEF91CC938
+C59FE5 id=media_image_20261126223811430_d234
+  [22:38:14.951] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:38:14.951] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:38:14.951] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_python']
+  STDERR:
+  None
+  
+  Return code: 1
+  
+> [22:38:16.237] [bilikards] [INFO] [bilikards.main:1055]: Card image import started: sender=B8D61CD297E025341FD022465A
+BE3877 id=media_image_20261126223816237_693f
+  [22:38:19.217] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+  
+  
+  [22:38:19.217] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+  [22:38:19.217] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['astrbot_execute_shell']
+> [22:38:19.217] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '
+Get-Content "C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\astrbot.log" -Tail 200 -Encoding UTF8 | Select-String -Patter
+n "bilikards|deck_image|render|error|Error|Exception" -Context 5,5 | Out-File "C:\\Users\\Administrator\\Documents\\Ĭ��
+��Ŀ\\error_log.txt" -Encoding UTF8', 'timeout': 30}
+
+

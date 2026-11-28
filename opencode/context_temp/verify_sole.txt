@@ -1,0 +1,19 @@
+=== 用例 1：唯一命中 155毫米榴弹炮1917 ===
+消息数=3（应为 3：文字+单卡图+JSON）
+文字: 搜索「155毫米榴弹炮1917」唯一命中：155 毫米榴弹炮 1917（6K · 法国）
+图片: {'__image_path__': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\bilikards\\deck_images\\single_222aace41925ee26.jpg'}
+JSON id=01, name=155 毫米榴弹炮 1917
+状态: ids=['01'], page=1
+
+=== 用例 2：复用状态发 #第1个 ===
+消息数=3；首条=搜索「155毫米榴弹炮1917」本页第 1 个：155 毫米榴弹炮 1917（6K · 法国）
+
+=== 用例 3：多命中 6K 仍走分页 ===
+消息数=2（应为 2：文字+拼图）
+首条: 搜索「6K」：第 1/7 页，共 99 张
+图片: {'__image_path__': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\bilikards\\deck_images\\search_e535c52f672303f1.jpg'}
+状态 ids 数量=99
+
+=== 用例 4：无结果 ===
+消息数=1；内容=没找到卡牌：不存在卡牌XYZ
+状态已清除=True

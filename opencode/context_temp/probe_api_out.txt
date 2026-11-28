@@ -1,0 +1,17 @@
+content-type: application/json
+ID msg_2206b62cd001cZn1cEbhd4yfo3
+TEXT '发现第三个重要问题：**OpenCode 服务返回的中文是乱码**（UTF-8 被按 GBK 解码后再编码），插件会把乱码推到 QQ。我在验证可逆修复方式。'
+HEX e58f91e78eb0e7acace4b889e4b8aae9878de8a681e997aee9a298efbc9a2a2a4f70656e436f6465
+FIX FAIL UnicodeDecodeError
+ID msg_2206a4f0d0017BDcBHCYr4raqp
+TEXT '确认了根因：`_wait_for_reply` 用「消息条数」判断新回复，但 API 的 `limit=100` 会在长会话中卡死；并且它只取第一条新消息，而 OpenCode 的多轮消息里第一条通常只有思考和工具调用，没有最终文本。我会改成基于消息 ID + 完成状态判断，并补上进度推送与会话代际保护。\n\n先验证一下中文解码与工具状态字段。'
+HEX e7a1aee8aea4e4ba86e6a0b9e59ba0efbc9a605f776169745f666f725f726570
+FIX FAIL UnicodeDecodeError
+ID msg_2206a243d001MzbHVY66zawozX
+TEXT '发现两个关键问题：历史日志里多次出现 **900 秒超时**和 **会话 404**（`#oc new` 后旧任务仍引用已删除会话）。我先核实 OpenCode 真实 API 的返回结构，再动手改。'
+HEX e58f91e78eb0e4b8a4e4b8aae585b3e994aee997aee9a298efbc9ae58e86e58fb2e697a5e5bf97e9878ce5a49ae6aca1e587bae78eb0202a
+FIX FAIL UnicodeDecodeError
+ID msg_22069bc8e001RI6JIOMw0W50xo
+TEXT '我先给结论：我会先定位并读懂现有的 astrbot-opencode 桥接插件，再针对"交流更方便"做具体优化（更清晰的进度反馈、分步推进、中文优先、减少来回确认），最后给出改动说明。\n\n现在开始探查项目结构。'
+HEX e68891e58588e7bb99e7bb93e8aebaefbc9ae68891e4bc9ae58588e5ae9ae4bd8de5b9b6e8afbbe68782e78eb0e69c89e79a84206173
+FIX FAIL UnicodeDecodeError

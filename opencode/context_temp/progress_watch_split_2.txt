@@ -1,0 +1,13 @@
+长回复分图进度 2/3：已改完并热重载，长文本现在会自动拆成多张图发出。
+
+做了什么：
+1) 在 C:\Users\Administrator\Documents\默认项目\data\plugins\watchmode\main.py 新增 _split_text_chunks()，只按已有换行切分，不改动、不省略、不重排任何一个字；_flush_key() 改为把每段各自渲染成一张图，塞进同一条 MessageChain 并列发送。
+2) 新增可配置项 max_lines_per_image，默认 12 行，写入 C:\Users\Administrator\Documents\默认项目\data\plugins\watchmode\_conf_schema.json 与 C:\Users\Administrator\Documents\默认项目\data\config\watchmode_config.json；设为 0 可恢复旧的「单张长图」行为。
+3) 原有配色规则完全保留：普通内容白底黑字，【需答复】红底白字；问题类消息仍走原来的单独渲染路径，没有被这次改动影响。
+4) 改动前已备份到 C:\Users\Administrator\Desktop\备份\watchmode_split_20261128_230256，含 main.py、render.py、_conf_schema.json、watchmode_config.json 四个原文件。
+
+发现了什么：离线用 2278 字、51 行的样本实测，旧逻辑生成一张 1280×3966 的长图，QQ 按屏幕缩放后字很小；新逻辑拆成 5 张，尺寸分别为 1280×924、1280×1080、1280×1080、1280×1080、1280×378，每张最多 12 个原始行，拼接回去与原文逐字一致（LOSSLESS True），没有任何「内容过长已截断」。py_compile 通过，watchmode 热重载返回 200 ok。
+
+为什么会糊：watchmode 原来按会话把 1.2 秒内的所有纯文本收集起来，合并渲染成一张图；配置 allow_grow=true 让画布随行数无限增高，文字越长图片越高，QQ 端只能整体缩小，于是字越来越小。拆成多张后每张高度被压住， QQ 不需要大幅缩放，字就清楚了。这个改动对你发我的所有长文本同样生效，不需要你手动设置任何东西；我后续写长回复时也不用再刻意压字数，可以按规则完整输出。
+
+下一步：做一次线上实测，确认服务器确实一次吐出多张图，然后给你最终结论与验证命令。

@@ -1,0 +1,59 @@
+bilikards 新增：搜索只有 1 张卡时直接发单卡图 + JSON
+================================================================
+完成时间：2026-11-28；以当前源码与本机 1656 张卡表为准。
+
+一、结论
+- kards s 只命中 1 张卡时，不再发送 15 张拼图，而是直接发送该卡的单独大图与完整 JSON 信息。
+- 多张命中仍走原分页流程（15 张/页，# 翻页，TTL 300 秒）；无命中仍提示「没找到卡牌」并清除旧状态。
+- 单结果时仍保存 SearchPage 状态，因此后续 #第1个 也可以复用同一张卡。
+- 全部对比用例通过，py_compile 通过，7 个原有单元测试通过，插件热重载成功。
+
+二、改动文件（绝对路径）
+1. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+   - _manual_search：在构造并保存 SearchPage 后增加单结果分支：
+       if len(matches) == 1:
+           async for result in self._send_single_card(event, state, 1, sole=True):
+               yield result
+           return
+     多结果与无结果分支保持原样。
+   - _send_single_card：签名增加 sole: bool = False；当 sole=True 且 total==1 时，scope 文案设为「唯一命中」，否则维持「本页第 N 个」/「全部结果第 N 个」。
+2. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\README.md
+   - 搜索段落补充：搜索结果只有 1 张时不发拼图，直接发送该卡的单独卡图和完整 JSON 信息。
+3. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\help.txt
+   - kards s 帮助行下补充：只命中 1 张时直接发单卡图+JSON。
+4. deck_image.py 本次未改动，直接复用上一次新增的 render_single_card。
+
+三、发送内容
+单结果时固定 3 条消息：
+1. 文字说明：搜索「<关键词>」唯一命中：<卡名>（<费用>K · <阵营中文>）
+2. 单卡大图：data/plugin_data/bilikards/deck_images/single_<sha1>.jpg（1200x1277，本地缓存取图，缺图降级占位框）
+3. 完整 JSON：来自 manual_deck.card_catalog()，19 个字段，ensure_ascii=False、indent=2。
+
+四、验证结果（verify_sole.py）
+- 唯一命中「155毫米榴弹炮1917」：3 条消息；文字「搜索「155毫米榴弹炮1917」唯一命中：155 毫米榴弹炮 1917（6K · 法国）」；图片 single_222aace41925ee26.jpg；JSON id=01、name=155 毫米榴弹炮 1917；状态 ids=['01']、page=1。
+- 复用状态发 #第1个：3 条消息；首条「搜索「155毫米榴弹炮1917」本页第 1 个：155 毫米榴弹炮 1917（6K · 法国）」。
+- 多命中「6K」：2 条消息；首条「搜索「6K」：第 1/7 页，共 99 张」；第二条是 search_e535c52f672303f1.jpg 拼图；状态 ids 数量 99。
+- 无结果「不存在卡牌XYZ」：1 条「没找到卡牌：不存在卡牌XYZ」；状态已清除。
+- py_compile：main.py 与 deck_image.py 通过。
+- 单元测试：Ran 7 tests ... OK。
+- 热重载：Dashboard /api/plugin/reload 返回 200 ok。
+
+五、风险与假设
+1. 真实 QQ 上行消息未做端到端测试：Dashboard 推送 API 不能模拟用户消息触发插件监听；代码路径已用 stub event 完整模拟。
+2. 单结果判定依据是 search_cards(limit=0) 全部命中数，若先走 find_cards 深度回退且只回退到 1 张，同样会直接发单卡图。
+3. 单卡图依赖本地缓存缩略图；未缓存的卡会显示占位框，但 JSON 信息完整。
+4. 状态按 sender_id 保存，单结果后 5 分钟内发 #第1个 可复用；群聊与私聊同一 sender 会互相覆盖。
+
+六、验证命令
+查看报告：
+  Get-Content 'C:\Users\Administrator\Documents\默认项目\bilikards_sole_report.txt' -Encoding UTF8
+重跑对比验证：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_sole.py'
+查看输出：
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_sole.txt' -Encoding UTF8
+语法检查：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py'
+热重载：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+回归测试：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m unittest discover -s 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests' -v

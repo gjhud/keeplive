@@ -1,0 +1,21 @@
+BRANCH main SHA 8f744c1d25bf575d38cd2afeffe9e7b030b8fcd3
+COMMIT_SHA 8f744c1d25bf575d38cd2afeffe9e7b030b8fcd3
+COMMIT_MSG Release v2.0.0: DIY editor, local card load, import and rendering fixes
+COMMIT_FILES 11
+  modified .gitignore
+  added CHANGELOG.md
+  modified README.md
+  added card_template.py
+  modified deck_cards.json
+  added diy_card.py
+  modified help.txt
+  modified main.py
+  modified metadata.yaml
+  added views/diy_editor/index.html
+  modified web_api.py
+REMOTE_VERSION_LINE version: 2.0.0
+REMOTE_HAS_DIY True
+REMOTE_HAS_CARD_TEMPLATE True
+REMOTE_HAS_CHANGELOG True
+REMOTE_ASSETS_COUNT 0
+REMOTE_FONTS_COUNT 0

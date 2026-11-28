@@ -1,0 +1,7 @@
+解析完成（4/4）：bilikards 以当前源码为准的结论与差异已整理完毕。
+
+做了什么：读完 README、help.txt、配置、main.py 与 9 个核心模块，核对本机数据目录和日志，运行 7 个单元测试全部通过。完整报告写入 C:\Users\Administrator\Documents\默认项目\bilikards_report_v2.txt。
+
+发现了什么：插件是 KARDS 社区助手，21 个 kards_* 工具已注册、15 个面板路由 × 2 前缀共 30 个端点。文档与代码有 7 处不一致，重点是：动态发送已改为「一条动态一条消息 + 配图拼长图」（README 仍写分 200 字拆段+白图）；卡图下载实际顺序是 wsrv → weserv → 官网 → kardscm；长图高度上限 4096 不是 10000；阈值等待窗口是 60 秒不是 5 分钟；Windows 字体已正确选择 simhei.ttf；bili_proxy / bili_cookie 代码支持但配置 schema 缺失。旧报告 bilikards_report.txt 已过期，请勿再参考。
+
+下一步：需要修文档时直接改 README.md 与 help.txt；保持当前代码不动即可正常使用。

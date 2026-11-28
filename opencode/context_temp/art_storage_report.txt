@@ -1,0 +1,36 @@
+FILE .storage_migrated_v1                      4 bytes
+FILE card_aliases.json                       123 bytes
+DIR  deck_card_cache                    49682198 bytes  1646 entries
+DIR  deck_card_thumbs                     206549 bytes  4 entries
+FILE deck_cards.json                      273090 bytes
+FILE deck_cards.json.bak.20261127_100603     273302 bytes
+FILE deck_cards.json.bak.20261127_113441     273628 bytes
+FILE deck_cards.json.bak.20261127_123146     273904 bytes
+FILE deck_cards.json.bak.20261127_123820     274215 bytes
+FILE deck_cards.json.bak.20261127_124045     274495 bytes
+FILE deck_cards.json.bak.20261127_124144     274495 bytes
+FILE deck_cards.json.bak.20261127_124213     274792 bytes
+FILE deck_cards.json.bak.20261127_201529     275098 bytes
+FILE deck_cards.json.bak.20261127_211036     275315 bytes
+FILE deck_cards.json.bak.20261128_002247     466535 bytes
+FILE deck_cards.json.bak.20261128_010524     275236 bytes
+FILE deck_cards.json.bak.20261128_011630     275239 bytes
+FILE deck_cards.json.bak.20261128_093746     275497 bytes
+FILE deck_cards.json.bak.20261128_093821     275494 bytes
+FILE deck_cards.json.bak.20261128_093915     275492 bytes
+FILE deck_cards.json.bak.20261128_111833     275492 bytes
+FILE deck_cards.json.bak.20261128_111912     275531 bytes
+FILE deck_cards.json.bak.20261128_125658     275784 bytes
+FILE deck_cards.json.bak.20261128_181210     275805 bytes
+DIR  deck_images                        34729921 bytes  137 entries
+FILE diy_cards.json                           60 bytes
+FILE manual_decks.sqlite3                  20480 bytes
+FILE pending_imports.json                      4 bytes
+
+diy_cards.json content: [
+  {
+    "name": "飞虎队",
+    "id": "DIY-01"
+  }
+]
+temp_import_ids.json content: MISSING

@@ -1,0 +1,92 @@
+{
+  "enabled_by_default": {
+    "description": "插件加载时是否默认开启手表模式",
+    "type": "bool",
+    "default": false
+  },
+  "image_size": {
+    "description": "输出图片高度（宽度固定为高度的 5 倍，横向比例 高:长 = 1:5）",
+    "type": "int",
+    "default": 1080
+  },
+  "font_size": {
+    "description": "正文字号",
+    "type": "int",
+    "default": 36
+  },
+  "min_font_size": {
+    "description": "文本过长时允许缩小到的最小字号",
+    "type": "int",
+    "default": 16
+  },
+  "margin": {
+    "description": "图片四周留白像素",
+    "type": "int",
+    "default": 64
+  },
+  "line_spacing": {
+    "description": "行距系数",
+    "type": "float",
+    "default": 1.4
+  },
+  "font_path": {
+    "description": "字体文件路径，留空自动选择系统中文字体",
+    "type": "string",
+    "default": ""
+  },
+  "allowed_senders": {
+    "description": "允许使用 /watch 命令的发送者 ID，留空不限制",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": []
+  },
+  "allow_grow": {
+    "description": "图片宽度固定，文本放不下时自动增高画布，而不是截断尾部",
+    "hint": "默认开启；关闭后长文本仍会被替换为「内容过长已截断」",
+    "type": "bool",
+    "default": true
+  },
+  "max_lines_per_image": {
+    "description": "每张图片最多容纳的行数，超过后按行拆成多张图并列发送",
+    "hint": "默认 12 行；调小更清晰但图片更多，设为 0 恢复为单张长图",
+    "type": "int",
+    "default": 12
+  },
+  "question_prefixes": {
+    "description": "以这些前缀开头的消息视为阻塞式问题，合并渲染成一张不截断图片",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [
+      "【需答复】"
+    ]
+  },
+  "question_image_size": {
+    "description": "问题图片高度，宽度固定为高度的 5 倍；内容过多时自动增高，不截断",
+    "type": "int",
+    "default": 720
+  },
+  "question_font_size": {
+    "description": "问题图片正文字号",
+    "type": "int",
+    "default": 32
+  },
+  "question_min_font_size": {
+    "description": "问题文本过长时允许缩小到的最小字号",
+    "type": "int",
+    "default": 14
+  },
+  "question_margin": {
+    "description": "问题图片四周留白像素",
+    "type": "int",
+    "default": 48
+  },
+  "question_line_spacing": {
+    "description": "问题图片行距系数",
+    "type": "float",
+    "default": 1.5
+  }
+}

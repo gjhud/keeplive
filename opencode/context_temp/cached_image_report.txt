@@ -1,0 +1,3 @@
+1005th_rifles.webp size=(400, 562) mode=RGB format=WEBP
+aa_barrage.webp size=(400, 562) mode=RGB format=WEBP
+102nd_rifles_vet.webp size=(400, 562) mode=RGB format=WEBP

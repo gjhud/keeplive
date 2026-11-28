@@ -1,0 +1,26 @@
+encoding=gbk
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_status from plugin opencode_bridge (59)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_result from plugin opencode_bridge (58)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_new from plugin opencode_bridge (57)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_stop from plugin opencode_bridge (56)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_help from plugin opencode_bridge (55)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_ask from plugin opencode_bridge (54)
+[13:00:39.675] [Core] [INFO] [star.star_manager:1817]: Removed handler on_private_message from plugin opencode_bridge (53)
+[13:00:39.688] [Core] [INFO] [star.star_manager:1131]: Loading plugin opencode_bridge ...
+[13:00:39.704] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_status
+[13:00:39.720] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_result
+[13:00:39.727] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+[13:00:39.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+[13:00:39.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+[13:00:39.753] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+[13:00:39.753] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.6.0) by OpenCode: 把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度
+[13:00:39.753] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
+[13:00:39.768] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[13:01:59.901] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 继续。
+[13:01:59.907] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（会话 ses_ddf97a960ffe…），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+[13:02:05.553] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F:  [图片]
+[13:02:06.572] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F:  [图片]
+[13:02:31.548] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: 我其实是抠图抠下来，然后搞了个第二图层才弄出来，这么好的总部30防御效果的 [图片] [图片]
+[13:02:34.719] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 分隔符用@
+[13:02:34.719] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（会话 ses_ddf97a960ffe…），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+[13:02:41.440] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: [引用消息(: 不服，击？击！)] <@661DCF251569E52DB71C000ADEB09206> [图片]

@@ -1,0 +1,138 @@
+=== GET /api/session/{sessionID}/form ===
+summary: List session forms
+params: [{"name": "sessionID", "in": "path", "schema": {"type": "string"}, "required": true}]
+resp 200: {"description": "Success", "content": {"application/json": {"schema": {"type": "object", "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Info"}}}, "required": ["data"], "additionalProperties": false}}}}
+resp 400: {"description": "InvalidRequestError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "SessionNotFoundError | LocationNotFoundError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/SessionNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}]}}}}
+=== POST /api/session/{sessionID}/form ===
+summary: Create session form
+params: [{"name": "sessionID", "in": "path", "schema": {"type": "string"}, "required": true}]
+request: {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Form.CreatePayload"}}}, "required": true}
+resp 200: {"description": "Success", "content": {"application/json": {"schema": {"type": "object", "properties": {"data": {"$ref": "#/components/schemas/Form.Info"}}, "required": ["data"], "additionalProperties": false}}}}
+resp 400: {"description": "InvalidRequestError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "SessionNotFoundError | LocationNotFoundError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/SessionNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}]}}}}
+resp 409: {"description": "ConflictError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ConflictErrorEncoded"}}}}
+=== GET /api/session/{sessionID}/form/{formID} ===
+summary: Get session form
+params: [{"name": "sessionID", "in": "path", "schema": {"type": "string"}, "required": true}, {"name": "formID", "in": "path", "schema": {"$ref": "#/components/schemas/Form.ID"}, "required": true}]
+resp 200: {"description": "Success", "content": {"application/json": {"schema": {"type": "object", "properties": {"data": {"$ref": "#/components/schemas/Form.Detail"}}, "required": ["data"], "additionalProperties": false}}}}
+resp 400: {"description": "InvalidRequestError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "SessionNotFoundError | FormNotFoundError | LocationNotFoundError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/SessionNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/FormNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}]}}}}
+=== DELETE /api/session/{sessionID}/form/{formID} ===
+summary: Cancel form
+params: [{"name": "sessionID", "in": "path", "schema": {"type": "string"}, "required": true}, {"name": "formID", "in": "path", "schema": {"$ref": "#/components/schemas/Form.ID"}, "required": true}, {"name": "message", "in": "query", "schema": {"type": "string", "allOf": [{"description": "Why the form was not answered, passed on to the asker."}]}, "required": false}]
+resp 204: {"description": "<No Content>"}
+resp 400: {"description": "InvalidRequestError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "SessionNotFoundError | FormNotFoundError | LocationNotFoundError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/SessionNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/FormNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}]}}}}
+resp 409: {"description": "FormAlreadySettledError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FormAlreadySettledErrorEncoded"}}}}
+=== POST /api/session/{sessionID}/form/{formID}/reply ===
+summary: Reply to form
+params: [{"name": "sessionID", "in": "path", "schema": {"type": "string"}, "required": true}, {"name": "formID", "in": "path", "schema": {"$ref": "#/components/schemas/Form.ID"}, "required": true}]
+request: {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Form.Reply"}}}, "required": true}
+resp 204: {"description": "<No Content>"}
+resp 400: {"description": "FormInvalidAnswerError | InvalidRequestError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/FormInvalidAnswerErrorEncoded"}, {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}]}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "SessionNotFoundError | FormNotFoundError | LocationNotFoundError", "content": {"application/json": {"schema": {"anyOf": [{"$ref": "#/components/schemas/SessionNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/FormNotFoundErrorEncoded"}, {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}]}}}}
+resp 409: {"description": "FormAlreadySettledError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FormAlreadySettledErrorEncoded"}}}}
+=== GET /api/form ===
+summary: List pending forms
+params: [{"name": "location", "in": "query", "schema": {"type": "object", "properties": {"directory": {"anyOf": [{"type": "string"}, {"type": "null"}], "description": "Absolute path of the directory."}}, "additionalProperties": false, "allOf": [{"description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."}]}, "required": false, "style": "deepObject", "explode": true}]
+resp 200: {"description": "Success", "content": {"application/json": {"schema": {"type": "object", "properties": {"location": {"$ref": "#/components/schemas/Location.PublicRef"}, "data": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Info"}}}, "required": ["location", "data"], "additionalProperties": false}}}}
+resp 400: {"description": "InvalidRequestError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/InvalidRequestErrorEncoded"}}}}
+resp 401: {"description": "UnauthorizedError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnauthorizedErrorEncoded"}}}}
+resp 404: {"description": "LocationNotFoundError", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LocationNotFoundErrorEncoded"}}}}
+=== FORM SCHEMAS ===
+--- Tool.FreeformFormat ---
+{"type": "string", "enum": ["text", "regex", "lark"]}
+--- Model.CacheFormat ---
+{"type": "string", "enum": ["anthropic", "alibaba"]}
+--- Config.Formatter.EntryEncoded ---
+{"type": "object", "properties": {"disabled": {"type": "boolean"}, "command": {"type": "array", "items": {"type": "string"}}, "environment": {"type": "object", "additionalProperties": {"type": "string"}}, "extensions": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+--- Push.Platform ---
+{"type": "string", "enum": ["android", "ios"]}
+--- form.cancelled ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Event.ID"}, "created": {"type": "number"}, "metadata": {"type": "object"}, "type": {"type": "string", "enum": ["form.cancelled"]}, "location": {"$ref": "#/components/schemas/Location.Ref"}, "data": {"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Form.ID"}, "sessionID": {"type": "string"}}, "required": ["id", "sessionID"], "additionalProperties": false}}, "required": ["id", "created", "type", "data"], "additionalProperties": false}
+--- Form.ID ---
+{"type": "string", "pattern": "^frm_"}
+--- form.replied ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Event.ID"}, "created": {"type": "number"}, "metadata": {"type": "object"}, "type": {"type": "string", "enum": ["form.replied"]}, "location": {"$ref": "#/components/schemas/Location.Ref"}, "data": {"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Form.ID"}, "sessionID": {"type": "string"}, "answer": {"$ref": "#/components/schemas/Form.Answer_1"}}, "required": ["id", "sessionID", "answer"], "additionalProperties": false}}, "required": ["id", "created", "type", "data"], "additionalProperties": false}
+--- Form.Answer_1 ---
+{"type": "object", "additionalProperties": {"$ref": "#/components/schemas/Form.Value_1"}}
+--- Form.Value_1 ---
+{"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}, {"type": "boolean"}, {"type": "array", "items": {"type": "string"}}]}
+--- form.created ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Event.ID"}, "created": {"type": "number"}, "metadata": {"type": "object"}, "type": {"type": "string", "enum": ["form.created"]}, "location": {"$ref": "#/components/schemas/Location.Ref"}, "data": {"type": "object", "properties": {"form": {"$ref": "#/components/schemas/Form.Info_1"}}, "required": ["form"], "additionalProperties": false}}, "required": ["id", "created", "type", "data"], "additionalProperties": false}
+--- Form.Info_1 ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Form.ID"}, "sessionID": {"type": "string"}, "title": {"type": "string"}, "metadata": {"$ref": "#/components/schemas/Form.Metadata_1"}, "fields": {"$ref": "#/components/schemas/Form.Fields_1"}}, "required": ["id", "sessionID", "title", "fields"], "additionalProperties": false}
+--- Form.Fields_1 ---
+{"type": "array", "prefixItems": [{"$ref": "#/components/schemas/Form.Field_1"}], "minItems": 1, "items": {"$ref": "#/components/schemas/Form.Field_1"}}
+--- Form.Field_1 ---
+{"anyOf": [{"$ref": "#/components/schemas/Form.StringField_1"}, {"$ref": "#/components/schemas/Form.NumberField_1"}, {"$ref": "#/components/schemas/Form.IntegerField_1"}, {"$ref": "#/components/schemas/Form.BooleanField_1"}, {"$ref": "#/components/schemas/Form.MultiselectField_1"}, {"$ref": "#/components/schemas/Form.ExternalField"}]}
+--- Form.ExternalField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "type": {"type": "string", "enum": ["external"]}, "url": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}}, "required": ["key", "type", "url"], "additionalProperties": false}
+--- Form.MultiselectField_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When_1"}}, "type": {"type": "string", "enum": ["multiselect"]}, "options": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Option"}}, "minItems": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "maxItems": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "custom": {"type": "boolean"}, "default": {"type": "array", "items": {"type": "string"}}}, "required": ["key", "type", "options"], "additionalProperties": false}
+--- Form.Option ---
+{"type": "object", "properties": {"value": {"type": "string"}, "label": {"type": "string"}, "description": {"type": "string"}}, "required": ["value", "label"], "additionalProperties": false}
+--- Form.When_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "op": {"type": "string", "enum": ["eq", "neq"]}, "value": {"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}, {"type": "boolean"}]}}, "required": ["key", "op", "value"], "additionalProperties": false}
+--- Form.BooleanField_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When_1"}}, "type": {"type": "string", "enum": ["boolean"]}, "default": {"type": "boolean"}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.IntegerField_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When_1"}}, "type": {"type": "string", "enum": ["integer"]}, "minimum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}, "maximum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}, "default": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.NumberField_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When_1"}}, "type": {"type": "string", "enum": ["number"]}, "minimum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}, "maximum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}, "default": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["NaN", "Infinity", "-Infinity"]}]}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.StringField_1 ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When_1"}}, "type": {"type": "string", "enum": ["string"]}, "format": {"type": "string", "enum": ["email", "uri", "date", "date-time"]}, "minLength": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "maxLength": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "pattern": {"type": "string"}, "placeholder": {"type": "string"}, "default": {"type": "string"}, "options": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Option"}}, "custom": {"type": "boolean"}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.Metadata_1 ---
+{"type": "object"}
+--- Form.Info ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Form.ID"}, "sessionID": {"type": "string"}, "title": {"type": "string"}, "metadata": {"$ref": "#/components/schemas/Form.Metadata"}, "fields": {"$ref": "#/components/schemas/Form.Fields"}}, "required": ["id", "sessionID", "title", "fields"], "additionalProperties": false}
+--- Form.Fields ---
+{"type": "array", "prefixItems": [{"$ref": "#/components/schemas/Form.Field"}], "minItems": 1, "items": {"$ref": "#/components/schemas/Form.Field"}}
+--- Form.Field ---
+{"anyOf": [{"$ref": "#/components/schemas/Form.StringField"}, {"$ref": "#/components/schemas/Form.NumberField"}, {"$ref": "#/components/schemas/Form.IntegerField"}, {"$ref": "#/components/schemas/Form.BooleanField"}, {"$ref": "#/components/schemas/Form.MultiselectField"}, {"$ref": "#/components/schemas/Form.ExternalField"}]}
+--- Form.MultiselectField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When"}}, "type": {"type": "string", "enum": ["multiselect"]}, "options": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Option"}}, "minItems": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "maxItems": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "custom": {"type": "boolean"}, "default": {"type": "array", "items": {"type": "string"}}}, "required": ["key", "type", "options"], "additionalProperties": false}
+--- Form.When ---
+{"type": "object", "properties": {"key": {"type": "string"}, "op": {"type": "string", "enum": ["eq", "neq"]}, "value": {"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}, {"type": "boolean"}]}}, "required": ["key", "op", "value"], "additionalProperties": false}
+--- Form.BooleanField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When"}}, "type": {"type": "string", "enum": ["boolean"]}, "default": {"type": "boolean"}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.IntegerField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When"}}, "type": {"type": "string", "enum": ["integer"]}, "minimum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}, "maximum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}, "default": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.NumberField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When"}}, "type": {"type": "string", "enum": ["number"]}, "minimum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}, "maximum": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}, "default": {"anyOf": [{"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}]}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.StringField ---
+{"type": "object", "properties": {"key": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"}, "required": {"type": "boolean"}, "hidden": {"type": "boolean"}, "when": {"type": "array", "items": {"$ref": "#/components/schemas/Form.When"}}, "type": {"type": "string", "enum": ["string"]}, "format": {"type": "string", "enum": ["email", "uri", "date", "date-time"]}, "minLength": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "maxLength": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "pattern": {"type": "string"}, "placeholder": {"type": "string"}, "default": {"type": "string"}, "options": {"type": "array", "items": {"$ref": "#/components/schemas/Form.Option"}}, "custom": {"type": "boolean"}}, "required": ["key", "type"], "additionalProperties": false}
+--- Form.Metadata ---
+{"type": "object"}
+--- Form.Answer ---
+{"type": "object", "additionalProperties": {"$ref": "#/components/schemas/Form.Value"}}
+--- Form.Value ---
+{"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "string", "enum": ["Infinity", "-Infinity", "NaN"]}, {"type": "boolean"}, {"type": "array", "items": {"type": "string"}}]}
+--- Generate.DecisionQuestion ---
+{"anyOf": [{"$ref": "#/components/schemas/Generate.PredicateQuestion"}, {"$ref": "#/components/schemas/Generate.ChoiceQuestion"}, {"$ref": "#/components/schemas/Generate.ScoreQuestion"}]}
+--- Generate.ScoreQuestion ---
+{"type": "object", "properties": {"type": {"type": "string", "enum": ["score"]}, "name": {"type": "string", "description": "Unique within the request; echoed on the matching answer"}, "instructions": {"type": "string"}, "levels": {"type": "array", "items": {"type": "object", "properties": {"label": {"type": "string"}, "description": {"type": "string"}}, "required": ["label"], "additionalProperties": false}, "minItems": 1}}, "required": ["type", "name", "instructions", "levels"], "additionalProperties": false, "description": "Place the input on ordered levels, lowest first"}
+--- Generate.ChoiceQuestion ---
+{"type": "object", "properties": {"type": {"type": "string", "enum": ["choice"]}, "name": {"type": "string", "description": "Unique within the request; echoed on the matching answer"}, "instructions": {"type": "string"}, "choices": {"type": "array", "items": {"type": "object", "properties": {"value": {"$ref": "#/components/schemas/Generate.ChoiceValue"}, "description": {"type": "string"}}, "required": ["value"], "additionalProperties": false}, "minItems": 1}}, "required": ["type", "name", "instructions", "choices"], "additionalProperties": false, "description": "Pick one value from a fixed set"}
+--- Generate.PredicateQuestion ---
+{"type": "object", "properties": {"type": {"type": "string", "enum": ["predicate"]}, "name": {"type": "string", "description": "Unique within the request; echoed on the matching answer"}, "instructions": {"type": "string"}, "criteria": {"type": "object", "properties": {"true": {"type": "string"}, "false": {"type": "string"}}, "additionalProperties": false}}, "required": ["type", "name", "instructions"], "additionalProperties": false, "description": "The probability that a statement is true"}
+--- FormAlreadySettledErrorEncoded ---
+{"type": "object", "properties": {"_tag": {"type": "string", "enum": ["FormAlreadySettledError"]}, "id": {"type": "string"}, "message": {"type": "string"}}, "required": ["_tag", "id", "message"], "additionalProperties": false}
+--- FormNotFoundErrorEncoded ---
+{"type": "object", "properties": {"_tag": {"type": "string", "enum": ["FormNotFoundError"]}, "id": {"type": "string"}, "message": {"type": "string"}}, "required": ["_tag", "id", "message"], "additionalProperties": false}
+--- FormInvalidAnswerErrorEncoded ---
+{"type": "object", "properties": {"_tag": {"type": "string", "enum": ["FormInvalidAnswerError"]}, "id": {"type": "string"}, "message": {"type": "string"}}, "required": ["_tag", "id", "message"], "additionalProperties": false}
+--- Form.Reply ---
+{"type": "object", "properties": {"answer": {"$ref": "#/components/schemas/Form.Answer"}}, "required": ["answer"], "additionalProperties": false}
+--- Form.Detail ---
+{"type": "object", "properties": {"id": {"$ref": "#/components/schemas/Form.ID"}, "sessionID": {"type": "string"}, "title": {"type": "string"}, "metadata": {"$ref": "#/components/schemas/Form.Metadata"}, "fields": {"$ref": "#/components/schemas/Form.Fields"}, "state": {"$ref": "#/components/schemas/Form.State"}}, "required": ["id", "sessionID", "title", "fields", "state"], "additionalProperties": false}
+--- Form.State ---
+{"anyOf": [{"type": "object", "properties": {"status": {"type": "string", "enum": ["pending"]}}, "required": ["status"], "additionalProperties": false}, {"type": "object", "properties": {"status": {"type": "string", "enum": ["answered"]}, "answer": {"$ref": "#/components/schemas/Form.Answer"}}, "required": ["status", "answer"], "additionalProperties": false}, {"type": "object", "properties": {"status": {"type": "string", "enum": ["cancelled"]}, "message": {"type": "string"}}, "required": ["status"], "additionalProperties": false}]}
+--- Form.CreatePayload ---
+{"type": "object", "properties": {"id": {"anyOf": [{"$ref": "#/components/schemas/Form.ID"}, {"type": "null"}]}, "title": {"type": "string"}, "metadata": {"$ref": "#/components/schemas/Form.Metadata"}, "fields": {"$ref": "#/components/schemas/Form.Fields"}}, "required": ["title", "fields"], "additionalProperties": false}

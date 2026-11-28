@@ -1,0 +1,12 @@
+类型识别清单进度 2/2：端到端实测完成，共 31 个输入值全部跑通。
+
+做了什么：用 verify_types.py 逐个输入 类型=X，走 main.py 字段解析 → card_template.py 归一化 → 真实模板文件记录，结果写入 C:\Users\Administrator\AppData\Local\Temp\2\opencode\types_report.txt。
+
+发现了什么：
+正式 7 类（英文键→中文→模板）：infantry 步兵→infantry.png、tank 坦克→tank.png、artillery 火炮→artillery.png、fighter 战斗机→fighter.png、bomber 轰炸机→bomber.png、order 指令→order.png、countermeasure 反制→countermeasure.png。
+中文正式名 7 个全部识别。
+额外别名 13 个：炮兵/炮/火箭炮/自行火炮/反坦克炮/榴弹炮→artillery.png；歼击机/战机→fighter.png；轰炸→bomber.png；反制牌→countermeasure.png；指令牌→order.png。
+未识别值（骑兵/补给/炮兵营/炮兵连/未知类型/artilleryman/tank destroyer）一律回退 infantry.png，不会再落到反制模板。
+网页编辑器下拉只有 7 个正式英文键，不含别名。
+
+下一步：无阻塞，清单可直接用于聊天与网页两种入口。

@@ -1,0 +1,7 @@
+新增需求「单结果直接发单卡图+JSON」进度 2/4：代码和文档已改完。
+
+做了什么：_manual_search 增加单结果分支（len(matches)==1 时调用 _send_single_card 并设 sole=True）；_send_single_card 增加 sole 参数，文案改为「唯一命中」；README.md 与 help.txt 同步说明。
+
+发现了什么：单结果分支仍会保存 SearchPage 状态，因此后续 #第1个 也能复用；多结果与无结果分支未改动，原有分页与「没找到卡牌」提示保持原样。
+
+下一步：用唯一命中查询与多命中查询做对比验证，再热重载与回归测试。

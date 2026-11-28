@@ -1,0 +1,9 @@
+{
+  "kards_uid": "2127596945",
+  "max_items": 5,
+  "cache_ttl": 300,
+  "send_pics": true,
+  "max_pics_per_item": 9,
+  "deck_image": true,
+  "vision_provider_id": "openai-responses/Sage-S2.1-Flash"
+}

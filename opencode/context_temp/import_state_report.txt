@@ -1,0 +1,17 @@
+CARD_TABLE_PATH C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json
+CARD_COUNT 1646
+META {"source": "FengFaQ/Fards public/data/cards.json", "generated": "2026-11-28", "count": 1646, "fields": ["card_id", "name_zh", "name_en", "faction", "card_type", "rarity", "kredits", "operation_cost", 
+DIY_TEMP_IDS 0 []
+THUMB_DIR C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_card_thumbs
+THUMB_COUNT 4
+  aa_barrage.jpg 54887 bytes
+  ab.jpg 54887 bytes
+  media_image_20261127100539826_a1a4.jpg 33985 bytes
+  media_image_20261127113405465_cdc2.jpg 62790 bytes
+CARD_TABLE_BACKUPS 19 latest=deck_cards.json.bak.20261128_181210
+pending_imports.json {}
+
+temp_import_ids.json MISSING
+DEFAULT_VISION_PROVIDER openai-responses/Sage-S2.1-Flash
+VISION_MAX_ATTEMPTS 3
+PENDING_IMPORT_TTL_SECONDS 60

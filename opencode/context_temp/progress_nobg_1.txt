@@ -1,0 +1,7 @@
+单卡图去背景进度 1/2：代码已改。
+
+做了什么：deck_image.py 的 render_single_card 改为直接输出 _local_thumb 原图（convert RGB 后保存 JPEG），删除标题栏、信息条、外框；无缓存时输出 500x702 纯卡面占位，仍无外部背景。digest 简化为仅按 card_id，同卡复用缓存。
+
+发现了什么：改动只影响单卡图生成，拼图与网页预览不变；函数签名保留 query/index/total 以兼容调用方。
+
+下一步：py_compile + 图片尺寸/内容验证 + 完整发送流程验证，再热重载。"

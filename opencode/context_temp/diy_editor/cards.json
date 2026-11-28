@@ -1,0 +1,11 @@
+[
+  {
+    "name": "接口测试",
+    "faction": "USA",
+    "card_type": "order",
+    "rarity": "Elite",
+    "cost": 2,
+    "description": "抽 2 张牌",
+    "id": "DIY-01"
+  }
+]

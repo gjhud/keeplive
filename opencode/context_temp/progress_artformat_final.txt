@@ -1,0 +1,13 @@
+插画紧凑格式兼容已完成并热重载生效，旧的独立字段写法继续可用。
+
+做了什么：
+- data/plugins/bilikards/main.py：新增 art_pos 及别名 插画/插画位置/位移/位置/art_pos/artxy/artoffset，支持三种写法：
+  插画=1，9~1.2  ← 左移 1px、上移 9px、放大 1.2 倍
+  插画=-1，-9    ← 只改位移，缩放不变
+  插画=~1.5      ← 只改缩放，位移不变
+  逗号支持半角 , 与全角 ，；只写显式给出的子字段，未写的保留旧值，符合单卡增量保存语义。
+- data/plugins/bilikards/README.md、CHANGELOG.md 已更新；备份 C:\Users\Administrator\Desktop\备份\art_format_20261128_213938。
+
+发现了什么：10 组解析测试全通过（全角/半角逗号、负数、只写缩放、只写位移、混用、别名、旧字段兼容）；非法输入 插画=abc、插画=1~1.2 正确报错且不写入错误值。py_compile 通过、unittest 7 项 OK、热重载 200 ok、Web 路由带位移/缩放参数出图 200（500×702，字节与普通渲染不同）。测试数据已清理，diy_cards.json 恢复为 0 张。
+
+下一步：无阻塞；GitHub 尚未同步。

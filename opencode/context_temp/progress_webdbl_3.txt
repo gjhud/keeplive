@@ -1,0 +1,7 @@
+新增需求「网页端双击卡牌后下方显示卡图」进度 3/4：代码已落完，开始验证。
+
+做了什么：web_api.py 新增 manual/card-image 端点返回 base64 单卡图；index.html 新增下方预览区、样式、关闭按钮、showCardPreview 与 .row 的 dblclick 绑定，筛选说明补上「双击卡牌查看卡图」。
+
+发现了什么：单击加卡仍由 data-add 按钮独立处理，双击行不会触发加卡；卡图不存在时只弹 toast 提示，不会破坏页面。
+
+下一步：py_compile、HTML 静态检查、HTTP 实调新端点、热重载。

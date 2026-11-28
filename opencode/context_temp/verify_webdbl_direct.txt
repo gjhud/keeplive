@@ -1,0 +1,16 @@
+=== 用例 1：card_image_data 命中 aa_barrage ===
+响应类型: JSONResponse
+响应片段: {"image":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAIyAZADASIAAhEBAxEB/8QAHQAAAAcBAQEAAAAAAAAAAAAAAgM
+card_id=aa_barrage
+image 是 data URL: True
+base64 可解码: True
+
+=== 用例 2：不存在的卡只返回空 image（不报错）===
+响应片段: {"image":"","card_id":"not_a_real_card_xyz"}
+
+=== 用例 3：非法 card_id 返回 400 ===
+status=无 status 属性
+
+=== 用例 4：ROUTES 注册确认 ===
+manual/card-image 在 ROUTES: True
+ROUTES 总数: 16

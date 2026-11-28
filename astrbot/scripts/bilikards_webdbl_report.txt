@@ -1,0 +1,84 @@
+bilikards 网页端：双击卡牌后在下方显示卡图
+================================================================
+完成时间：2026-11-28；以当前源码与本机卡表/缓存为准。
+
+一、结论
+- 在「手动卡组」网页端卡牌库里双击任意卡牌，会在列表下方展开该卡的卡图预览，带卡名/卡 ID 标题与关闭按钮。
+- 单击「+」加卡行为完全不变；双击只触发预览，不修改卡组。
+- 卡图来源同时覆盖 deck_card_thumbs（13 张）与 deck_card_cache（1646 张 webp），实测绝大多数卡都能出图；无本地图时弹 toast 提示，不报错。
+- 静态检查 7 项全过、handler 直调 6 项全过、py_compile 通过、7 个原有单元测试通过、热重载成功。
+
+二、改动文件（绝对路径）
+1. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\web_api.py
+   - 新增 async def card_image_data()：读 query 的 card_id，用 _clean_card_id 做白名单校验（[0-9A-Za-z_-]+，长度<=96），_vet 卡回退到去掉 _vet 的名字。
+   - 查找顺序与聊天端 deck_image._local_thumb 一致：
+       THUMB_DIR/<name>.jpg         -> image/jpeg
+       CARD_CACHE_DIR/<name>.webp   -> image/webp
+       CARD_CACHE_DIR/<name>.jpg    -> image/jpeg
+       CARD_CACHE_DIR/<name>.png    -> image/png
+     命中即返回 json_response({"image": "data:<mime>;base64,...", "card_id": card_id})；未命中返回 {"image": ""}；非法 card_id 返回 error_response("无效卡图", 400)。
+   - ROUTES 新增 ("manual/card-image", card_image_data, ["GET"], "手动卡组：单卡预览图")，两个前缀 astrbot_plugin_bili_kards / bilikards 都会注册。
+2. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\views\manual_deck\index.html
+   - CSS 新增 .card-preview / .card-preview.hidden / .card-preview-head / .card-preview img 样式，预览图最大高度 520px。
+   - 卡牌库 card-body 内、#catalog 之后新增预览容器：
+       <div class="card-preview hidden" id="card-preview">
+         <div class="card-preview-head">
+           <b id="card-preview-name">卡图</b>
+           <button class="btn small" id="btn-close-card-preview">关闭</button>
+         </div>
+         <img id="card-preview-img" alt="卡图预览" />
+       </div>
+   - 筛选说明文案补上「双击卡牌查看卡图」。
+   - 新增 async function showCardPreview(id)：用 get("manual/card-image", {card_id: card.card_id || ""}) 取 data URL，赋给 #card-preview-img 并移除 hidden；空图弹 toast「该卡暂无本地卡图」；异常弹 toast「读取卡图失败」。
+   - 给 #btn-close-card-preview 绑定 click，隐藏预览区。
+   - renderCatalog() 结尾对新渲染的 .row[data-id] 绑定 dblclick -> showCardPreview(row.dataset.id)。
+
+三、工作方式（前端说明）
+- 网页端通过 /api/plugin/page/bridge-sdk.js 的 window.AstrBotPluginView.apiGet(endpoint, params) 调用，内部是 makeRequest("api:get", {endpoint, params}) 的 postMessage 通道，由 WebUI 宿主自动加插件前缀并发到后端。
+- 因此前端只写 get("manual/card-image", ...)，不需要也不应该手写绝对 HTTP URL。
+- 直接用 Python/JWT 探测 http://127.0.0.1:6185/api/plugin/bilikards/manual/card-image 会得到 404，这是探测方式不匹配通道所致，不代表功能失效；正确验证方式是直接调用后端 handler（本次已这样做）。
+
+四、验证结果
+静态检查（verify_webdbl.py，7/7 True）：
+- id="card-preview"、id="card-preview-img"、id="btn-close-card-preview" 均存在
+- showCardPreview 函数存在
+- row.addEventListener("dblclick" ...) 绑定存在
+- get("manual/card-image" ...) 调用存在
+- 「双击卡牌查看卡图」文案存在
+- web_api.py 中 card_image_data 定义与 manual/card-image 路由存在
+
+handler 直调（verify_webdbl_final.py）：
+- aa_barrage（thumbs）-> data:image/jpeg;base64,...，可解码 True
+- deck_card_cache webp 1646 张、thumbs jpg 13 张；1005th_rifles -> data:image/webp;base64,...，可解码 True
+- catalog 首卡 v1_flying_bomb -> 有图=True，MIME=data:image/webp
+- 不存在的卡 -> image=''（不报错）
+- 非法 card_id ../etc/passwd -> JSONResponse {"status":"error","message":"无效卡图","data":null}
+- ROUTES 含 manual/card-image，总数 16
+
+其他：
+- py_compile web_api.py：通过
+- 单元测试：Ran 7 tests ... OK
+- 热重载：Dashboard /api/plugin/reload 返回 200 ok
+
+五、风险与假设
+1. 真实浏览器端到端双击未在浏览器里点验：Dashboard 推送/API 无法代替浏览器交互；已用静态检查 + handler 直调覆盖前后端两侧逻辑。
+2. 若某张卡既不在 deck_card_thumbs 也不在 deck_card_cache（本机 1656 张卡中约 10 张缺缓存），双击会提示「该卡暂无本地卡图」，但不会报错；这与聊天端占位框行为一致。
+3. WebP data URL 在现代浏览器均可显示；极旧浏览器不支持 WebP 时该卡图可能空白，可后续统一转 JPEG，本次未做。
+4. 预览图放在卡牌库 card-body 底部，列表 max-height 560px 滚动，预览区在列表下方而非浮动覆盖；这是按「在下方显示卡图」的字面实现。
+5. 双击事件绑定在每次 renderCatalog() 之后，重新筛选/翻页后仍有效；若未来改成虚拟滚动需重新绑定。
+
+六、验证命令
+查看报告：
+  Get-Content 'C:\Users\Administrator\Documents\默认项目\bilikards_webdbl_report.txt' -Encoding UTF8
+静态检查脚本：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_webdbl.py'
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_webdbl.txt' -Encoding UTF8
+handler 直调验证：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_webdbl_final.py'
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_webdbl_final.txt' -Encoding UTF8
+语法检查：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\web_api.py'
+热重载：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+回归测试：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m unittest discover -s 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests' -v

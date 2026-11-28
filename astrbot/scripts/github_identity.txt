@@ -1,0 +1,17 @@
+GitHub 身份记录
+================================================================
+邮箱：3845830599@qq.com
+用途：GitHub 仓库提交身份 / SSH 关联邮箱
+记录时间：2026-11-28
+
+本机环境现状（实测）：
+- git 不在 PATH，C:\ 全盘搜索未找到 git.exe
+- C:\Users\Administrator\.ssh 不存在，没有本机 SSH 密钥
+- 因此无法计算或比对 SHA256 SSH 指纹；用户提供的邮箱不是指纹本身，
+  GitHub 的 SSH 指纹格式为 SHA256:<base64>，需在 GitHub 账户 SSH keys 页面查看。
+
+后续可执行命令（安装 git 后）：
+  git config --global user.email "3845830599@qq.com"
+  git config --global user.name "<你的 GitHub 用户名>"
+  ssh-keygen -t ed25519 -C "3845830599@qq.com"
+  ssh-keygen -lf ~/.ssh/id_ed25519.pub -E sha256

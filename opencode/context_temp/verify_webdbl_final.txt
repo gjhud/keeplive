@@ -1,0 +1,18 @@
+=== 用例 1：deck_card_thumbs 命中 aa_barrage ===
+card_id=aa_barrage；data URL=data:image/jpeg;base64,/9j/4AAQSkZJRgABA；可解码=True
+
+=== 用例 2：deck_card_cache 命中（取一个 webp）===
+deck_card_cache webp 数量=1646；thumbs 数量=13
+card_id=1005th_rifles；data URL 前缀=data:image/webp;base64,UklGRsRlA；可解码=True
+
+=== 用例 3：catalog 首卡 v1_flying_bomb ===
+card_id=v1_flying_bomb；有图=True；MIME=data:image/webp
+
+=== 用例 4：不存在的卡返回空 image ===
+image=''；card_id=not_a_real_card_xyz
+
+=== 用例 5：非法 card_id 返回 error 响应 ===
+响应类型=JSONResponse；片段=b'{"status":"error","message":"\xe6\x97\xa0\xe6\x95\x88\xe5\x8d\xa1\xe5\x9b\xbe","data":null}'
+
+=== 用例 6：路由注册 ===
+manual/card-image 在 ROUTES: True；总数=16

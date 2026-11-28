@@ -1,0 +1,7 @@
+备份清理完成：今天 20:00 前的 11 项已删除，保留 20:00 后的 9 项。
+
+做了什么：按备份目录 C:\Users\Administrator\Desktop\备份 的修改时间筛选，删除 20:00 前共 11 项：font_20261128_195004、diy_chat_20261128_193523、diy_editor_20261128_193130、diy_cleanup_20261128_185815、bilikards_diy、data_v4_20261128_184359.db、persona_default_20261128_184359.txt、data_v4_20261128_180602.db、persona_default_20261128_180602.txt、watchmode、bilikards。删除清单与结果已写入 C:\Users\Administrator\AppData\Local\Temp\2\opencode\backup_full_list.txt 与 backup_delete_report.txt。
+
+发现了什么：全部 20 项都是今天（2026-11-28）的备份；按「晚8点前清掉、只留最新」执行，保留 20:00 后 9 项，最新为 four_issues_20261128_222052（22:20:52，172223 bytes）。复核目录剩余 9 项，全部为 20:00 后目录，删除项 0 残留。
+
+下一步：无阻塞。当前保留 9 项均晚于 20:00，若后续要再压缩到只剩最新一项，可直接删除其余 8 项。

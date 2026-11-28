@@ -1,0 +1,7 @@
+字体生成进度 3/3：自带 TTF 已完成并接入。
+
+做了什么：用 fontTools 把模型推荐的系统字体改造成独立衍生 TTF；新增 data/plugins/bilikards/fonts/ 目录，含 kards_card_font.ttf、kards_card_number.ttf 和 font_profile.json；改造 diy_card.py 让自带字体优先加载。备份在 C:\Users\Administrator\Desktop\备份\font_20261128_195004。
+
+发现了什么：两个字体内部名称已改为 KARDS Card Font 与 KARDS Card Number，渲染器实测加载的是自带字体而非系统字体；出图 24994 字节、尺寸 500×702；py_compile 通过、unittest 7 项全 OK、插件热重载 200 ok。模型无法直接输出字体二进制，所以采用「视觉模型识别风格 → 选最接近字体 → fontTools 改名打包」的可执行路径，已如实记录。
+
+下一步：更新文档并推送最终验证结果。

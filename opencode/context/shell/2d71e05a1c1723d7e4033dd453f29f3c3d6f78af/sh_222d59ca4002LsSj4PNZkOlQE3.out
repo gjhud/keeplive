@@ -1,0 +1,28 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        73         "max_output_tokens": 16384                                                                          
+        75       "max_context_tokens": 262000                                                                          
+        89         "max_output_tokens": 16384                                                                          
+        91       "max_context_tokens": 0                                                                               
+       104         "max_output_tokens": 16384                                                                          
+       106       "max_context_tokens": 1048576                                                                         
+       127     "websearch_serpapi_key": [],                                                                            
+       153       "moonshotai_api_key": ""                                                                              
+       175       "shipyard_access_token": "",                                                                          
+       179       "shipyard_neo_access_token": "",                                                                      
+       187       "cua_api_key": ""                                                                                     
+       215         "fallback_max_tokens": 128000                                                                       
+       265       "api_key": "",                                                                                        
+       266       "secret_key": ""                                                                                      
+       290     "password": "<REDACTED>",                                                         
+       291     "pbkdf2_password": "<REDACTED>$da1c62bfd2d7e8128daf621b069ab8
+           33bdd37207d2cd901903ce7fc1e1fe53d1",                                                                        
+       292     "password_storage_upgraded": true,                                                                      
+       293     "password_change_required": false,                                                                      
+       294     "jwt_secret": "<REDACTED>",                       
+       306       "secret": "",                                                                                         
+       322       "secret": "<REDACTED>",                                                         
+
+
+

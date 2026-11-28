@@ -1,0 +1,7 @@
+管理员权限改造 4/4：回归全绿，热重载成功，准备同步仓库。
+
+做了什么：写了离线验证脚本 C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_admin_gate.py，覆盖管理员判定、入队、拒绝直执行、批准回放、驳回、重复处理、大小写编号；修复两处实测缺陷——审核编号大小写不匹配、批准回放时 shim 被再次门禁拦截。随后跑 py_compile、unittest discover（7 项 OK）、diy_cards.json 原样核对、bilikards 热重载（200 ok）。
+
+发现了什么：验证脚本 22 项 PASS / 0 FAIL；diy_cards.json 仍是原始 飞虎队 / DIY-01，未被测试污染。插件页面的导入路由走 AstrBot 仪表盘登录鉴权，已在 README 里明确说明不走 QQ 审核队列，避免误解。
+
+下一步：把 main.py / data_paths.py / README.md / help.txt / CHANGELOG.md 同步到 clone，提交并 push，再从 GitHub API 复核远端版本与文件。

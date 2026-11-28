@@ -1,0 +1,12 @@
+HITS 9
+
+describe_images.py
+diag_responses_api.py
+diag_vision_models.py
+inspect_api.py
+inspect_more.py
+oc_last.json
+probe_backup2.txt
+scan_secrets.py
+test_agents_vision.py
+

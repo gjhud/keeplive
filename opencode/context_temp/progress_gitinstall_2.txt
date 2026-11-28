@@ -1,0 +1,7 @@
+安装 Git 进度 2/3：安装与邮箱配置完成。
+
+做了什么：choco install git -y 安装成功（git.install v2.56.1，路径 C:\Program Files\Git）；git --version 通过；git config --global user.email 已设为 3845830599@qq.com。
+
+发现了什么：user.name 未配置（命令返回空），用户名不能从邮箱猜测，保留未设。用户提到 sha256 ssh，下一步按邮箱生成 SSH 密钥并输出 SHA256 指纹，供添加到 GitHub。
+
+下一步：生成 ed25519 密钥并计算指纹。"

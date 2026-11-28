@@ -1,0 +1,14 @@
+IN : 鍙戠幇涓や釜鍏抽敭闂
+gbk -> utf8: FAIL UnicodeDecodeError
+cp936 -> utf8: FAIL UnicodeDecodeError
+gb18030 -> utf8: FAIL UnicodeDecodeError
+
+IN : 鎴戝厛缁欑粨璁猴細鎴戜細鍏堝畾浣嶅苟璇绘噦鐜版湁鐨
+gbk -> utf8: FAIL UnicodeDecodeError
+cp936 -> utf8: FAIL UnicodeDecodeError
+gb18030 -> utf8: FAIL UnicodeDecodeError
+
+IN : OpenCode 浠藉姟澶辫触
+gbk -> utf8: OpenCode 份务失败
+cp936 -> utf8: OpenCode 份务失败
+gb18030 -> utf8: OpenCode 份务失败

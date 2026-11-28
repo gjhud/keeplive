@@ -1,0 +1,7 @@
+提示词注明配色进度 1/2：已改。
+
+做了什么：opencode_bridge/main.py 的 HELP 交流约定补充配色说明；新增 _image_policy()，并在 _full_prompt() 中追加，使每次交给 OpenCode 的提示词都带配色约定。
+
+发现了什么：配色规则与 question_forward 开关无关，始终生效；规则说明渲染按前缀自动识别，调用方无需手动指定颜色。
+
+下一步：验证 _full_prompt 输出包含配色文本，py_compile 后热重载桥接插件。"

@@ -1,0 +1,8 @@
+[13:04:03.154] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+[13:04:03.169] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+[13:04:03.185] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+[13:04:03.195] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+[13:04:03.195] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.6.1) by OpenCode: 把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度
+[13:04:03.195] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
+[13:04:03.201] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[13:04:08.886] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 偏见与情绪感知/661DCF251569E52DB71C000ADEB09206: 打成什么样4K对面12K

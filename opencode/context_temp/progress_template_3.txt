@@ -1,0 +1,7 @@
+真实模板素材接入进度 3/3：已完成并生效。
+
+做了什么：从 KARDS-Card-Builder 拉取 55 个模板素材（2.6 MB），安装到 data/plugins/bilikards/assets/kards_builder/；新增 card_template.py 复刻原工具绘制坐标；diy_card.render_card_png 优先用模板，缺失时回退自绘。备份在 C:\Users\Administrator\Desktop\备份\template_assets_20261128_202228。
+
+发现了什么：模板是 650×650 RGBA 画布，卡面区域 (113,28)-(535,621)，裁剪后缩放成既有 500×702。首版内存峰值 186 MB，定位为逐字符加载字体，已加 128 条字体缓存，峰值降到 38.9 MB，预热后单次 0.34 MB。Web 路由重载后出图从 23 KB 变为 218 KB，说明模板已生效。
+
+下一步：更新文档并推送最终验证结果。

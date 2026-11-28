@@ -1,0 +1,17 @@
+name: watchmode
+display_name: 手表模式
+short_desc: 拦截纯文本回复并合并为横向 1:5 白底图片（高:长 = 1:5）
+desc: |
+  手表模式：开启后拦截机器人及插件发送的纯文本消息，把同一批文本合并渲染成一张
+  横向 1:5 白底图片（高:长 = 1:5）后发送。使用 /watch 开关，/watch status 查看状态。
+version: 1.0.0
+author: "OpenCode"
+astrbot_version: ">=4.25.0"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - webchat
+tags:
+  - watch
+  - image
+  - text

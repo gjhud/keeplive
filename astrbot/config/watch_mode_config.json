@@ -1,0 +1,10 @@
+{
+  "enabled_by_default": false,
+  "image_size": 1080,
+  "font_size": 36,
+  "min_font_size": 16,
+  "margin": 64,
+  "line_spacing": 1.4,
+  "font_path": "",
+  "allowed_senders": []
+}

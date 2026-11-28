@@ -1,0 +1,18 @@
+DIY 测试卡删除清单
+================================================================
+备份目录：C:\Users\Administrator\Desktop\备份\diy_cleanup_20261128_185815
+
+RUNTIME	DIY-01	第 580 步兵团
+RUNTIME	DIY-03	仰光之路
+RUNTIME	DIY-04	第580步兵团
+RUNTIME	DIY-2D0EEk	麦瑞尔突击队
+RUNTIME	DIY-94FDAE3E	安全保证
+RUNTIME	DIY-CZr246	阿拉莫侦察队
+RUNTIME	DIY-KZEhe7	M3A1 撒旦
+RUNTIME	DIY-MsC0Hh	Y 部
+RUNTIME	DIY-hO0ovl	Y 部
+RUNTIME	DIY-xtVsD8	凝固汽油
+SEED	DIY-MsC0Hh	Y 部
+ALIAS	DIY-xtVsD8
+PENDING	9409958429924D11CEF91CC938C59FE5
+THUMB	media_image_20261127123133196_3e28.jpg,media_image_20261127123812619_9c34.jpg,media_image_20261127124106758_5742.jpg,media_image_20261127124137525_cb4d.jpg

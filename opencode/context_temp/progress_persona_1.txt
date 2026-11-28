@@ -1,0 +1,7 @@
+写入机器人人格进度 1/2：定位完成。
+
+做了什么：确认 AstrBot 人格不在独立文件，而存于 C:\Users\Administrator\Documents\默认项目\data\data_v4.db 的 personas 表，当前仅一条 persona_id=default；已找到可用接口 POST http://127.0.0.1:6185/api/persona/update。
+
+发现了什么：现有人格是关于长期任务助理的旧设定，与你要写入的 KARDS 机器人人格冲突，因此按“替换”处理，不叠加，避免指令打架。原文已导出备份。
+
+下一步：写入新人格全文，把空白的插件路径补为实际绝对路径，再读回验证。

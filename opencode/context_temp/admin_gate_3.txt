@@ -1,0 +1,7 @@
+管理员权限改造 3/4：审核命令与文档已补齐。
+
+做了什么：新增 kards review / kards approve / kards reject 三个聊天命令和 kards_review / kards_approve / kards_reject 三个 LLM 工具；批准时用 _ReviewEvent 保留原提交者 sender id 与 session id 回放操作，附图导入走预识别草稿直接写入；重复批准/驳回会拒绝。同步更新 main.py 的 HELP_TEXT、help.txt、README.md（新增「管理员权限与审核流程」小节）、CHANGELOG.md 顶部条目。
+
+发现了什么：管理员来源有两处且任一命中即可——AstrBot 的 event.is_admin() 与 data\cmd_config.json 的 admins_id，你当前的 sender id 9409958429924D11CEF91CC938C59FE5 已在其中，所以你自己的使用方式不变。审核队列落在 data\plugin_data\bilikards\admin_reviews.json，卡表在 non-admin 阶段完全不动。
+
+下一步：跑 py_compile、已有单元测试、管理员/非管理员两条路径的模拟验证，再热重载并推送仓库。

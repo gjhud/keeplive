@@ -1,0 +1,9 @@
+DIY 编辑器已完成并并入插件（4/4）。
+
+做了什么：新增 diy_card.py 渲染器（500×702 卡面，SimHei 中文 + Bahnschrift 数字）、views/diy_editor/index.html 编辑页面，web_api.py 新增 render/save/list 三个路由，README 与 CHANGELOG.md 同步更新。备份在 C:\Users\Administrator\Desktop\备份\diy_editor_20261128_193130（含 before/after）。
+
+发现了什么：三个接口实测全 200（渲染 PNG 24166 字节、保存/列表正常，测试数据已清理）；页面入口与内容加载均 200；py_compile 通过、unittest 7 项全 OK、插件重载 200 ok。字体按插件既有 SimHei 与卡图 500×702 比例推断，当前模型无法读图像素逐字校准，属合理假设。
+
+打开方式：AstrBot 仪表盘 → 插件 → bilikards → DIY 卡编辑器页面。保存的设计写在 data/plugin_data/bilikards/diy_cards.json，与官方卡表隔离。
+
+下一步：本地已全部完成；GitHub 仓库尚未同步，需要推送时告诉我。"})

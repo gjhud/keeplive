@@ -1,0 +1,7 @@
+新增需求「网页端双击卡牌后下方显示卡图」进度 4/4：验证通过并补了一处覆盖率修复。
+
+做了什么：静态检查 7 项全过、py_compile 通过；直接调用后端 handler 验证卡图返回。HTTP 直连探测返回 404，查 bridge-sdk.js 后确认 apiGet 走 WebUI 内部 postMessage 通道（makeRequest("api:get")），不是直接 HTTP URL，404 属于探测方式不对。
+
+发现了什么：初版端点只查 deck_card_thumbs（13 张），双击大多数卡会提示无图；已按聊天端 _local_thumb 的顺序补上 deck_card_cache 回退（webp/jpg/png）并保留 MIME 类型。修复后实测 thumbs 命中 aa_barrage 返回可解码 JPEG data URL；cache 命中 1005th_rifles 返回可解码 WebP data URL；catalog 首卡 v1_flying_bomb 也有图；不存在的卡返回空图不报错；非法 card_id 返回 400；ROUTES 已注册 16 条（含 manual/card-image）。
+
+下一步：重新热重载（刚改了 web_api.py）、跑回归测试、写最终报告。"

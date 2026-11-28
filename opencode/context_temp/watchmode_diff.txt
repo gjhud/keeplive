@@ -1,0 +1,278 @@
+===== main.py：差异 139 行 =====
+--- 备份/main.py
++++ 当前/main.py
+@@ -1,3 +1,3 @@
+-"""手表模式：把机器人/插件发出的纯文本合并渲染成一张 1:1 白底图片。
++"""手表模式：把机器人/插件发出的纯文本合并渲染成一张横向 1:5 白底图片（高:长 = 1:5）。
+ 
+ 开关指令：``#watch``（切换）、``#watch on`` / ``#watch off`` / ``#watch status``。
+@@ -14,5 +14,5 @@
+ from typing import Any
+ 
+-from astrbot.api import logger
++from astrbot.api import llm_tool, logger
+ from astrbot.api.event import AstrMessageEvent, MessageChain, MessageEventResult, filter
+ from astrbot.api.message_components import Image, Plain
+@@ -24,5 +24,5 @@
+ BASE_DIR = Path(__file__).resolve().parents[2]
+ HELP = (
+-    "手表模式：纯文本回复会合并为 1:1 白底图片。\n"
++    "手表模式：纯文本回复会合并为横向 1:5 白底图片（高:长 = 1:5）。\n"
+     "#watch          切换开/关\n"
+     "#watch on       开启\n"
+@@ -32,5 +32,5 @@
+ 
+ 
+-@register("watchmode", "OpenCode", "手表模式：拦截纯文本回复并合并为 1:1 白底图片", "1.0.0")
++@register("watchmode", "OpenCode", "手表模式：拦截纯文本回复并合并为横向 1:5 白底图片", "1.0.0")
+ class WatchModePlugin(Star):
+     def __init__(self, context, config=None):
+@@ -75,4 +75,15 @@
+         return self._on
+ 
++    def _question_prefixes(self) -> tuple:
++        values = self.config.get("question_prefixes")
++        if not isinstance(values, list) or not values:
++            values = ["【需答复】"]
++        return tuple(str(value) for value in values if value)
++
++    def _is_question_text(self, text: str) -> bool:
++        """阻塞式问题合并成一张不截断图片，方便集中查看并一次答复。"""
++        raw = (text or "").lstrip()
++        return bool(raw) and raw.startswith(self._question_prefixes())
++
+     def _set_on(self, value: bool) -> None:
+         self._on = bool(value)
+@@ -118,7 +129,29 @@
+             line_spacing=float(self._cfg("line_spacing", 1.4)),
+             font_path=str(self._cfg("font_path", "") or ""),
++            allow_grow=bool(self._cfg("allow_grow", True)),
+         )
+         self._prune_images()
+         return path
++
++    def _render_question(self, text: str) -> Path:
++        """问题单独渲染：画布自动增高，尾部绝不截断。"""
++        filename = f"watch_q_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}.png"
++        path = self.image_dir / filename
++        render_text_image(
++            text,
++            path,
++            size=int(self._cfg("question_image_size", 720)),
++            font_size=int(self._cfg("question_font_size", 32)),
++            min_font_size=int(self._cfg("question_min_font_size", 14)),
++            margin=int(self._cfg("question_margin", 48)),
++            line_spacing=float(self._cfg("question_line_spacing", 1.5)),
++            font_path=str(self._cfg("font_path", "") or ""),
++            allow_grow=True,
++        )
++        self._prune_images()
++        return path
++
++    def _question_chain(self, texts: list):
++        return [Image.fromFileSystem(str(self._render_question("\n".join(texts))))]
+ 
+     def _prune_images(self, keep: int = 80) -> None:
+@@ -149,4 +182,8 @@
+         if not texts:
+             return None
++
++        # 阻塞式问题合并为一张不截断图片，只发图片。
++        if any(self._is_question_text(item) for item in texts):
++            return self._question_chain(texts)
+ 
+         # 使用固定的本地图片
+@@ -279,4 +316,11 @@
+             return await original(session, message_chain)
+ 
++        # 阻塞式问题单独合并为图片；先冲刷已有文本，避免问题与普通回复混在一起。
++        if any(self._is_question_text(item) for item in texts):
++            await self._flush_key(key)
++            return await original(
++                session, MessageChain(chain=self._question_chain(texts))
++            )
++
+         self._pending.setdefault(key, []).extend(texts)
+         self._pending_sessions[key] = session
+@@ -340,5 +384,5 @@
+         if sub in {"on", "开", "开启", "1", "true"}:
+             self._set_on(True)
+-            yield event.plain_result("手表模式已开启：纯文本回复将合并为 1:1 白底图片。")
++            yield event.plain_result("手表模式已开启：纯文本回复将合并为横向 1:5 白底图片。")
+             return
+         if sub in {"off", "关", "关闭", "0", "false"}:
+@@ -352,4 +396,36 @@
+         self._set_on(not self._on)
+         yield event.plain_result(f"手表模式已{'开启' if self._on else '关闭'}。")
++
++    # ---------- LLM tools ----------
++
++    @llm_tool(name="watch_status")
++    async def tool_watch_status(self, event: AstrMessageEvent):
++        """查看手表模式当前开启还是关闭。"""
++        async for result in self.watch(event, GreedyStr("status")):
++            yield result
++
++    @llm_tool(name="watch_on")
++    async def tool_watch_on(self, event: AstrMessageEvent):
++        """开启手表模式，把纯文本回复合并成白底图片。"""
++        async for result in self.watch(event, GreedyStr("on")):
++            yield result
++
++    @llm_tool(name="watch_off")
++    async def tool_watch_off(self, event: AstrMessageEvent):
++        """关闭手表模式，恢复纯文本回复。"""
++        async for result in self.watch(event, GreedyStr("off")):
++            yield result
++
++    @llm_tool(name="watch_toggle")
++    async def tool_watch_toggle(self, event: AstrMessageEvent):
++        """切换手表模式开关状态。"""
++        async for result in self.watch(event, GreedyStr("")):
++            yield result
++
++    @llm_tool(name="watch_help")
++    async def tool_watch_help(self, event: AstrMessageEvent):
++        """查看手表模式命令用法。"""
++        async for result in self.watch(event, GreedyStr("help")):
++            yield result
+ 
+     async def stop(self) -> None:
+
+===== render.py：差异 64 行 =====
+--- 备份/render.py
++++ 当前/render.py
+@@ -1,3 +1,7 @@
+-"""Render intercepted plain text into a 1:1 white-background image."""
++"""Render intercepted plain text into a horizontal 1:5 white-background image.
++
++Height:width ratio is 1:5 (height 1, width 5); ``size`` controls the height,
++width is 5x height.
++"""
+ 
+ from __future__ import annotations
+@@ -57,25 +61,37 @@
+     line_spacing: float = 1.4,
+     font_path: str = "",
++    allow_grow: bool = False,
+ ) -> Path:
+-    """Render *text* on a square white image and save it to *output*.
++    """Render *text* on a horizontal 1:5 (height:width) white image.
+ 
++    ``size`` is the image height; the width is always ``size * 5``.
+     Long text is shrunk down to ``min_font_size``; if it still does not fit,
+-    the tail is replaced with an ellipsis marker so the image stays 1:1.
++    the tail is replaced with an ellipsis marker. When ``allow_grow`` is true,
++    the width stays fixed and the canvas grows taller instead of truncating.
+     """
+-    size = max(256, int(size))
++    height = max(256, int(size))
++    width = height * 5
+     margin = max(8, int(margin))
+-    max_width = size - margin * 2
+-    max_height = size - margin * 2
+     min_font_size = max(10, int(min_font_size))
+ 
+-    image = Image.new("RGB", (size, size), "white")
+-    draw = ImageDraw.Draw(image)
++    # 用临时画布计算换行，最终画布按实际需要的高度创建。
++    scratch = Image.new("RGB", (10, 10), "white")
++    draw = ImageDraw.Draw(scratch)
+ 
+     current_size = max(min_font_size, int(font_size))
+     while True:
+         font = _load_font(font_path, current_size)
++        max_width = width - margin * 2
+         lines = _wrap_lines(draw, text, font, max_width)
+         line_height = max(1, int(current_size * line_spacing))
+-        if len(lines) * line_height <= max_height or current_size <= min_font_size:
++        max_height = height - margin * 2
++        if len(lines) * line_height <= max_height:
++            break
++        if allow_grow:
++            # 宽度保持不变，只增高画布，QQ 上不会被过度压缩。
++            height = margin * 2 + len(lines) * line_height + 64
++            max_height = height - margin * 2
++            break
++        if current_size <= min_font_size:
+             break
+         current_size -= 2
+@@ -86,4 +102,6 @@
+         lines = lines[: max_lines - 1] + [marker]
+ 
++    image = Image.new("RGB", (width, height), "white")
++    draw = ImageDraw.Draw(image)
+     y = margin
+     for line in lines:
+
+===== _conf_schema.json：差异 51 行 =====
+--- 备份/_conf_schema.json
++++ 当前/_conf_schema.json
+@@ -6,5 +6,5 @@
+   },
+   "image_size": {
+-    "description": "输出图片边长（正方形）",
++    "description": "输出图片高度（宽度固定为高度的 5 倍，横向比例 高:长 = 1:5）",
+     "type": "int",
+     "default": 1080
+@@ -40,4 +40,41 @@
+     "items": {"type": "string"},
+     "default": []
++  },
++  "allow_grow": {
++    "description": "图片宽度固定，文本放不下时自动增高画布，而不是截断尾部",
++    "hint": "默认开启；关闭后长文本仍会被替换为「内容过长已截断」",
++    "type": "bool",
++    "default": true
++  },
++  "question_prefixes": {
++    "description": "以这些前缀开头的消息视为阻塞式问题，合并渲染成一张不截断图片",
++    "type": "list",
++    "items": {"type": "string"},
++    "default": ["【需答复】"]
++  },
++  "question_image_size": {
++    "description": "问题图片高度，宽度固定为高度的 5 倍；内容过多时自动增高，不截断",
++    "type": "int",
++    "default": 720
++  },
++  "question_font_size": {
++    "description": "问题图片正文字号",
++    "type": "int",
++    "default": 32
++  },
++  "question_min_font_size": {
++    "description": "问题文本过长时允许缩小到的最小字号",
++    "type": "int",
++    "default": 14
++  },
++  "question_margin": {
++    "description": "问题图片四周留白像素",
++    "type": "int",
++    "default": 48
++  },
++  "question_line_spacing": {
++    "description": "问题图片行距系数",
++    "type": "float",
++    "default": 1.5
+   }
+ }
+
+===== 当前配置 data/config/watchmode_config.json =====
+{
+    "enabled_by_default": false,
+    "image_size": 2,
+    "font_size": 28,
+    "min_font_size": 16,
+    "margin": 40,
+    "line_spacing": 1.4,
+    "font_path": "",
+    "allowed_senders": [],
+    "allow_grow": true,
+    "question_prefixes": ["【需答复】"],
+    "question_image_size": 720,
+    "question_font_size": 32,
+    "question_min_font_size": 14,
+    "question_margin": 48,
+    "question_line_spacing": 1.5
+}

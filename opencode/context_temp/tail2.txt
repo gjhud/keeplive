@@ -1,0 +1,12 @@
+[13:06:45.270] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+[13:06:45.286] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+[13:06:45.301] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+[13:06:45.303] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+[13:06:45.318] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+[13:06:45.318] [Core] [INFO] [star.star_manager:1215]: Plugin watchmode (1.0.0) by OpenCode: 手表模式：开启后拦截机器人及插件发送的纯文本消息，把同一批文本合并渲染成一张
+横向 1:5 白底图片（高:长 = 1:5）后发送。使用 /watch 开关，/watch status 查看状态。
+
+[13:06:45.318] [Core] [INFO] [star.base:44]: Plugin watchmode log level: INFO.
+[13:06:45.326] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[13:06:58.096] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: 有没有一种可能是英美跳呢？
+[13:07:05.022] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: 上回合跳到11

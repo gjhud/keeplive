@@ -1,0 +1,7 @@
+新增需求「#第N个 单独发卡图+JSON」进度 1/4：实现路径已确定。
+
+做了什么：核对 search_next_page 监听、deck_image._local_thumb 单卡取图、manual_deck.card_catalog JSON 数据，以及全部消息监听避免冲突。
+
+发现了什么：#第N个 可以做成独立监听，和原 # / 下一页 / next 翻页互不干扰；卡图从 data/plugin_data/bilikards/deck_card_thumbs 与 deck_card_cache 读取本地缓存（当前 1646 个文件），未缓存时降级占位框；JSON 直接取 card_catalog() 条目，含中英文名、阵营/类型/稀有度中文、费用攻防、关键字、描述、别名与 tags。搜索结果按 sender_id 存全量 ids，TTL 600 秒，第 N 个优先按当前页序号，越界时按全量序号。
+
+下一步：改 deck_image.py 新增单卡渲染函数，改 main.py 新增监听与文字序号。

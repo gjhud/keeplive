@@ -1,0 +1,2 @@
+COUNT 1
+CARD {"name": "飞虎队", "id": "DIY-01"}

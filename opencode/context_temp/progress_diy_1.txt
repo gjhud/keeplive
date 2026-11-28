@@ -1,0 +1,7 @@
+删除 DIY 测试卡进度 1/2：清单已确认。
+
+做了什么：扫描卡表、别名、待导入队列与图片缓存，列出全部 DIY 条目。
+
+发现了什么：运行卡表 data/plugin_data/bilikards/deck_cards.json 共 1656 张，其中 DIY 10 张：DIY-01、DIY-03、DIY-04、DIY-2D0EEk、DIY-94FDAE3E、DIY-CZr246、DIY-KZEhe7、DIY-MsC0Hh、DIY-hO0ovl、DIY-xtVsD8；另 card_aliases.json 有 1 条 DIY-xtVsD8 别名，pending_imports.json 有 1 条 DIY 待导入，deck_card_thumbs 有 4 张对应缩略图。卡组数据库无 DIY 引用。历史 .bak 备份不动，保留回退能力。
+
+下一步：备份后删除这些条目，更新 count，重载插件并验证卡表数量。

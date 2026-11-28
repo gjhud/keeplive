@@ -1,0 +1,7 @@
+DIY 载入本地卡进度 1/3：现状已摸清。
+
+做了什么：读完 DIY 编辑器页面、web_api 的 DIY 路由与卡图路由、manual_deck.card_catalog / find_cards / _row_extra、deck_code.CARDS 行结构、deck_image._local_thumb 的本地卡图查找顺序。
+
+发现了什么：本地卡表 deck_cards.json 共 1646 张，每张是 13 字段行；本地卡图覆盖很全——deck_card_cache 有 1646 个 .webp（400×562 整卡图），deck_card_thumbs 另有 4 个 .jpg。DIY 编辑器目前只能手填字段或上传图片，没有读取本地卡的入口；卡图数据 URL 已有现成逻辑可复用。插画比例先保持现有 art_scale 可调，等你发具体比例再设为默认。
+
+下一步：先备份，再加 web_api 载入函数与路由、聊天 kards diy load、网页编辑器载入按钮。

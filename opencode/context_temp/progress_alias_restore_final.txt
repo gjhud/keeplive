@@ -1,0 +1,7 @@
+恢复别名已完成（2/2）。
+
+做了什么：从 C:\Users\Administrator\Desktop\备份\diy_cleanup_20261128_185815\card_aliases.json 覆盖回 data/plugin_data/bilikards/card_aliases.json，并重载 bilikards。
+
+发现了什么：EXACT_MATCH=True，DIY-xtVsD8 与 iW 两条别名都在；DIY 卡仍为 0、待导入仍为空、缩略图仍是 4 张非 DIY，其他删除未受影响。风险：别名指向的 DIY-xtVsD8 卡已删，用它搜卡会解析不到目标卡，这是保留别名的必然结果。
+
+下一步：卡表保持清爽，别名按你要求原样保留。

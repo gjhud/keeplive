@@ -1,0 +1,7 @@
+仓库推送进度 1/4：找到仓库与本地 clone，准备升 2.0.0。
+
+做了什么：确认 git 在 C:\Program Files\Git\cmd\git.exe；插件本体目录不是 git 仓库，真正的 clone 在 C:\Users\Administrator\AppData\Local\Temp\2\opencode\bilikards_upstream，remote 为 git@github.com:gjhud/astrbot_plugin_bili_kards.git，当前 HEAD 85eb47b，工作区干净。
+
+发现了什么：仓库 gjhud/astrbot_plugin_bili_kards 是 public；版本 1.0.0 出现在 metadata.yaml、main.py 的 @register、README.md 两处、help.txt。本地插件比 clone 多出 DIY 编辑器、真实模板 assets、衍生字体 fonts、CHANGELOG.md，且 main.py / web_api.py / README.md 有大量新改动。按此前「公开 GitHub 前需确认授权或移除素材」的约定，assets（55 个真实 KARDS 模板，2.7 MB）与 fonts（源自 simhei.ttf / bahnschrift.ttf 的衍生 TTF）不会进公开仓库，代码自带缺失回退，克隆后自动用系统字体与自绘模板。
+
+下一步：先备份，再把版本统一改成 2.0.0、补 2.0.0 更新日志，然后同步源码并推送。

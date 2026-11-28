@@ -1,0 +1,10 @@
+三个问题全部处理完成并热重载生效。
+
+做了什么：
+1) 退出保存：新增 _diy_exit()，退出前做最后一次防御性保存，回执写明卡片 ID、卡名、是否含卡图、继续编辑命令；新增 kards diy last 继续最近一张、kards diy new 强制新建。
+2) 单独退出：diy_mode_message 识别 退出/exit/结束/quit/bye/退出diy/bye diy，兼容 #、/ 前缀，实测 8 种写法全部生效。
+3) 插画存储：DIY 卡附图以 data URL 存进 diy_cards.json 的 art 字段；截图导入卡的 JPEG 缩略图存进 deck_card_thumbs/<id>.jpg，字段进 deck_cards.json / manual_decks.sqlite3。
+
+发现了什么：py_compile 通过、unittest 7 项 OK、热重载 200 ok、Web 路由短/长描述出图 215053/231973 字节且不同；verify_4issues 与 verify_diy_exit 全部通过。回归脚本 test_diy_chat_async.py 会清空 diy_cards.json，已从备份还原你原有的「飞虎队 / DIY-01」，复核 COUNT 1 完好。备份目录 C:\Users\Administrator\Desktop\备份\diy_exit_art_20261128_224515。
+
+下一步：无阻塞；GitHub 仍未同步。

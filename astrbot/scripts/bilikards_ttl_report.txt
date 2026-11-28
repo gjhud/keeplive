@@ -1,0 +1,60 @@
+bilikards 搜索监听有效期改为 5 分钟
+================================================================
+完成时间：2026-11-28。
+
+一、结论
+- 搜索状态有效期已从 600 秒（10 分钟）改为 300 秒（5 分钟）。
+- 该状态同时控制 # / 下一页 / next 翻页与 #第N个 单卡查询；过期后提示「搜索结果已过期，请重新发送 kards s 关键词」并自动清除。
+- 卡图导入等待 PENDING_IMPORT_TTL=60 秒、动态内存缓存 DEFAULT_CACHE_TTL=300 秒均未改动。
+- 全部边界验证通过，py_compile 通过，7 个原有单元测试通过，插件热重载成功。
+
+二、假设说明
+- 用户说「监听仅维持5分钟」，按上下文（搜索卡牌、#第N个、翻页）最合理理解为搜索结果状态的有效期，因此改 SEARCH_PAGE_TTL。
+- 卡图识别等待属于独立流程（kards import 后发图），与搜索监听无关，保持 60 秒不变。
+
+三、改动文件（绝对路径）
+1. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+   - 第 27 行：SEARCH_PAGE_TTL = 600 → SEARCH_PAGE_TTL = 300。
+2. C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\README.md
+   - 「搜索状态保留 10 分钟」→「搜索状态保留 5 分钟」。
+3. 同步修正以下历史报告中已过时的 TTL 描述（避免继续显示 10 分钟/600 秒）：
+   - C:\Users\Administrator\Documents\默认项目\bilikards_report_v2.txt
+   - C:\Users\Administrator\Documents\默认项目\bilikards_search_report.txt
+   - C:\Users\Administrator\Documents\默认项目\bilikards_pick_report.txt
+   - C:\Users\Administrator\Documents\默认项目\bilikards_sole_report.txt
+
+四、未改动项
+- PENDING_IMPORT_TTL = 60（卡图识别等待窗口）。
+- DEFAULT_CACHE_TTL = 300（B 站动态内存缓存）。
+- SEARCH_PAGE_SIZE = 15（每页卡数）。
+- 搜索拼图缓存清理阈值 60 秒（IMAGE_CACHE_DIR）。
+
+五、验证结果（verify_ttl.py）
+- SEARCH_PAGE_TTL = 300；PENDING_IMPORT_TTL = 60；DEFAULT_CACHE_TTL = 300。
+- 新建状态的 expires_at - now = 299.871 秒，符合约 5 分钟。
+- 过期边界（now - 1 秒）：#第1个 返回 1 条「搜索结果已过期，请重新发送 kards s 关键词」，状态已清除。
+- 未过期边界（now + 299 秒）：#第1个 正常返回 3 条消息（文字 + 单卡图 + JSON）。
+- README 含「搜索状态保留 5 分钟」：True；含旧「10 分钟」：False。
+- py_compile：main.py 通过。
+- 单元测试：Ran 7 tests ... OK。
+- 热重载：Dashboard /api/plugin/reload 返回 200 ok。
+
+六、风险与假设
+1. 真实 QQ 上行消息未做端到端测试：Dashboard 推送 API 不能模拟用户消息触发插件监听；代码路径已用 stub event 模拟。
+2. 若用户本意是把其他「监听」（例如卡图导入等待）也改成 5 分钟，本次未执行；按上下文判断搜索状态是最合理目标。
+3. 历史报告已同步 TTL 文案，但其中的功能描述仍对应各自生成时的版本，属于历史快照。
+4. 状态按 sender_id 保存，过期后必须重新 kards s 才能再用 #第N个 或翻页。
+
+七、验证命令
+查看报告：
+  Get-Content 'C:\Users\Administrator\Documents\默认项目\bilikards_ttl_report.txt' -Encoding UTF8
+重跑 TTL 验证：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_ttl.py'
+查看输出：
+  Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_ttl.txt' -Encoding UTF8
+语法检查：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py'
+热重载：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+回归测试：
+  & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m unittest discover -s 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests' -v

@@ -1,0 +1,102 @@
+{
+  "enabled": {
+    "description": "是否启用 OpenCode 桥接",
+    "type": "bool",
+    "default": true
+  },
+  "service_url": {
+    "description": "OpenCode 服务地址",
+    "hint": "桌面版服务通常为 http://127.0.0.1:28894",
+    "type": "string",
+    "default": "http://127.0.0.1:28894"
+  },
+  "password": {
+    "description": "OpenCode 服务密码",
+    "hint": "留空则自动读取 ~/.config/opencode/service.json；一般不需要填写",
+    "type": "string",
+    "default": ""
+  },
+  "location": {
+    "description": "OpenCode 会话的工作目录",
+    "hint": "留空使用服务端默认目录；长程任务建议填当前项目目录",
+    "type": "string",
+    "default": "C:\\Users\\Administrator\\Documents\\默认项目"
+  },
+  "title": {
+    "description": "OpenCode 会话标题",
+    "type": "string",
+    "default": "AstrBot ↔ OpenCode"
+  },
+  "allowed_senders": {
+    "description": "允许使用桥接的 QQ 发送者 ID",
+    "hint": "留空表示不限制；默认只放行管理员账号",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [
+      "9409958429924D11CEF91CC938C59FE5"
+    ]
+  },
+  "bridge_all": {
+    "description": "是否把所有私聊消息都转交给 OpenCode",
+    "hint": "默认关闭，只用 #oc 命令触发；开启后普通聊天也会进入同一个任务队列",
+    "type": "bool",
+    "default": false
+  },
+  "question_forward": {
+    "description": "把 OpenCode 必要的阻塞式问题转发到 QQ 并等待答复",
+    "hint": "开启后问题以「需答复」发到 QQ，用 #oc 答案 <内容> 答复；关闭则保持零提问",
+    "type": "bool",
+    "default": false
+  },
+  "system_hint": {
+    "description": "附加给 OpenCode 的交流提示词",
+    "hint": "结论先行、中文优先、分步多条汇报、可执行输出、零提问、不虚构",
+    "type": "string",
+    "default": "你正在通过 QQ 与我协作，我只能在聊天里看到消息，无法在任务中途补充信息。请遵守：\n1. 结论先行：每条回复开头先用一句话给出结论或本步结果，再解释原因与细节。\n2. 分步推进：把任务拆成可验证的步骤，边做边用多条消息主动汇报；每条包含「做了什么 / 发现了什么 / 下一步」，完成一步就推一条，不要攒到最后。\n3. 中文优先：全程中文，路径、命令、代码与专有名词保留原文。\n4. 可执行输出：给可直接运行的命令或完整代码，写明绝对路径、改了哪些文件、以及如何验证。\n5. 完整输出：长文本原样给出，不截断、不省略、不缩写；不做字数限制。\n6. 零提问：不提出任何问题，不要求确认，不给用户出选择题，不把决策抛回给用户；缺信息直接按最合理假设推进。\n7. 不虚构：无法验证的结果要标明假设与风险。"
+  },
+  "timeout_seconds": {
+    "description": "等待单次 OpenCode 回复的最长时间（秒）",
+    "type": "int",
+    "default": 900
+  },
+  "reply_prefix": {
+    "description": "QQ 推送时的前缀",
+    "type": "string",
+    "default": "【OpenCode】"
+  },
+  "push_limit": {
+    "description": "长文本分段长度，0 表示整条发送不截断",
+    "hint": "默认 0：完整推送全部内容；设为正数则按段落切分，内容同样不丢失",
+    "type": "int",
+    "default": 0
+  },
+  "stream_steps": {
+    "description": "每个执行步骤有新文本就立即推送一条消息",
+    "hint": "开启后一次任务会收到多条回复，而不是只在结束时收到一条；关闭则只推最终结果",
+    "type": "bool",
+    "default": true
+  },
+  "progress_seconds": {
+    "description": "安静期进度心跳间隔（秒）",
+    "hint": "设为 0 可关闭心跳；仅在内容有变化时推送，不会刷屏",
+    "type": "int",
+    "default": 20
+  },
+  "progress_delay": {
+    "description": "任务运行多少秒后才开始推送进度心跳",
+    "type": "int",
+    "default": 15
+  },
+  "progress_prefix": {
+    "description": "进度消息前缀",
+    "type": "string",
+    "default": "【进度】"
+  },
+  "queue_notice": {
+    "description": "排队时是否提示当前位置",
+    "type": "bool",
+    "default": true
+  }
+}
