@@ -1,0 +1,7 @@
+全量备份仓库 2/4：脱敏 staging 已生成并通过密钥扫描。
+
+做了什么：写了构建脚本 C:\Users\Administrator\AppData\Local\Temp\2\opencode\build_keepalive_stage.py，输出目录 C:\Users\Administrator\AppData\Local\Temp\2\opencode\keepalive_stage，共 632 个文件、88.3MB。目录结构：astrbot\config、astrbot\plugins（三个插件源码）、astrbot\plugin_data\bilikards（DIY 卡/别名/卡表/缩略图）、astrbot\scripts（keepalive/rotate-logs/start 脚本与报告）、opencode\config、opencode\context（会话 DB + shell）、opencode\context_temp（历史工作脚本）、opencode\install（npm 启动壳与 package.json）；并生成 MANIFEST.md 与 RESTORE.md。
+
+发现了什么：第一轮扫描发现 3 处残留——cmd_config.json 里一个 sk- 开头的 API key，以及两个 shell 输出 .out 文件里的明文密码。已修复脚本：.out 纳入文本脱敏、JSON 解析前先做通用脱敏、字符串值里的 sk- key 统一替换。重建后扫描结果 SECRET_HITS 0；cmd_config.json 有 4 处 <REDACTED>，service.json 有 1 处；github_ssh_key.txt 与 bilikards assets/fonts 均未进入 staging。三插件源码、opencode.db 与 db-wal、安装元信息、说明文档全部齐全。
+
+下一步：克隆 gjhud/keeplive，把 staging 内容提交推送，并用 GitHub API 复核远端文件数、关键路径与脱敏状态。

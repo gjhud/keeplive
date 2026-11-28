@@ -1,0 +1,36 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_keepalive_remote.txt SHA 4a0403b BLOBS 634
+
+
+
+BRANCH_SHA 4a0403b4ee4834249baea18fb61179142d76d86a
+COMMIT_MSG Disaster recovery snapshot: AstrBot config, three plugins, OpenCode context
+COMMIT_FILES 300
+TREE_BLOBS 634
+REQUIRED MANIFEST.md True
+REQUIRED RESTORE.md True
+REQUIRED astrbot/config/cmd_config.json True
+REQUIRED astrbot/config/bilikards_config.json True
+REQUIRED astrbot/config/opencode_bridge_config.json True
+REQUIRED astrbot/config/watch_mode_config.json True
+REQUIRED astrbot/plugins/bilikards/main.py True
+REQUIRED astrbot/plugins/opencode_bridge/main.py True
+REQUIRED astrbot/plugins/watchmode/main.py True
+REQUIRED astrbot/plugin_data/bilikards/diy_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_cards.json True
+REQUIRED opencode/config/service.json True
+REQUIRED opencode/context/opencode.db True
+REQUIRED opencode/context/opencode.db-wal True
+REQUIRED opencode/install/package.json True
+REQUIRED opencode/install/opencode.ps1 True
+FORBIDDEN astrbot/scripts/github_ssh_key.txt False
+FORBIDDEN astrbot/plugins/bilikards/assets False
+FORBIDDEN astrbot/plugins/bilikards/fonts False
+REMOTE_SECRET astrbot/config/cmd_config.json CLEAN
+REMOTE_REDACTED astrbot/config/cmd_config.json 4
+REMOTE_SECRET opencode/config/service.json CLEAN
+REMOTE_REDACTED opencode/config/service.json 1
+REMOTE_SECRET astrbot/config/bilikards_config.json CLEAN
+REMOTE_SECRET astrbot/config/opencode_bridge_config.json CLEAN
+REMOTE_SECRET astrbot/config/watch_mode_config.json CLEAN
+

@@ -1,0 +1,30 @@
+COPIED 652
+
+
+A  MANIFEST.md
+A  RESTORE.md
+A  astrbot/config/bilikards_backup_config.json
+A  astrbot/config/bilikards_config.json
+A  astrbot/config/cmd_config.json
+A  astrbot/config/mcp_server.json
+A  astrbot/config/opencode_bridge_config.json
+A  astrbot/config/plugins.json
+A  astrbot/config/skills.json
+A  astrbot/config/watch_mode_config.json
+A  astrbot/config/watchmode_config.json
+A  astrbot/plugin_data/bilikards/.storage_migrated_v1
+A  astrbot/plugin_data/bilikards/card_aliases.json
+A  astrbot/plugin_data/bilikards/deck_card_thumbs/aa_barrage.jpg
+A  astrbot/plugin_data/bilikards/deck_card_thumbs/ab.jpg
+A  astrbot/plugin_data/bilikards/deck_card_thumbs/media_image_20261127100539826_a1a4.jpg
+A  astrbot/plugin_data/bilikards/deck_card_thumbs/media_image_20261127113405465_cdc2.jpg
+A  astrbot/plugin_data/bilikards/deck_cards.json
+A  astrbot/plugin_data/bilikards/diy_cards.json
+A  astrbot/plugin_data/bilikards/manual_decks.sqlite3
+
+ opencode/install/opencode.cmd                      |     9 +
+ opencode/install/opencode.ps1                      |    16 +
+ opencode/install/package.json                      |    34 +
+ opencode/install/postinstall.mjs                   |   189 +
+ 634 files changed, 203866 insertions(+)
+

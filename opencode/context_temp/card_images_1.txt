@@ -1,0 +1,7 @@
+卡表卡图补传 1/3：范围已确认，备份脚本已改好。
+
+做了什么：核对了三个卡图目录——deck_card_cache 1646 张 webp / 47.4MB（卡表全量卡图）、deck_images 151 张 jpg+png / 36.6MB（卡组出图与 DIY 出图）、deck_card_thumbs 4 张 jpg / 0.2MB（已入库）。卡表 json 是 deck_cards.json，之前已在备份里。修改了 C:\Users\Administrator\AppData\Local\Temp\2\opencode\build_keepalive_stage.py：取消对 deck_card_cache 和 deck_images 的排除，plugin_data 段不再跳过这两个目录，只跳过 temp/；MANIFEST.md 与 RESTORE.md 同步写明卡表、全量卡图与卡组出图必须完整恢复。验证脚本 verify_stage.py 增加卡表 json 与两个卡图目录的必查项。
+
+发现了什么：最大单文件只有 587KB，远低于 GitHub 100MB 单文件上限；全量加入后 staging 预计从 88.3MB 增到约 172MB、文件数从 634 增到约 2430，仍在 GitHub 仓库体量限制内。卡图是二进制文件，不进文本脱敏流程，但原目录不含密钥。
+
+下一步：重建 staging，跑密钥扫描与必查项验证，确认 1797 张卡图完整进入。

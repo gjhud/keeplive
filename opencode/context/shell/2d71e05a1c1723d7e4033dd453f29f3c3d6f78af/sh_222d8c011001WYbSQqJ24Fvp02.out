@@ -1,0 +1,11 @@
+git.exe : Cloning into 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo'...
+����λ�� ��:1 �ַ�: 174
++ ... e -Force }; & $g clone 'git@github.com:gjhud/keeplive.git' $repo 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'C...eplive_repo'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: You appear to have cloned an empty repository.
+
+## No commits yet on main...origin/main [gone]
+

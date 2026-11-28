@@ -8,7 +8,9 @@
    尤其是 `admins_id` 保留不变，`secret` / `password` / `jwt_secret` 必须重新设置。
 3. 把 `astrbot/plugins/` 三个目录复制到 `data/plugins/`。
 4. bilikards 的 `assets/` 与 `fonts/` 需从本地原件恢复；缺失时代码自动回退自绘模板与系统字体。
-5. 把 `astrbot/plugin_data/bilikards/` 复制回 `data/plugin_data/bilikards/`。
+5. 把 `astrbot/plugin_data/bilikards/` 复制回 `data/plugin_data/bilikards/`；
+   其中 `deck_cards.json` 是卡表、`deck_card_cache/` 是全量卡图、`deck_images/` 是卡组出图，
+   三者都要完整复制，缺卡图会导致卡组码出图与 DIY 预览回退到自绘模板。
 6. 把 `astrbot/scripts/` 里的 `.ps1` 与根目录脚本放回工作区，`keepalive_astrbot.ps1` 用于拉起 AstrBot。
 
 ## OpenCode

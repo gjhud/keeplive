@@ -1,0 +1,7 @@
+全量备份仓库 3/4：已推送 gjhud/keeplive，远端复核全绿。
+
+做了什么：克隆 gjhud/keeplive（空仓库，default branch main），把 staging 的 634 个文件复制进去，git add / commit / push -u origin main。提交 4a0403b「Disaster recovery snapshot: AstrBot config, three plugins, OpenCode context」，634 files changed、203866 insertions。推送后本地工作区干净，main...origin/main 同步。
+
+发现了什么：GitHub API 复核 main SHA 为 4a0403b4ee4834249baea18fb61179142d76d86a，树里 634 个 blob，与本地一致。16 个关键路径全部存在（MANIFEST.md/RESTORE.md、三插件 main.py、cmd_config.json、diy_cards.json、deck_cards.json、opencode.db 与 db-wal、package.json、opencode.ps1）；3 个禁止项（github_ssh_key.txt、assets、fonts）全部 False；5 个高风险远端文件密钥扫描全 CLEAN，cmd_config.json 仍有 4 处 <REDACTED>，service.json 有 1 处。
+
+下一步：整理最终清单与可直接运行的恢复命令，推最后一条完成汇报。

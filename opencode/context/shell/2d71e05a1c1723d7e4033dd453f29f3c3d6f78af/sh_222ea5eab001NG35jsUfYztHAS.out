@@ -1,0 +1,27 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\keepalive_stage FILES 3071 MB 260.7
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_stage.txt HITS 0
+
+FILES 3073
+SECRET_HITS 0
+REQUIRED astrbot/config/cmd_config.json True
+REQUIRED astrbot/config/bilikards_config.json True
+REQUIRED astrbot/plugins/bilikards/main.py True
+REQUIRED astrbot/plugins/opencode_bridge/main.py True
+REQUIRED astrbot/plugins/watchmode/main.py True
+REQUIRED astrbot/plugin_data/bilikards/diy_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_card_cache/101_infantry_regiment.webp True
+REQUIRED astrbot/plugin_data/bilikards/deck_images/deck_4c326dc5ca86f9f4_cards.jpg True
+REQUIRED opencode/config/service.json True
+REQUIRED opencode/context/opencode.db True
+REQUIRED opencode/context/opencode.db-wal True
+REQUIRED opencode/install/package.json True
+REQUIRED MANIFEST.md True
+REQUIRED RESTORE.md True
+REDACTED_COUNT astrbot/config/cmd_config.json 4
+REDACTED_COUNT opencode/config/service.json 1
+SSH_KEY_PRESENT False
+ASSETS_PRESENT False
+FONTS_PRESENT False
+

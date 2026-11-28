@@ -1,0 +1,40 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_card_images.txt
+
+DIR deck_card_cache files=1646 MB=47.4 suffixes={'.webp': 1646}
+  BIG annihilation.webp 54 KB
+  BIG scouting_party.webp 51 KB
+  BIG air_power.webp 51 KB
+  BIG edge_of_the_empire.webp 49 KB
+  BIG island_defense.webp 48 KB
+  SAMPLE 1005th_rifles.webp
+  SAMPLE 101_infantry_regiment.webp
+  SAMPLE 101st_airborne.webp
+  SAMPLE 101st_bezhitsa.webp
+  SAMPLE 102_grenadier.webp
+DIR deck_images files=151 MB=36.6 suffixes={'.jpg': 59, '.png': 92}
+  BIG diy_d450af9b98217c4b.png 587 KB
+  BIG diy_e03ee7599c801f34.png 587 KB
+  BIG diy_4f27a1bd7d0af36a.png 587 KB
+  BIG diy_b8908c490e15e9d8.png 584 KB
+  BIG diy_91ddd2d205a9c2cf.png 582 KB
+  SAMPLE deck_4c326dc5ca86f9f4_cards.jpg
+  SAMPLE deck_88f0b0f81837916f_cards.jpg
+  SAMPLE diy_09a9703a4694e237.png
+  SAMPLE diy_0fe88f7ab482224a.png
+  SAMPLE diy_1135b8ad822391c5.png
+DIR deck_card_thumbs files=4 MB=0.2 suffixes={'.jpg': 4}
+  BIG media_image_20261127113405465_cdc2.jpg 61 KB
+  BIG aa_barrage.jpg 53 KB
+  BIG ab.jpg 53 KB
+  BIG media_image_20261127100539826_a1a4.jpg 33 KB
+  SAMPLE aa_barrage.jpg
+  SAMPLE ab.jpg
+  SAMPLE media_image_20261127100539826_a1a4.jpg
+  SAMPLE media_image_20261127113405465_cdc2.jpg
+
+CURRENT_STAGE
+STAGE_FILES 634 MB=88.3
+STAGE_DIR deck_card_cache False
+STAGE_DIR deck_images False
+STAGE_DIR deck_card_thumbs True
+

@@ -1,0 +1,39 @@
+全量备份完成：AstrBot 配置、三个插件、OpenCode 安装包与上下文已推送到 gjhud/keeplive，远端 SHA 4a0403b，仓库地址 https://github.com/gjhud/keeplive
+
+做了什么：
+1. 目标仓库：GitHub 上是 gjhud/keeplive（拼写 keeplive，不是 keepalive），public 空仓库，default branch main。推到这个仓库。
+2. 脱敏 staging：脚本 C:\Users\Administrator\AppData\Local\Temp\2\opencode\build_keepalive_stage.py，输出 C:\Users\Administrator\AppData\Local\Temp\2\opencode\keepalive_stage，634 个文件、88.3MB。
+   目录结构：
+   - astrbot\config：cmd_config.json、bilikards_config.json、opencode_bridge_config.json、watch_mode_config.json、watchmode_config.json、plugins.json、mcp_server.json、skills.json、bilikards_backup_config.json
+   - astrbot\plugins：bilikards、opencode_bridge、watchmode 三个插件全部源码
+   - astrbot\plugin_data\bilikards：diy_cards.json、deck_cards.json、card_aliases.json、manual_decks.sqlite3、deck_card_thumbs 缩略图
+   - astrbot\scripts：keepalive_astrbot.ps1、rotate_logs.ps1、start 脚本、测试与报告
+   - opencode\config：service.json（密码脱敏）
+   - opencode\context：opencode.db + opencode.db-wal + shell/repo 上下文
+   - opencode\context_temp：历史工作脚本与进度报告
+   - opencode\install：npm 启动壳 opencode / opencode.cmd / opencode.ps1、package.json、postinstall.mjs
+   - MANIFEST.md 与 RESTORE.md
+3. 提交推送：本地 clone C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo，提交 4a0403b「Disaster recovery snapshot: AstrBot config, three plugins, OpenCode context」，634 files changed，push 成功，工作区干净。
+
+发现了什么：
+- 密钥风险已处理：cmd_config.json 里有 QQ secret、WebUI 密码、jwt_secret、SK key 共 4 处脱敏；service.json 密码 1 处脱敏；私钥 github_ssh_key.txt 与 9 个含明文 key 的诊断脚本直接排除；两个 shell .out 文件里的明文密码已脱敏。远端 5 个高风险文件密钥扫描全 CLEAN。
+- 按你的授权舍弃 AstrBot 本体（474.5MB）；opencode.exe 单文件 203MB 超过 GitHub 100MB 上限，未入库，只保留 npm 启动壳与 package.json，恢复时 npm install -g opencode-ai 重装。
+- bilikards 的 assets（真实模板）与 fonts（衍生字体）授权未确认，未入库；克隆后代码自动回退自绘模板与系统字体。
+- 大缓存 deck_card_cache（1646 张、47.4MB）与 deck_images（150 张、36.4MB）未入库，可由源码重新生成。
+- GitHub API 复核：main SHA 4a0403b4ee4834249baea18fb61179142d76d86a，树里 634 blob，16 个关键路径全 True，3 个禁止项全 False。
+
+验证命令（可直接运行）：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_stage.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_stage.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_keepalive_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_keepalive_remote.txt' -Encoding UTF8
+$g='C:\Program Files\Git\cmd\git.exe'
+$p='C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo'
+& $g -C $p log -1 --oneline
+& $g -C $p status --short --branch
+
+恢复方式（详见仓库 RESTORE.md）：
+- AstrBot：config 复制回 data\config（cmd_config.json 到 data\cmd_config.json），三个 plugins 目录复制回 data\plugins，plugin_data\bilikards 复制回 data\plugin_data\bilikards，scripts 里的 .ps1 放回工作区用 keepalive_astrbot.ps1 拉起。所有 <REDACTED> 字段必须在目标机器手工填回原值。
+- OpenCode：npm install -g opencode-ai 重装本体（版本见 package.json），启动壳放 %APPDATA%\npm，service.json 放 %USERPROFILE%\.config\opencode 并改回 password，opencode.db 与 db-wal 成对放回 %USERPROFILE%\.local\share\opencode（恢复前确认 OpenCode 未运行）。
+
+下一步：无阻塞。备份已是完整可恢复快照；建议在服务器真正出事后再按 RESTORE.md 还原，平时不需要动它。若之后改了配置或插件源码，重跑 build_keepalive_stage.py 再 commit/push 即可更新快照。

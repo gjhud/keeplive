@@ -2567,3 +2567,6 @@ kards diy exit �˳�ģʽ����Ƭ������ [ͼƬ]
 [23:47:52.210] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-01���ɻ��ӡ��ѱ���
 �����༭��kards diy show DIY-01 �� kards diy last
 �½���һ�ţ�kards diy new [ͼƬ]
+[23:49:22.547] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[00:06:50.832] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ������ͼ��json���ϴ�
+[00:06:50.832] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]

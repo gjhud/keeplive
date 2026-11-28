@@ -1,14 +1,14 @@
-FILES 630
-SECRET_HITS 3
-  HIT astrbot/config/cmd_config.json
-  HIT opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d564a3001Es7SWBx1kt3PdS.out
-  HIT opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d59ca4002LsSj4PNZkOlQE3.out
+FILES 3073
+SECRET_HITS 0
 REQUIRED astrbot/config/cmd_config.json True
 REQUIRED astrbot/config/bilikards_config.json True
 REQUIRED astrbot/plugins/bilikards/main.py True
 REQUIRED astrbot/plugins/opencode_bridge/main.py True
 REQUIRED astrbot/plugins/watchmode/main.py True
 REQUIRED astrbot/plugin_data/bilikards/diy_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_card_cache/101_infantry_regiment.webp True
+REQUIRED astrbot/plugin_data/bilikards/deck_images/deck_4c326dc5ca86f9f4_cards.jpg True
 REQUIRED opencode/config/service.json True
 REQUIRED opencode/context/opencode.db True
 REQUIRED opencode/context/opencode.db-wal True
