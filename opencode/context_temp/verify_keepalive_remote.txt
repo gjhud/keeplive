@@ -1,7 +1,7 @@
-BRANCH_SHA 4a0403b4ee4834249baea18fb61179142d76d86a
-COMMIT_MSG Disaster recovery snapshot: AstrBot config, three plugins, OpenCode context
+BRANCH_SHA d4e684e72551c67e7cbf9dbe30e5b4be8bcd64f9
+COMMIT_MSG Add full card table images and card image caches to backup snapshot
 COMMIT_FILES 300
-TREE_BLOBS 634
+TREE_BLOBS 2451
 REQUIRED MANIFEST.md True
 REQUIRED RESTORE.md True
 REQUIRED astrbot/config/cmd_config.json True
@@ -13,11 +13,16 @@ REQUIRED astrbot/plugins/opencode_bridge/main.py True
 REQUIRED astrbot/plugins/watchmode/main.py True
 REQUIRED astrbot/plugin_data/bilikards/diy_cards.json True
 REQUIRED astrbot/plugin_data/bilikards/deck_cards.json True
+REQUIRED astrbot/plugin_data/bilikards/deck_card_cache/101_infantry_regiment.webp True
+REQUIRED astrbot/plugin_data/bilikards/deck_images/deck_4c326dc5ca86f9f4_cards.jpg True
 REQUIRED opencode/config/service.json True
 REQUIRED opencode/context/opencode.db True
 REQUIRED opencode/context/opencode.db-wal True
 REQUIRED opencode/install/package.json True
 REQUIRED opencode/install/opencode.ps1 True
+COUNT astrbot/plugin_data/bilikards/deck_card_cache/ 1646 expected=1646
+COUNT astrbot/plugin_data/bilikards/deck_images/ 151 expected=151
+COUNT astrbot/plugin_data/bilikards/deck_card_thumbs/ 4 expected=4
 FORBIDDEN astrbot/scripts/github_ssh_key.txt False
 FORBIDDEN astrbot/plugins/bilikards/assets False
 FORBIDDEN astrbot/plugins/bilikards/fonts False

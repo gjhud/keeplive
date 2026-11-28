@@ -1,0 +1,1 @@
+MISSING_GIT sh_222d4e7ae001QD5NIQK0Vja6YM.out fatal: failed to stat 'HEAD:opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d3

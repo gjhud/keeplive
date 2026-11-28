@@ -1,0 +1,20 @@
+COPIED 3105
+
+
+M  MANIFEST.md
+M  RESTORE.md
+A  astrbot/plugin_data/bilikards/deck_card_cache/1005th_rifles.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/101_infantry_regiment.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/101st_airborne.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/101st_bezhitsa.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/102_grenadier.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/102_grenadier_vet.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/102nd_rifles.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/102nd_rifles_vet.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/103rd_cavalry_recon.webp
+A  astrbot/plugin_data/bilikards/deck_card_cache/104_panzergrenadier.webp
+
+ opencode/context_temp/verify_stage.py              |    3 +
+ opencode/context_temp/verify_stage.txt             |   10 +-
+ 1829 files changed, 4261 insertions(+), 1835 deletions(-)
+

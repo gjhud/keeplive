@@ -1,0 +1,21 @@
+卡表卡图及 json 补传完成：已推送到 gjhud/keeplive，远端 SHA d4e684e，1646 张卡表卡图 + 151 张卡组出图 + 4 张缩略图 + deck_cards.json 全部在库。
+
+做了什么：
+1. 修改 C:\Users\Administrator\AppData\Local\Temp\2\opencode\build_keepalive_stage.py：取消 deck_card_cache 与 deck_images 的排除，plugin_data 只跳过 temp/；MANIFEST.md 与 RESTORE.md 写明卡表、全量卡图、卡组出图需完整恢复；同时排除 keeplive_repo/ 避免把旧备份重复塞进 context_temp。
+2. 重建 staging 并同步到 C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo，提交 d4e684e「Add full card table images and card image caches to backup snapshot」，push 成功，工作区干净。
+3. 更新验证脚本 verify_stage.py 与 verify_keepalive_remote.py，增加卡图目录计数与逐张样例检查。
+
+发现了什么：staging 从 634 文件 / 88.3MB 增到 2437 文件 / 172.5MB；远端树 2451 blob。GitHub API 复核：deck_card_cache 1646 / 1646、deck_images 151 / 151、deck_card_thumbs 4 / 4，deck_cards.json 与两张样例卡图都 True；三插件 main.py、cmd_config.json、opencode.db 与 db-wal 等 16 个关键路径仍全在；私钥、assets、fonts 三个禁止项仍全 False；cmd_config.json 4 处 <REDACTED>、service.json 1 处，5 个高风险配置文件密钥扫描全 CLEAN；12 个旧 shell .out 文件（第一次快照遗留、比 staging 多出的部分）逐个 git show 检查无密钥命中。最大单文件 587KB，无 GitHub 100MB 超限风险。
+
+验证命令（可直接运行）：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\build_keepalive_stage.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_stage.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_stage.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_keepalive_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_keepalive_remote.txt' -Encoding UTF8
+$g='C:\Program Files\Git\cmd\git.exe'
+$p='C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo'
+& $g -C $p log -2 --oneline
+& $g -C $p status --short --branch
+
+下一步：无阻塞。现在仓库是完整可恢复快照：配置 + 三插件 + 卡表 json + 1646 张卡图 + 151 张卡组出图 + OpenCode 上下文。之后卡表或卡图有更新，重跑 build_keepalive_stage.py 再 commit/push 即可。仓库地址 https://github.com/gjhud/keeplive

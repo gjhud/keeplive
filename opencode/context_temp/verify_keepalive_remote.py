@@ -39,6 +39,8 @@ required = [
     "astrbot/plugins/watchmode/main.py",
     "astrbot/plugin_data/bilikards/diy_cards.json",
     "astrbot/plugin_data/bilikards/deck_cards.json",
+    "astrbot/plugin_data/bilikards/deck_card_cache/101_infantry_regiment.webp",
+    "astrbot/plugin_data/bilikards/deck_images/deck_4c326dc5ca86f9f4_cards.jpg",
     "opencode/config/service.json",
     "opencode/context/opencode.db",
     "opencode/context/opencode.db-wal",
@@ -47,6 +49,14 @@ required = [
 ]
 for rel in required:
     lines.append("REQUIRED %s %s" % (rel, rel in paths))
+
+for prefix, expected in [
+    ("astrbot/plugin_data/bilikards/deck_card_cache/", 1646),
+    ("astrbot/plugin_data/bilikards/deck_images/", 151),
+    ("astrbot/plugin_data/bilikards/deck_card_thumbs/", 4),
+]:
+    found = sum(1 for p in paths if p.startswith(prefix))
+    lines.append("COUNT %s %d expected=%d" % (prefix, found, expected))
 
 forbidden = [
     "astrbot/scripts/github_ssh_key.txt",

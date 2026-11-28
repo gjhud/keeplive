@@ -1,0 +1,7 @@
+卡表卡图补传 2/3：staging 已重建并通过完整验证。
+
+做了什么：重建 C:\Users\Administrator\AppData\Local\Temp\2\opencode\keepalive_stage，最终 2437 文件 / 172.5MB。卡图数量逐项核对：deck_card_cache 1646 张全部进入、deck_images 151 张全部进入、deck_card_thumbs 4 张保持，deck_cards.json 在列。过程中发现第一次重建把 keeplive_repo 里的旧备份整体复制进了 context_temp（膨胀到 3071 文件 / 260.7MB），已在脚本里排除 keeplive_repo/ 后重建，回到预期体量。
+
+发现了什么：密钥扫描 SECRET_HITS 0；16 个必查路径全部 True（新增 deck_cards.json、deck_card_cache/101_infantry_regiment.webp、deck_images/deck_4c326dc5ca86f9f4_cards.jpg）；cmd_config.json 仍有 4 处 <REDACTED>，service.json 1 处；私钥、assets、fonts 均未进入。最大单文件 587KB，无 GitHub 100MB 超限风险。
+
+下一步：同步到 keeplive_repo，commit / push，再用 GitHub API 复核远端卡图数量、关键路径与脱敏状态。
