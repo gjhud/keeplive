@@ -1,0 +1,27 @@
+当前文本参数 2/2 单位卡与实测
+
+单位卡
+卡名 47 最大宽 255
+中心 332 73
+正文上限 30
+正文宽 360
+起始 y 504 或 534
+Latin 系数 1.0
+不压缩 不描边
+字体 Medium Cond
+
+位移
+卡名正文上移 17 输出px
+关键词上移 7 输出px
+
+字体文件
+kards_card_font.ttf
+Roboto Black.ttf
+Franklin Gothic Book Regular.ttf
+Franklin Gothic Medium Cond Regular.ttf
+
+实测断行
+L1 宽 402.56
+L2 宽 377.00
+L3 宽 97.54
+第二行窄 25.56px

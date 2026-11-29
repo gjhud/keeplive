@@ -1,8 +1,8 @@
-COPIED 2661
+COPIED 2679
 SKIPPED 244
 REDACTIONS 13
-TOTAL_FILES 2661
-TOTAL_MB 191.8
+TOTAL_FILES 2679
+TOTAL_MB 196.4
 
 COPIED_LIST
 astrbot/config/bilikards_backup_config.json
@@ -1709,7 +1709,9 @@ astrbot/plugin_data/bilikards/deck_card_thumbs/media_image_20261127113405465_cdc
 astrbot/plugin_data/bilikards/deck_cards.json
 astrbot/plugin_data/bilikards/deck_images/deck_4c326dc5ca86f9f4_cards.jpg
 astrbot/plugin_data/bilikards/deck_images/deck_88f0b0f81837916f_cards.jpg
+astrbot/plugin_data/bilikards/deck_images/diy_02cb09a379f348ed.png
 astrbot/plugin_data/bilikards/deck_images/diy_09a9703a4694e237.png
+astrbot/plugin_data/bilikards/deck_images/diy_0b3adfc470c80db5.png
 astrbot/plugin_data/bilikards/deck_images/diy_0fe88f7ab482224a.png
 astrbot/plugin_data/bilikards/deck_images/diy_1135b8ad822391c5.png
 astrbot/plugin_data/bilikards/deck_images/diy_11ad79247604f8d0.png
@@ -1719,6 +1721,7 @@ astrbot/plugin_data/bilikards/deck_images/diy_1c2d330ca20a4d7a.png
 astrbot/plugin_data/bilikards/deck_images/diy_20a2746013069a9c.png
 astrbot/plugin_data/bilikards/deck_images/diy_276b39c986ac77f8.png
 astrbot/plugin_data/bilikards/deck_images/diy_2e5d6a47dcc21e77.png
+astrbot/plugin_data/bilikards/deck_images/diy_305961af14b3a25b.png
 astrbot/plugin_data/bilikards/deck_images/diy_3069cecf0670ae50.png
 astrbot/plugin_data/bilikards/deck_images/diy_32c954b8b2de22bf.png
 astrbot/plugin_data/bilikards/deck_images/diy_333f5fb71f2d84e7.png
@@ -1728,6 +1731,7 @@ astrbot/plugin_data/bilikards/deck_images/diy_36c21793b6ed6aab.png
 astrbot/plugin_data/bilikards/deck_images/diy_382929c33e8663f5.png
 astrbot/plugin_data/bilikards/deck_images/diy_392a06825b645076.png
 astrbot/plugin_data/bilikards/deck_images/diy_397f17de114437e5.png
+astrbot/plugin_data/bilikards/deck_images/diy_3a8f716eeadc1c3c.png
 astrbot/plugin_data/bilikards/deck_images/diy_3f6a9054d1a00976.png
 astrbot/plugin_data/bilikards/deck_images/diy_4918ae7268e8c573.png
 astrbot/plugin_data/bilikards/deck_images/diy_4e4bbcd636621d33.png
@@ -1761,9 +1765,11 @@ astrbot/plugin_data/bilikards/deck_images/diy_83f1845d5d91ecac.png
 astrbot/plugin_data/bilikards/deck_images/diy_8412c7b7fbe29b5d.png
 astrbot/plugin_data/bilikards/deck_images/diy_87d8b3e57fdb372b.png
 astrbot/plugin_data/bilikards/deck_images/diy_87fcc61dab4c3a30.png
+astrbot/plugin_data/bilikards/deck_images/diy_880bd52fd8502520.png
 astrbot/plugin_data/bilikards/deck_images/diy_885f8b1d68c8263f.png
 astrbot/plugin_data/bilikards/deck_images/diy_88d5f9bce4b58a4f.png
 astrbot/plugin_data/bilikards/deck_images/diy_8b082740fb8ecdec.png
+astrbot/plugin_data/bilikards/deck_images/diy_8b3e6f7a8e26b3ce.png
 astrbot/plugin_data/bilikards/deck_images/diy_8d6bb3081ae5585b.png
 astrbot/plugin_data/bilikards/deck_images/diy_91ddd2d205a9c2cf.png
 astrbot/plugin_data/bilikards/deck_images/diy_92c6646ecff64db5.png
@@ -1817,6 +1823,7 @@ astrbot/plugin_data/bilikards/deck_images/diy_ef0ae28901206783.png
 astrbot/plugin_data/bilikards/deck_images/diy_ef4aa35a6d150fb1.png
 astrbot/plugin_data/bilikards/deck_images/diy_f0b59980adf581fa.png
 astrbot/plugin_data/bilikards/deck_images/diy_f3b5cc8c5dc9c10f.png
+astrbot/plugin_data/bilikards/deck_images/diy_f50425c2ec907f08.png
 astrbot/plugin_data/bilikards/deck_images/diy_f62855ff39762175.png
 astrbot/plugin_data/bilikards/deck_images/diy_f6c471ed85b1ec25.png
 astrbot/plugin_data/bilikards/deck_images/diy_f7ae1132c5e35995.png
@@ -1924,15 +1931,6 @@ opencode/config/service.json
 opencode/context/log/opencode.log
 opencode/context/opencode.db
 opencode/context/opencode.db-wal
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a4fd39001F2ylINKzfBlN9a.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a598ed0010SPk85HchSF8Rt.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a607c4001cfjPYbZutM6bWL.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a66b8a0018h39q61zXufcbi.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a6a86b0011UzOWn4MbDysEA.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a71103001q8P2zoY3rfOUFD.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a74867001Ktr7sgWE1UE75r.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a76419001H69bwElBGTxrDZ.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a8846c001Odp6BKtxSOcCQL.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225a8b65600114znZWN0hJpb7s.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225ab3e88001tnUjKVLg1LmQsU.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225abca4d001Ki3xubz667FvRk.out
@@ -1950,6 +1948,15 @@ opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b599b3001q
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b5bb7e0017b7fFAwDlvDuyf.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b5fc2a001ryYZr7JOz19wiW.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b62ce0001pCCdRLTNe4V2wP.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b7156a001G9N7guLt7weEqG.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225b74634001fvoajlxh0CRf5G.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225e20341001kbtg751YU2d0T4.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2261769b5001G4jUnlVNw991vv.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22617e09d001O0k0uEnGzxir6M.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22618015e0015URaNt0Y73bRrK.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_226194fc2001h0VAnc9ehj4YD1.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22619a33a001f2Q8Bh2SUzf3wm.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22619c405001WKWu3U29fagH4P.out
 opencode/context_temp/add_known_hosts.py
 opencode/context_temp/admin_gate_1.txt
 opencode/context_temp/admin_gate_2.txt
@@ -2216,6 +2223,8 @@ opencode/context_temp/measure_latin_fonts.py
 opencode/context_temp/measure_latin_fonts.txt
 opencode/context_temp/measure_line_widths.py
 opencode/context_temp/measure_line_widths.txt
+opencode/context_temp/measure_width062.py
+opencode/context_temp/measure_width062.txt
 opencode/context_temp/merge_deck.ps1
 opencode/context_temp/name_order_after.png
 opencode/context_temp/name_order_before.png
@@ -2638,9 +2647,13 @@ opencode/context_temp/verify_webdbl_direct.py
 opencode/context_temp/verify_webdbl_direct.txt
 opencode/context_temp/verify_webdbl_final.py
 opencode/context_temp/verify_webdbl_final.txt
+opencode/context_temp/verify_width062.py
+opencode/context_temp/verify_width062.txt
+opencode/context_temp/verify_width062_remote.py
 opencode/context_temp/verify_width_half.py
 opencode/context_temp/verify_width_half.txt
 opencode/context_temp/verify_width_half_remote.py
+opencode/context_temp/verify_width_half_remote.txt
 opencode/context_temp/verify_yellow.py
 opencode/context_temp/watch_long.png
 opencode/context_temp/watch_split_imgs/page_01.png
@@ -2652,11 +2665,16 @@ opencode/context_temp/watch_split_imgs/unsplit_single.png
 opencode/context_temp/watch_split_report.txt
 opencode/context_temp/watch_test.png
 opencode/context_temp/watchmode_diff.txt
+opencode/context_temp/width_half_all_done.txt
 opencode/context_temp/width_half_done.txt
 opencode/context_temp/width_half_sample.png
 opencode/context_temp/width_scale_1.txt
 opencode/context_temp/width_scale_2.txt
 opencode/context_temp/width_scale_3.txt
+opencode/context_temp/width_tune_1.txt
+opencode/context_temp/width_tune_ask_short.txt
+opencode/context_temp/width_tune_go.txt
+opencode/context_temp/width_tune_ok.txt
 opencode/context_temp/yellow_test.png
 opencode/context_temp/zoom_line3.py
 opencode/context_temp/zoom_line3.txt

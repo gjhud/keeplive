@@ -1,0 +1,13 @@
+决定字号的是
+
+ORDER_BODY_MAX_SIZE = 29
+
+实际由 _adaptive_body_size()
+从 29 往下试
+飞虎队取到 29
+
+Latin 跟随正文
+同为 29
+
+LATIN_BODY_FACTOR 0.575
+只管关键词 不管正文

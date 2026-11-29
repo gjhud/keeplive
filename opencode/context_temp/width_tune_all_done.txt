@@ -1,0 +1,16 @@
+全部上线 0dcbb94
+
+热重载 200 ok
+远端 7 个标记全对
+SECRET_HITS 0
+
+可调变量在 card_template.py
+
+LATIN_BODY_WIDTH_SCALE = 0.62
+LATIN_BODY_STROKE = 1
+LATIN_BASELINE_LIFT = -1
+
+改完重载即可
+
+验证命令
+verify_width062.py

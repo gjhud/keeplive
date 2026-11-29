@@ -253,10 +253,10 @@ def _wrap_lines(draw, text, size, max_width, latin_factor=1.0,
 
 BODY_MIN_SIZE = 11
 BODY_MAX_SIZE = 30
-# Order cards need size 29 so 飞虎队 still wraps with "2个" on line 3 while
-# keeping the original 10px side margin and a 50% Latin width squeeze.
+# Order-card body cap, lowered from 29 to 27 on request.  At 27 飞虎队 wraps
+# with "。" alone on line 3; at 29 line 3 is "集2个。".
 # Unit cards keep the old cap of 30.
-ORDER_BODY_MAX_SIZE = 29
+ORDER_BODY_MAX_SIZE = 27
 # Legacy order-keyword size factor (keywords only).  Body text uses factor 1.0
 # so Latin and Chinese have exactly the same font size and ink height.
 LATIN_BODY_FACTOR = 0.575
