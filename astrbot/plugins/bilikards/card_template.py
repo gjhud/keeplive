@@ -62,6 +62,8 @@ STAT_COLOR = (191, 197, 183)
 # Optical bold for order names: a 1px same-colour outline composited at ~1/3
 # opacity.  Full opacity was too heavy, no outline was too thin.
 NAME_SOFT_BOLD_ALPHA = 85
+# Extra upward nudge requested after the first 10px lift, in output pixels.
+EXTRA_LIFT_PX = 7
 
 
 def available() -> bool:
@@ -105,11 +107,16 @@ def _font(size: int, cjk: bool = False, bold: bool = False) -> ImageFont.FreeTyp
     return font
 
 
-def _text_items(text: str, size: int, bold: bool):
+def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0):
     items = []
     for ch in str(text):
         cjk = ord(ch) > 0x2E80
-        items.append((ch, _font(size, cjk=cjk, bold=bold)))
+        # The bundled Latin fonts have a much smaller cap height than the CJK
+        # font at the same numeric size, so body text scales them up to match.
+        glyph_size = size if cjk or latin_factor == 1.0 else max(
+            1, int(round(size * latin_factor))
+        )
+        items.append((ch, _font(glyph_size, cjk=cjk, bold=bold)))
     return items
 
 
@@ -118,19 +125,19 @@ def _text_width(draw, items) -> float:
 
 
 def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
-                   soft_bold_alpha=0):
+                   soft_bold_alpha=0, latin_factor=1.0):
     """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
 
     ``soft_bold_alpha`` composites a faint same-colour outline on a separate
     layer before drawing the solid glyphs, giving Chinese names a little more
     weight without the heavy look of a full opaque stroke.
     """
-    items = _text_items(text, size, bold)
+    items = _text_items(text, size, bold, latin_factor)
     usable_width = max_width - (2 if soft_bold_alpha else 0)
     width = _text_width(draw, items)
     while width > usable_width and size > 8:
         size -= 1
-        items = _text_items(text, size, bold)
+        items = _text_items(text, size, bold, latin_factor)
         width = _text_width(draw, items)
     cx, cy = xy
     x = cx - width / 2
@@ -158,8 +165,8 @@ def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
         x += draw.textlength(ch, font=font)
 
 
-def _wrap_lines(draw, text, size, max_width):
-    items = _text_items(text, size, False)
+def _wrap_lines(draw, text, size, max_width, latin_factor=1.0):
+    items = _text_items(text, size, False, latin_factor)
     lines, current, width = [], [], 0.0
     for ch, font in items:
         char_width = draw.textlength(ch, font=font)
@@ -174,13 +181,18 @@ def _wrap_lines(draw, text, size, max_width):
 
 
 BODY_MIN_SIZE = 11
-# Adaptive body text: short descriptions grow up to ~30 template px, long ones
-# step down to BODY_MIN_SIZE so the wrapped text still fits above BODY_BOTTOM.
 BODY_MAX_SIZE = 30
+# Order cards use a smaller cap: with LATIN_BODY_FACTOR this makes "飞虎队"
+# wrap its first line exactly at "…使其获得动".  Unit cards keep the old cap.
+ORDER_BODY_MAX_SIZE = 22
+# Bundled Latin fonts render ~16px of ink where the CJK font renders ~23px at
+# the same numeric size, so non-CJK body characters are scaled up to match.
+LATIN_BODY_FACTOR = 1.35
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
 
 
-def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM):
+def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
+                        max_size=None, latin_factor=1.0):
     """Return the largest body font whose wrapped lines fit above ``bottom``.
 
     Short descriptions get a bigger font; longer ones are stepped down until
@@ -188,14 +200,16 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM):
     returned and ``_draw_body`` ellipsises the last visible line.
     """
     available = max(1.0, bottom - start_y)
-    for size in range(BODY_MAX_SIZE, BODY_MIN_SIZE - 1, -1):
-        if len(_wrap_lines(draw, text, size, max_width)) * size * 1.2 <= available:
+    limit = BODY_MAX_SIZE if max_size is None else max_size
+    for size in range(limit, BODY_MIN_SIZE - 1, -1):
+        if len(_wrap_lines(draw, text, size, max_width, latin_factor)) * size * 1.2 <= available:
             return size
     return BODY_MIN_SIZE
 
 
-def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM):
-    lines = _wrap_lines(draw, text, size, max_width)
+def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
+               latin_factor=1.0):
+    lines = _wrap_lines(draw, text, size, max_width, latin_factor)
     max_lines = max(1, int((bottom - start_y) / (size * 1.2)))
     if len(lines) > max_lines:
         lines = lines[:max_lines]
@@ -352,6 +366,8 @@ def render_template(spec: dict, art=None) -> Image.Image:
         _draw_centered(draw, (427, 464), str(defense), 50 if defense < 10 else 37,
                        (196, 201, 187), 100, bold=True)
 
+    body_max_size = BODY_MAX_SIZE
+    body_latin_factor = 1.0
     name_color = NAME_COLOR.get(faction, DEFAULT_NAME_COLOR)
     if is_unit:
         # Upstream KARDS-Card-Builder: nameFontSize 47, nameAreaWidth 255,
@@ -365,25 +381,32 @@ def render_template(spec: dict, art=None) -> Image.Image:
     else:
         # Upstream: orderNameFontSize 40, maxWidth 410, top baseline at y=466,
         # dark #44474d on the parchment strip.  Our centre-anchor y is half a
-        # font height lower to reproduce the top baseline.  The name is raised
-        # by 10 final-output pixels (converted to template pixels here).
-        name_y = 486 - 10 / OUT_PER_TEMPLATE_Y
+        # font height lower to reproduce the top baseline.  The name was raised
+        # 10px earlier and another 7px now, converted to template pixels.
+        name_y = 486 - (10 + EXTRA_LIFT_PX) / OUT_PER_TEMPLATE_Y
         _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410,
                        bold=True, soft_bold_alpha=NAME_SOFT_BOLD_ALPHA)
-        # Upstream KARDS-Card-Builder: textY 512 without keywords, 537 with
-        # keywords (keyword label stays at y=507).  Shift the description up by
-        # 10 final-output pixels, expressed in template px to avoid drift.
-        body_lift = 10 / OUT_PER_TEMPLATE_Y
+        # Upstream textY 512 without keywords / 537 with keywords, keyword
+        # label at 507.  All three keep their relative spacing while moving up
+        # another 7 output pixels.
+        body_lift = (10 + EXTRA_LIFT_PX) / OUT_PER_TEMPLATE_Y
+        keyword_y = 507 - EXTRA_LIFT_PX / OUT_PER_TEMPLATE_Y
+        body_max_size = ORDER_BODY_MAX_SIZE
+        body_latin_factor = LATIN_BODY_FACTOR
         if keywords:
-            _draw_centered(draw, (325, 507), keywords, 15, BODY_COLOR, 360, bold=False)
+            _draw_centered(draw, (325, keyword_y), keywords, 15, BODY_COLOR,
+                           360, bold=False, latin_factor=LATIN_BODY_FACTOR)
             text_y = 537 - body_lift
         else:
             text_y = 512 - body_lift
     if description:
         # Auto-fit: short text is enlarged, long text shrink-wrapped so it
         # never spills past the bottom of the card frame.
-        body_size = _adaptive_body_size(draw, description, 360, text_y)
-        _draw_body(draw, 325, text_y, description, body_size, 360)
+        body_size = _adaptive_body_size(draw, description, 360, text_y,
+                                        max_size=body_max_size,
+                                        latin_factor=body_latin_factor)
+        _draw_body(draw, 325, text_y, description, body_size, 360,
+                   latin_factor=body_latin_factor)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)
     canvas.close()

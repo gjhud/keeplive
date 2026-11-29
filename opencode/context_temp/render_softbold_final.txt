@@ -1,0 +1,20 @@
+卡名柔化加粗已完成上线：指令卡中文名比无描边略粗、明显轻于硬描边；强度常量 NAME_SOFT_BOLD_ALPHA=85，后续可直接改这一个数字微调。bilikards 热重载成功，已同步 gjhud/keeplive，远端 SHA fdbb3f8。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_name_softbold_20261129_1128\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - 新增 NAME_SOFT_BOLD_ALPHA = 85
+   - _draw_centered 新增 soft_bold_alpha：独立 RGBA 层画同色 1px 描边，整层降到 85/255 后合成，再画不透明文字本体；只处理中文字符
+   - 指令/反制卡卡名传入 soft_bold_alpha=NAME_SOFT_BOLD_ALPHA；单位卡、正文位置、字号上限都未动
+3. 验证：py_compile 通过；verify_diy_softbold.py 6 项 PASS / 0 FAIL；三版卡名区域灰度差：无描边基准 0、柔化 3.7297、硬描边 11.2280，柔化约为硬描边 1/3；单位卡整图像素一致；输出 500×702；每次渲染临时层约 1.7MB 并立即释放
+4. 同步：提交 fdbb3f8 并 push，本地远端 SHA 一致；GitHub API 复核 6 个标记全部存在
+
+怎么验证：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_softbold.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_softbold.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_softbold_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_softbold_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+
+下一步：无阻塞。重新渲染指令卡看效果；想再粗一点就把 NAME_SOFT_BOLD_ALPHA 从 85 往上调（最大 255 即硬描边），想细一点就往下调。插画比例仍等你发具体值。

@@ -1,0 +1,7 @@
+BRANCH_SHA fdbb3f854c6b1a9d6c682b528d042b72d0a59373
+MARKER NAME_SOFT_BOLD_ALPHA = 85 True
+MARKER soft_bold_alpha=0 True
+MARKER soft_bold_alpha=NAME_SOFT_BOLD_ALPHA True
+MARKER image.alpha_composite(overlay) True
+MARKER BODY_MAX_SIZE = 30 True
+MARKER body_lift = 10 / OUT_PER_TEMPLATE_Y True

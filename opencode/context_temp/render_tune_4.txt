@@ -1,0 +1,10 @@
+卡图文字微调已完成：卡名/关键词/正文同步上移 7px，飞虎队第一行到「动」，非中文字符按 1.35 倍补偿，单位卡保持原样；验证 15 项全通过。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\diy_scope_fix_20261129_1150\card_template.py 后，修改 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py：
+1. 新增 EXTRA_LIFT_PX=7：卡名从已上移 10px 变为共 17px，正文同样共 17px，关键词标签上移 7px
+2. 新增 ORDER_BODY_MAX_SIZE=22，只作用于指令/反制卡；单位卡仍用 BODY_MAX_SIZE=30
+3. 新增 LATIN_BODY_FACTOR=1.35：正文与关键词里的非中文字符字号按 1.35 倍缩放，中文保持基准字号
+
+发现了什么：py_compile 通过；verify_diy_tune.py 15 项 PASS / 0 FAIL。卡名/关键词/正文相对上一版分别上移 7.000000 输出像素；飞虎队自适应字号 22，第一行是「召集一个“P-40 战鹰”，使其获得动」；P/4/0 确认使用放大后的字体；单位卡整图像素完全一致，输出仍 500×702。
+
+下一步：热重载 bilikards，同步到 gjhud/keeplive 并复核远端。

@@ -1,0 +1,21 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune.txt PASS 15 FAIL 0
+
+
+
+PASS unit body max stays 30 :: 30
+PASS order body max 22 :: 22
+PASS latin factor 1.35 :: 1.35
+PASS extra lift 7 :: 7
+PASS name lifted 7 output px :: old=477.553 new=471.640
+PASS keyword lifted 7 output px :: old=507.000 new=501.087
+PASS body lifted 7 output px :: old=528.553 new=522.640
+PASS body size is 22 :: 22
+PASS first line starts with �ټ� :: �ټ�һ����P-40 սӥ����ʹ���ö�
+PASS first line ends with �� :: �ټ�һ����P-40 սӥ����ʹ���ö�
+PASS non-CJK uses scaled font :: [True, True, True]
+PASS CJK keeps base size
+PASS output size 500x702 :: (500, 702)
+PASS unit untouched
+PASS unit body y unchanged :: old=504.000 new=504.000
+
