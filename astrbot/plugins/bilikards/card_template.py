@@ -262,8 +262,9 @@ ORDER_BODY_MAX_SIZE = 27
 LATIN_BODY_FACTOR = 0.575
 # Body Latin is squeezed on the X axis only, never on height.  The squeeze is
 # applied when rasterising runs, so advance and ink use the same factor.
-# 0.7 widens Latin further; at body size 27 飞虎队 wraps at "动" / "个。".
-LATIN_BODY_WIDTH_SCALE = 0.7
+# 0.8 widens Latin further; at body size 27 飞虎队 wraps at "动" / "个。"
+# with L1 and L2 almost equal in width.
+LATIN_BODY_WIDTH_SCALE = 0.8
 # Same-colour outline thickness for order-body Latin.  1px makes Latin read
 # slightly heavier than the CJK glyphs without enlarging its advance width.
 LATIN_BODY_STROKE = 1

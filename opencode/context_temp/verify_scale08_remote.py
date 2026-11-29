@@ -1,0 +1,34 @@
+import base64
+import json
+import urllib.request
+from pathlib import Path
+
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_scale08_remote.txt")
+BASE = "https://api.github.com/repos/gjhud/keeplive"
+lines = []
+
+
+def fetch(url):
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "opencode", "Accept": "application/vnd.github+json"},
+    )
+    return json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+
+
+sha = fetch(BASE + "/branches/main")["commit"]["sha"]
+lines.append("BRANCH_SHA " + sha)
+obj = fetch(BASE + "/contents/astrbot/plugins/bilikards/card_template.py?ref=main")
+text = base64.b64decode(obj["content"]).decode("utf-8")
+for marker in [
+    "TEXT_EDGE_MARGIN_PX = 10",
+    "ORDER_BODY_MAX_SIZE = 27",
+    "LATIN_BODY_WIDTH_SCALE = 0.8",
+    "LATIN_BODY_STROKE = 1",
+    "LATIN_BASELINE_LIFT = -1",
+    "latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0",
+    "def _draw_latin_run",
+]:
+    lines.append("MARKER %s %s" % (marker, marker in text))
+OUT.write_text("\n".join(lines), encoding="utf-8")
+print("WROTE", OUT, "SHA", sha[:7])
