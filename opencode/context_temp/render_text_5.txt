@@ -1,0 +1,26 @@
+卡图文字调整已完成上线：指令卡中文名已加粗，效果文本位置已按参考源码对齐；bilikards 热重载成功，改动已同步到 gjhud/keeplive，远端 SHA 858662d。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_text_bold_20261129_1015\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - _draw_centered 新增 thicken_cjk 参数：只对中文字符用 stroke_width=1 与同色 stroke_fill 做描边加粗，自动缩小时预留 2px 避免溢出；拉丁字符继续用 Roboto Black，数字不受影响
+   - 指令/反制卡卡名调用加 thicken_cjk=True；字号仍是 40，保持参考源码口径
+   - 指令/反制卡效果文本起始 y：无关键词 536→512，有关键词 536→537；关键词仍在 507
+3. 验证：py_compile 通过；verify_diy_text.py 10 项 PASS / 0 FAIL；单张渲染对比卡名区域变化 6582 像素、描述区域变化 14997 像素，中文描边调用确认 stroke_width=1，输出仍 500×702；热重载 bilikards 200 ok
+4. 同步：daily_keepalive_snapshot.py 提交 858662d 并 push，本地与远端 SHA 一致；GitHub API 复核 card_template.py 全部 6 个标记存在
+
+发现了什么：
+- 真正生效的是 card_template.py 模板渲染器，diy_card.py 自绘只是 fallback
+- 原代码 bold=True 只让拉丁字符换 Roboto Black，中文一直用单字重 kards_card_font.ttf，所以之前中文名看起来不够粗；描边加法只影响卡名，不污染数字与正文
+- 参考源码 KARDS-Card-Builder 的指令卡正文位置是无关键词 512 / 有关键词 537，本地之前统一 536，现已对齐
+- 插画参数 art_x / art_y / art_scale 未动，默认仍是 0 / 0 / 1，等你发具体比例再设默认
+
+怎么验证（命令可直接跑）：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+
+下一步：无阻塞。你在 DIY 编辑器里选「指令」重新渲染预览即可看到加粗卡名与新正文位置；插画比例仍保持原默认，等你发具体比例再改。

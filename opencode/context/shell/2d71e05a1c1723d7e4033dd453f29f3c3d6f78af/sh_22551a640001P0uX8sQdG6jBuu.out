@@ -1,0 +1,23 @@
+
+PY_COMPILE_OK
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2.txt PASS 15 FAIL 0
+
+
+
+PASS body max size is 30 :: 30
+PASS previous max size was 20 :: 20
+PASS no stroke on order name :: [{}, {}]
+PASS short adaptive capped at 30 :: no_kw=30 with_kw=30
+PASS short fits without keyword :: size=30 lines=1
+PASS short fits with keyword :: size=30 lines=1
+PASS short text reaches 30 :: no_kw=30 with_kw=30
+PASS medium adaptive capped at 30 :: no_kw=30 with_kw=30
+PASS medium fits without keyword :: size=30 lines=2
+PASS medium fits with keyword :: size=30 lines=2
+PASS long adaptive capped at 30 :: no_kw=21 with_kw=21
+PASS long fits without keyword :: size=21 lines=3
+PASS long fits with keyword :: size=21 lines=3
+PASS output size 500x702 :: (500, 702)
+PASS name weight reduced vs previous :: bbox=(57, 0, 249, 45)
+

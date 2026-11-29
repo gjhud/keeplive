@@ -2733,3 +2733,77 @@ jump_url: https://b23.tv/WinXp2C?share_medium=android&share_source=qq&bbid=XU47B
 [11:14:57.567] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
 [11:14:57.567] [bilikards] [INFO] [bilikards.web_api:1201]: Manual deck Web API routes registered
 [11:14:57.776] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[11:17:16.220] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #kards diy show DIY-01
+[11:17:16.384] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����༭��DIY-01
+�ѽ��� DIY ģʽ������ÿ����Ϣ���޸Ĳ��������ſ������������˳����� kards diy exit �˳� [ͼƬ]
+[11:17:40.845] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �˳�
+[11:17:40.855] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-01���ɻ��ӡ��ѱ��棨����ͼ��
+�����༭��kards diy show DIY-01 �� kards diy last
+�½���һ�ţ�kards diy new [ͼƬ]
+[11:19:01.607] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ָ���������̫���˵㣬Ч���ı����ֺŸ����ı���������Ӧ�����Ĵ�Լ300��
+[11:19:01.607] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[11:20:52.531] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+[11:20:52.531] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (68)
+[11:20:52.531] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (67)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (66)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (65)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (64)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (63)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (62)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (61)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (60)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (59)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (58)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (57)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (56)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (55)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (54)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (53)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (52)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (51)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (50)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (49)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (48)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (47)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (46)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (45)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (44)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (43)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (42)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (41)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (40)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (39)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (38)
+[11:20:52.543] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (37)
+[11:20:52.559] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+[11:20:52.881] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[11:20:52.881] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[11:20:52.897] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[11:20:52.897] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[11:20:52.912] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[11:20:52.923] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[11:20:52.929] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[11:20:52.929] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[11:20:52.948] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[11:20:52.961] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[11:20:52.961] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[11:20:52.977] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[11:20:52.977] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[11:20:53.000] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[11:20:53.009] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[11:20:53.009] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[11:20:53.026] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[11:20:53.026] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[11:20:53.041] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[11:20:53.050] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[11:20:53.057] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[11:20:53.057] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[11:20:53.077] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[11:20:53.077] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[11:20:53.089] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[11:20:53.089] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS �������ѯ�ٷ� B վ��̬�������Ƶ���������鵼���벢���ɿ���ͼƬ��
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+
+[11:20:53.089] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[11:20:53.089] [bilikards] [INFO] [bilikards.web_api:1201]: Manual deck Web API routes registered
+[11:20:53.089] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)

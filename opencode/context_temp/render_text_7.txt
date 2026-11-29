@@ -1,0 +1,10 @@
+卡图文字调整 7/7：已按新反馈二次调整并验证通过——指令卡卡名去掉了上一版的描边，回到原校准字重；效果文本自适应字号上限从 20 提到 30。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\diy_text_tune_20261129_1120\card_template.py 后，修改 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py：
+1. _draw_centered 去掉 thicken_cjk 与 stroke_width=1 描边逻辑，指令卡卡名不再额外加粗
+2. BODY_MAX_SIZE 从 20 改为 30，短文本自动放大到 30，长文本按长度递减，最小仍是 11
+3. 上一轮的效果文本位置保持不变：无关键词 512，有关键词 537，关键词 507
+
+发现了什么：py_compile 通过；verify_diy_text_v2.py 共 15 项 PASS / 0 FAIL。实测短文本字号达到 30 且 1 行放得下；中等文本 30 号 2 行放得下；长文本自动降到 21 号 3 行放得下；有关键词/无关键词两种起点都不溢出；单张渲染输出仍 500×702；中文名绘制调用已无 stroke_width 参数。关于「最大的大约300多」按最合理假设理解为最大字号约 30——500×702 卡面上字号 300+ 不可能；如果你指的是最大宽度，当前正文最大宽度是 360 模板 px（约 426 输出 px），本身已属 300 多，这个没改。
+
+下一步：热重载 bilikards，同步到 gjhud/keeplive 并复核远端。

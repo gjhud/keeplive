@@ -114,28 +114,18 @@ def _text_width(draw, items) -> float:
     return sum(draw.textlength(ch, font=font) for ch, font in items)
 
 
-def _draw_centered(draw, xy, text, size, fill, max_width, bold=False, thicken_cjk=False):
-    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
-
-    ``thicken_cjk`` adds a one-template-pixel outline in the same colour to CJK
-    glyphs, because bold=True only switches Latin characters to Roboto Black
-    while Chinese glyphs keep the single-weight CJK font.
-    """
+def _draw_centered(draw, xy, text, size, fill, max_width, bold=False):
+    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle)."""
     items = _text_items(text, size, bold)
-    usable_width = max_width - (2 if thicken_cjk else 0)
     width = _text_width(draw, items)
-    while width > usable_width and size > 8:
+    while width > max_width and size > 8:
         size -= 1
         items = _text_items(text, size, bold)
         width = _text_width(draw, items)
     cx, cy = xy
     x = cx - width / 2
     for ch, font in items:
-        if thicken_cjk and ord(ch) > 0x2E80:
-            draw.text((x, cy), ch, font=font, fill=fill, anchor="lm",
-                      stroke_width=1, stroke_fill=fill)
-        else:
-            draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
+        draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
         x += draw.textlength(ch, font=font)
 
 
@@ -155,7 +145,9 @@ def _wrap_lines(draw, text, size, max_width):
 
 
 BODY_MIN_SIZE = 11
-BODY_MAX_SIZE = 20
+# Adaptive body text: short descriptions grow up to ~30 template px, long ones
+# step down to BODY_MIN_SIZE so the wrapped text still fits above BODY_BOTTOM.
+BODY_MAX_SIZE = 30
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
 
 
@@ -347,8 +339,7 @@ def render_template(spec: dict, art=None) -> Image.Image:
         # font height lower to reproduce the top baseline.  The name is raised
         # by 10 final-output pixels (converted to template pixels here).
         name_y = 486 - 10 / OUT_PER_TEMPLATE_Y
-        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410,
-                       bold=True, thicken_cjk=True)
+        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410, bold=True)
         # Upstream KARDS-Card-Builder: textY 512 without keywords, 537 with
         # keywords (keyword label stays at y=507).  Match that placement.
         if keywords:
