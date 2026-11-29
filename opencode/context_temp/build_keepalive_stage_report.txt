@@ -1,8 +1,8 @@
-COPIED 2534
+COPIED 2552
 SKIPPED 244
 REDACTIONS 13
-TOTAL_FILES 2534
-TOTAL_MB 185.5
+TOTAL_FILES 2552
+TOTAL_MB 186.4
 
 COPIED_LIST
 astrbot/config/bilikards_backup_config.json
@@ -1787,6 +1787,7 @@ astrbot/plugin_data/bilikards/deck_images/diy_bb260e99fad822e7.png
 astrbot/plugin_data/bilikards/deck_images/diy_be21627d42758d4c.png
 astrbot/plugin_data/bilikards/deck_images/diy_c10189a79249a2d0.png
 astrbot/plugin_data/bilikards/deck_images/diy_c1ecf16615a76aef.png
+astrbot/plugin_data/bilikards/deck_images/diy_c1f30beec1be56fa.png
 astrbot/plugin_data/bilikards/deck_images/diy_c3791f8124ba95b6.png
 astrbot/plugin_data/bilikards/deck_images/diy_c4cd2e99633712f8.png
 astrbot/plugin_data/bilikards/deck_images/diy_c777da957455b681.png
@@ -1920,19 +1921,6 @@ opencode/config/service.json
 opencode/context/log/opencode.log
 opencode/context/opencode.db
 opencode/context/opencode.db-wal
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22561cb37001eCaOt4pj3NmB4k.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22562a710001eabfdEgS21q36b.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22562e31c001KUNQp42ugLt0rq.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225676662001MQlepa83KXCnZS.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22567b76f001dXSwqACGu13zZr.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225684ae2001lMADraRqQcX8O7.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256897c30011C30bMsS0zNiJK.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22568e5f4001JYg3N7RDgbgtsz.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225691f53001WTM95wyj3nrIGF.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256a9e16001eAE6gnF3a4HMIc.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256afb44001VseQwSNgGto5ca.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256ba8ce001YBsU4Npffao1xV.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c036a001Fy4Sabjdz8hSTc.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c3d970017EUurvt795tLOr.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c6869001xuQqHxLAjG11tg.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c8b7b001dJV7HjsphK5j24.out
@@ -1946,6 +1934,19 @@ opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22573bd83001G
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22574479d001d1Ug2HcdO16mXO.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225748a100012SJJI5V6DipxVt.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22574a86a001P54Epqfcup3CHB.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257591bf001CizpRjyn1rqATe.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22575e098001fYs4MX2O0Gr3Xo.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22575f78a001l9O1RUiKya7GYn.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257607d8001DS3I1CLRszvILT.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22578531a001vzPnpOPsv8dtvV.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225788938001Klt3pQYtnr2Utz.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22579003c001EcSrgQxCieLMLo.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257935d1001KYLLuqXCbo7QDY.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22579ae28001D6hYgNsLepCSdy.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257a1067001znF8H0Z6ENSbKo.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257aa5b8001P6TqU36W12y1mx.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257ad98f001k9M76PccDlcTLF.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257af20f001aBm0cxU2WE3tAt.out
 opencode/context_temp/add_known_hosts.py
 opencode/context_temp/admin_gate_1.txt
 opencode/context_temp/admin_gate_2.txt
@@ -2108,6 +2109,8 @@ opencode/context_temp/dump_persona.py
 opencode/context_temp/dump_providers.py
 opencode/context_temp/dump_sdk.py
 opencode/context_temp/equal_results.txt
+opencode/context_temp/feihu_current.png
+opencode/context_temp/feihu_current_metrics.txt
 opencode/context_temp/fetch_assets.py
 opencode/context_temp/fetch_index_blob.py
 opencode/context_temp/fetch_kards_builder.py
@@ -2212,6 +2215,8 @@ opencode/context_temp/probe_form_api.py
 opencode/context_temp/probe_import_api.py
 opencode/context_temp/probe_latin_factor.py
 opencode/context_temp/probe_latin_factor.txt
+opencode/context_temp/probe_margin10_factor.py
+opencode/context_temp/probe_margin10_factor.txt
 opencode/context_temp/probe_margin_width.py
 opencode/context_temp/probe_margin_width.txt
 opencode/context_temp/probe_network.py
@@ -2228,6 +2233,8 @@ opencode/context_temp/probe_repo.py
 opencode/context_temp/probe_stroke_alpha.py
 opencode/context_temp/probe_stroke_alpha.txt
 opencode/context_temp/probe_stroke_alpha_result.txt
+opencode/context_temp/probe_visual_ink.py
+opencode/context_temp/probe_visual_ink.txt
 opencode/context_temp/probe_webdbl.py
 opencode/context_temp/probe_webdbl.txt
 opencode/context_temp/progress_4issues_1.txt
@@ -2355,9 +2362,16 @@ opencode/context_temp/remote_extra.txt
 opencode/context_temp/remote_verify.txt
 opencode/context_temp/rename_fonts.py
 opencode/context_temp/render_baseline.py
+opencode/context_temp/render_current_feihu.py
+opencode/context_temp/render_margin10_1.txt
+opencode/context_temp/render_margin10_2.txt
+opencode/context_temp/render_margin10_3.txt
+opencode/context_temp/render_margin10_4.txt
+opencode/context_temp/render_margin10_final.txt
 opencode/context_temp/render_margin_1.txt
 opencode/context_temp/render_margin_2.txt
 opencode/context_temp/render_margin_3.txt
+opencode/context_temp/render_margin_final.txt
 opencode/context_temp/render_name_baseline.py
 opencode/context_temp/render_shift_1.txt
 opencode/context_temp/render_shift_2.txt
@@ -2453,6 +2467,10 @@ opencode/context_temp/verify_diy_exit.txt
 opencode/context_temp/verify_diy_full.py
 opencode/context_temp/verify_diy_margin.py
 opencode/context_temp/verify_diy_margin.txt
+opencode/context_temp/verify_diy_margin10.py
+opencode/context_temp/verify_diy_margin10.txt
+opencode/context_temp/verify_diy_margin_remote.py
+opencode/context_temp/verify_diy_margin_remote.txt
 opencode/context_temp/verify_diy_routes.py
 opencode/context_temp/verify_diy_softbold.py
 opencode/context_temp/verify_diy_softbold.txt

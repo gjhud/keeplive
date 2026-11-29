@@ -192,6 +192,9 @@ ORDER_BODY_MAX_SIZE = 26
 # the same numeric size.  A modest 1.15x nudge keeps digits/Latin/punctuation
 # visually smaller than Chinese body text while still scaling with its size.
 LATIN_BODY_FACTOR = 1.15
+# Latin glyphs sit ~2 template px lower than CJK at these sizes (ink bottoms
+# y+28 vs y+26).  Nudge non-CJK body glyphs up so their bottom edge aligns.
+LATIN_BASELINE_LIFT = 2
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
 
 
@@ -212,7 +215,7 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
 
 
 def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
-               latin_factor=1.0):
+               latin_factor=1.0, baseline_lift=0.0):
     lines = _wrap_lines(draw, text, size, max_width, latin_factor)
     max_lines = max(1, int((bottom - start_y) / (size * 1.2)))
     if len(lines) > max_lines:
@@ -226,7 +229,10 @@ def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
             # Default anchor (ascender) keeps CJK punctuation at its designed
             # bottom position.  "lt" aligns the ink top instead, which made
             # ，。：、 jump to the top of each line and look like apostrophes.
-            draw.text((x, y), ch, font=font, fill=BODY_COLOR)
+            # Non-CJK glyphs have a lower ink bottom; lift only those so the
+            # digit/Latin baseline visually matches the Chinese text.
+            ch_y = y - baseline_lift if ord(ch) <= 0x2E80 else y
+            draw.text((x, ch_y), ch, font=font, fill=BODY_COLOR)
             x += draw.textlength(ch, font=font)
         y += size * 1.2
 
@@ -412,7 +418,8 @@ def render_template(spec: dict, art=None) -> Image.Image:
                                         max_size=body_max_size,
                                         latin_factor=body_latin_factor)
         _draw_body(draw, 325, text_y, description, body_size, body_width,
-                   latin_factor=body_latin_factor)
+                   latin_factor=body_latin_factor,
+                   baseline_lift=LATIN_BASELINE_LIFT if body_latin_factor != 1.0 else 0.0)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)
     canvas.close()

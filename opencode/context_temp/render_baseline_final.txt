@@ -1,0 +1,15 @@
+效果文本基线对齐已完成：数字/英文/符号的下边界现在与中文齐平（修正前低 2 模板像素，修正后差 0），中文位置、单位卡、断行与 10px 边距都不变；验证 20 项全通过。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_baseline2_20261129_1210\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - 新增 LATIN_BASELINE_LIFT=2（模板像素）
+   - _draw_body 新增可选参数 baseline_lift=0.0，对非中文字符绘制 y 减去该值
+   - 只有指令/反制卡正文传 baseline_lift=2，单位卡继续 0，像素完全不变
+3. 验证：py_compile 通过；verify_diy_baseline.py 20 项 PASS / 0 FAIL
+   - 修正前：中文墨迹底部=56，拉丁=58，差 2px
+   - 修正后：中文=56，拉丁=56，差 0px，中文自身未动
+   - 飞虎队字号 26、第一行「召集一个“P-40 战鹰”，使其获得动」
+   - 最宽行离卡边 10.07px；输出 500×702；单位卡整图像素一致
+
+下一步：热重载 bilikards，同步 gjhud/keeplive 并复核远端。

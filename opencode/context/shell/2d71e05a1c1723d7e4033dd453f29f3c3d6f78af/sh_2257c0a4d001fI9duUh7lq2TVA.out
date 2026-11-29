@@ -1,0 +1,8 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_baseline.txt
+
+cjk_size=11 lat_size=13 CJK top=1 bottom_offset=11 LAT top=3 bottom_offset=12 diff=1
+cjk_size=20 lat_size=23 CJK top=2 bottom_offset=20 LAT top=6 bottom_offset=22 diff=2
+cjk_size=25 lat_size=29 CJK top=3 bottom_offset=25 LAT top=7 bottom_offset=27 diff=2
+cjk_size=26 lat_size=30 CJK top=3 bottom_offset=26 LAT top=8 bottom_offset=28 diff=2
+cjk_size=30 lat_size=34 CJK top=3 bottom_offset=29 LAT top=9 bottom_offset=32 diff=3
+

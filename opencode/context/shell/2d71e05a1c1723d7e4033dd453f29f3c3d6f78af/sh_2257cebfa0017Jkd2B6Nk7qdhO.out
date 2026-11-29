@@ -1,0 +1,28 @@
+
+PY_COMPILE_OK
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_baseline.txt PASS 20 FAIL 0
+
+
+
+PASS edge margin 10 :: 10
+PASS body width 405.12 :: 405.120
+PASS latin factor 1.15 :: 1.15
+PASS baseline lift 2 :: 2
+PASS order cap 26 :: 26
+PASS unit cap 30 :: 30
+PASS name unchanged :: old=471.640 new=471.640
+PASS keyword unchanged :: old=501.087 new=501.087
+PASS body width 405.12 :: 405.120
+PASS body factor 1.15 :: 1.15
+PASS order baseline lift 2 :: 2
+PASS unit baseline lift 0 :: [(504, 30, 360, 1.0, 0.0)]
+PASS pre-fix Latin bottom lower by 2 :: cjk=56 latin=58 diff=2
+PASS post-fix bottoms aligned :: cjk=56 latin=56 diff=0
+PASS CJK bottom unchanged by lift :: old=56 new=56
+PASS first line ends �� :: �ټ�һ����P-40 սӥ����ʹ���ö�
+PASS within width :: widest=405.00 limit=405.12
+PASS edge margin >= 10px :: margin=10.07
+PASS output 500x702 :: (500, 702)
+PASS unit unchanged
+
