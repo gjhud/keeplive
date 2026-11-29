@@ -15,7 +15,7 @@ import io
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
 ASSET_DIR = Path(__file__).resolve().parent / "assets" / "kards_builder"
 TEMPLATE_DIR = ASSET_DIR / "Templates"
@@ -144,34 +144,36 @@ def _text_width(draw, items, latin_width_scale: float = 1.0) -> float:
 
 
 def _draw_latin_run(draw, x: float, y: float, run, fill,
-                    width_scale: float, stroke_width: int = 0) -> float:
+                    width_scale: float, stroke_width: float = 0) -> float:
     """Draw a run of Latin/digit glyphs squeezed horizontally only.
 
     Every glyph is rasterised at its original size, then the whole run is
     resized on the X axis before compositing.  Glyph height and baseline are
     therefore identical to the Chinese text beside it.  ``stroke_width``
-    adds a same-colour outline so Latin reads slightly heavier without
-    changing its advance width.
+    adds a same-colour outline; fractional values (e.g. 0.6) are supported
+    by alpha-blending the extra 1px ring.
     """
     if not run:
         return x
-    stroke = max(0, int(stroke_width))
+    stroke = max(0.0, float(stroke_width))
+    whole = int(stroke)
+    frac = stroke - whole
     if width_scale == 1.0:
         for ch, font in run:
             draw.text((x, y), ch, font=font, fill=fill,
-                      stroke_width=stroke, stroke_fill=fill)
+                      stroke_width=whole, stroke_fill=fill)
             x += draw.textlength(ch, font=font)
         return x
     image = getattr(draw, "_image", None)
     if image is None:
         for ch, font in run:
             draw.text((x, y), ch, font=font, fill=fill,
-                      stroke_width=stroke, stroke_fill=fill)
+                      stroke_width=whole, stroke_fill=fill)
             x += draw.textlength(ch, font=font) * width_scale
         return x
     widths = [draw.textlength(ch, font=font) for ch, font in run]
     total = sum(widths)
-    pad = 1 + stroke
+    pad = 2 + whole
     ink_height = max(1, int(math.ceil(max(
         font.getbbox(ch)[3] for ch, font in run))))
     tile = Image.new(
@@ -183,8 +185,22 @@ def _draw_latin_run(draw, x: float, y: float, run, fill,
     px = float(pad)
     for (ch, font), char_width in zip(run, widths):
         tile_draw.text((px, pad), ch, font=font, fill=fill,
-                       stroke_width=stroke, stroke_fill=fill)
+                       stroke_width=whole, stroke_fill=fill)
         px += char_width
+    if frac > 0:
+        ring = Image.new("RGBA", tile.size, (0, 0, 0, 0))
+        ring_draw = ImageDraw.Draw(ring)
+        px = float(pad)
+        for (ch, font), char_width in zip(run, widths):
+            ring_draw.text((px, pad), ch, font=font, fill=fill,
+                           stroke_width=whole + 1, stroke_fill=fill)
+            px += char_width
+        base_alpha = tile.getchannel("A")
+        extra = ImageChops.subtract(ring.getchannel("A"), base_alpha)
+        extra = extra.point(lambda v: int(round(v * frac)))
+        ring.putalpha(ImageChops.add(base_alpha, extra))
+        tile.close()
+        tile = ring
     scaled_width = max(1, int(round(tile.width * width_scale)))
     tile = tile.resize((scaled_width, tile.height), Image.Resampling.LANCZOS)
     image.paste(tile, (int(round(x - pad * width_scale)),
@@ -253,8 +269,7 @@ def _wrap_lines(draw, text, size, max_width, latin_factor=1.0,
 
 BODY_MIN_SIZE = 11
 BODY_MAX_SIZE = 30
-# Order-card body cap, lowered from 29 to 27 on request.  At 27 飞虎队 wraps
-# with "。" alone on line 3; at 29 line 3 is "集2个。".
+# Order-card body cap, restored to 27 on request.
 # Unit cards keep the old cap of 30.
 ORDER_BODY_MAX_SIZE = 27
 # Legacy order-keyword size factor (keywords only).  Body text uses factor 1.0
@@ -265,13 +280,68 @@ LATIN_BODY_FACTOR = 0.575
 # 0.8 widens Latin further; at body size 27 飞虎队 wraps at "动" / "个。"
 # with L1 and L2 almost equal in width.
 LATIN_BODY_WIDTH_SCALE = 0.8
-# Same-colour outline thickness for order-body Latin.  1px makes Latin read
-# slightly heavier than the CJK glyphs without enlarging its advance width.
-LATIN_BODY_STROKE = 1
-# With a 1px outline the Book Latin ink bottom sits 1px above CJK at the same
-# numeric size.  Negative lift nudges Latin DOWN to align the baselines.
-LATIN_BASELINE_LIFT = -1
+# Same-colour outline thickness for order-body Latin.  0.6 is a lighter
+# outline than the old 1px; fractional values are supported by alpha blending.
+LATIN_BODY_STROKE = 0.6
+# Latin ink is 6px shorter than CJK at size 27 (top 36..56 vs 31..57).
+# Positive lift nudges Latin UP so the ink CENTRES line up at 44.
+LATIN_BASELINE_LIFT = 2
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
+# Official KARDS renders ability keywords in bold inside the effect text.
+# Match these Chinese keywords and add this same-colour outline width.
+BODY_KEYWORD_BOLD_STROKE = 1
+BODY_BOLD_KEYWORDS = (
+    "山地", "伏击", "闪击", "协力", "隐蔽", "奋战", "守护", "动员",
+    "钳击", "收缴", "冲击", "烟幕", "重甲", "情报",
+)
+# Spaces inserted around digit groups that touch CJK text in the effect text.
+# 0 disables it.  Digit groups glued to ASCII letters (e.g. 40 in P-40) stay
+# untouched so aircraft names and similar tokens keep their original shape.
+BODY_DIGIT_SPACE = 1
+
+
+def _keyword_bold_flags(text, keywords=BODY_BOLD_KEYWORDS):
+    """Return one bool per character, True when it belongs to a keyword."""
+    flags = [False] * len(text)
+    for word in keywords:
+        start = 0
+        while True:
+            idx = text.find(word, start)
+            if idx < 0:
+                break
+            for pos in range(idx, idx + len(word)):
+                flags[pos] = True
+            start = idx + len(word)
+    return flags
+
+
+def _space_digits(text, count=BODY_DIGIT_SPACE):
+    """Insert ``count`` spaces on the CJK side of each ASCII digit group.
+
+    A digit group touching CJK text or punctuation gets spaces on that side;
+    a group embedded in an ASCII token (P-40, +2) keeps its original shape.
+    """
+    if not count:
+        return str(text)
+    chars = list(str(text))
+    out = []
+    i = 0
+    total = len(chars)
+    while i < total:
+        if "0" <= chars[i] <= "9":
+            j = i + 1
+            while j < total and "0" <= chars[j] <= "9":
+                j += 1
+            if i == 0 or ord(chars[i - 1]) > 0x2E80:
+                out.extend([" "] * count)
+            out.extend(chars[i:j])
+            if j == total or ord(chars[j]) > 0x2E80:
+                out.extend([" "] * count)
+            i = j
+            continue
+        out.append(chars[i])
+        i += 1
+    return "".join(out)
 
 
 def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
@@ -283,6 +353,7 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
     the whole text fits.  When even the minimum size overflows, the minimum is
     returned and ``_draw_body`` ellipsises the last visible line.
     """
+    text = _space_digits(text)
     available = max(1.0, bottom - start_y)
     limit = BODY_MAX_SIZE if max_size is None else max_size
     for size in range(limit, BODY_MIN_SIZE - 1, -1):
@@ -294,9 +365,12 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
 
 def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
                latin_factor=1.0, baseline_lift=0.0, latin_book=False,
-               latin_width_scale=1.0, latin_stroke=0):
+               latin_width_scale=1.0, latin_stroke=0, keyword_stroke=0):
+    text = _space_digits(text)
     lines = _wrap_lines(draw, text, size, max_width, latin_factor,
                         latin_book, latin_width_scale)
+    bold_flags = _keyword_bold_flags(text) if keyword_stroke else []
+    char_index = 0
     max_lines = max(1, int((bottom - start_y) / (size * 1.2)))
     if len(lines) > max_lines:
         lines = lines[:max_lines]
@@ -308,6 +382,8 @@ def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
         x = cx - width / 2
         run = []
         for ch, font in line:
+            is_bold = char_index < len(bold_flags) and bold_flags[char_index]
+            char_index += 1
             # Default anchor (ascender) keeps CJK punctuation at its designed
             # bottom position.  "lt" aligns the ink top instead, which made
             # ，。：、 jump to the top of each line and look like apostrophes.
@@ -318,7 +394,11 @@ def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
                 x = _draw_latin_run(draw, x, y - baseline_lift, run,
                                     BODY_COLOR, latin_width_scale, latin_stroke)
                 run = []
-            draw.text((x, y), ch, font=font, fill=BODY_COLOR)
+            if is_bold:
+                draw.text((x, y), ch, font=font, fill=BODY_COLOR,
+                          stroke_width=keyword_stroke, stroke_fill=BODY_COLOR)
+            else:
+                draw.text((x, y), ch, font=font, fill=BODY_COLOR)
             x += _char_width(draw, ch, font, latin_width_scale)
         if run:
             x = _draw_latin_run(draw, x, y - baseline_lift, run,
@@ -518,7 +598,8 @@ def render_template(spec: dict, art=None) -> Image.Image:
                    baseline_lift=LATIN_BASELINE_LIFT if body_latin_book else 0.0,
                    latin_book=body_latin_book,
                    latin_width_scale=body_latin_width_scale,
-                   latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0)
+                   latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0,
+                   keyword_stroke=BODY_KEYWORD_BOLD_STROKE)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)
     canvas.close()

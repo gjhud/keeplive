@@ -1,0 +1,4 @@
+'                   latin_book=body_latin_book,'
+'                   latin_width_scale=body_latin_width_scale,'
+'                   latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0)'
+

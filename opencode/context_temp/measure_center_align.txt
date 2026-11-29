@@ -1,0 +1,5 @@
+size=27 stroke=1
+cjk bbox top=31 bottom=57 center=44.00
+latin bbox top=36 bottom=56 center=46.00
+cjk_center - latin_center = -2.00
+new LATIN_BASELINE_LIFT = 2.00
