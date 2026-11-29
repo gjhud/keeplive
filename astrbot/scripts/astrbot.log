@@ -2576,3 +2576,23 @@ kards diy exit �˳�ģʽ����Ƭ������ [ͼƬ]
 [00:13:27.524] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���Ŷӵ� 2 λ��ǰ��������ɺ��Զ�ִ�С����� #oc status �鿴�� [ͼƬ]
 [00:13:58.183] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ��˯�ˣ�������01:15
 [00:13:58.193] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���Ŷӵ� 2 λ��ǰ��������ɺ��Զ�ִ�С����� #oc status �鿴�� [ͼƬ]
+[00:50:28.923] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] �۹�����/04A95EC67387D1DF05C7FF5F2883ACC7: [������Ϣ(: [����])] <@B4F7F6406C276C7795B3C229D721BCA7> ��
+[00:54:51.067] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[02:17:16.527] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[03:00:21.960] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� �ޥ�`/D98453936CD24257ADF47D44A284FEAB: <attachmentType="image/jpeg",attachmentIndex=0,description="eyJ0ZXh0IjoiW+WbvueJh10ifQ=="> [ͼƬ]
+[03:24:48.581] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[03:59:34.268] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[05:02:35.050] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[06:28:21.606] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[06:34:26.696] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ComponentType.Video]
+[07:06:12.945] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[08:08:35.291] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[08:15:16.305] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: ʱ����ô�ã������ڸ�һ����
+[08:16:36.216] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [��Ƭ��Ϣ] ͼ��H5
+ժҪ: [����]��KARDS��
+tag: ��������
+title: ��KARDS��
+desc: ��KARDS��
+jump_url: https://b23.tv/WinXp2C?share_medium=android&share_source=qq&bbid=XU47BCC4F1E89900B73C3AC1AD6B8701B31B6&ts=1795911380585
+[08:21:27.611] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0:  [ͼƬ]
+[09:32:35.161] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.

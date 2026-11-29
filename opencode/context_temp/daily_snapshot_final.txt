@@ -1,0 +1,26 @@
+每日自动快照已上线并端到端验证通过：每天 10:00 与 22:00（Asia/Shanghai）自动构建、验证并推送到 gjhud/keeplive；手动试跑提交 5462579，本地与远端 SHA 一致。
+
+做了什么：
+1. 任务脚本：C:\Users\Administrator\AppData\Local\Temp\2\opencode\daily_keepalive_snapshot.py
+   流程：build_keepalive_stage.py 重建 → verify_stage.py 验证 → copytree 同步到 keeplive_repo → git add → git diff --cached --quiet 判断有无变更 → 有变更才 commit（消息 Daily snapshot YYYY-MM-DD HH:MM）→ git push origin main → GitHub API 复核 SHA → 写报告并推 QQ 通知。
+2. 定时任务：ID aut_222efc5030017NiXeKlAx5v0F1，名称「keeplive 每日快照 10:00/22:00」，cron 0 10,22 * * *，tz Asia/Shanghai，status active，首次触发 2026-11-29 10:00 +08:00。
+3. 手动试跑结果（2026-11-29 00:14:35）：
+   BUILD rc=0，WROTE keepalive_stage FILES 2445 MB 172.4
+   VERIFY rc=0，SECRET_HITS 0，bad_required=0
+   COPY_AND_ADD rc=0
+   COMMIT rc=0
+   PUSH rc=0，d4e684e..5462579 main -> main
+   SHA local=5462579 remote=5462579 match=True
+   RESULT OK
+
+发现了什么：试跑时 staging 从 2437 增至 2445 文件（新增了本次工作产生的验证脚本与报告副本），体量仍 172.4MB；无变更的日子会跳过 commit，不会制造空提交；验证不通过时脚本直接停止，不会 push 到 public 仓库。任务脚本每次会自己推一条简短 QQ 通知，报告全文在 daily_keepalive_snapshot.txt。
+
+验证命令（可直接运行）：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\daily_keepalive_snapshot.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\daily_keepalive_snapshot.txt' -Encoding UTF8
+$g='C:\Program Files\Git\cmd\git.exe'
+$p='C:\Users\Administrator\AppData\Local\Temp\2\opencode\keeplive_repo'
+& $g -C $p log -3 --oneline
+& $g -C $p status --short --branch
+
+下一步：无阻塞。任务已按计划运行，10:00 与 22:00 各快照一次并上传；若某次失败，QQ 会收到失败通知，报告文件里写有具体失败步骤。需要停用时删除 automation ID aut_222efc5030017NiXeKlAx5v0F1 即可。
