@@ -1,0 +1,7 @@
+PASS plain body y lifted :: prev=512.000 new=503.553 expected=503.553
+PASS keyword body y lifted :: prev=537.000 new=528.553 expected=528.553
+PASS lift equals 10 output px :: 10.000000
+PASS unit body untouched :: prev=504.000 new=504.000
+PASS output size 500x702 :: (500, 702)
+PASS order body pixels moved :: bbox=(0, 2, 365, 93)
+PASS unit pixels unchanged :: bbox=None

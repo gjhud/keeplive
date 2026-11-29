@@ -1,0 +1,14 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2_remote.txt SHA 8917b61
+
+
+
+BRANCH_SHA 8917b611fc831dc47503e05cc7b02e99af6cfd36
+MARKER def _draw_centered(draw, xy, text, size, fill, max_width, bold=False): True
+MARKER BODY_MAX_SIZE = 30 True
+MARKER text_y = 512 True
+MARKER text_y = 537 True
+MARKER Adaptive body text: short descriptions grow up to ~30 template px True
+ABSENT stroke_width=1 True
+ABSENT thicken_cjk True
+

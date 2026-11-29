@@ -1,0 +1,6 @@
+PASS soft alpha constant :: 85
+PASS soft_bold_alpha parameter present
+PASS output size 500x702 :: (500, 702)
+PASS unit unchanged
+PASS soft bold adds weight :: delta=3.7297
+PASS soft lighter than hard outline :: soft=3.7297 hard=11.2280

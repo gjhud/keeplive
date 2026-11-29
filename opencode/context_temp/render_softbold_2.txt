@@ -1,0 +1,10 @@
+卡名柔化加粗 11/11：已实现并验证——指令卡中文名现在比无描边略粗，但明显轻于上一版硬描边；强度常量 NAME_SOFT_BOLD_ALPHA=85，方便再微调。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\diy_name_softbold_20261129_1128\card_template.py 后，修改 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py：
+1. 新增 NAME_SOFT_BOLD_ALPHA = 85
+2. _draw_centered 新增 soft_bold_alpha：在独立 RGBA 层画同色 1px 描边，整层降到 85/255 后合成进卡面，再画不透明文字本体；只处理中文字符，数字与正文不受影响
+3. 指令/反制卡卡名调用传入 soft_bold_alpha=NAME_SOFT_BOLD_ALPHA；单位卡、正文位置、字号上限都未动
+
+发现了什么：py_compile 通过；verify_diy_softbold.py 6 项 PASS / 0 FAIL。三版卡名区域对比：无描边为基准，柔化版灰度差 3.7297，硬描边版 11.2280，柔化约为硬描边的 1/3，正好取中间；单位卡整图像素完全一致；输出仍 500×702。内存方面每次渲染只临时创建一层 650×650 RGBA（约 1.7MB）并立即释放。
+
+下一步：热重载 bilikards，同步到 gjhud/keeplive 并复核远端。

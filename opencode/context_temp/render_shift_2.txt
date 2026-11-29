@@ -1,0 +1,7 @@
+效果文本上移 9/9：已按最终出图口径上移 10px 并验证通过——只动指令/反制卡描述，单位卡完全未变。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\diy_text_shift10_20261129_1125\card_template.py 后，修改 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py：在指令/反制分支新增 body_lift = 10 / OUT_PER_TEMPLATE_Y，正文起点由 512 / 537 改为 512 - body_lift / 537 - body_lift；关键词标签仍 507，单位卡分支不动。
+
+发现了什么：py_compile 通过；verify_diy_text_v3.py 7 项 PASS / 0 FAIL。无关键词起点 512→503.553，有关键词 537→528.553，换算回输出图正好上移 10.000000px；单张渲染确认指令卡正文像素发生变化、单位卡整图像素完全一致；输出仍 500×702。
+
+下一步：热重载 bilikards，同步到 gjhud/keeplive 并复核远端。

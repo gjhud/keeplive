@@ -59,6 +59,9 @@ DEFAULT_NAME_COLOR = (186, 192, 170)
 BODY_COLOR = (82, 85, 89)
 COST_COLOR = (181, 185, 165)
 STAT_COLOR = (191, 197, 183)
+# Optical bold for order names: a 1px same-colour outline composited at ~1/3
+# opacity.  Full opacity was too heavy, no outline was too thin.
+NAME_SOFT_BOLD_ALPHA = 85
 
 
 def available() -> bool:
@@ -114,16 +117,42 @@ def _text_width(draw, items) -> float:
     return sum(draw.textlength(ch, font=font) for ch, font in items)
 
 
-def _draw_centered(draw, xy, text, size, fill, max_width, bold=False):
-    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle)."""
+def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
+                   soft_bold_alpha=0):
+    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
+
+    ``soft_bold_alpha`` composites a faint same-colour outline on a separate
+    layer before drawing the solid glyphs, giving Chinese names a little more
+    weight without the heavy look of a full opaque stroke.
+    """
     items = _text_items(text, size, bold)
+    usable_width = max_width - (2 if soft_bold_alpha else 0)
     width = _text_width(draw, items)
-    while width > max_width and size > 8:
+    while width > usable_width and size > 8:
         size -= 1
         items = _text_items(text, size, bold)
         width = _text_width(draw, items)
     cx, cy = xy
     x = cx - width / 2
+    if soft_bold_alpha:
+        image = getattr(draw, "_image", None) or getattr(draw, "im", None)
+        if image is not None:
+            overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            overlay_draw = ImageDraw.Draw(overlay)
+            ox = x
+            for ch, font in items:
+                if ord(ch) > 0x2E80:
+                    overlay_draw.text((ox, cy), ch, font=font, fill=fill,
+                                      anchor="lm", stroke_width=1,
+                                      stroke_fill=fill)
+                ox += draw.textlength(ch, font=font)
+            channel = overlay.getchannel("A")
+            scaled = channel.point(lambda value: value * soft_bold_alpha // 255)
+            channel.close()
+            overlay.putalpha(scaled)
+            scaled.close()
+            image.alpha_composite(overlay)
+            overlay.close()
     for ch, font in items:
         draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
         x += draw.textlength(ch, font=font)
@@ -339,14 +368,17 @@ def render_template(spec: dict, art=None) -> Image.Image:
         # font height lower to reproduce the top baseline.  The name is raised
         # by 10 final-output pixels (converted to template pixels here).
         name_y = 486 - 10 / OUT_PER_TEMPLATE_Y
-        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410, bold=True)
+        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410,
+                       bold=True, soft_bold_alpha=NAME_SOFT_BOLD_ALPHA)
         # Upstream KARDS-Card-Builder: textY 512 without keywords, 537 with
-        # keywords (keyword label stays at y=507).  Match that placement.
+        # keywords (keyword label stays at y=507).  Shift the description up by
+        # 10 final-output pixels, expressed in template px to avoid drift.
+        body_lift = 10 / OUT_PER_TEMPLATE_Y
         if keywords:
             _draw_centered(draw, (325, 507), keywords, 15, BODY_COLOR, 360, bold=False)
-            text_y = 537
+            text_y = 537 - body_lift
         else:
-            text_y = 512
+            text_y = 512 - body_lift
     if description:
         # Auto-fit: short text is enlarged, long text shrink-wrapped so it
         # never spills past the bottom of the card frame.

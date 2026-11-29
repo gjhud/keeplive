@@ -1,0 +1,20 @@
+二次调整已完成上线：指令卡卡名去掉描边回到原字重，效果文本自适应最大字号从 20 提到 30；bilikards 热重载成功，已同步到 gjhud/keeplive，远端 SHA 8917b61。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_text_tune_20261129_1120\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - _draw_centered 删除 thicken_cjk 与 stroke_width=1 描边逻辑，卡名只保留原 bold=True 字重
+   - BODY_MAX_SIZE 从 20 改为 30，短文本放大到 30，长文本按长度递减，下限仍 11
+   - 正文位置沿用上轮对齐的 512（无关键词）/ 537（有关键词），关键词 507
+
+发现了什么：py_compile 通过；verify_diy_text_v2.py 15 项 PASS / 0 FAIL。短文本 30 号 1 行、中等文本 30 号 2 行、长文本自动降到 21 号 3 行，两种起点都不溢出，输出仍 500×702，卡名绘制调用已无 stroke_width。关于「最大的大约300多」按最合理假设理解为最大字号约 30；若你指最大宽度，当前 360 模板 px 原本就在 300 多，未改动。插画比例参数仍默认 0/0/1。
+
+验证命令：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text_v2_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+
+下一步：无阻塞。DIY 编辑器重新渲染指令卡即可看到更轻的卡名与更大的自适应正文；插画比例等你发具体值再改。
