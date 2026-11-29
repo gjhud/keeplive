@@ -2596,3 +2596,27 @@ desc: ��KARDS��
 jump_url: https://b23.tv/WinXp2C?share_medium=android&share_source=qq&bbid=XU47BCC4F1E89900B73C3AC1AD6B8701B31B6&ts=1795911380585
 [08:21:27.611] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0:  [ͼƬ]
 [09:32:35.161] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[10:03:10.943] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc �����д��벻�����Ҳ廰
+[10:03:10.943] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[10:03:48.606] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ComponentType.Video]
+[10:03:49.199] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: 2�ŷ�α
+[10:08:35.082] [Core] [INFO] [star.star_manager:1934]: Terminating plugin opencode_bridge ...
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler oc from plugin opencode_bridge (66)
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_status from plugin opencode_bridge (65)
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_result from plugin opencode_bridge (64)
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_new from plugin opencode_bridge (63)
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_stop from plugin opencode_bridge (62)
+[10:08:35.082] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_help from plugin opencode_bridge (61)
+[10:08:35.098] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_ask from plugin opencode_bridge (60)
+[10:08:35.098] [Core] [INFO] [star.star_manager:1817]: Removed handler on_private_message from plugin opencode_bridge (59)
+[10:08:35.098] [Core] [INFO] [star.star_manager:1131]: Loading plugin opencode_bridge ...
+[10:08:35.124] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_status
+[10:08:35.130] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_result
+[10:08:35.150] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+[10:08:35.162] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+[10:08:35.175] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+[10:08:35.183] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+[10:08:35.194] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_interject
+[10:08:35.194] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.6.1) by OpenCode: �� QQ ��Ϣת������ OpenCode ���֣��ң������ͻظ������
+[10:08:35.194] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
+[10:08:35.205] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)

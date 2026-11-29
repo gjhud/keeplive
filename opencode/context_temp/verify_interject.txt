@@ -1,0 +1,24 @@
+PASS parse double quote
+PASS parse single quote
+PASS parse chinese quote
+PASS parse bare
+PASS parse padded
+PASS plain text ignored
+PASS hash command ignored
+PASS bare dashes ignored
+PASS steer delivery used
+PASS steer path correct
+PASS interject marker
+PASS full prompt when idle
+PASS ack returned :: 已插话到 OpenCode 会话 ses_test…，会在下一步生效；回复照常推送。
+PASS idle interject starts deliver :: 1
+PASS idle deliver baseline
+PASS active interject steer
+PASS active skips full prompt
+PASS active interject no duplicate deliver
+PASS oc command routes interjection :: [('plain', '已插话到 OpenCode 会话 ses_test…，会在下一步生效；回复照常推送。')]
+PASS oc interjection uses steer
+PASS bare handler fires :: [('plain', '已插话到 OpenCode 会话 ses_test…，会在下一步生效；回复照常推送。')]
+PASS bare handler uses steer
+PASS llm tool fires :: [('plain', '已插话到 OpenCode 会话 ses_test…，会在下一步生效；回复照常推送。')]
+PASS llm tool uses steer

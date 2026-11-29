@@ -1,0 +1,30 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject.txt PASS 23 FAIL 1
+
+
+
+PASS parse double quote
+PASS parse single quote
+PASS parse chinese quote
+PASS parse bare
+PASS parse padded
+PASS plain text ignored
+PASS hash command ignored
+PASS bare dashes ignored
+PASS steer delivery used
+PASS steer path correct
+PASS interject marker
+PASS no full prompt when idle
+PASS ack returned :: �Ѳ廰�� OpenCode �Ự ses_test����������һ����Ч���ظ��ճ����͡�
+PASS idle interject starts deliver :: 1
+PASS idle deliver baseline
+PASS active interject steer
+FAIL active gets full prompt
+PASS active interject no duplicate deliver
+PASS oc command routes interjection :: [('plain', '�Ѳ廰�� OpenCode �Ự ses_test����������һ����Ч���ظ��ճ����͡�')]
+PASS oc interjection uses steer
+PASS bare handler fires :: [('plain', '�Ѳ廰�� OpenCode �Ự ses_test����������һ����Ч���ظ��ճ����͡�')]
+PASS bare handler uses steer
+PASS llm tool fires :: [('plain', '�Ѳ廰�� OpenCode �Ự ses_test����������һ����Ч���ظ��ճ����͡�')]
+PASS llm tool uses steer
+

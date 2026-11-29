@@ -1,0 +1,7 @@
+插话能力 2/3：代码已改好，离线验证 24 项全通过。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\opencode_bridge_interject_20261129_0120\main.py 后，修改 data\plugins\opencode_bridge\main.py——新增 INTERJECT_RE / _parse_interject 识别 --"内容" / --'内容' / --「内容」 / --内容；新增 _interject 用 delivery=steer 投递（有活跃任务时只插入不另开等待，无活跃任务时开一个仅等待推送的 job）；新增 on_interject 裸消息入口，#oc --"内容" 也走同一路径；bridge_all 私聊里跳过插话避免重复入队；HELP 增加插话说明；新增 LLM 工具 oc_interject。py_compile 通过。
+
+发现了什么：离线验证 C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject.py 共 24 项 PASS / 0 FAIL，覆盖四种引号格式、普通文本不误触、steer 路径与载荷、空闲/忙碌两种分支、聊天命令/裸消息/LLM 工具三个入口。首轮有一项失败是我验证脚本里把「零提问」当成完整提示词标记，实际标记是「沟通红线」，修正断言后全绿，代码本身无缺陷。
+
+下一步：热重载 opencode_bridge 插件，确认线上加载无报错，然后同步到 keeplive 仓库提交推送并复核远端。

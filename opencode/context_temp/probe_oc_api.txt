@@ -1,0 +1,35 @@
+GET /api/session -> 200 len=2049
+{"data":[{"id":"ses_ddf97a960ffeDr069jR37IfEsh","projectID":"2d71e05a1c1723d7e4033dd453f29f3c3d6f78af","cost":0,"tokens":{"input":3807572,"output":445315,"reasoning":377693,"cache":{"read":161576448,"write":0}},"outcome":"succeeded","time":{"created":1795840038565,"updated":1795917870115,"busy":1795917790977,"idle":1795882581688},"title":"AstrBot ↔ OpenCode","location":{"directory":"C:\\Users\\Administrator\\Documents\\默认项目"}},{"id":"ses_dea84a78bffeUB5ab3SeSAqGMV","projectID":"2d71e05a1c1723d7e4033dd453f29f3c3d6f78af","agent":"build","model":{"id":"big-pickle","providerID":"opencode","variant":"default"},"cost":0,"tokens":{"input":2590930,"output":178825,"reasoning":188570,"cache":{"read":73530624,"write":0}},"outcome":"succeeded","time":{"created":1795656735069,"updated":1795886194133,"busy":1795848504997,"idle":1795849080612,"viewed":1795834966633},"title":"AstrBot 部署","permissions":[],"location":{"directory":"C:\\Users\\Administrator\\Documents\\默认项目"}},{"id":"ses_de8092807fferAIUgutoQdaxMW","projectID":"2d71e05a1c1723d7e4033dd453f29f3c3d6f78af","cost":0,"tokens":{"input":220,"output":7,"reasoning":227,"cache":{"read":6144,"write":0}},"outcome":"succeeded","time":{"created":1795698382844,"updated":1795698385942,"busy":1795698382860,"idle":1795698385947},"title":"AstrBot ↔ OpenCode","location":{"directory":"C:\\Users\\Administrator\\Documents\\默认项目"}},{"id":"ses_de80f59d6ffeZ18hdqaeiWxi7c","projectID":"09d316790ad6d1065a53594da8cc677f99ffde52","cost":0,"tokens":{"input":22
+GET /doc -> 200 len=9401
+<!doctype html>
+<html lang="en" style="background-color: var(--v2-background-bg-deep, #fafafa)">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover"
+    />
+    <!-- data-sm lets the MetaProvider replace this pre-load title with the app's <Title> tags. -->
+    <title data-sm>OpenCode</title>
+    <link rel="icon" type="image/x-icon" href="/icons/prod/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/prod/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
+    <meta name="theme-color" content="#fafafa" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="og:image" content="/social-share.png" />
+    <meta property="twitter:image" content="/social-share.png" />
+    <script id="oc-theme-preload-script">;(function () {
+  var key = "opencode-theme-id"
+  var themeId = localStorage.getItem(key) || "oc-2"
+
+  var scheme = localStorage.getItem("opencode-color-scheme") || "system"
+  var isDark = scheme === "dark" || (scheme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
+  var mode = isDark ? "dark" : "light"
+
+  document.documentElement.dataset.theme = themeId
+  document.documentElement.data
+GET /openapi.json -> 200 len=501486
+{"openapi":"3.1.0","info":{"title":"opencode HttpApi","version":"0.0.1","description":"Experimental HttpApi surface for selected instance routes."},"paths":{"/api/info":{"get":{"tags":["server"],"operationId":"server.info","parameters":[],"security":[],"responses":{"200":{"description":"ServerInfo","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ServerInfo"}}}},"400":{"description":"InvalidRequestError","content":{"application/json":{"schema":{"$ref":"#/components/schemas/InvalidRequestErrorEncoded"}}}},"401":{"description":"UnauthorizedError","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UnauthorizedErrorEncoded"}}}}},"description":"Return the server identity, connection URLs, paths, and readiness status.","summary":"Get server info"}},"/api/pair":{"post":{"tags":["server"],"operationId":"server.pair","parameters":[],"security":[],"responses":{"200":{"description":"PairingCode","content":{"application/json":{"schema":{"$ref":"#/components/schemas/PairingCode"}}}},"400":{"description":"InvalidRequestError","content":{"application/json":{"schema":{"$ref":"#/components/schemas/InvalidRequestErrorEncoded"}}}},"401":{"description":"UnauthorizedError","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UnauthorizedErrorEncoded"}}}}},"description":"Create a short-lived, single-use code for a /auth/connect/:code pairing link.","summary":"Create pairing code"}},"/auth/connect/{code}":{"get":{"tags":["server"],"operationI
+GET /api -> 404 len=0

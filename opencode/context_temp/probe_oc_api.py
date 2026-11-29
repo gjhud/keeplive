@@ -1,34 +1,37 @@
-import json
+import asyncio
 import base64
-import urllib.request
+import json
 from pathlib import Path
 
-svc = "http://127.0.0.1:28894"
-sid = "ses_ddf97a960ffeDr069jR37IfEsh"
-pw = json.loads(Path.home().joinpath(".config/opencode/service.json").read_text(encoding="utf-8"))["password"]
-token = base64.b64encode(f"opencode:{pw}".encode()).decode()
+import aiohttp
 
-req = urllib.request.Request(
-    f"{svc}/api/session/{sid}/message?type=assistant&limit=100&order=desc",
-    headers={"Authorization": f"Basic {token}", "Accept": "application/json"},
-)
-with urllib.request.urlopen(req, timeout=10) as resp:
-    raw = resp.read()
+SERVICE = "http://127.0.0.1:28894"
+service_json = Path.home() / ".config" / "opencode" / "service.json"
+password = json.loads(service_json.read_text(encoding="utf-8")).get("password", "")
+token = base64.b64encode(("opencode:" + password).encode()).decode()
+HEADERS = {"Authorization": "Basic " + token, "Content-Type": "application/json"}
 
-lines = ["content-type: " + resp.headers.get("content-type", "")]
-data = json.loads(raw.decode("utf-8"))["data"]
-for m in data:
-    for p in m.get("content", []):
-        if isinstance(p, dict) and p.get("type") == "text":
-            lines.append("ID " + str(m.get("id")))
-            lines.append("TEXT " + repr(p.get("text", "")))
-            lines.append("HEX " + p.get("text", "")[:20].encode("utf-8").hex())
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_oc_api.txt")
+
+
+async def main():
+    lines = []
+    async with aiohttp.ClientSession() as session:
+        for path in ["/api/session", "/doc", "/openapi.json", "/api"]:
             try:
-                lines.append("FIX " + repr(p.get("text", "").encode("gbk").decode("utf-8")))
-            except Exception as e:
-                lines.append("FIX FAIL " + type(e).__name__)
-            break
-    if len(lines) > 20:
-        break
+                async with session.get(
+                    SERVICE + path,
+                    headers=HEADERS,
+                    timeout=aiohttp.ClientTimeout(total=10),
+                ) as resp:
+                    text = await resp.text()
+                    lines.append("GET %s -> %d len=%d" % (path, resp.status, len(text)))
+                    if resp.status == 200:
+                        lines.append(text[:1500])
+            except Exception as exc:
+                lines.append("GET %s ERROR %s" % (path, exc))
+    OUT.write_text("\n".join(lines), encoding="utf-8")
+    print("WROTE", OUT)
 
-Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_api_out.txt").write_text("\n".join(lines), encoding="utf-8")
+
+asyncio.run(main())

@@ -1,8 +1,8 @@
-COPIED 2445
+COPIED 2449
 SKIPPED 244
 REDACTIONS 13
-TOTAL_FILES 2445
-TOTAL_MB 172.4
+TOTAL_FILES 2449
+TOTAL_MB 174.3
 
 COPIED_LIST
 astrbot/config/bilikards_backup_config.json
@@ -1900,9 +1900,6 @@ opencode/config/service.json
 opencode/context/log/opencode.log
 opencode/context/opencode.db
 opencode/context/opencode.db-wal
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d84ecd001rbUNRs6HJurSFE.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d8a7fc001Mv0iUWMoA3Myh6.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d8c011001WYbSQqJ24Fvp02.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d8efdb001XycvX0CgvAc10B.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d921e2001wTWgCiS8kSRKZu.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d9acf4001dNoj7jgPxlmqhn.out
@@ -1926,6 +1923,9 @@ opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222eeb779001z
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222eed953001140BUf7mfWA3OW.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ef17ba001nZx6E4MHxvZIgm.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222efdd17001C57pl8GqyF0Igr.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222f0d733001EmdwhVeYDMSTLN.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222f11384001xhXxOG9oyzlUgA.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22507e43c001Y5SCK4oXNG3gh3.out
 opencode/context_temp/add_known_hosts.py
 opencode/context_temp/admin_gate_1.txt
 opencode/context_temp/admin_gate_2.txt
@@ -2028,7 +2028,11 @@ opencode/context_temp/color_question.png
 opencode/context_temp/color_question_pad.png
 opencode/context_temp/compare_cards.py
 opencode/context_temp/compare_cards.txt
+opencode/context_temp/daily_keepalive_notice.txt
 opencode/context_temp/daily_keepalive_snapshot.py
+opencode/context_temp/daily_keepalive_snapshot.txt
+opencode/context_temp/daily_snapshot_1.txt
+opencode/context_temp/daily_snapshot_final.txt
 opencode/context_temp/dbg.txt
 opencode/context_temp/debug_bili.py
 opencode/context_temp/debug_image_send.py

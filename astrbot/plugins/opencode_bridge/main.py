@@ -25,13 +25,14 @@ MESSAGE_LOOKBACK = 100
 POLL_SECONDS = 2
 
 HELP = """OpenCode 桥接（我 = 本机编码助手）
-#oc <内容>    把内容交给我处理，完成后自动推送回复
-#oc result    重发最近一次结果
-#oc status    查看会话、排队、当前进度与最近结果
-#oc stop      中断当前任务并清空排队任务
-#oc new       新建会话，清空上下文
-#oc 答案 <内容> 答复 OpenCode 提出的阻塞式问题（需开启 question_forward）
-#oc help      显示本帮助
+#oc <内容>      把内容交给我处理，完成后自动推送回复
+--"内容"        插话：不等当前任务结束，立刻把内容插到我的下一步（私聊直发或 #oc --"内容"）
+#oc result      重发最近一次结果
+#oc status      查看会话、排队、当前进度与最近结果
+#oc stop        中断当前任务并清空排队任务
+#oc new         新建会话，清空上下文
+#oc 答案 <内容>  答复 OpenCode 提出的阻塞式问题（需开启 question_forward）
+#oc help        显示本帮助
 
 交流约定：默认中文；结论先行，再给解释与细节；长任务分多条消息主动汇报进度与下一步，
 不要只在最后回复一次；默认零提问，缺信息自行决策并直接推进。
@@ -92,6 +93,23 @@ def _as_bool(value, default=False) -> bool:
     if value is None:
         return default
     return value not in (False, 0, "false", "False", "0", "")
+
+
+# 形如 --"内容" / --'内容' / --「内容」 / --内容，表示插话而非新任务。
+INTERJECT_RE = re.compile(
+    r"^\s*--\s*(?:\"([^\"]*)\"|'([^']*)'|「([^」]*)」|(.*))\s*$", re.S
+)
+
+
+def _parse_interject(text: str) -> str | None:
+    """Extract an interjection payload from --"..." style messages."""
+    match = INTERJECT_RE.match(text or "")
+    if not match:
+        return None
+    for group in match.groups():
+        if group is not None and group.strip():
+            return group.strip()
+    return None
 
 
 @register(
@@ -697,6 +715,72 @@ class OpenCodeBridge(Star):
             return f"已排队第 {position} 位，前面任务完成后自动执行。可用 #oc status 查看。"
         return f"已交给 OpenCode（会话 {sid}…），完成后自动推送回复；进度可用 #oc status 查看。"
 
+    async def _interject(
+        self, event: AstrMessageEvent, text: str, silent: bool = False
+    ) -> str:
+        """Deliver a mid-task interjection via delivery=steer (no queue wait)."""
+        sid = str(self.state.get("session_id") or "")
+        if not sid:
+            sid = await self._ensure_session()
+        baseline_id = await self._latest_assistant_id(sid)
+        if self._active_job is not None:
+            # 当前任务还在运行，steer 会在模型下一次调用前送达，
+            # 现有 _wait_for_reply 会以更早的 baseline 抓到新回复并推送。
+            payload = f"【插话】{text}"
+        else:
+            payload = self._full_prompt(f"【插话】{text}")
+        await self._oc_request(
+            "POST",
+            f"/api/session/{sid}/prompt",
+            {"text": payload, "delivery": "steer"},
+            timeout=30,
+        )
+        self.state["last_request"] = text
+        self.state["last_request_at"] = int(time.time())
+        self._save_state()
+        if self._active_job is None:
+            job = Job(
+                umo=str(event.unified_msg_origin or ""),
+                text=text,
+                timeout=max(30, self._int_config("timeout_seconds", 900)),
+                epoch=self._generation,
+            )
+            self._active_job = job
+            self._active_stage = "插话处理中"
+
+            async def _run_interject():
+                try:
+                    await self._deliver(job, sid, baseline_id)
+                finally:
+                    if self._active_job is job:
+                        self._active_job = None
+                        self._active_stage = ""
+
+            task = asyncio.create_task(_run_interject())
+            self._tasks.add(task)
+            task.add_done_callback(self._tasks.discard)
+        if silent:
+            return ""
+        return f"已插话到 OpenCode 会话 {sid[:16]}…，会在下一步生效；回复照常推送。"
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    async def on_interject(self, event: AstrMessageEvent):
+        """Handle bare --"..." interjections without needing bridge_all or #oc."""
+        if not self._enabled() or not self._allowed(event):
+            return
+        text = (event.get_message_str() or "").strip()
+        payload = _parse_interject(text)
+        if payload is None:
+            return
+        try:
+            result = await self._interject(event, payload, silent=False)
+            if result:
+                yield event.plain_result(result)
+        except Exception as exc:
+            yield event.plain_result(f"插话失败：{exc}")
+
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
     )
@@ -713,6 +797,11 @@ class OpenCodeBridge(Star):
         parts = raw.split(None, 1)
         sub = parts[0].lower() if parts else ""
         rest = parts[1].strip() if len(parts) > 1 else ""
+
+        interject = _parse_interject(raw)
+        if interject is not None:
+            yield event.plain_result(await self._interject(event, interject))
+            return
 
         if not raw or sub in {"help", "帮助", "?"}:
             yield event.plain_result(HELP)
@@ -863,6 +952,15 @@ class OpenCodeBridge(Star):
         async for result in self.oc(event, GreedyStr(message)):
             yield result
 
+    @llm_tool(name="oc_interject")
+    async def tool_oc_interject(self, event: AstrMessageEvent, message: str):
+        """在当前任务运行时插话，内容会在 OpenCode 下一步立刻生效，无需排队。
+
+        Args:
+            message(string): 要插话的内容。
+        """
+        yield event.plain_result(await self._interject(event, message))
+
     @filter.event_message_type(filter.EventMessageType.PRIVATE_MESSAGE)
     async def on_private_message(self, event: AstrMessageEvent):
         """可选透明桥接：开启 bridge_all 后，普通私聊消息也进入同一会话队列。"""
@@ -873,6 +971,8 @@ class OpenCodeBridge(Star):
         text = (event.get_message_str() or "").strip()
         if not text or text.startswith(("/", "#")):
             return
+        if _parse_interject(text) is not None:
+            return  # 插话由 on_interject 处理，避免重复入队
         try:
             self._enqueue_request(event, text, silent=True)
         except Exception as exc:
