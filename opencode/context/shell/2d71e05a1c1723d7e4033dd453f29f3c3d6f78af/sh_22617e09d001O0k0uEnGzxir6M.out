@@ -1,0 +1,12 @@
+PUSH 200 chars 59
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\measure_width062.txt
+
+scale=0.50 lines=3 diff=15.00 chars=0.52 | �ټ�һ����P-40 սӥ����ʹ���ö� | Ա�������ѷ���ը������Ϊ�� | ��2����
+scale=0.60 lines=3 diff=23.80 chars=0.82 | �ټ�һ����P-40 սӥ����ʹ���ö� | Ա�������ѷ���ը������Ϊ�� | ��2����
+scale=0.62 lines=3 diff=25.56 chars=0.88 | �ټ�һ����P-40 սӥ����ʹ���ö� | Ա�������ѷ���ը������Ϊ�� | ��2����
+scale=0.65 lines=3 diff=-0.80 chars=-0.03 | �ټ�һ����P-40 սӥ����ʹ���� | ��Ա�������ѷ���ը������Ϊ | �ټ�2����
+scale=0.70 lines=3 diff=3.60 chars=0.12 | �ټ�һ����P-40 սӥ����ʹ���� | ��Ա�������ѷ���ը������Ϊ | �ټ�2����
+stroke=0 cjk_bottom=59 latin_bottom=57 lift_needed=2
+stroke=1 cjk_bottom=59 latin_bottom=58 lift_needed=1
+

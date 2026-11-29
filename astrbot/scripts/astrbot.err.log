@@ -1,3 +1,6 @@
 [2026-11-28 14:57:17 +0800] [1272] [INFO] Running on http://0.0.0.0:6185 (CTRL + C to quit)
 Unclosed client session
 client_session: <aiohttp.client.ClientSession object at 0x000001DAE7F38260>
+[botpy] �ӿ������쳣����������: https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages, �������: 400, ��������: {'message': '��Ϣ����Υ��', 'code': 40034006, 'err_code': 40034006, 'trace_id': '18f1e38976319862b0f45e35fbcc2089'}, trace_id:18f1e38976319862b0f45e35fbcc2089
+[botpy] �ӿ������쳣����������: https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages, �������: 400, ��������: {'message': '������Ϣʧ��, ��Ȩ��', 'code': 40034105, 'err_code': 40034105, 'trace_id': 'b1f0bb7ebeb42e1ac35ff83a39098147'}, trace_id:b1f0bb7ebeb42e1ac35ff83a39098147
+Run time of job "SharedPreferences._clear_temporary_cache (trigger: interval[1 day, 0:00:00], next run at: 2026-11-29 14:57:02 CST)" was missed by 0:00:03.900411

@@ -1,0 +1,8 @@
+BRANCH_SHA fedf24f2da687f14da32a4d7b2391a481e32bd46
+MARKER TEXT_EDGE_MARGIN_PX = 10 True
+MARKER ORDER_BODY_MAX_SIZE = 29 True
+MARKER LATIN_BODY_WIDTH_SCALE = 0.5 True
+MARKER LATIN_BASELINE_LIFT = -2 True
+MARKER def _draw_latin_run True
+MARKER latin_width_scale=body_latin_width_scale True
+MARKER Franklin Gothic Book Regular.ttf True

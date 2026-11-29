@@ -3528,3 +3528,379 @@ jump_url: https://b23.tv/WinXp2C?share_medium=android&share_source=qq&bbid=XU47B
 [13:10:14.652] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
 [13:10:14.652] [bilikards] [INFO] [bilikards.web_api:1201]: Manual deck Web API routes registered
 [13:10:14.652] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[13:10:55.843] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ƫ����������֪/661DCF251569E52DB71C000ADEB09206: ���ˣ����ڱ�Ѫ��զ��ô����
+[13:10:58.488] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [������Ϣ(: [����])] <@661DCF251569E52DB71C000ADEB09206> �����Ұ��㡣
+[13:17:33.142] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [������Ϣ] <@2FCE820D74BC246886D42CDD151C7443> ��һ�غϡ�һ�Σ�
+[13:17:46.353] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ��DIY����
+[13:17:48.785] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:17:49.123] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:17:49.162] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:17:57.887] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: OK
+[13:17:59.972] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ����
+[13:18:01.755] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:18:20.699] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: ��
+[13:18:31.068] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ����
+[13:18:37.709] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ComponentType.Video]
+[13:18:47.249] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ComponentType.Video]
+[13:18:54.049] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: ���ҵ�Ӣ��ͷ
+[13:19:19.292] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [������Ϣ(: ����)] <@2FCE820D74BC246886D42CDD151C7443> ������
+[13:19:26.427] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ������
+[13:19:28.594] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:19:33.941] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: ����
+[13:19:38.137] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:19:41.343] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:21:25.192] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ���ҽ��������
+[13:21:27.800] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ���룡
+[13:21:30.817] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:42:20.390] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:42:31.634] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:42:44.013] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [������Ϣ] ���� [ͼƬ]
+[13:42:56.352] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ��өҲ����
+[13:42:58.931] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: <@2FCE820D74BC246886D42CDD151C7443>
+[13:45:03.429] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: nm
+[13:45:29.205] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:45:43.346] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:45:48.275] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ��ө����
+[13:45:51.601] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [����] [ͼƬ]
+[13:45:52.644] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [����] [ͼƬ]
+[13:45:56.157] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:45:58.194] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [����] [ͼƬ]
+[13:46:14.301] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ����ѡ�񷴲������ӱ���
+[13:46:23.472] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ��Ȼ��
+[13:46:25.764] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [����] [ͼƬ]
+[13:47:15.562] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: [������Ϣ(: ��Ȼ��)] <@BEF6DFD99478233DD6F37E9B6B08B2D0> �����ʲô�ְ���
+[13:47:45.587] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ��Ҫ����ȼ���ͣ�
+[13:47:51.844] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:48:34.578] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [������Ϣ(: ��Ҫ����ȼ���ͣ�)] <@2FCE820D74BC246886D42CDD151C7443> ���Ʋ��������
+[13:48:41.452] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ���㱻����
+[13:48:53.908] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ��������û�˺���
+[13:48:55.239] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: �ܣ��ܡ���?!
+[13:48:55.513] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: û�����д�����
+[13:49:05.635] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: �����Լ�����c�˺���
+[13:49:11.999] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5:  [ͼƬ]
+[13:49:12.610] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ������ȼ����
+[13:49:15.401] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ����ө�����˺�����
+[13:49:24.007] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ��
+[13:49:39.745] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: #kards diy new
+[13:49:39.751] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѽ��� DIY ģʽ�����ڱ༭ DIY-02
+ģʽ��ÿ����Ϣֻ�޸����ſ������Զ����棬���磺
+��=���粿�� ��Ӫ=�¹� ����=̹�� ��=3 ��=4 ��=2 ����=����
+ֱ�Ӹ�ͼ�ɵ���ͼ��Ҳ���� JSON��{"name":"���Կ�","cost":2}
+kards diy help �鿴�÷� | kards diy list �鿴�ѱ���
+�����༭�ϴεĿ���kards diy last
+���������˳�����exit������������ kards diy exit �˳�ģʽ����Ƭ������ [ͼƬ]
+[13:49:59.306] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5:  [ͼƬ]
+[13:49:59.768] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-02 [ͼƬ]
+[13:50:11.425] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:50:36.643] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: ��:�ܣ���!
+[13:50:36.873] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-02 [ͼƬ]
+[13:50:46.733] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [������Ϣ(: �ѱ��沢���£�DIY-02)] [At:A392D3E3CA260060F85C96E6C63EC179] С��
+[13:50:54.243] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:51:23.542] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: ��Ӫ:���� ��:9 ��:1 ��:78
+[13:51:23.767] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-02 [ͼƬ]
+[13:52:09.520] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: ϡ�ж�:��Ӣ �ؼ���:��ս
+[13:52:09.744] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-02 [ͼƬ]
+[13:52:12.308] [Core] [INFO] [qqofficial.qqofficial_message_event:739]: [QQOfficial] �ظ���Ϣʧ��: ��Ϣ����Υ��, ����ʹ���������ͽӿڡ�
+[13:52:12.790] [Core] [ERRO] [v4.29.4] [respond.stage:400]: Failed to send the message chain: chain = MessageChain(chain=[Plain(type=<ComponentType.Plain: 'Plain'>, text='�ѱ��沢���£�DIY-02'), Image(type=<ComponentType.Image: 'Image'>, file='file:///C:/Users/Administrator/Documents/%E9%BB%98%E8%AE%A4%E9%A...<141 chars>', url='', path='C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugin_data\\bilikards...<101 chars>')], use_t2i_=None, use_markdown_=None, type=None), error = ��Ϣ����Υ��
+Traceback (most recent call last):
+
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+
+  File "C:\Users\Administrator\.local\bin\astrbot.exe\__main__.py", line 10, in <module>
+
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\click\core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ��    ��     ��       �� {}
+           ��    ��     �� ()
+           ��    �� <function Command.main at 0x000001DAD409A020>
+           �� <Group cli>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\click\core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ��    ��      �� <click.core.Context object at 0x000001DAD6429310>
+         ��    �� <function Group.invoke at 0x000001DAD409AF20>
+         �� <Group cli>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\click\core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+           ��               ��       ��       ��      �� <click.core.Context object at 0x000001DAD6571DF0>
+           ��               ��       ��       �� <function Command.invoke at 0x000001DAD4099D00>
+           ��               ��       �� <Command run>
+           ��               �� <click.core.Context object at 0x000001DAD6571DF0>
+           �� <function Group.invoke.<locals>._process_result at 0x000001DAD3B7E980>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\click\core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ��   ��      ��    ��           ��   �� {'reset_password': False, 'port': None, 'reload': False}
+           ��   ��      ��    ��           �� <click.core.Context object at 0x000001DAD6571DF0>
+           ��   ��      ��    �� <function run at 0x000001DAD6E1E980>
+           ��   ��      �� <Command run>
+           ��   �� <function Context.invoke at 0x000001DAD4098EA0>
+           �� <click.core.Context object at 0x000001DAD6571DF0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\click\core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ��         ��       �� {'reset_password': False, 'port': None, 'reload': False}
+           ��         �� ()
+           �� <function run at 0x000001DAD6E1E980>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\cli\commands\cmd_run.py", line 66, in run
+    asyncio.run(run_astrbot(astrbot_root))
+    ��       ��   ��           �� WindowsPath('C:/Users/Administrator/Documents/Ĭ����Ŀ')
+    ��       ��   �� <function run_astrbot at 0x000001DAD6E1E660>
+    ��       �� <function run at 0x000001DAD64A68E0>
+    �� <module 'asyncio' from 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\Lib\\asy...
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ��      ��   �� <coroutine object run_astrbot at 0x000001DAD6DC2F00>
+           ��      �� <function Runner.run at 0x000001DAD64F2DE0>
+           �� <asyncio.runners.Runner object at 0x000001DAD642B2F0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ��    ��     ��                  �� <Task pending name='Task-1' coro=<run_astrbot() running at C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-p...
+           ��    ��     �� <function BaseEventLoop.run_until_complete at 0x000001DAD64F0860>
+           ��    �� <ProactorEventLoop running=True closed=False debug=False>
+           �� <asyncio.runners.Runner object at 0x000001DAD642B2F0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    ��    �� <function ProactorEventLoop.run_forever at 0x000001DAD655A700>
+    �� <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    ��    �� <function BaseEventLoop._run_once at 0x000001DAD64F25C0>
+    �� <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    ��      �� <function Handle._run at 0x000001DAD6489A80>
+    �� <Handle Task.task_wakeup(<Future finished result=None>)>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    ��    ��            ��    ��           ��    �� <member '_args' of 'Handle' objects>
+    ��    ��            ��    ��           �� <Handle Task.task_wakeup(<Future finished result=None>)>
+    ��    ��            ��    �� <member '_callback' of 'Handle' objects>
+    ��    ��            �� <Handle Task.task_wakeup(<Future finished result=None>)>
+    ��    �� <member '_context' of 'Handle' objects>
+    �� <Handle Task.task_wakeup(<Future finished result=None>)>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 96, in execute
+    await self._process_stages(event)
+          ��    ��               �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+          ��    �� <function PipelineScheduler._process_stages at 0x000001DAE097F9C0>
+          �� <astrbot.core.pipeline.scheduler.PipelineScheduler object at 0x000001DAE53A67E0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 65, in _process_stages
+    await self._process_stages(event, i + 1)
+          ��    ��               ��      �� 6
+          ��    ��               �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+          ��    �� <function PipelineScheduler._process_stages at 0x000001DAE097F9C0>
+          �� <astrbot.core.pipeline.scheduler.PipelineScheduler object at 0x000001DAE53A67E0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 76, in _process_stages
+    await coroutine
+          �� <coroutine object RespondStage.process at 0x000001DAE1591480>
+> File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\respond\stage.py", line 398, in process
+    await event.send(chain)
+          ��     ��    �� MessageChain(chain=[Plain(type=<ComponentType.Plain: 'Plain'>, text='�ѱ��沢���£�DIY-02'), Image(type=<ComponentType.Image: 'Image...
+          ��     �� <function WatchModePlugin._patch_event_sends.<locals>.wrapped at 0x000001DAE89F1620>
+          �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+
+  File "C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins\watchmode\main.py", line 287, in wrapped
+    return await _orig(self_event, message)
+                 ��     ��           �� MessageChain(chain=[Plain(type=<ComponentType.Plain: 'Plain'>, text='�ѱ��沢���£�DIY-02'), Image(type=<ComponentType.Image: 'Image...
+                 ��     �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+                 �� <function QQOfficialMessageEvent.send at 0x000001DAE422A160>
+
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py", line 203, in send
+    await self._post_send()
+          ��    �� <function QQOfficialMessageEvent._post_send at 0x000001DAE422A5C0>
+          �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py", line 385, in _post_send
+    ret = await self._post_send_one(message_chain, stream_for_chain)
+                ��    ��              ��              �� None
+                ��    ��              �� MessageChain(chain=[Plain(type=<ComponentType.Plain: 'Plain'>, text='�ѱ��沢���£�DIY-02'), Image(type=<ComponentType.Image: 'Image...
+                ��    �� <function QQOfficialMessageEvent._post_send_one at 0x000001DAE422A660>
+                �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py", line 568, in _post_send_one
+    ret = await self._send_with_markdown_fallback(
+                ��    �� <staticmethod(<function QQOfficialMessageEvent._send_with_markdown_fallback at 0x000001DAE422A700>)>
+                �� <astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent object at 0x000001DAE7581CD0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py", line 737, in _send_with_markdown_fallback
+    return await send_func(payload)
+                 ��         �� {'msg_type': 7, 'msg_seq': 5877, 'media': {'file_uuid': 'EhR5A3JCbZB6EpUTDl_Cth9U0NpKBBia_iAg_wooqKegp76smAMyBHByb2RQgL2jAVoQ...
+                 �� <function QQOfficialMessageEvent._post_send_one.<locals>.<lambda> at 0x000001DA80EF4C20>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\botpy\api.py", line 1424, in post_group_message
+    return await self._http.request(route, json=payload)
+                 ��    ��     ��       ��           �� {'group_openid': 'AE1CFC665B75D11A217A4BDB2DBC057A', 'msg_type': 7, 'content': '�ѱ��沢���£�DIY-02', 'embed': None, 'ark': None, '...
+                 ��    ��     ��       �� <botpy.http.Route object at 0x000001DA839E71A0>
+                 ��    ��     �� <function BotHttp.request at 0x000001DAE41B9760>
+                 ��    �� <botpy.http.BotHttp object at 0x000001DAE5F8E810>
+                 �� <botpy.api.BotAPI object at 0x000001DAE5F8E960>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\botpy\http.py", line 190, in request
+    return await _handle_response(response)
+                 ��                �� <ClientResponse(https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages) [400 Bad Request]>
+                 ��                  <CIMultiDic...
+                 �� <function _handle_response at 0x000001DAE418BC40>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\botpy\http.py", line 85, in _handle_response
+    raise ServerError(message) from None  # adding from None to prevent chain exception being raised
+          ��           �� '��Ϣ����Υ��'
+          �� <class 'botpy.errors.ServerError'>
+
+botpy.errors.ServerError: ��Ϣ����Υ��
+[13:52:19.295] [Core] [INFO] [respond.stage:237]: Prepare to send - ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: 
+
+
+[13:52:19.295] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[13:52:19.295] [Core] [INFO] [runners.tool_loop_agent_runner:1185]: Agent ʹ�ù���: ['kards_diy']
+[13:52:19.295] [Core] [INFO] [runners.tool_loop_agent_runner:1241]: ʹ�ù��ߣ�kards_diy��������{'spec': 'list'}
+[13:52:21.357] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5:  [ͼƬ]
+[13:52:21.657] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-02 [ͼƬ]
+[13:52:22.063] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:1376]: kards_diy û�з���ֵ�������ѽ����ֱ�ӷ��͸��û���
+[13:52:24.756] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `kards_diy` Result: The tool has no return value, or has sent the result directly to the user.
+[13:52:40.172] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: �˳�
+[13:52:40.213] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-02���ܣ���!���ѱ��棨����ͼ��
+�����༭��kards diy show DIY-02 �� kards diy last
+�½���һ�ţ�kards diy new [ͼƬ]
+[13:52:55.502] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5:  [ͼƬ]
+[13:53:31.514] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ��������
+[13:53:35.414] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[13:53:59.092] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: �����Զ
+[13:54:38.743] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5:  [ͼƬ]
+[13:55:23.170] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #kards diy last
+[13:55:23.343] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����༭��DIY-02
+�ѽ��� DIY ģʽ������ÿ����Ϣ���޸Ĳ��������ſ������������˳����� kards diy exit �˳� [ͼƬ]
+[13:55:37.394] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �˳�
+[13:55:37.414] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-02���ܣ���!���ѱ��棨����ͼ��
+�����༭��kards diy show DIY-02 �� kards diy last
+�½���һ�ţ�kards diy new [ͼƬ]
+[13:56:02.162] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #kards diy show DIY-01
+[13:56:02.367] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����༭��DIY-01
+�ѽ��� DIY ģʽ������ÿ����Ϣ���޸Ĳ��������ſ������������˳����� kards diy exit �˳� [ͼƬ]
+[13:56:26.461] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �˳�
+[13:56:26.470] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-01���ɻ��ӡ��ѱ��棨����ͼ��
+�����༭��kards diy show DIY-01 �� kards diy last
+�½���һ�ţ�kards diy new [ͼƬ]
+[13:57:46.835] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ��խ�˵�...�����ĵ��Դ�һ�㣬���ȵ���һ�㣬���ɸ������õ���
+[13:57:46.842] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[13:58:01.766] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --�в�ȷ���ľ���
+[13:58:01.782] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode �Ự ses_ddf97a960ffe����������һ����Ч���ظ��ճ����͡� [ͼƬ]
+[13:58:44.610] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[13:59:15.715] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: <@2FCE820D74BC246886D42CDD151C7443>
+[14:00:09.421] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ������������ɶ...
+[14:00:09.421] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[14:01:45.238] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ����
+[14:01:58.392] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ����Ի���
+[14:02:06.479] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[14:02:13.074] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: �Ҵ����
+[14:02:14.598] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[14:02:16.656] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: Ӣ��ʨ
+[14:02:23.389] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: �����㱾����
+[14:02:50.844] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ��Ϊʲô��������������
+[14:02:57.756] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --...������
+[14:02:57.773] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode �Ự ses_ddf97a960ffe����������һ����Ч���ظ��ճ����͡� [ͼƬ]
+[14:02:58.743] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: �����Ҿ��ܳԸ�����
+[14:03:01.913] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: Ҳ�������ࣿ
+[14:03:03.696] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����:����]
+[14:06:24.468] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:07:07.613] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: ���һ��������
+[14:07:09.477] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [����] [ͼƬ]
+[14:07:21.642] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:07:22.591] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:08:30.763] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [������Ϣ(: ���һ��������)] <@BEF6DFD99478233DD6F37E9B6B08B2D0> ����
+[14:09:45.127] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:45.817] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:46.603] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:47.436] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:48.318] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:48.974] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:50.337] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:51.186] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:51.860] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:52.745] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:53.494] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:09:54.359] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:10:00.961] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F: <@2FCE820D74BC246886D42CDD151C7443>
+[14:12:01.296] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: [������Ϣ(: === ��Ϣ 1 ===
+[��Ϣ����]   ����
+[��Ϣ����] ������Ϣ
+[������Ϣ]
+--- ��1�� ---
+    [��Ϣ����] ���һ��������
+    [��Ϣ����] ������Ϣ)] <@2FCE820D74BC246886D42CDD151C7443> ����ô������
+[14:12:06.356] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:18:07.483] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: ��������
+[14:18:11.367] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: [����] [ͼƬ]
+[14:18:41.256] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���ǲ�׹��ө������/2FCE820D74BC246886D42CDD151C7443: �Ժ�Ⱥ�﷢һĦ�����µ�����ˢ��
+[14:19:02.383] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ƫ����������֪/661DCF251569E52DB71C000ADEB09206: �����㱾����
+[14:23:37.202] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[14:28:09.163] [opencode_bridge] [WARN] [v4.29.4] [opencode_bridge.main:648]: OpenCode �ظ�����ʧ��: OpenCode �� 900 ����û�з����»ظ�
+[14:30:26.045] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:32:08.794] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:32:10.462] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ���� ������/BD4F95EF9552E3923B97E6B150889D7F:  [ͼƬ]
+[14:32:21.060] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] ����С����/BEF6DFD99478233DD6F37E9B6B08B2D0: �᲻ˢ��
+[14:48:38.273] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official]  [ͼƬ]
+[14:55:48.041] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc stop
+[14:55:48.072] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �������ж� OpenCode ��ǰ���� [ͼƬ]
+[14:56:19.516] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ���Ǳ����˰�...������
+[14:56:19.520] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[14:57:47.081] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc �Ⱦ�����
+[14:57:47.093] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[14:59:04.958] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (68)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (67)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (66)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (65)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (64)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (63)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (62)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (61)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (60)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (59)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (58)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (57)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (56)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (55)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (54)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (53)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (52)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (51)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (50)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (49)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (48)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (47)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (46)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (45)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (44)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (43)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (42)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (41)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (40)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (39)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (38)
+[14:59:04.958] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (37)
+[14:59:04.981] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+[14:59:05.577] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[14:59:05.577] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[14:59:05.585] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[14:59:05.585] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[14:59:05.602] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[14:59:05.602] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[14:59:05.619] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[14:59:05.629] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[14:59:05.634] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[14:59:05.634] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[14:59:05.655] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[14:59:05.666] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[14:59:05.682] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[14:59:05.682] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[14:59:05.698] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[14:59:05.714] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[14:59:05.714] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[14:59:05.732] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[14:59:05.746] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[14:59:05.746] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[14:59:05.763] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[14:59:05.763] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[14:59:05.778] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[14:59:05.783] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[14:59:05.795] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[14:59:05.795] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS �������ѯ�ٷ� B վ��̬�������Ƶ���������鵼���벢���ɿ���ͼƬ��
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+
+[14:59:05.795] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[14:59:05.795] [bilikards] [INFO] [bilikards.web_api:1201]: Manual deck Web API routes registered
+[14:59:05.795] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
