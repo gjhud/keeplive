@@ -1,0 +1,12 @@
+PUSH 200 chars 316
+
+
+Get-Content : �Ҳ���·����C:\Users\Administrator\AppData\Local\Temp\2\opencode\scan_width_size.txt������Ϊ��·�������ڡ�
+����λ�� ��:1 �ַ�: 384
++ ... Out-String; Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Admini..._width_size.txt:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+

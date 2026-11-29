@@ -1,0 +1,13 @@
+width(margin=10)=405.12
+size=28 cjk_bottom=58 latin_bottom=56 cjk_minus_latin=2 lift_needed=-2
+size=28 scale=0.50 lines=3 diff=-22.00 chars=-0.79 | 召集一个“P-40 战鹰”，使其获得动 | 员。若有友方轰炸机，改为召集2 | 个。
+size=28 scale=0.60 lines=3 diff=-15.20 chars=-0.54 | 召集一个“P-40 战鹰”，使其获得动 | 员。若有友方轰炸机，改为召集2 | 个。
+size=28 scale=0.70 lines=3 diff=-8.40 chars=-0.30 | 召集一个“P-40 战鹰”，使其获得动 | 员。若有友方轰炸机，改为召集2 | 个。
+size=29 cjk_bottom=59 latin_bottom=57 cjk_minus_latin=2 lift_needed=-2
+size=29 scale=0.50 lines=3 diff=15.00 chars=0.52 | 召集一个“P-40 战鹰”，使其获得动 | 员。若有友方轰炸机，改为召 | 集2个。
+size=29 scale=0.60 lines=3 diff=23.80 chars=0.82 | 召集一个“P-40 战鹰”，使其获得动 | 员。若有友方轰炸机，改为召 | 集2个。
+size=29 scale=0.70 lines=3 diff=3.60 chars=0.12 | 召集一个“P-40 战鹰”，使其获得 | 动员。若有友方轰炸机，改为 | 召集2个。
+size=30 cjk_bottom=60 latin_bottom=58 cjk_minus_latin=2 lift_needed=-2
+size=30 scale=0.50 lines=3 diff=-13.50 chars=-0.45 | 召集一个“P-40 战鹰”，使其获得 | 动员。若有友方轰炸机，改为 | 召集2个。
+size=30 scale=0.60 lines=3 diff=-4.20 chars=-0.14 | 召集一个“P-40 战鹰”，使其获得 | 动员。若有友方轰炸机，改为 | 召集2个。
+size=30 scale=0.70 lines=3 diff=5.10 chars=0.17 | 召集一个“P-40 战鹰”，使其获得 | 动员。若有友方轰炸机，改为 | 召集2个。

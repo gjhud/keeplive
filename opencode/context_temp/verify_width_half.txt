@@ -1,0 +1,25 @@
+PASS margin back to 10 :: 10
+PASS body width ~405.12 :: 405.120
+PASS order size 29 :: 29
+PASS width scale 0.5 :: 0.5
+PASS baseline lift -2 :: -2
+PASS Latin font size == CJK size :: {29}
+PASS Book font kept
+PASS advance halved :: wide=81.000 squeezed=40.500
+PASS name position unchanged :: 471.640
+PASS body width 405.12 :: 405.120
+PASS body size 29 :: 29
+PASS order latin factor 1.0 :: {'latin_factor': 1.0, 'baseline_lift': -2, 'latin_book': True, 'latin_width_scale': 0.5}
+PASS order latin_book True :: {'latin_factor': 1.0, 'baseline_lift': -2, 'latin_book': True, 'latin_width_scale': 0.5}
+PASS order width scale 0.5 :: {'latin_factor': 1.0, 'baseline_lift': -2, 'latin_book': True, 'latin_width_scale': 0.5}
+PASS order lift -2 :: -2
+PASS unit untouched :: [(504, 30, 360, {'latin_factor': 1.0, 'baseline_lift': 0.0, 'latin_book': False, 'latin_width_scale': 1.0})]
+PASS unit pixels identical
+PASS three lines :: 3
+PASS line 1 ends 动 :: 召集一个“P-40 战鹰”，使其获得动
+PASS line 2 ends 召 :: 员。若有友方轰炸机，改为召
+PASS line 3 contains 2个 :: 集2个。
+PASS L2 narrower than L1 :: L1=392.00 L2=377.00 diff=15.00 chars=0.52
+PASS all lines within width :: [392.0, 377.0, 95.5]
+PASS Latin ink bottom aligned :: cjk=59 latin=59 diff=0
+PASS output 500x702 :: (500, 702)

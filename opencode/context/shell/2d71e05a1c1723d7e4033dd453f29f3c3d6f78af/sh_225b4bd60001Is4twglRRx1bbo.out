@@ -1,0 +1,6 @@
+IDX 494 LEAD=13 ::         body_size = _adaptive_body_size(draw, description, body_width, text_y,
+IDX 495 LEAD=40 ::                                         max_size=body_max_size,
+IDX 496 LEAD=40 ::                                         latin_factor=body_latin_factor)
+IDX 497 LEAD=13 ::         _draw_body(draw, 325, text_y, description, body_size, body_width,
+IDX 498 LEAD=19 ::                    latin_factor=body_latin_factor,
+IDX 499 LEAD=25 ::                    baseline_lift=LATIN_BASELINE_LIFT if body_latin_factor != 1.0 else 0.0)

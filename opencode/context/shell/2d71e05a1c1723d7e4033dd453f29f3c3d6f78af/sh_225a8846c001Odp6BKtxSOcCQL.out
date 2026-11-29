@@ -1,0 +1,13 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_margin35_remote.txt SHA 57f855c
+
+
+
+BRANCH_SHA 57f855c3a6a0fe954b90e97757e18fd23b0a4a30
+MARKER TEXT_EDGE_MARGIN_PX = 35 True
+MARKER LATIN_BODY_FACTOR = 0.575 True
+MARKER LATIN_BASELINE_LIFT = -12 True
+MARKER Franklin Gothic Book Regular.ttf True
+MARKER latin_book=latin_factor != 1.0 True
+MARKER ch_y = y - baseline_lift if ord(ch) <= 0x2E80 else y True
+

@@ -12,6 +12,7 @@ under 1939 Games' Community Content Policy.  Use is personal/non-commercial.
 from __future__ import annotations
 
 import io
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageStat
@@ -29,10 +30,8 @@ HEADER_BOX = (195, 39, 332, 66)
 # Offsets are expressed in final 500x702 output pixels; convert to template px.
 OUT_PER_TEMPLATE_X = OUT_SIZE[0] / (CARD_BOX[2] - CARD_BOX[0])
 OUT_PER_TEMPLATE_Y = OUT_SIZE[1] / (CARD_BOX[3] - CARD_BOX[1])
-# Order-card body text may come as close as 35 output px to either card edge.
-# Combined with the halved Latin width this makes 飞虎队 wrap with the second
-# line ~0.77 CJK chars narrower than the first and "2个" on the third line.
-TEXT_EDGE_MARGIN_PX = 35
+# Order-card body text keeps the original 10 output px side margin.
+TEXT_EDGE_MARGIN_PX = 10
 BODY_MAX_WIDTH = (CARD_BOX[2] - CARD_BOX[0]) - 2 * TEXT_EDGE_MARGIN_PX / OUT_PER_TEMPLATE_X
 
 FACTION_FILE = {
@@ -116,40 +115,87 @@ def _font(size: int, cjk: bool = False, bold: bool = False,
     return font
 
 
-def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0):
+def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0,
+                latin_book: bool = False, latin_width_scale: float = 1.0):
     items = []
+    book = latin_book or latin_factor != 1.0 or latin_width_scale != 1.0
     for ch in str(text):
         cjk = ord(ch) > 0x2E80
         # The bundled Latin fonts have a much smaller cap height than the CJK
-        # font at the same numeric size, so body text scales them up to match.
+        # font at the same numeric size, so legacy keyword text can scale them
+        # up.  Order-body text now keeps the SAME size as Chinese and only
+        # squeezes glyph width, never height.
         glyph_size = size if cjk or latin_factor == 1.0 else max(
             1, int(round(size * latin_factor))
         )
-        # Only order-body text (latin_factor != 1.0) uses the lighter Book
-        # weight; unit cards keep the original Medium font untouched.
         items.append((ch, _font(glyph_size, cjk=cjk, bold=bold,
-                                latin_book=latin_factor != 1.0)))
+                                latin_book=book)))
     return items
 
 
-def _text_width(draw, items) -> float:
-    return sum(draw.textlength(ch, font=font) for ch, font in items)
+def _char_width(draw, ch: str, font, latin_width_scale: float = 1.0) -> float:
+    width = draw.textlength(ch, font=font)
+    return width * latin_width_scale if ord(ch) <= 0x2E80 else width
+
+
+def _text_width(draw, items, latin_width_scale: float = 1.0) -> float:
+    return sum(_char_width(draw, ch, font, latin_width_scale)
+               for ch, font in items)
+
+
+def _draw_latin_run(draw, x: float, y: float, run, fill,
+                    width_scale: float) -> float:
+    """Draw a run of Latin/digit glyphs squeezed horizontally only.
+
+    Every glyph is rasterised at its original size, then the whole run is
+    resized on the X axis before compositing.  Glyph height and baseline are
+    therefore identical to the Chinese text beside it.
+    """
+    if not run:
+        return x
+    if width_scale == 1.0:
+        for ch, font in run:
+            draw.text((x, y), ch, font=font, fill=fill)
+            x += draw.textlength(ch, font=font)
+        return x
+    image = getattr(draw, "_image", None)
+    if image is None:
+        for ch, font in run:
+            draw.text((x, y), ch, font=font, fill=fill)
+            x += draw.textlength(ch, font=font) * width_scale
+        return x
+    widths = [draw.textlength(ch, font=font) for ch, font in run]
+    total = sum(widths)
+    height = max(1, int(math.ceil(max(
+        font.getbbox(ch)[3] for ch, font in run))))
+    tile = Image.new("RGBA", (max(1, int(math.ceil(total))) + 2, height),
+                     (0, 0, 0, 0))
+    tile_draw = ImageDraw.Draw(tile)
+    px = 1.0
+    for (ch, font), char_width in zip(run, widths):
+        tile_draw.text((px, 0), ch, font=font, fill=fill)
+        px += char_width
+    scaled_width = max(1, int(round(total * width_scale)))
+    tile = tile.resize((scaled_width, height), Image.Resampling.LANCZOS)
+    image.paste(tile, (int(round(x)), int(round(y))), tile)
+    tile.close()
+    return x + total * width_scale
 
 
 def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
-                   soft_bold_alpha=0, latin_factor=1.0):
+                   soft_bold_alpha=0, latin_factor=1.0, latin_book=False):
     """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
 
     ``soft_bold_alpha`` composites a faint same-colour outline on a separate
     layer before drawing the solid glyphs, giving Chinese names a little more
     weight without the heavy look of a full opaque stroke.
     """
-    items = _text_items(text, size, bold, latin_factor)
+    items = _text_items(text, size, bold, latin_factor, latin_book)
     usable_width = max_width - (2 if soft_bold_alpha else 0)
     width = _text_width(draw, items)
     while width > usable_width and size > 8:
         size -= 1
-        items = _text_items(text, size, bold, latin_factor)
+        items = _text_items(text, size, bold, latin_factor, latin_book)
         width = _text_width(draw, items)
     cx, cy = xy
     x = cx - width / 2
@@ -177,11 +223,13 @@ def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
         x += draw.textlength(ch, font=font)
 
 
-def _wrap_lines(draw, text, size, max_width, latin_factor=1.0):
-    items = _text_items(text, size, False, latin_factor)
+def _wrap_lines(draw, text, size, max_width, latin_factor=1.0,
+                latin_book=False, latin_width_scale=1.0):
+    items = _text_items(text, size, False, latin_factor, latin_book,
+                        latin_width_scale)
     lines, current, width = [], [], 0.0
     for ch, font in items:
-        char_width = draw.textlength(ch, font=font)
+        char_width = _char_width(draw, ch, font, latin_width_scale)
         if current and width + char_width > max_width:
             lines.append(current)
             current, width = [], 0.0
@@ -194,21 +242,25 @@ def _wrap_lines(draw, text, size, max_width, latin_factor=1.0):
 
 BODY_MIN_SIZE = 11
 BODY_MAX_SIZE = 30
-# Order cards use a smaller cap: with LATIN_BODY_FACTOR this makes "飞虎队"
-# wrap its first line exactly at "…使其获得动".  Unit cards keep the old cap.
-ORDER_BODY_MAX_SIZE = 26
-# Latin width is halved (1.15 -> 0.575) so "P-40" no longer forces an early
-# line break.  This also halves the ink height, so the baseline offset below
-# flips sign: at 0.575 the Latin ink bottom sits ~12 template px ABOVE CJK.
+# Order cards need size 29 so 飞虎队 still wraps with "2个" on line 3 while
+# keeping the original 10px side margin and a 50% Latin width squeeze.
+# Unit cards keep the old cap of 30.
+ORDER_BODY_MAX_SIZE = 29
+# Legacy order-keyword size factor (keywords only).  Body text uses factor 1.0
+# so Latin and Chinese have exactly the same font size and ink height.
 LATIN_BODY_FACTOR = 0.575
-# Negative lift pushes non-CJK glyphs DOWN to re-align their ink bottom with
-# the Chinese text after the font-size reduction.
-LATIN_BASELINE_LIFT = -12
+# Body Latin is squeezed to half WIDTH, never half height.  The squeeze is
+# applied when rasterising runs, so advance and ink both scale by 0.5.
+LATIN_BODY_WIDTH_SCALE = 0.5
+# At the same numeric size the Book Latin ink bottom sits 2px above CJK.
+# Negative lift nudges Latin DOWN by 2px to align the baselines.
+LATIN_BASELINE_LIFT = -2
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
 
 
 def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
-                        max_size=None, latin_factor=1.0):
+                        max_size=None, latin_factor=1.0, latin_book=False,
+                        latin_width_scale=1.0):
     """Return the largest body font whose wrapped lines fit above ``bottom``.
 
     Short descriptions get a bigger font; longer ones are stepped down until
@@ -218,31 +270,43 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
     available = max(1.0, bottom - start_y)
     limit = BODY_MAX_SIZE if max_size is None else max_size
     for size in range(limit, BODY_MIN_SIZE - 1, -1):
-        if len(_wrap_lines(draw, text, size, max_width, latin_factor)) * size * 1.2 <= available:
+        if len(_wrap_lines(draw, text, size, max_width, latin_factor,
+                           latin_book, latin_width_scale)) * size * 1.2 <= available:
             return size
     return BODY_MIN_SIZE
 
 
 def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
-               latin_factor=1.0, baseline_lift=0.0):
-    lines = _wrap_lines(draw, text, size, max_width, latin_factor)
+               latin_factor=1.0, baseline_lift=0.0, latin_book=False,
+               latin_width_scale=1.0):
+    lines = _wrap_lines(draw, text, size, max_width, latin_factor,
+                        latin_book, latin_width_scale)
     max_lines = max(1, int((bottom - start_y) / (size * 1.2)))
     if len(lines) > max_lines:
         lines = lines[:max_lines]
         lines[-1] = lines[-1][:-1] + [("…", _font(size))]
     y = float(start_y)
     for line in lines:
-        width = sum(draw.textlength(ch, font=font) for ch, font in line)
+        width = sum(_char_width(draw, ch, font, latin_width_scale)
+                    for ch, font in line)
         x = cx - width / 2
+        run = []
         for ch, font in line:
             # Default anchor (ascender) keeps CJK punctuation at its designed
             # bottom position.  "lt" aligns the ink top instead, which made
             # ，。：、 jump to the top of each line and look like apostrophes.
-            # Non-CJK glyphs have a lower ink bottom; lift only those so the
-            # digit/Latin baseline visually matches the Chinese text.
-            ch_y = y - baseline_lift if ord(ch) <= 0x2E80 else y
-            draw.text((x, ch_y), ch, font=font, fill=BODY_COLOR)
-            x += draw.textlength(ch, font=font)
+            if ord(ch) <= 0x2E80:
+                run.append((ch, font))
+                continue
+            if run:
+                x = _draw_latin_run(draw, x, y - baseline_lift, run,
+                                    BODY_COLOR, latin_width_scale)
+                run = []
+            draw.text((x, y), ch, font=font, fill=BODY_COLOR)
+            x += _char_width(draw, ch, font, latin_width_scale)
+        if run:
+            x = _draw_latin_run(draw, x, y - baseline_lift, run,
+                                BODY_COLOR, latin_width_scale)
         y += size * 1.2
 
 
@@ -387,6 +451,8 @@ def render_template(spec: dict, art=None) -> Image.Image:
 
     body_max_size = BODY_MAX_SIZE
     body_latin_factor = 1.0
+    body_latin_book = False
+    body_latin_width_scale = 1.0
     body_width = 360
     name_color = NAME_COLOR.get(faction, DEFAULT_NAME_COLOR)
     if is_unit:
@@ -412,11 +478,14 @@ def render_template(spec: dict, art=None) -> Image.Image:
         body_lift = (10 + EXTRA_LIFT_PX) / OUT_PER_TEMPLATE_Y
         keyword_y = 507 - EXTRA_LIFT_PX / OUT_PER_TEMPLATE_Y
         body_max_size = ORDER_BODY_MAX_SIZE
-        body_latin_factor = LATIN_BODY_FACTOR
+        body_latin_factor = 1.0
+        body_latin_book = True
+        body_latin_width_scale = LATIN_BODY_WIDTH_SCALE
         body_width = BODY_MAX_WIDTH
         if keywords:
             _draw_centered(draw, (325, keyword_y), keywords, 15, BODY_COLOR,
-                           BODY_MAX_WIDTH, bold=False, latin_factor=LATIN_BODY_FACTOR)
+                           BODY_MAX_WIDTH, bold=False,
+                           latin_factor=LATIN_BODY_FACTOR, latin_book=True)
             text_y = 537 - body_lift
         else:
             text_y = 512 - body_lift
@@ -425,10 +494,14 @@ def render_template(spec: dict, art=None) -> Image.Image:
         # never spills past the bottom of the card frame.
         body_size = _adaptive_body_size(draw, description, body_width, text_y,
                                         max_size=body_max_size,
-                                        latin_factor=body_latin_factor)
+                                        latin_factor=body_latin_factor,
+                                        latin_book=body_latin_book,
+                                        latin_width_scale=body_latin_width_scale)
         _draw_body(draw, 325, text_y, description, body_size, body_width,
                    latin_factor=body_latin_factor,
-                   baseline_lift=LATIN_BASELINE_LIFT if body_latin_factor != 1.0 else 0.0)
+                   baseline_lift=LATIN_BASELINE_LIFT if body_latin_book else 0.0,
+                   latin_book=body_latin_book,
+                   latin_width_scale=body_latin_width_scale)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)
     canvas.close()
