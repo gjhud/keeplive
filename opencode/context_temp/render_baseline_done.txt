@@ -1,0 +1,1 @@
+基线对齐已全部上线：热重载 200 ok，提交 168aa85 并 push 到 gjhud/keeplive，本地远端 SHA 一致，GitHub API 复核 7 个标记全部存在（含 LATIN_BASELINE_LIFT=2 与非中文上移绘制逻辑）。效果文本里数字/英文/符号的下边界已与中文齐平，重新渲染飞虎队即可看到。

@@ -1,0 +1,19 @@
+卡图文字再调已完成：飞虎队三行断为「召集一个“P-40 战鹰”，使其获得 / 动员。若有友方轰炸机，改为召集 / 2个。」，「2个」在第三行；数字/英文改用更细的 Franklin Gothic Book Regular，下沉仍与中文齐平；单位卡不变。验证 24 项全通过。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_margin17_book_20261129_1215\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - TEXT_EDGE_MARGIN_PX 从 10 改为 17，正文宽度约 393.30 模板像素
+   - 正文非中文字符字体从 Franklin Gothic Medium Cond Regular 改为 Franklin Gothic Book Regular（更细的 weight），只在 latin_factor != 1.0 的指令卡正文启用，单位卡仍用原字体
+   - LATIN_BASELINE_LIFT=2 保持不变，数字/英文墨迹底部与中文齐平
+3. 验证：py_compile 通过；verify_diy_tune5.py 24 项 PASS / 0 FAIL
+   - 三行断行：L1 到「获得」、L2 到「召集」、L3=「2个。」
+   - 字号 26、最宽行离卡边 18.96px、输出 500×702
+   - 修正前拉丁底部比中文低 2px，修正后差 0px；中文自身未动
+   - 单位卡整图像素完全一致
+
+需要说明的取舍与风险：
+- 扫描字号 18~30 × 边距 5~40 共数百组合，命中 0：在标准等宽换行下「第一行到动」与「2个在第三行」互斥。按你最新要求优先保证「2个在第三行」，第一行因此断在「获得」，不再到「动」
+- 字体变细基于 Book weight 比 Medium 更细的字体命名与你的视觉反馈，bbox 高度无法量化笔画粗细，存在主观风险；如仍偏粗可继续换 Franklin Gothic Condensed.ttf
+
+下一步：热重载 bilikards，同步 gjhud/keeplive 并复核远端。

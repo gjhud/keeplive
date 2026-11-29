@@ -29,8 +29,9 @@ HEADER_BOX = (195, 39, 332, 66)
 # Offsets are expressed in final 500x702 output pixels; convert to template px.
 OUT_PER_TEMPLATE_X = OUT_SIZE[0] / (CARD_BOX[2] - CARD_BOX[0])
 OUT_PER_TEMPLATE_Y = OUT_SIZE[1] / (CARD_BOX[3] - CARD_BOX[1])
-# Order-card body text may come as close as 10 output px to either card edge.
-TEXT_EDGE_MARGIN_PX = 10
+# Order-card body text may come as close as 17 output px to either card edge.
+# This width makes 飞虎队 wrap with "2个" starting the third line.
+TEXT_EDGE_MARGIN_PX = 17
 BODY_MAX_WIDTH = (CARD_BOX[2] - CARD_BOX[0]) - 2 * TEXT_EDGE_MARGIN_PX / OUT_PER_TEMPLATE_X
 
 FACTION_FILE = {
@@ -79,18 +80,19 @@ def _open(path: Path) -> Image.Image:
         return image.convert("RGBA")
 
 
-_FONT_CACHE: dict[tuple[int, bool, bool], ImageFont.FreeTypeFont] = {}
+_FONT_CACHE: dict[tuple[int, bool, bool, bool], ImageFont.FreeTypeFont] = {}
 _FONT_CACHE_LIMIT = 128
 
 
-def _font(size: int, cjk: bool = False, bold: bool = False) -> ImageFont.FreeTypeFont:
+def _font(size: int, cjk: bool = False, bold: bool = False,
+          latin_book: bool = True) -> ImageFont.FreeTypeFont:
     """Load a font with a bounded cache.
 
     Loading the CJK font per glyph would allocate hundreds of megabytes, so
     font objects are reused.  The cache is capped and cleared wholesale to
     keep long-running bot processes predictable.
     """
-    key = (size, cjk, bold)
+    key = (size, cjk, bold, latin_book)
     font = _FONT_CACHE.get(key)
     if font is not None:
         return font
@@ -98,6 +100,9 @@ def _font(size: int, cjk: bool = False, bold: bool = False) -> ImageFont.FreeTyp
         path = CJK_FONT
     elif bold:
         path = FONT_DIR / "Roboto Black.ttf"
+    elif latin_book:
+        # Book weight is visibly lighter than Medium for digits and Latin.
+        path = FONT_DIR / "Franklin Gothic Book Regular.ttf"
     else:
         path = FONT_DIR / "Franklin Gothic Medium Cond Regular.ttf"
     try:
@@ -119,7 +124,10 @@ def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0):
         glyph_size = size if cjk or latin_factor == 1.0 else max(
             1, int(round(size * latin_factor))
         )
-        items.append((ch, _font(glyph_size, cjk=cjk, bold=bold)))
+        # Only order-body text (latin_factor != 1.0) uses the lighter Book
+        # weight; unit cards keep the original Medium font untouched.
+        items.append((ch, _font(glyph_size, cjk=cjk, bold=bold,
+                                latin_book=latin_factor != 1.0)))
     return items
 
 

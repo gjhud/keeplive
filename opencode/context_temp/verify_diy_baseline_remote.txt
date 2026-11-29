@@ -1,0 +1,8 @@
+BRANCH_SHA 168aa85585d51a99a693b8cc30049518ef65eb82
+MARKER TEXT_EDGE_MARGIN_PX = 10 True
+MARKER LATIN_BODY_FACTOR = 1.15 True
+MARKER LATIN_BASELINE_LIFT = 2 True
+MARKER ORDER_BODY_MAX_SIZE = 26 True
+MARKER baseline_lift=0.0): True
+MARKER ch_y = y - baseline_lift if ord(ch) <= 0x2E80 else y True
+MARKER baseline_lift=LATIN_BASELINE_LIFT if body_latin_factor != 1.0 else 0.0 True

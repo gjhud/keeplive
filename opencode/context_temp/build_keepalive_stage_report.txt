@@ -1,7 +1,7 @@
-COPIED 2552
+COPIED 2558
 SKIPPED 244
 REDACTIONS 13
-TOTAL_FILES 2552
+TOTAL_FILES 2558
 TOTAL_MB 186.4
 
 COPIED_LIST
@@ -1921,11 +1921,6 @@ opencode/config/service.json
 opencode/context/log/opencode.log
 opencode/context/opencode.db
 opencode/context/opencode.db-wal
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c3d970017EUurvt795tLOr.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c6869001xuQqHxLAjG11tg.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256c8b7b001dJV7HjsphK5j24.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256d7fb1001qQaOkie8sgVpM4.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2256db919001R3HusjMEBpmoR2.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22572278b0013vxXjZ7IZAwKSi.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_225725b9a001XUlDk4wdZZVNdW.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22572ea6b001N1QTe2irkYZOFD.out
@@ -1947,6 +1942,11 @@ opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257a1067001z
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257aa5b8001P6TqU36W12y1mx.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257ad98f001k9M76PccDlcTLF.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257af20f001aBm0cxU2WE3tAt.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257c0a4d001fI9duUh7lq2TVA.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257c4b82001zAJGZG3ttfhZQ2.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257cebfa0017Jkd2B6Nk7qdhO.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257d2c730017tMv7E46vxLhON.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2257d414900111t7Zl1OPmnlio.out
 opencode/context_temp/add_known_hosts.py
 opencode/context_temp/admin_gate_1.txt
 opencode/context_temp/admin_gate_2.txt
@@ -2197,6 +2197,8 @@ opencode/context_temp/plugin_state/state.json
 opencode/context_temp/probe_ai_boxes.py
 opencode/context_temp/probe_all_api.py
 opencode/context_temp/probe_api_out.txt
+opencode/context_temp/probe_baseline.py
+opencode/context_temp/probe_baseline.txt
 opencode/context_temp/probe_bili.py
 opencode/context_temp/probe_buvid.py
 opencode/context_temp/probe_card_images.py
@@ -2362,6 +2364,8 @@ opencode/context_temp/remote_extra.txt
 opencode/context_temp/remote_verify.txt
 opencode/context_temp/rename_fonts.py
 opencode/context_temp/render_baseline.py
+opencode/context_temp/render_baseline_1.txt
+opencode/context_temp/render_baseline_final.txt
 opencode/context_temp/render_current_feihu.py
 opencode/context_temp/render_margin10_1.txt
 opencode/context_temp/render_margin10_2.txt
@@ -2462,6 +2466,8 @@ opencode/context_temp/verify_art_roundtrip.py
 opencode/context_temp/verify_bundled_font.py
 opencode/context_temp/verify_color.py
 opencode/context_temp/verify_desc_all.py
+opencode/context_temp/verify_diy_baseline.py
+opencode/context_temp/verify_diy_baseline.txt
 opencode/context_temp/verify_diy_exit.py
 opencode/context_temp/verify_diy_exit.txt
 opencode/context_temp/verify_diy_full.py

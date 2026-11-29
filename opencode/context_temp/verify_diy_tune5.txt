@@ -1,0 +1,24 @@
+PASS edge margin 17 :: 17
+PASS body width ~393.30 :: 393.304
+PASS baseline lift 2 :: 2
+PASS order cap 26 :: 26
+PASS unit cap 30 :: 30
+PASS Book font is used :: C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\assets\kards_builder\Fonts\Franklin Gothic Book Regular.ttf
+PASS unit bold font unchanged
+PASS name unchanged :: old=471.640 new=471.640
+PASS keyword unchanged :: old=501.087 new=501.087
+PASS body width 393.30 :: 393.304
+PASS body size 26 :: 26
+PASS order baseline lift 2 :: 2
+PASS unit baseline lift 0 :: [(504, 30, 360, 1.0, 0.0)]
+PASS three lines :: 3
+PASS line 1 ends 获得 :: 召集一个“P-40 战鹰”，使其获得
+PASS line 2 ends 召集 :: 动员。若有友方轰炸机，改为召集
+PASS line 3 contains 2个 :: 2个。
+PASS within width :: widest=390.00 limit=393.30
+PASS edge margin >= 17px :: margin=18.96
+PASS pre-fix Latin bottom lower by 2 :: cjk=56 latin=58 diff=2
+PASS post-fix bottoms aligned :: cjk=56 latin=56 diff=0
+PASS CJK bottom unchanged :: old=56 new=56
+PASS output 500x702 :: (500, 702)
+PASS unit unchanged
