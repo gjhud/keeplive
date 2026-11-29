@@ -1,0 +1,47 @@
+
+Mode   Length LastWriteTime       Name                           
+----   ------ -------------       ----                           
+d-----        2026/11/26 23:25:30 .venv                          
+d-----        2026/11/28 11:27:24 data                           
+d-----        2026/11/27 11:07:21 plugin_backups                 
+-a---- 0      2026/11/26 10:02:19 .astrbot                       
+-a---- 195    2026/11/28 19:22:51 astrbot.err.log                
+-a---- 0      2026/11/26 10:02:26 astrbot.lock                   
+-a---- 289806 2026/11/29 10:08:35 astrbot.log                    
+-a---- 41579  2026/11/26 17:37:16 astrbot_last100.log            
+-a---- 4794   2026/11/26 23:25:19 batch_download_cards.py        
+-a---- 5926   2026/11/26 23:36:45 batch_download_with_progress.py
+-a---- 6906   2026/11/28 15:53:56 bilikards_pick_report.txt      
+-a---- 4656   2026/11/26 16:50:19 bilikards_report.txt           
+-a---- 9479   2026/11/28 15:53:56 bilikards_report_v2.txt        
+-a---- 10503  2026/11/28 15:53:56 bilikards_search_report.txt    
+-a---- 4597   2026/11/28 15:53:56 bilikards_sole_report.txt      
+-a---- 4151   2026/11/28 15:54:04 bilikards_ttl_report.txt       
+-a---- 6629   2026/11/28 16:01:11 bilikards_webdbl_report.txt    
+-a---- 1688   2026/11/28 18:43:50 bot_persona.txt                
+-a---- 6593   2026/11/26 23:25:03 card_ids.txt                   
+-a---- 748    2026/11/28 18:58:15 diy_cleanup_report.txt         
+-a---- 13293  2026/11/26 22:38:19 error_log.txt                  
+-a---- 644    2026/11/26 23:24:57 extract_card_ids.py            
+-a---- 792    2026/11/28 17:38:00 github_identity.txt            
+-a---- 81     2026/11/28 17:47:43 github_pubkey_clean.txt        
+-a---- 518    2026/11/28 17:41:23 github_ssh_key.txt             
+-a---- 3968   2026/11/28 14:56:59 keepalive.log                  
+-a---- 6      2026/11/26 15:51:08 keepalive.pid                  
+-a---- 3524   2026/11/28 8:14:36  keepalive_astrbot.ps1          
+-a---- 84945  2026/11/29 11:05:28 rotate-logs.log                
+-a---- 7886   2026/11/27 23:33:50 rotate-logs.ps1                
+-a---- 3386   2026/11/26 23:42:42 simple_batch_download.py       
+-a---- 926    2026/11/26 17:36:29 simple_test.py                 
+-a---- 202    2026/11/28 8:14:36  start_astrbot.ps1              
+-a---- 3181   2026/11/26 23:32:51 test_batch_download.py         
+-a---- 1970   2026/11/26 22:34:00 test_card_download.py          
+-a---- 1193   2026/11/26 17:04:09 test_deck_image.py             
+-a---- 4276   2026/11/26 23:09:31 test_download_strategy.py      
+-a---- 1453   2026/11/26 17:35:28 test_font.py                   
+-a---- 1623   2026/11/26 17:37:28 test_image_render.py           
+-a---- 2249   2026/11/26 22:37:03 test_render_detailed.py        
+-a---- 1258   2026/11/26 22:27:03 test_search.py                 
+-a---- 2539   2026/11/26 22:38:10 test_wrapper.py                
+
+

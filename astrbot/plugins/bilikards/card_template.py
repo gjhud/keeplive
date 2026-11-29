@@ -114,18 +114,28 @@ def _text_width(draw, items) -> float:
     return sum(draw.textlength(ch, font=font) for ch, font in items)
 
 
-def _draw_centered(draw, xy, text, size, fill, max_width, bold=False):
-    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle)."""
+def _draw_centered(draw, xy, text, size, fill, max_width, bold=False, thicken_cjk=False):
+    """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
+
+    ``thicken_cjk`` adds a one-template-pixel outline in the same colour to CJK
+    glyphs, because bold=True only switches Latin characters to Roboto Black
+    while Chinese glyphs keep the single-weight CJK font.
+    """
     items = _text_items(text, size, bold)
+    usable_width = max_width - (2 if thicken_cjk else 0)
     width = _text_width(draw, items)
-    while width > max_width and size > 8:
+    while width > usable_width and size > 8:
         size -= 1
         items = _text_items(text, size, bold)
         width = _text_width(draw, items)
     cx, cy = xy
     x = cx - width / 2
     for ch, font in items:
-        draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
+        if thicken_cjk and ord(ch) > 0x2E80:
+            draw.text((x, cy), ch, font=font, fill=fill, anchor="lm",
+                      stroke_width=1, stroke_fill=fill)
+        else:
+            draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
         x += draw.textlength(ch, font=font)
 
 
@@ -337,10 +347,15 @@ def render_template(spec: dict, art=None) -> Image.Image:
         # font height lower to reproduce the top baseline.  The name is raised
         # by 10 final-output pixels (converted to template pixels here).
         name_y = 486 - 10 / OUT_PER_TEMPLATE_Y
-        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410, bold=True)
+        _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410,
+                       bold=True, thicken_cjk=True)
+        # Upstream KARDS-Card-Builder: textY 512 without keywords, 537 with
+        # keywords (keyword label stays at y=507).  Match that placement.
         if keywords:
             _draw_centered(draw, (325, 507), keywords, 15, BODY_COLOR, 360, bold=False)
-        text_y = 536
+            text_y = 537
+        else:
+            text_y = 512
     if description:
         # Auto-fit: short text is enlarged, long text shrink-wrapped so it
         # never spills past the bottom of the card frame.

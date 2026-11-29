@@ -1,0 +1,170 @@
+
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref")
+OUT.mkdir(parents=True, exist_ok=True)
+BASE = "https://raw.githubusercontent.com/Babaika328/KARDS-Card-Builder/main/"
+for name in ("README.md", "index.html"):
+    url = BASE + name
+    try:
+        with urllib.request.urlopen(url, timeout=90) as resp:
+            data = resp.read()
+        target = OUT / name
+        target.write_bytes(data)
+        print("OK", name, len(data))
+    except Exception as exc:
+        print("FAIL", name, type(exc).__name__, str(exc)[:200])
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref")
+OUT.mkdir(parents=True, exist_ok=True)
+BASE = "https://raw.githubusercontent.com/Babaika328/KARDS-Card-Builder/master/"
+for name in ("README.md", "index.html"):
+    try:
+        req = urllib.request.Request(BASE + name, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = resp.read()
+        (OUT / name).write_bytes(data)
+        print("OK", name, len(data))
+    except Exception as exc:
+        print("FAIL", name, type(exc).__name__, str(exc)[:160])
+import base64
+import json
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref")
+OUT.mkdir(parents=True, exist_ok=True)
+API = "https://api.github.com/repos/Babaika328/KARDS-Card-Builder/contents/"
+for name in ("README.md", "index.html"):
+    try:
+        req = urllib.request.Request(API + name, headers={"Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        raw = base64.b64decode(payload["content"])
+        (OUT / name).write_bytes(raw)
+        print("OK", name, len(raw), "sha", payload.get("sha"))
+    except Exception as exc:
+        print("FAIL", name, type(exc).__name__, str(exc)[:160])
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref")
+OUT.mkdir(parents=True, exist_ok=True)
+zip_path = OUT / "KARDS-Card-Builder.zip"
+url = "https://github.com/Babaika328/KARDS-Card-Builder/archive/refs/heads/main.zip"
+if not zip_path.exists() or zip_path.stat().st_size < 1000000:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = resp.read()
+    zip_path.write_bytes(data)
+    print("DOWNLOADED", len(data))
+else:
+    print("CACHED", zip_path.stat().st_size)
+import zipfile
+with zipfile.ZipFile(zip_path) as zf:
+    infos = zf.infolist()
+    print("ENTRIES", len(infos))
+    for info in infos:
+        name = info.filename
+        if "/Templates/" in name or "/Fonts/" in name:
+            print("ASSET", name, info.file_size)
+import base64
+import json
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref")
+sha = "2237b1712fb7c5fc4be0a3c42f4bafc38c89a7a1"
+url = "https://api.github.com/repos/Babaika328/KARDS-Card-Builder/git/blobs/" + sha
+try:
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    raw = base64.b64decode(payload["content"])
+    (OUT / "index.html").write_bytes(raw)
+    print("OK index.html", len(raw), "encoding", payload.get("encoding"))
+except Exception as exc:
+    print("FAIL", type(exc).__name__, str(exc)[:200])
+import base64
+import json
+import time
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref\assets")
+OUT.mkdir(parents=True, exist_ok=True)
+API = "https://api.github.com/repos/Babaika328/KARDS-Card-Builder/git/blobs/"
+url = "https://api.github.com/repos/Babaika328/KARDS-Card-Builder/git/trees/main?recursive=1"
+req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+with urllib.request.urlopen(req, timeout=90) as resp:
+    payload = json.loads(resp.read().decode("utf-8"))
+assets = [
+    item for item in payload["tree"]
+    if item.get("type") == "blob"
+    and (item["path"].startswith("Templates/") or item["path"].startswith("Fonts/"))
+]
+ok = 0
+for item in assets:
+    path = OUT / item["path"]
+    if path.exists() and path.stat().st_size == item.get("size"):
+        ok += 1
+        continue
+    path.parent.mkdir(parents=True, exist_ok=True)
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                API + item["sha"], headers={"Accept": "application/vnd.github+json"}
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                blob = json.loads(resp.read().decode("utf-8"))
+            path.write_bytes(base64.b64decode(blob["content"]))
+            ok += 1
+            break
+        except Exception as exc:
+            last = exc
+            time.sleep(1 + attempt)
+    else:
+        print("FAIL", item["path"], type(last).__name__, str(last)[:100])
+print("DONE", ok, "/", len(assets), "TOTAL_MB", round(
+    sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) / 1048576, 2
+))
+import time
+import urllib.request
+from pathlib import Path
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode\kards_builder_ref\assets")
+missing = [
+    "Templates/Units/fighter_2.png",
+    "Templates/Units/infantry.png",
+    "Templates/Units/infantry_2.png",
+    "Templates/Units/tank.png",
+    "Templates/Units/tank_2.png",
+]
+for path in missing:
+    target = OUT / path
+    if target.exists() and target.stat().st_size > 10000:
+        print("HAS", path, target.stat().st_size)
+        continue
+    urls = [
+        "https://cdn.jsdelivr.net/gh/Babaika328/KARDS-Card-Builder@main/" + path,
+        "https://raw.githubusercontent.com/Babaika328/KARDS-Card-Builder/master/" + path,
+        "https://raw.githubusercontent.com/Babaika328/KARDS-Card-Builder/main/" + path,
+    ]
+    for url in urls:
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = resp.read()
+                if len(data) > 10000:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+                    print("OK", path, len(data), url.split("/")[2])
+                    break
+            except Exception as exc:
+                print("RETRY", path, url.split("/")[2], type(exc).__name__)
+                time.sleep(2)
+        else:
+            continue
+        break
+    else:
+        print("STILL_MISSING", path)
+
+

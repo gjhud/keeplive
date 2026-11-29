@@ -1,0 +1,26 @@
+插话功能已完成并上线：现在你发 --"内容"（或 --'内容' / --「内容」 / --内容）会被识别为插话，用 OpenCode 的 delivery=steer 立即插到下一步，不用排队；已热重载并推送到 gjhud/keeplive，远端 SHA a28a43e。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\opencode_bridge_interject_20261129_0120\main.py
+2. 修改 C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\main.py：
+   - 新增 INTERJECT_RE 与 _parse_interject，识别四种引号格式与普通 --内容
+   - 新增 _interject：POST /api/session/{sid}/prompt，delivery=steer；有活跃任务时不另起等待任务，避免重复推送；无活跃任务时起一个仅等待并推送的 job
+   - 新增 on_interject 裸消息入口；#oc --"内容" 也走同一路径；bridge_all 私聊跳过插话避免重复入队
+   - HELP 增加插话行；新增 LLM 工具 oc_interject
+3. 验证：py_compile 通过；verify_interject.py 24 项 PASS / 0 FAIL；opencode_bridge 热重载 200 ok；daily_keepalive_snapshot.py 提交 a28a43e 并 push，本地与远端 SHA 一致；GitHub API 复核远端 main.py 含 INTERJECT_RE / _parse_interject / _interject / on_interject / delivery=steer / oc_interject 全部标记。
+4. 顺带确认：10:00 的定时任务已真实触发（提交 032efb0 Daily snapshot 2026-11-29 10:00），每日快照在正常运行。
+
+用法：
+- 私聊直接发 --"补充一句，插画比例等会我发"
+- 或发 #oc --"补充一句"
+- LLM 也可调用 oc_interject
+插话内容会标上【插话】前缀，模型在下一步立刻看到；如果当前有任务正在跑，回复仍由原任务轮询推送，不会重复发。
+
+验证命令：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_interject_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' opencode_bridge
+
+下一步：无阻塞。你现在可以直接用 --"内容" 插话；若发现插话没生效，先看 #oc status 确认会话存在，再重发一次。

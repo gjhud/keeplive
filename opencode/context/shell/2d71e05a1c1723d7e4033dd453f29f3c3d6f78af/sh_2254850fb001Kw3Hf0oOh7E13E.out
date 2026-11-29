@@ -1,0 +1,76 @@
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+PL = Path(r"C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards")
+STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+BK = Path.home() / "Desktop" / "备份" / f"ordername_descsize_{STAMP}"
+BK.mkdir(parents=True, exist_ok=True)
+for name in ("card_template.py", "README.md", "CHANGELOG.md"):
+    shutil.copy2(PL / name, BK / name)
+print("BACKUP_DIR", BK)
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(r"C:\Users\Administrator\Documents\默认项目")
+PL = ROOT / "data" / "plugins" / "bilikards"
+STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+BK = Path.home() / "Desktop" / "备份" / f"font_{STAMP}"
+BK.mkdir(parents=True, exist_ok=True)
+for name in ("diy_card.py", "README.md", "CHANGELOG.md"):
+    shutil.copy2(PL / name, BK / name)
+print("BACKUP_DIR", BK)
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+PL = Path(r"C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards")
+STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+BK = Path.home() / "Desktop" / "备份" / f"art_offset_{STAMP}"
+BK.mkdir(parents=True, exist_ok=True)
+files = [
+    PL / "card_template.py",
+    PL / "main.py",
+    PL / "views" / "diy_editor" / "index.html",
+    PL / "README.md",
+    PL / "CHANGELOG.md",
+]
+for src in files:
+    shutil.copy2(src, BK / src.name)
+print("BACKUP_DIR", BK, "FILES", len(files))
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+PL = Path(r"C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards")
+STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+BK = Path.home() / "Desktop" / "备份" / f"art_format_{STAMP}"
+BK.mkdir(parents=True, exist_ok=True)
+for name in ("main.py", "README.md", "CHANGELOG.md"):
+    shutil.copy2(PL / name, BK / name)
+print("BACKUP_DIR", BK)
+import sys
+from pathlib import Path
+
+ROOT = Path(r"C:\Users\Administrator\Documents\默认项目\data\plugins")
+sys.path.insert(0, str(ROOT))
+import bilikards.card_template as ct
+
+OUT = Path(r"C:\Users\Administrator\AppData\Local\Temp\2\opencode")
+
+order = {
+    "name": "光影之刃", "faction": "Germany", "card_type": "order",
+    "rarity": "Elite", "cost": 2, "description": "抽两张牌",
+}
+(OUT / "order_name_before2.png").write_bytes(ct.render_template_png(order, None))
+
+for label, desc in (
+    ("short", "抽两张牌"),
+    ("medium", "部署：每�?1 个友方动员单位，获得一�?+2 攻击力�?),
+    ("long", "部署：每�?1 个友方动员单位，获得一�?+2 攻击力。随后从你的牌库中抽一张牌，并将其终身化；如果本回合已经打出过指令牌，则改为抽两张牌并随机销毁一张敌方单位�?),
+):
+    card = dict(order)
+    card["description"] = desc
+    (OUT / f"desc_{label}_before.png").write_bytes(ct.render_template_png(card, None))
+    print("BASELINE", label, "CHARS", len(desc))

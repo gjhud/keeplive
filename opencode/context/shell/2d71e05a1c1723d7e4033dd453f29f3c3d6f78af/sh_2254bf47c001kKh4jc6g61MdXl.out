@@ -1,0 +1,14 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text.txt PASS 8 FAIL 0
+
+
+
+PASS old no-keyword body y :: [(536, 20)]
+PASS new no-keyword body y :: [(512, 20)]
+PASS old keyword body y :: [(536, 20)]
+PASS new keyword body y :: [(537, 20)]
+PASS output size :: (500, 702)
+PASS order name weight changed :: changed_px=8750 bbox=(9, 0, 364, 65)
+PASS body placement changed :: changed_px=14997 bbox=(9, 6, 366, 91)
+PASS render memory bounded
+

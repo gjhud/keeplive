@@ -2620,3 +2620,116 @@ jump_url: https://b23.tv/WinXp2C?share_medium=android&share_source=qq&bbid=XU47B
 [10:08:35.194] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.6.1) by OpenCode: �� QQ ��Ϣת������ OpenCode ���֣��ң������ͻظ������
 [10:08:35.194] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
 [10:08:35.205] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[10:53:27.647] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[10:54:31.062] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #kards diy last
+[10:54:31.174] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����༭��DIY-01
+�ѽ��� DIY ģʽ������ÿ����Ϣ���޸Ĳ��������ſ������������˳����� kards diy exit �˳� [ͼƬ]
+[10:54:37.336] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official]  [ͼƬ]
+[10:54:37.658] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[10:54:52.213] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����:ָ��
+[10:54:52.457] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[10:55:20.926] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:0��-80~1.4
+[10:55:21.102] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[10:55:47.981] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��Ӫ:����
+[10:55:48.152] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[10:56:25.742] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:-5��-75
+[10:56:25.896] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[10:58:48.362] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:0��-75~1.42
+[10:58:48.536] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:00:11.878] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:~1.45
+[11:00:12.055] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:00:49.641] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:1.43
+[11:00:49.731] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [ͼƬ]
+[11:01:04.447] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:~1.43
+[11:01:04.617] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:01:32.973] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �廭:0��-80
+[11:01:33.148] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:02:16.376] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��:4K
+[11:02:16.532] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:02:31.740] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��:4
+[11:02:31.901] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:02:50.991] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ϡ�ж�:�޶�
+[11:02:51.158] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:03:17.508] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �汾:ս�����
+[11:03:17.666] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:05:54.642] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] Ч��:�ټ�һ����P-40 սӥ����ʹ���ö�Ա�������ѷ���ը������Ϊ�ټ�2����
+[11:05:54.819] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:06:32.429] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official]  [ͼƬ]
+[11:06:32.797] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѱ��沢���£�DIY-01 [ͼƬ]
+[11:06:58.995] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �˳�
+[11:06:59.025] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���˳� DIY ģʽ����Ƭ DIY-01���ɻ��ӡ��ѱ��棨����ͼ��
+�����༭��kards diy show DIY-01 �� kards diy last
+�½���һ�ţ�kards diy new [ͼƬ]
+[11:08:21.021] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ָ��������ֺŴ�һ�㣬Ч���ı��ķ��òο����ϵ��Ǹ�Դ����
+[11:08:21.028] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode���Ự ses_ddf97a960ffe��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴�� [ͼƬ]
+[11:10:30.374] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --�������Ǹ�diy���ߡ�
+[11:10:30.452] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode �Ự ses_ddf97a960ffe����������һ����Ч���ظ��ճ����͡� [ͼƬ]
+[11:12:05.482] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --���ԵĶԵġ�
+[11:12:05.565] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode �Ự ses_ddf97a960ffe����������һ����Ч���ظ��ճ����͡� [ͼƬ]
+[11:13:16.440] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --��ע���ڴ桱
+[11:13:16.513] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode �Ự ses_ddf97a960ffe����������һ����Ч���ظ��ճ����͡� [ͼƬ]
+[11:14:53.442] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (68)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (67)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (66)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (65)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (64)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (63)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (62)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (61)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (60)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (59)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (58)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (57)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (56)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (55)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (54)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (53)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (52)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (51)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (50)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (49)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (48)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (47)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (46)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (45)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (44)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (43)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (42)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (41)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (40)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (39)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (38)
+[11:14:53.442] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (37)
+[11:14:53.456] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+[11:14:57.358] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[11:14:57.373] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[11:14:57.373] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[11:14:57.390] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[11:14:57.390] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[11:14:57.406] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[11:14:57.410] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[11:14:57.422] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[11:14:57.422] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[11:14:57.438] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[11:14:57.438] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[11:14:57.461] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[11:14:57.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[11:14:57.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[11:14:57.487] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[11:14:57.487] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[11:14:57.502] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[11:14:57.502] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[11:14:57.518] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[11:14:57.535] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[11:14:57.539] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[11:14:57.539] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[11:14:57.551] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[11:14:57.567] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[11:14:57.567] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[11:14:57.567] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS �������ѯ�ٷ� B վ��̬�������Ƶ���������鵼���벢���ɿ���ͼƬ��
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+
+[11:14:57.567] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[11:14:57.567] [bilikards] [INFO] [bilikards.web_api:1201]: Manual deck Web API routes registered
+[11:14:57.776] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)

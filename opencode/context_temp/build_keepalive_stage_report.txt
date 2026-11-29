@@ -1,7 +1,7 @@
-COPIED 2449
+COPIED 2456
 SKIPPED 244
 REDACTIONS 13
-TOTAL_FILES 2449
+TOTAL_FILES 2456
 TOTAL_MB 174.3
 
 COPIED_LIST
@@ -1900,16 +1900,6 @@ opencode/config/service.json
 opencode/context/log/opencode.log
 opencode/context/opencode.db
 opencode/context/opencode.db-wal
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d8efdb001XycvX0CgvAc10B.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d921e2001wTWgCiS8kSRKZu.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d9acf4001dNoj7jgPxlmqhn.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222d9e4c4001yQnsO50shwPQju.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222da3376001Ofe26KorZAP71F.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222da6d86001cL56JLfrJM0dkL.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222e92538001d9dphv84ycP37i.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ea473e001c1KcBILX3qWg6v.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ea5eab001NG35jsUfYztHAS.out
-opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222eb5350001USmlGypPsM13gq.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ebdcb2001hjIXE3P42lH0JM.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ec14df001MmBfowWJu8dBlX.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222ec2768001HiMBDQPvnRcRfU.out
@@ -1926,6 +1916,16 @@ opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222efdd17001C
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222f0d733001EmdwhVeYDMSTLN.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_222f11384001xhXxOG9oyzlUgA.out
 opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_22507e43c001Y5SCK4oXNG3gh3.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250b0d7d001bvhqsc3GifGAPu.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250c1740001E5XX8Ea1mztWU3.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250c4c38001Rzif8T6AJTc2bA.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250c7e91001FDMvxpS1JvuB4S.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250cf9cc001RPwhcHUy1nvYRB.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250e5383001SWEKqgh9Kr6Es4.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250ead17001xNqW1Yj1Y3vDUc.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250f5025001wcI8H4TYQdI5o4.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250fae06001fiB5WSrMhw1EyC.out
+opencode/context/shell/2d71e05a1c1723d7e4033dd453f29f3c3d6f78af/sh_2250fc7da001PjuFPxznAP1DLp.out
 opencode/context_temp/add_known_hosts.py
 opencode/context_temp/admin_gate_1.txt
 opencode/context_temp/admin_gate_2.txt
@@ -2129,6 +2129,8 @@ opencode/context_temp/inspect_search_image.py
 opencode/context_temp/inspect_session_create.py
 opencode/context_temp/inspect_templates.py
 opencode/context_temp/install_assets.py
+opencode/context_temp/interject_1.txt
+opencode/context_temp/interject_2.txt
 opencode/context_temp/kards_builder_ref/index.html
 opencode/context_temp/kards_builder_ref/README.md
 opencode/context_temp/keepalive_1.txt
@@ -2183,9 +2185,12 @@ opencode/context_temp/probe_form_api.py
 opencode/context_temp/probe_import_api.py
 opencode/context_temp/probe_network.py
 opencode/context_temp/probe_oc_api.py
+opencode/context_temp/probe_oc_api.txt
 opencode/context_temp/probe_out.txt
 opencode/context_temp/probe_persona_api.py
 opencode/context_temp/probe_plugin_api.py
+opencode/context_temp/probe_prompt_api.py
+opencode/context_temp/probe_prompt_api.txt
 opencode/context_temp/probe_proxy.py
 opencode/context_temp/probe_question_api.py
 opencode/context_temp/probe_repo.py
@@ -2401,6 +2406,8 @@ opencode/context_temp/verify_form_flow.txt
 opencode/context_temp/verify_gh_ssh.py
 opencode/context_temp/verify_import_fix.py
 opencode/context_temp/verify_info.py
+opencode/context_temp/verify_interject.py
+opencode/context_temp/verify_interject.txt
 opencode/context_temp/verify_json.py
 opencode/context_temp/verify_json.txt
 opencode/context_temp/verify_keepalive_remote.py

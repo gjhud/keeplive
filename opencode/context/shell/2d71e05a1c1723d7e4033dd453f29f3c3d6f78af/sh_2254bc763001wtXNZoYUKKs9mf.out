@@ -1,0 +1,18 @@
+
+PY_COMPILE_OK
+
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Administrator\\Desktop\\����\\diy_text_bold_20261129_
+1015\\assets\\kards_builder\\Templates\\Orders_Countermeasures\\order.png'
+
+
+
+Get-Content : �Ҳ���·����C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_text.txt������Ϊ��·�������ڡ�
+����λ�� ��:1 �ַ�: 388
++ ... Out-String; Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Admini...fy_diy_text.txt:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+

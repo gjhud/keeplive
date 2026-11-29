@@ -1,0 +1,86 @@
+  - `_diy_mode[key]` 保存 `id/spec/art`，条目的 `id` 在整个模式内固定，后续消息只做增量修改�?  - `_diy_save_card()` 每次修改立即写回 `data/plugin_data/bilikards/diy_cards.json`�?    �?ID 更新且不覆盖其他已保存卡；`_diy_next_id()` 跳过已用编号，避免删除后重号�?  - `kards diy` 无参数新建一张空卡并绑定模式；`kards diy 字段=值` / `save` / `show <ID>`
+    分别新建/更新/继续编辑一张卡，出图后都绑定该卡�?  - 模式内每条消息：合并字段到当前卡 �?自动保存 �?回一条「已保存并更新：<ID>」→ 出图�?    纯图片消息更新该卡卡图；`id` 字段在模式内被忽略，防止中途换卡�?  - `kards diy exit` 退出时提示卡片已保存，模式状态仅存内存，插件重载后自动清空�?
+### 改动
+- `card_template.py`：按上游 `KARDS-Card-Builder/index.html` 校准卡名字号与颜色�?  - 单位：`22 �?47`，`maxWidth 255`，`bold=True`，中�?`(332,73)`，自动缩至最�?6px�?  - 指令/反制：`22 �?40`，`maxWidth 410`，`bold=True`，中�?`(325,486)`（等�?top 基线 y=466），
+    颜色改为上游深色 `#44474d`（原先误用单位浅色，在羊皮纸上几乎看不见）�?- `HELP_TEXT`、`DIY_HELP_TEXT`、`README.md`：同步单卡模式、自动保存与字号说明�?
+### 验证
+- `py_compile`：`main.py`、`card_template.py` 通过�?- 模拟测试 `test_diy_smart_mode.py`�?1 项全部通过，包括进入建卡、两次增量合并、纯图片更新�?  `show` 重绑同一张卡、退出后忽略、重新进入新建第二张卡、`save` 只更新指定卡�?  `help/list` 不绑定模式、字段命令新建第三张卡，测试数据已还原�?- 字号像素对比：单位卡名区域同色像�?526 �?2830（约 5.4 倍）；指令卡名深色像�?0 �?1660�?- `unittest discover`�? �?`OK`；热重载 `200 ok`；Web 路由 `200`，出�?223183 字节 / `500×702`�?
+### 备份
+- `C:\\Users\\Administrator\\Desktop\\备份\\diy_smart_mode_20261128_205533`：含改动前的
+  `main.py`、`card_template.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 DIY 连续出图模式
+
+### 新增
+- `main.py` 新增 `_diy_mode` 会话状态（�?`session_id + sender_id` 隔离）与 `diy_mode_message` 事件钩子�?  - `kards diy` 无参数进�?DIY 模式，后续普通消息直接当DIY字段渲染，不必重复输入命令�?  - `kards diy 字段=�?...`、`kards diy save ...`、`kards diy show <ID>` 出图后也自动进入模式�?  - `kards diy exit` 退出；兼容 `quit`、`退出`、`退出diy`、`结束`、`bye`�?  - 模式内附图自动作为卡图；`kards diy help/list/show/exit` 等命令消息不会被钩子重复处理�?  - `kards diy` 无参数提示改为模式说明；`help` 单独查看完整用法�?- 模式为进程内存状态，插件重载后自动清空；不写入磁盘，避免留下卡死状态�?
+### 改动
+- `HELP_TEXT`、`DIY_HELP_TEXT`、`README.md`：补充模式用法、退出方式与隔离说明�?- `import_pending_card_image`：DIY 模式下跳过卡图导入钩子，避免�?DIY 卡图误导入正式卡表�?
+### 验证
+- `py_compile`：`main.py` 通过�?- 模拟事件测试 `test_diy_mode.py`�?3 项全部通过，包括进入模式、连续字段、JSON、带 `#` 前缀字段�?  命令跳过、退出后忽略、字段命令自动进模式、`help/list` 不进模式、错误字段提示、纯图片出图�?
+### 备份
+- `C:\\Users\\Administrator\\Desktop\\备份\\diy_mode_20261128_204342`：含改动前的 `main.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 模板数字位置上移
+
+### 改动
+- `card_template.py`：费�?`(145,76)�?145,72)`、攻�?`(222,468)�?222,464)`、防�?`(427,468)�?427,464)`，三个数字在模板坐标上均上移 4 px，对�?500×702 输出图约 5 px�?
+### 验证
+- 渲染前后像素质心对比：费用上�?3.96 px、攻�?4.61 px、防�?4.91 px（输出图坐标）�?- `py_compile` 通过；`unittest discover` 7 �?`OK`；插件热重载 `200 ok`�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\num_shift_20261128_203636`：含改动前的 `card_template.py`、`diy_card.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 接入真实 KARDS 卡面模板素材
+
+### 新增
+- `assets/kards_builder/`：从非官方粉丝项�?`KARDS-Card-Builder`（Babaika328）获取的 55 个模板素材文件，�?2.6 MB�?  - `Templates/Units/`：步�?坦克/火炮/战斗�?轰炸机卡面模板，含暗色费用变体与国家×兵种横幅�?  - `Templates/Orders_Countermeasures/`：指�?反制模板与各国国家图标�?  - `Templates/Rarity/`：普�?限定/特殊/精英稀有度标记�?  - `Fonts/`：Franklin Gothic �?Roboto 系列字体�?- `card_template.py`：新的模板渲染器，按原项�?`index.html` 的坐标常量复刻绘制流程：
+  - 卡图区域 `ART_X=120, ART_Y=30, ART_W=411, ART_H=460`，按 cover 方式居中裁切后贴入�?  - 卡面模板 `(113,28)-(535,621)` 裁剪后缩放为 500×702，保持与既有编辑器一致的输出尺寸�?  - 单位绘制国家/空地横幅 `(195,39,332,66)`；指�?反制绘制国家图标 `(469,50)`（美/苏微调）�?  - 稀有度标记 y=600；费�?`(145,76)`、攻 `(222,468)`、防 `(427,468)`；卡名、关键词、描述按中英文分别选字体�?- `diy_card.render_card_png()` 优先调用模板渲染器；素材缺失或渲染异常时自动回退到原有自绘逻辑�?
+### 改动
+- `README.md`：依赖与文件结构补充模板素材、说明来源与许可边界�?
+### 运存控制
+- 模板/字体按需单张加载，合成后立即 `close()`，不缓存图片对象�?- 字体对象缓存上限 128 条，满了整体清空，避免长驻进程无限增长�?- 实测 `tracemalloc`：首次渲染（含字体加载）峰值约 38.9 MB，缓存预热后单次渲染峰值约 0.34 MB�?
+### 许可与风�?- 素材来自非官方粉丝项目，基于 1939 Games Community Content Policy，限个人非商业二创使用；
+  卡面名称、美术与商标权利�?1939 Games 所有。若要公开推送到 GitHub 或用于商业用途，
+  需要先确认授权或移除这些素材，插件会自动回退到自绘卡面�?
+### 验证
+- `py_compile`：`card_template.py`、`diy_card.py` 通过�?- `unittest discover`�? 项测试全 `OK`�?- 模板渲染实测：无卡图 218843 字节、带卡图 217778 字节，尺寸均 `[500, 702]`�?- Web 路由 `POST /api/plug/bilikards/manual/diy/render`：`200`、`ok=true`、`size=[500,702]`、PNG 218237 字节�?- 聊天命令模拟：帮�?列表/渲染/保存/�?ID 渲染/错误提示全部正常，测试数据已清理�?- 插件热重载：`/api/plugin/reload` 返回 `200 ok`�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\template_assets_20261128_202228`：含改动前的 `diy_card.py`、`main.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 DIY 字段分隔符兼容增�?
+### 改动
+- `main.py` �?`_diy_parse_fields()` 重写字段解析�?  - 分隔符从�?`=` 扩展�?`=`、`＝`（全角）、`:`、`：`（中文冒号），允许两侧带空格（含全角空格）�?  - 值支持引号包裹以保留空格；未加引号的值读取到下一个已识别字段或行尾，因此 `描述=闪击 部署时抽一张牌 阵营=德国` 可正确拆成两个字段�?  - �?`DIY_FIELD_ALIASES` 构造前瞻边界，避免描述里的冒号被误判为字段分隔符�?  - JSON 输入路径不变�?- `README.md`：新增分隔符兼容说明与示例�?
+### 验证
+- `py_compile`：`main.py` 通过�?- 7 组解析实测全部正确，含：`�?闪电部队 阵营=德国 ...`、`�?�?闪电部队　阵营 �?德国　�?�?3`、`名＝闪电部队 阵营：德�?类型：坦�?费：3`、`name: Lightning Forces faction: Germany cost: 3`、带引号与不带引号的空格描述、JSON 输入�?- `unittest discover`�? 项测试全 `OK`�?- 插件热重载：`/api/plugin/reload` 返回 `200 ok`�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\diy_equal_20261128_200111`：含改动前的 `main.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 模型生成的自�?TTF 字体
+
+### 新增
+- `fonts/` 目录新增随插件附带的字体文件，DIY 卡面不再依赖系统是否安装黑体�?  - `kards_card_font.ttf`�?,745,640 字节，内部名�?`KARDS Card Font`）——中文标�?正文，派生自模型首�?`simhei.ttf`�?  - `kards_card_number.ttf`�?71,408 字节，内部名�?`KARDS Card Number`）——费�?攻防数字，派生自 `bahnschrift.ttf`�?  - `font_profile.json`——记录模型、对现有卡图的分析结论、推荐字体列表与生成参数�?- 字体生成流程�?  1. 用视觉模型（Sage-S2.1-Flash）分�?`data/plugin_data/bilikards/deck_card_cache` 中的真实卡图（如 `155_c_modle_1917.webp`、`101_infantry_regiment.webp`）与缩略�?`aa_barrage.jpg`�?  2. 模型输出：`title_font = Heavy-weight CJK sans-serif`、`number_font = Condensed bold sans-serif digits`，推荐字体依次为 `simhei.ttf`、`msyhbd.ttc`、`Dengb.ttf`�?  3. 复制系统字体并用 `fontTools` 改写 `name` 表（family/full/PostScript/typographic 名称）为独立字体名，得到真正可识别的衍生 TTF�?- `diy_card.py` 新增 `_bundled_fonts()`：从 `font_profile.json` 读取自带字体优先加载，系统字体与 macOS/Linux 字体作为兜底；数字字体单独使�?`number_recommendations`，不再混入中文字体候选�?
+### 改动
+- `diy_card.py`：模块文档、字体常量、`_font()` 候选顺序改为「自带字�?�?模型推荐系统字体 �?跨平台字�?�?Pillow 默认」�?- `README.md`：依赖说明新�?DIY 自带字体段落，列出三个新增文件�?
+### 验证
+- `py_compile`：`diy_card.py` 通过�?- `fontTools` 读取：`kards_card_font.ttf` 内部名为 `KARDS Card Font`，`kards_card_number.ttf` �?`KARDS Card Number`�?- 渲染实测：`_font("cn")` �?`_font("num")` 均加载自带字体路径；`render_card_png()` 返回 24994 字节、尺�?`[500, 702]`�?- `unittest discover`�? 项测试全 `OK`�?- 插件热重载：`/api/plugin/reload` 返回 `200 ok`�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\font_20261128_195004`：含改动前的 `diy_card.py`、`README.md`、`CHANGELOG.md`�?
+## 2026-11-28 DIY 卡编辑器（首次加入）
+
+### 新增
+- DIY 卡编辑器插件页面：入�?`views/diy_editor/index.html`，在 AstrBot 仪表盘插件页面列表可�?`diy_editor`�?  - 可编辑字段：ID、中文名、英文名、阵营、类型、稀有度、费用、攻击、防御、描述、关键词、卡图上传�?  - 阵营/类型/稀有度下拉复用 `deck_code.py` �?`FACTION_CN`/`TYPE_CN`/`RARITY_CN` 中文标签�?  - 按钮：渲染预览、保存设计、已保存列表；预览为 500×702 卡面 PNG�?  - 保存的设计写�?`data/plugin_data/bilikards/diy_cards.json`，与官方卡表 `deck_cards.json` 完全隔离，不影响卡组码解析和卡牌搜索�?- 新增渲染模块 `diy_card.py`（从独立原型迁移）：
+  - `render_card(spec, art)` / `render_card_png(spec, art)`：按 500×702 画布自绘卡面�?  - 版式：顶部费用圆�?+ 卡名 + 英文�?+ 稀有度菱形宝石；中部卡图画框（保持比例居中裁切）；阵营/类型色条；描述框（自动折行、最�?6 行、超长省略号）；底部攻防圆章；指�?反制类型用「—」代替攻防�?  - 字体沿用 bilikards 既有约定：中�?`C:/Windows/Fonts/simhei.ttf`（黑体），数�?`C:/Windows/Fonts/bahnschrift.ttf`（缺失回退 `arialbd.ttf`）；macOS �?PingFang/Helvetica，Linux 用文泉驿/DejaVu；全部有 `load_default()` 兜底�?  - 卡图支持 data URL 或纯 base64；无卡图时绘制占位底纹�?- `web_api.py` 新增 3 个路由（前缀 `bilikards` �?`astrbot_plugin_bili_kards` 双注册）�?  - `POST manual/diy/render`：接�?`{"spec": {...}, "art": "<data URL �?base64>"}`，返�?`{"ok": true, "image": "data:image/png;base64,...", "size": [500, 702]}`�?  - `POST manual/diy/save`：保存设计到 `diy_cards.json`，自动生�?`DIY-XX` ID，返�?`{"ok": true, "id": ..., "count": ...}`�?  - `GET manual/diy/list`：列出已保存设计（不含卡�?base64）�?
+### 改动
+- `README.md`：功能一览表新增 DIY 卡编辑器行；文件结构新增 `diy_card.py`、`views/diy_editor/`、`diy_cards.json`；卡表数量按当前实际更新�?1646�?- `web_api.py`：导�?`diy_card` 模块，ROUTES 列表追加 3 �?DIY 路由�?
+## 2026-11-28 DIY 卡聊天命�?`kards diy`
+
+### 新增
+- `kards diy` 子命令，聊天端直接调�?DIY 渲染器：
+  - `kards diy` / `help`：用法与说明�?  - `kards diy list`：列出已保存设计（`diy_cards.json`）�?  - `kards diy show <ID>`：按 ID 渲染已保存设计并出图�?  - `kards diy 字段=�?...`：直接渲染，不保存；支持中英文字段名和中文阵�?类型/稀有度标签�?  - `kards diy save 字段=�?...`：保存并渲染，自动分�?`DIY-XX` ID，同 ID 覆盖�?  - `kards diy {"name":...}`：直接传 JSON 对象�?  - 同一条消息附图，或先发命令再发图，图片会作为卡图（转 data URL 交给渲染器）�?  - `MANUAL_DIY_ALIASES`：`diy`、`diycard`、`diykards`、`自制卡`、`diy卡`；加�?cheap 命令集合，不受冷却限制�?- LLM 工具 `kards_diy`：机器人可直接调用，参数 `spec` �?`kards diy` 后接内容一致�?- `DIY_HELP_TEXT`、`DIY_FIELD_ALIASES`、`_diy_parse_fields`、`_diy_enum_value`、`_diy_art_image` 辅助函数�?- `BiliKards._diy_render`、`_diy_art_from_event`、`_manual_diy` 方法；图片写�?`data/plugin_data/bilikards/deck_images/diy_<hex>.png` 后以 `Image` 组件发送�?
+### 改动
+- `main.py`：新�?`import base64`，导�?`diy_card` 模块；`HELP_TEXT` 增加 4 �?DIY 用法；命令分发新�?`MANUAL_DIY_ALIASES` 分支；新�?`kards_diy` 工具�?- `README.md`：功能表 DIY 行补充聊天入口，新增「DIY 卡聊天用法」小节�?
+### 验证
+- `py_compile`：`main.py`、`diy_card.py` 通过�?- `unittest discover`�? 项测试全 `OK`�?- 插件热重载：`/api/plugin/reload` 返回 `200 ok`�?- 异步模拟事件实测：`help` 输出帮助、`list` 空列表提示、`save` 输出「已保存 DIY 卡：DIY-01」并出图、`list` 显示 1 张、`show DIY-01` 出图、`show 不存在` 输出未找到；测试保存已清理�?- 字段解析实测：`�?闪电部队 阵营=德国 类型=坦克 稀有度=精英 �?3 �?4 �?2 关键�?闪击,守护` �?`{"name":..., "faction":"Germany", "card_type":"tank", "rarity":"Elite", "cost":3, "attack":4, "defense":2, "keywords":[...]}`；JSON 输入也通过�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\diy_chat_20261128_193523`：含改动前的 `main.py`、`README.md`、`CHANGELOG.md`�?
+### 验证
+- `py_compile`：`web_api.py`、`diy_card.py` 通过�?- `unittest discover`�? 项测试全 `OK`�?- 插件热重载：`/api/plugin/reload` 返回 `200 ok`�?- 接口实测（路�?`/api/plug/bilikards/...`）：
+  - `POST manual/diy/render` �?`200`，PNG 24166 字节，尺�?500×702�?  - `POST manual/diy/save` �?`200`，`{"ok": true, "id": "DIY-VERIFY", "count": 1}`�?  - `GET manual/diy/list` �?`200`，保存后可见 `DIY-VERIFY`，清理后为空�?- 页面实测：`/api/v1/plugins/bilikards/views/diy_editor` 返回 `200` 且带 `content_path`；加载该 `content_path` 返回 `200`�?197 字节，含 DIY 标题�?3 个新路由名�?- 测试数据 `DIY-VERIFY` 已从 `diy_cards.json` 清除，`diy_cards.json` 为空列表�?
+### 备份
+- `C:\Users\Administrator\Desktop\备份\diy_editor_20261128_193130`：含 `before/`（上游原�?`web_api.py`、`README.md`）与 `after/`（本次改动后�?`web_api.py`、`README.md`、`diy_card.py`、`views/diy_editor/index.html`）�?
+### 已知限制 / 风险
+- 卡面版式�?500×702 比例与既有字体推断设计；当前模型无法直接读取图片像素做逐字比对，字体匹配属于合理假设，未与官方卡图逐像素校准�?- DIY 设计保存�?`diy_cards.json`，仅用于编辑器预览与保存，不会自动进入聊天端 `kards s` 搜索或卡组码解析；需要时可后续单独接入�?- 保存 route 对同一 ID 采用覆盖写入；空 ID 会按当前设计数生�?`DIY-XX`�?

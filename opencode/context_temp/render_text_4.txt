@@ -1,0 +1,10 @@
+卡图文字调整 4/5：代码已改完并验证通过——指令卡中文名加了一层同色描边（等效加粗），效果文本位置已对齐参考源码。
+
+做了什么：备份 C:\Users\Administrator\Desktop\备份\diy_text_bold_20261129_1015\card_template.py 后，修改 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py：
+1. _draw_centered 新增 thicken_cjk 参数，只对中文字符用 stroke_width=1 + 同色 stroke_fill 加粗，并预留 2px 宽度避免溢出；拉丁字符继续用 Roboto Black，数字不受影响
+2. 指令/反制卡调用改为 thicken_cjk=True，字号仍按参考源码保持 40
+3. 效果文本 y 按参考源码改：无关键词 536→512，有关键词 536→537，关键词仍在 507
+
+发现了什么：py_compile 通过；verify_diy_text.py 共 10 项 PASS / 0 FAIL。验证脚本只渲染单张指令卡，对比备份版与新版：卡名区域变化 6582 像素，描述区域变化 14997 像素；直接检查 draw.text 调用确认 stroke_width=1 只作用于中文；无关键词/有关键词的 _draw_body 起始 y 分别为 512 / 537，输出尺寸仍 500×702。插画参数 art_x/art_y/art_scale 未动，默认仍是 0/0/1。
+
+下一步：热重载 bilikards，然后同步到 gjhud/keeplive 并复核远端。

@@ -1,0 +1,10 @@
+PASS old no-keyword body y :: [(536, 20)]
+PASS new no-keyword body y :: [(512, 20)]
+PASS old keyword body y :: [(536, 20)]
+PASS new keyword body y :: [(537, 20)]
+PASS output size :: (500, 702)
+PASS order name weight changed :: changed_px=6582 bbox=(57, 0, 249, 45)
+PASS body placement changed :: changed_px=14997 bbox=(9, 1, 366, 86)
+PASS render memory bounded
+PASS stroke applied to CJK :: [{'stroke_width': 1, 'stroke_fill': (0, 0, 0)}, {'stroke_width': 1, 'stroke_fill': (0, 0, 0)}]
+PASS no stroke when disabled :: [{}, {}]
