@@ -1,0 +1,5 @@
+path=C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261129122006641_5988.png
+size=(397, 551) mode=RGB format=PNG
+distinct_colors=74969
+top_colors=[(2288, (0, 0, 0)), (1161, (9, 7, 5)), (967, (11, 9, 7)), (894, (10, 8, 6)), (453, (188, 177, 145)), (447, (26, 21, 18)), (419, (165, 152, 119)), (368, (185, 175, 143)), (365, (11, 2, 0)), (347, (164, 151, 118))]
+alpha_extrema=None

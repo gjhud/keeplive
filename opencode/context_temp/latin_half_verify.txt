@@ -1,0 +1,12 @@
+参数落地完成，验证 26 项全通过。
+
+做了什么：备份后修改 card_template.py 三处参数，py_compile 通过，verify_latin_half.py 验证 26 PASS / 0 FAIL。
+
+发现了什么：
+- 断行：L1「召集一个“P-40 战鹰”，使其获得动」、L2「员。若有友方轰炸机，改为召集」、L3「2个。」，同时满足两项要求
+- Latin 宽度因子 0.575（严格减半），Latin 字号 15，仍用更细的 Franklin Gothic Book Regular
+- 下沉：修正前 Latin 比中文高 12px，lift=-12 后差 0px，中文自身未动
+- 正文宽度 371.36 模板像素，最宽行离卡边 34.36px
+- 输出 500×702，卡名/关键词位置不变，单位卡整图像素完全一致
+
+下一步：热重载 bilikards，同步 gjhud/keeplive 并复核远端标记。

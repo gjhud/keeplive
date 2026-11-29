@@ -1,0 +1,30 @@
+
+PY_COMPILE_OK
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_margin35.txt PASS 22 FAIL 0
+
+
+
+PASS margin 35 :: 35
+PASS body width ~362.92 :: 362.920
+PASS latin factor 0.575 :: 0.575
+PASS baseline lift -12 :: -12
+PASS latin glyph size 15 :: {15}
+PASS Book font kept
+PASS name unchanged :: old=471.640 new=471.640
+PASS body width 362.92 :: 362.920
+PASS body size 26 :: 26
+PASS order lift -12 :: -12
+PASS unit lift 0 :: [(504, 30, 360, 1.0, 0.0)]
+PASS three lines :: 3
+PASS line 1 ends �� :: �ټ�һ����P-40 սӥ����ʹ���ö�
+PASS line 2 ends �� :: Ա�������ѷ���ը������Ϊ��
+PASS line 3 contains 2�� :: ��2����
+PASS L2 narrower by ~20px :: L1=358.00 L2=338.00 diff=20.00 chars=0.77
+PASS within width :: [358.0, 338.0, 87.0]
+PASS pre-fix Latin higher by 12 :: cjk=56 latin=44 diff=12
+PASS post-fix bottoms aligned :: cjk=56 latin=56 diff=0
+PASS CJK bottom unchanged :: old=56 new=56
+PASS output 500x702 :: (500, 702)
+PASS unit unchanged
+

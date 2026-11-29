@@ -29,9 +29,10 @@ HEADER_BOX = (195, 39, 332, 66)
 # Offsets are expressed in final 500x702 output pixels; convert to template px.
 OUT_PER_TEMPLATE_X = OUT_SIZE[0] / (CARD_BOX[2] - CARD_BOX[0])
 OUT_PER_TEMPLATE_Y = OUT_SIZE[1] / (CARD_BOX[3] - CARD_BOX[1])
-# Order-card body text may come as close as 17 output px to either card edge.
-# This width makes 飞虎队 wrap with "2个" starting the third line.
-TEXT_EDGE_MARGIN_PX = 17
+# Order-card body text may come as close as 35 output px to either card edge.
+# Combined with the halved Latin width this makes 飞虎队 wrap with the second
+# line ~0.77 CJK chars narrower than the first and "2个" on the third line.
+TEXT_EDGE_MARGIN_PX = 35
 BODY_MAX_WIDTH = (CARD_BOX[2] - CARD_BOX[0]) - 2 * TEXT_EDGE_MARGIN_PX / OUT_PER_TEMPLATE_X
 
 FACTION_FILE = {
@@ -196,13 +197,13 @@ BODY_MAX_SIZE = 30
 # Order cards use a smaller cap: with LATIN_BODY_FACTOR this makes "飞虎队"
 # wrap its first line exactly at "…使其获得动".  Unit cards keep the old cap.
 ORDER_BODY_MAX_SIZE = 26
-# Bundled Latin fonts render ~17px of ink where the CJK font renders ~24px at
-# the same numeric size.  A modest 1.15x nudge keeps digits/Latin/punctuation
-# visually smaller than Chinese body text while still scaling with its size.
-LATIN_BODY_FACTOR = 1.15
-# Latin glyphs sit ~2 template px lower than CJK at these sizes (ink bottoms
-# y+28 vs y+26).  Nudge non-CJK body glyphs up so their bottom edge aligns.
-LATIN_BASELINE_LIFT = 2
+# Latin width is halved (1.15 -> 0.575) so "P-40" no longer forces an early
+# line break.  This also halves the ink height, so the baseline offset below
+# flips sign: at 0.575 the Latin ink bottom sits ~12 template px ABOVE CJK.
+LATIN_BODY_FACTOR = 0.575
+# Negative lift pushes non-CJK glyphs DOWN to re-align their ink bottom with
+# the Chinese text after the font-size reduction.
+LATIN_BASELINE_LIFT = -12
 BODY_BOTTOM = 613  # template px; leaves a small margin above the card edge
 
 

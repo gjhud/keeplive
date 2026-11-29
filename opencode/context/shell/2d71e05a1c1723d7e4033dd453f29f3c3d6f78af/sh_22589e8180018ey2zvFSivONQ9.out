@@ -1,0 +1,63 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\analyze_image_rows.txt
+
+size=397x551
+dark_bands=1
+band0 y=0..550 h=551 x=0..396 width=397 dark=93179
+row_profile_lower_half:
+y=275 dark=199
+y=280 dark=184
+y=285 dark=185
+y=290 dark=168
+y=295 dark=166
+y=300 dark=164
+y=305 dark=183
+y=310 dark=183
+y=315 dark=187
+y=320 dark=203
+y=325 dark=210
+y=330 dark=198
+y=335 dark=151
+y=340 dark=167
+y=345 dark=146
+y=350 dark=108
+y=355 dark=144
+y=360 dark=92
+y=365 dark=51
+y=370 dark=50
+y=375 dark=54
+y=380 dark=45
+y=385 dark=50
+y=390 dark=14
+y=395 dark=20
+y=400 dark=39
+y=405 dark=43
+y=410 dark=44
+y=415 dark=36
+y=420 dark=46
+y=425 dark=47
+y=430 dark=15
+y=435 dark=15
+y=440 dark=60
+y=445 dark=61
+y=450 dark=63
+y=455 dark=41
+y=460 dark=15
+y=465 dark=46
+y=470 dark=44
+y=475 dark=48
+y=480 dark=51
+y=485 dark=23
+y=490 dark=15
+y=495 dark=21
+y=500 dark=17
+y=505 dark=17
+y=510 dark=24
+y=515 dark=16
+y=520 dark=15
+y=525 dark=16
+y=530 dark=16
+y=535 dark=18
+y=540 dark=31
+y=545 dark=397
+y=550 dark=397
+

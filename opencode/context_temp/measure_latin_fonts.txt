@@ -1,0 +1,30 @@
+FONT Franklin Gothic Book Regular.ttf
+  P adv=17.00 ink_h=20 bbox=(0, 8, 17, 28)
+  - adv=8.00 ink_h=9 bbox=(0, 19, 8, 28)
+  4 adv=18.00 ink_h=20 bbox=(0, 8, 18, 28)
+  0 adv=18.00 ink_h=20 bbox=(0, 8, 18, 28)
+  2 adv=18.00 ink_h=20 bbox=(0, 8, 18, 28)
+FONT Franklin Gothic Condensed.ttf
+  P adv=17.00 ink_h=22 bbox=(0, 0, 17, 22)
+  - adv=9.00 ink_h=10 bbox=(0, 12, 9, 22)
+  4 adv=16.00 ink_h=22 bbox=(0, 0, 16, 22)
+  0 adv=16.00 ink_h=22 bbox=(0, 0, 16, 22)
+  2 adv=16.00 ink_h=22 bbox=(0, 0, 16, 22)
+FONT Franklin Gothic Medium Cond Regular.ttf
+  P adv=15.00 ink_h=20 bbox=(0, 8, 15, 28)
+  - adv=9.00 ink_h=9 bbox=(0, 19, 9, 28)
+  4 adv=15.00 ink_h=20 bbox=(0, 8, 15, 28)
+  0 adv=15.00 ink_h=20 bbox=(0, 8, 15, 28)
+  2 adv=15.00 ink_h=20 bbox=(0, 8, 15, 28)
+FONT Roboto Black.ttf
+  P adv=19.00 ink_h=21 bbox=(0, 7, 19, 28)
+  - adv=13.00 ink_h=11 bbox=(0, 17, 13, 28)
+  4 adv=17.00 ink_h=21 bbox=(0, 7, 17, 28)
+  0 adv=17.00 ink_h=21 bbox=(0, 7, 17, 28)
+  2 adv=17.00 ink_h=21 bbox=(0, 7, 17, 28)
+FONT Roboto-BoldCondensed.ttf
+  P adv=17.00 ink_h=21 bbox=(0, 7, 17, 28)
+  - adv=11.00 ink_h=11 bbox=(0, 17, 11, 28)
+  4 adv=16.00 ink_h=21 bbox=(0, 7, 16, 28)
+  0 adv=16.00 ink_h=21 bbox=(0, 7, 16, 28)
+  2 adv=16.00 ink_h=21 bbox=(0, 7, 16, 28)

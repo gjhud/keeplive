@@ -1,0 +1,20 @@
+PUSH 200 chars 211
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\measure_line_widths.txt
+
+=== CURRENT factor=0.575 margin=30 width=371.36 ===
+L1 chars=19 width=358.00 text=�ټ�һ����P-40 սӥ����ʹ���ö�
+L2 chars=14 width=364.00 text=Ա�������ѷ���ը������Ϊ�ټ�
+L3 chars=3 width=61.00 text=2����
+L1-L2 diff=-6.00 template px = -0.23 CJK chars
+=== FACTOR_1.15_MARGIN_17 factor=1.150 margin=17 width=393.30 ===
+L1 chars=18 width=379.00 text=�ټ�һ����P-40 սӥ����ʹ����
+L2 chars=15 width=390.00 text=��Ա�������ѷ���ը������Ϊ�ټ�
+L3 chars=3 width=70.00 text=2����
+L1-L2 diff=-11.00 template px = -0.42 CJK chars
+=== FACTOR_1.15_MARGIN_10 factor=1.150 margin=10 width=405.12 ===
+L1 chars=19 width=405.00 text=�ټ�һ����P-40 սӥ����ʹ���ö�
+L2 chars=15 width=382.00 text=Ա�������ѷ���ը������Ϊ�ټ�2
+L3 chars=2 width=52.00 text=����
+L1-L2 diff=23.00 template px = 0.88 CJK chars
+

@@ -1,0 +1,11 @@
+PUSH 200 chars 334
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\measure_095_lift.txt
+
+factor=1.150 latin_size=30 cjk_bottom=56 latin_bottom=58 cjk_minus_latin=-2 lift_needed=0
+factor=1.000 latin_size=26 cjk_bottom=56 latin_bottom=54 cjk_minus_latin=2 lift_needed=2
+factor=0.950 latin_size=25 cjk_bottom=56 latin_bottom=53 cjk_minus_latin=3 lift_needed=3
+factor=0.900 latin_size=23 cjk_bottom=56 latin_bottom=52 cjk_minus_latin=4 lift_needed=4
+factor=0.850 latin_size=22 cjk_bottom=56 latin_bottom=51 cjk_minus_latin=5 lift_needed=5
+factor=0.800 latin_size=21 cjk_bottom=56 latin_bottom=50 cjk_minus_latin=6 lift_needed=6
+

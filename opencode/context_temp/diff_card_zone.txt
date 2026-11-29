@@ -1,0 +1,17 @@
+sample=(397, 551) current=(397, 551)
+=== SAMPLE row profile x=30..385 ===
+band0 y=385..388 h=4 x=182..217 width=36
+band1 y=395..426 h=32 x=149..251 width=103
+band2 y=437..458 h=22 x=30..371 width=342
+band3 y=465..485 h=21 x=36..363 width=328
+band4 y=495..500 h=6 x=170..206 width=37
+band5 y=505..506 h=2 x=172..215 width=44
+band6 y=508..510 h=3 x=170..215 width=46
+=== CURRENT row profile x=30..385 ===
+band0 y=385..393 h=9 x=180..217 width=38
+band1 y=397..428 h=32 x=146..253 width=108
+band2 y=439..460 h=22 x=30..376 width=347
+band3 y=468..488 h=21 x=30..380 width=351
+band4 y=500..506 h=7 x=169..205 width=37
+diff_bbox_in_crop=(0, 0, 356, 130)
+diff_pixels total=46280 over30=17092 (36.9%) over60=5431 (11.7%)

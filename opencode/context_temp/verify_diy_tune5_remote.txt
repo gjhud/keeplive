@@ -1,0 +1,7 @@
+BRANCH_SHA c24e7389fdee3524b5a955c36c9cce3cfa8bdc1a
+MARKER TEXT_EDGE_MARGIN_PX = 17 True
+MARKER Franklin Gothic Book Regular.ttf True
+MARKER latin_book: bool = True True
+MARKER latin_book=latin_factor != 1.0 True
+MARKER LATIN_BASELINE_LIFT = 2 True
+MARKER ch_y = y - baseline_lift if ord(ch) <= 0x2E80 else y True
