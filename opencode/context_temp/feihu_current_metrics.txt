@@ -1,0 +1,12 @@
+saved=C:\Users\Administrator\AppData\Local\Temp\2\opencode\feihu_current.png size=(500, 702)
+body_size=25 latin_size=34 factor=1.35
+CJK size=25 ch=召 ink_h=22 advance=25.00 bbox=(0, 3, 25, 25)
+CJK size=25 ch=集 ink_h=24 advance=25.00 bbox=(0, 1, 25, 25)
+CJK size=25 ch=动 ink_h=24 advance=25.00 bbox=(0, 1, 25, 25)
+CJK size=25 ch=2 ink_h=18 advance=13.00 bbox=(0, 4, 13, 22)
+Franklin size=34 ch=P ink_h=23 advance=17.00 bbox=(0, 9, 17, 32)
+Franklin size=34 ch=4 ink_h=23 advance=17.00 bbox=(0, 9, 17, 32)
+Franklin size=34 ch=0 ink_h=23 advance=17.00 bbox=(0, 9, 17, 32)
+Franklin size=34 ch=- ink_h=10 advance=10.00 bbox=(0, 22, 10, 32)
+Franklin size=34 ch=  ink_h=0 advance=6.00 bbox=(0, 32, 6, 32)
+Franklin size=34 ch=2 ink_h=23 advance=17.00 bbox=(0, 9, 17, 32)

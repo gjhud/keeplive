@@ -1,0 +1,22 @@
+PASS edge margin constant 10 :: 10
+PASS body width derived for 10px :: new=405.120 expected=405.120
+PASS latin factor 1.15 :: 1.15
+PASS order cap 26 :: 26
+PASS unit cap 30 :: 30
+PASS extra lift 7 :: 7
+PASS name lift unchanged :: old=471.640 new=471.640
+PASS keyword lift unchanged :: old=501.087 new=501.087
+PASS body uses 10px width :: 405.120
+PASS body factor 1.15 :: 1.15
+PASS body size 26 chosen :: 26
+PASS first line starts 召集 :: 召集一个“P-40 战鹰”，使其获得动
+PASS first line ends 动 :: 召集一个“P-40 战鹰”，使其获得动
+PASS widest line within width :: widest=405.00 limit=405.12
+PASS edge margin at least 10px :: margin=10.07px widest=405.00
+PASS non-CJK chars found :: ['“', 'P', '-', '4', '0', ' ', '”', '2']
+PASS all non-CJK use scaled font :: latin_size=30
+PASS CJK chars keep base size
+PASS output size 500x702 :: (500, 702)
+PASS unit width stays 360 :: [(504, 30, 360, 1.0)]
+PASS unit factor stays 1.0 :: [(504, 30, 360, 1.0)]
+PASS unit unchanged

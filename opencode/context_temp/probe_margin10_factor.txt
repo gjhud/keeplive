@@ -1,0 +1,8 @@
+margin=10 width=405.120 start_y=497.640
+factor=1.00 hits=[(26, 3, True), (27, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其获 widest=390.0 edge=18.96
+factor=1.10 hits=[(26, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其获 widest=390.0 edge=18.96
+factor=1.15 hits=[(26, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其获 widest=393.0 edge=17.18
+factor=1.20 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其获 widest=399.0 edge=13.63
+factor=1.25 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其获 widest=403.0 edge=11.26
+factor=1.30 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其 widest=390.0 edge=18.96
+factor=1.35 hits=[(25, 3, True)] adaptive=30 first=召集一个“P-40 战鹰”，使其 widest=390.0 edge=18.96

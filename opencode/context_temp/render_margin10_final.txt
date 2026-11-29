@@ -1,0 +1,19 @@
+卡图文字再调已完成：左右边距改为 10px，非中文补偿从 1.35 下调到 1.15，飞虎队字号 26、第一行「召集一个“P-40 战鹰”，使其获得动」，最宽行离卡边 10.07px，单位卡不变；验证 22 项全通过。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_margin10_factor115_20261129_1205\card_template.py
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - TEXT_EDGE_MARGIN_PX 从 5 改为 10，BODY_MAX_WIDTH≈405.12 模板像素
+   - LATIN_BODY_FACTOR 从 1.35 改为 1.15，数字/英文/符号仍随中文字号联动，但视觉上明显小于中文
+   - ORDER_BODY_MAX_SIZE 保持 26，飞虎队自适应选 26
+3. 验证：py_compile 通过；verify_diy_margin10.py 22 项 PASS / 0 FAIL
+   - 飞虎队第一行「召集一个“P-40 战鹰”，使其获得动」
+   - 最宽行 405.00 模板像素，离卡边 10.07 输出像素，满足 10px
+   - 非中文用放大字号 30，中文用基准字号 26
+   - 卡名/关键词/正文的 7px 上移量未变；单位卡整图像素一致；输出 500×702
+
+关于插话：
+- 拉丁字体可以单独调数字、英文、符号：正文非中文用 Franklin Gothic Medium Cond Regular，粗体用 Roboto Black，中文用 kards_card_font.ttf；三者目前共用一个 LATIN_BODY_FACTOR，如需数字和英文分别设不同值，可在 _text_items 里按字符类别拆分
+- 下边界 BODY_BOTTOM=613 确实会让自适应倾向选更大字号；本轮用 ORDER_BODY_MAX_SIZE=26 定点压上限，不改全局下边界，避免误伤其他卡
+
+下一步：热重载 bilikards，同步 gjhud/keeplive 并复核远端。

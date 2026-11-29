@@ -1,0 +1,14 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_margin_remote.txt SHA 2f904d9
+
+
+
+BRANCH_SHA 2f904d9104c0914a062010b7ee35f1328dd1d1ae
+MARKER TEXT_EDGE_MARGIN_PX = 5 True
+MARKER BODY_MAX_WIDTH = (CARD_BOX[2] - CARD_BOX[0]) - 2 * TEXT_EDGE_MARGIN_PX / OUT_PER_TEMPLATE_X True
+MARKER ORDER_BODY_MAX_SIZE = 26 True
+MARKER LATIN_BODY_FACTOR = 1.35 True
+MARKER body_width = BODY_MAX_WIDTH True
+MARKER body_size = _adaptive_body_size(draw, description, body_width, text_y, True
+MARKER _draw_body(draw, 325, text_y, description, body_size, body_width, True
+

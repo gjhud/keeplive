@@ -1,0 +1,11 @@
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\probe_margin10_factor.txt
+
+margin=10 width=405.120 start_y=497.640
+factor=1.00 hits=[(26, 3, True), (27, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ��� widest=390.0 edge=18.96
+factor=1.10 hits=[(26, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ��� widest=390.0 edge=18.96
+factor=1.15 hits=[(26, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ��� widest=393.0 edge=17.18
+factor=1.20 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ��� widest=399.0 edge=13.63
+factor=1.25 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ��� widest=403.0 edge=11.26
+factor=1.30 hits=[(25, 3, True), (26, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ�� widest=390.0 edge=18.96
+factor=1.35 hits=[(25, 3, True)] adaptive=30 first=�ټ�һ����P-40 սӥ����ʹ�� widest=390.0 edge=18.96
+

@@ -1,0 +1,5 @@
+关于插话「拉丁字体能调数字及英文字符吗」：可以，当前数字、英文、符号已经在独立分支里用 Franklin Gothic Medium Cond Regular 渲染，并通过 LATIN_BODY_FACTOR 单独调字号；中文用 kards_card_font.ttf。不过目前三者共用一个系数，不能数字和英文分别设不同值；技术上可以在 _text_items 里按字符类别拆成多个系数，如果你要的是「只缩小数字/英文、符号保持」这类效果，本轮先按统一 1.15 处理，不额外拆分。
+
+卡图文字再调 20/21：字体逻辑已确认，正文非中文走 Franklin Gothic Medium Cond Regular，粗体走 Roboto Black，中文走 kards_card_font.ttf；三者均可独立调字号或换字体文件。
+
+下一步：备份并改 TEXT_EDGE_MARGIN_PX=10、LATIN_BODY_FACTOR=1.15，验证后热重载同步。

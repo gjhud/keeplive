@@ -1,0 +1,21 @@
+卡图文字新要求已全部完成上线：指令卡正文按左右各留 5px 重新计算宽度，飞虎队第一行仍到「动」，非中文字符随中文字号联动，单位卡不变；已热重载并同步 gjhud/keeplive，远端 SHA 2f904d9。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_margin_scope_20261129_1158\card_template.py（本轮更早还有 diy_margin5_20261129_1155）
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - 新增 TEXT_EDGE_MARGIN_PX=5 与 BODY_MAX_WIDTH≈413.56 模板像素，指令卡正文与关键词使用新宽度
+   - ORDER_BODY_MAX_SIZE 从 22 改为 26，飞虎队自适应实际选 25
+   - 用 body_width 变量限定新宽度只作用于指令/反制卡；单位卡仍 360 宽度、30 上限
+   - 数字、英文、连字符、空格、引号等非中文字符继续按 LATIN_BODY_FACTOR=1.35 随中文字号缩放
+3. 验证：py_compile 通过；verify_diy_margin.py 18 项 PASS / 0 FAIL；飞虎队第一行「召集一个“P-40 战鹰”，使其获得动」，最宽行 393 模板像素、离卡边约 17.18 输出像素（≥5px）；非中文字符均用放大字号，中文用基准字号；7px 上移量未变；单位卡整图像素一致；输出 500×702
+4. 同步：提交 2f904d9 并 push，本地远端 SHA 一致；GitHub API 复核 7 个标记全部存在
+
+验证命令：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_margin.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_margin.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_margin_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_margin_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+
+下一步：无阻塞。重新渲染飞虎队检查左右留白与断行；插画比例仍等你发具体值。
