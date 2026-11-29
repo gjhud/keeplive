@@ -1,0 +1,18 @@
+控制数字英文的变量
+
+宽度 0.62
+LATIN_BODY_WIDTH_SCALE
+
+粗细 1px
+LATIN_BODY_STROKE
+
+上下 -1
+LATIN_BASELINE_LIFT
+
+字号 跟正文 27
+body_latin_factor=1.0
+
+字体 Book Regular
+
+关键词字号系数 0.575
+LATIN_BODY_FACTOR

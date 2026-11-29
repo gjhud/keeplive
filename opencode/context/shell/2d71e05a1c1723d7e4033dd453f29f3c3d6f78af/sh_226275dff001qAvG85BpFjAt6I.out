@@ -1,0 +1,14 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_size27_remote.txt SHA b35fc79
+
+
+
+BRANCH_SHA b35fc79b34a4d03a27ff554821296f987abc78a6
+MARKER TEXT_EDGE_MARGIN_PX = 10 True
+MARKER ORDER_BODY_MAX_SIZE = 27 True
+MARKER LATIN_BODY_WIDTH_SCALE = 0.62 True
+MARKER LATIN_BODY_STROKE = 1 True
+MARKER LATIN_BASELINE_LIFT = -1 True
+MARKER latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0 True
+MARKER def _draw_latin_run True
+

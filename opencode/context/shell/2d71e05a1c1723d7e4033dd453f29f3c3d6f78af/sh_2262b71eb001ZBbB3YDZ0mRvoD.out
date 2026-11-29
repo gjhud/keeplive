@@ -1,0 +1,34 @@
+
+PY_COMPILE_OK
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_scale07.txt PASS 26 FAIL 0
+
+
+
+PASS margin 10 :: 10
+PASS width 405.12 :: 405.120
+PASS order cap 27 :: 27
+PASS width scale 0.7 :: 0.7
+PASS stroke 1 :: 1
+PASS lift -1 :: -1
+PASS Latin size follows body 27 :: {27}
+PASS Book font kept
+PASS width factor applied :: wide=77.000 squeezed=53.900
+PASS body size 27 :: 27
+PASS body width 405.12 :: 405.120
+PASS latin factor 1.0 :: {'latin_factor': 1.0, 'baseline_lift': -1, 'latin_book': True, 'latin_width_scale': 0.7, 'latin_stroke': 1}
+PASS latin stroke 1 :: {'latin_factor': 1.0, 'baseline_lift': -1, 'latin_book': True, 'latin_width_scale': 0.7, 'latin_stroke': 1}
+PASS latin width scale 0.7 :: {'latin_factor': 1.0, 'baseline_lift': -1, 'latin_book': True, 'latin_width_scale': 0.7, 'latin_stroke': 1}
+PASS lift -1 :: -1
+PASS unit unchanged :: [(504, 30, 360, {'latin_factor': 1.0, 'baseline_lift': 0.0, 'latin_book': False, 'latin_width_scale': 1.0, 'latin_stroke': 0})]
+PASS unit pixels identical
+PASS name position unchanged :: 471.640
+PASS three lines :: 3
+PASS line 1 ends �� :: �ټ�һ����P-40 սӥ����ʹ���ö�
+PASS line 2 ends 2 :: Ա�������ѷ���ը������Ϊ�ټ�2
+PASS line 3 is ���� :: ����
+PASS L2 wider ~7px :: L1=382.10 L2=389.20 diff=-7.10 chars=-0.26
+PASS within width :: [382.1, 389.2, 54.0]
+PASS ink bottoms aligned :: cjk=57 latin=57 diff=0
+PASS output 500x702 :: (500, 702)
+
