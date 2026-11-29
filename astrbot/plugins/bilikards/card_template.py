@@ -29,6 +29,9 @@ HEADER_BOX = (195, 39, 332, 66)
 # Offsets are expressed in final 500x702 output pixels; convert to template px.
 OUT_PER_TEMPLATE_X = OUT_SIZE[0] / (CARD_BOX[2] - CARD_BOX[0])
 OUT_PER_TEMPLATE_Y = OUT_SIZE[1] / (CARD_BOX[3] - CARD_BOX[1])
+# Order-card body text may come as close as 5 output px to either card edge.
+TEXT_EDGE_MARGIN_PX = 5
+BODY_MAX_WIDTH = (CARD_BOX[2] - CARD_BOX[0]) - 2 * TEXT_EDGE_MARGIN_PX / OUT_PER_TEMPLATE_X
 
 FACTION_FILE = {
     "Germany": "germany", "Britain": "britain", "Japan": "japan",
@@ -184,7 +187,7 @@ BODY_MIN_SIZE = 11
 BODY_MAX_SIZE = 30
 # Order cards use a smaller cap: with LATIN_BODY_FACTOR this makes "飞虎队"
 # wrap its first line exactly at "…使其获得动".  Unit cards keep the old cap.
-ORDER_BODY_MAX_SIZE = 22
+ORDER_BODY_MAX_SIZE = 26
 # Bundled Latin fonts render ~16px of ink where the CJK font renders ~23px at
 # the same numeric size, so non-CJK body characters are scaled up to match.
 LATIN_BODY_FACTOR = 1.35
@@ -368,6 +371,7 @@ def render_template(spec: dict, art=None) -> Image.Image:
 
     body_max_size = BODY_MAX_SIZE
     body_latin_factor = 1.0
+    body_width = 360
     name_color = NAME_COLOR.get(faction, DEFAULT_NAME_COLOR)
     if is_unit:
         # Upstream KARDS-Card-Builder: nameFontSize 47, nameAreaWidth 255,
@@ -393,19 +397,20 @@ def render_template(spec: dict, art=None) -> Image.Image:
         keyword_y = 507 - EXTRA_LIFT_PX / OUT_PER_TEMPLATE_Y
         body_max_size = ORDER_BODY_MAX_SIZE
         body_latin_factor = LATIN_BODY_FACTOR
+        body_width = BODY_MAX_WIDTH
         if keywords:
             _draw_centered(draw, (325, keyword_y), keywords, 15, BODY_COLOR,
-                           360, bold=False, latin_factor=LATIN_BODY_FACTOR)
+                           BODY_MAX_WIDTH, bold=False, latin_factor=LATIN_BODY_FACTOR)
             text_y = 537 - body_lift
         else:
             text_y = 512 - body_lift
     if description:
         # Auto-fit: short text is enlarged, long text shrink-wrapped so it
         # never spills past the bottom of the card frame.
-        body_size = _adaptive_body_size(draw, description, 360, text_y,
+        body_size = _adaptive_body_size(draw, description, body_width, text_y,
                                         max_size=body_max_size,
                                         latin_factor=body_latin_factor)
-        _draw_body(draw, 325, text_y, description, body_size, 360,
+        _draw_body(draw, 325, text_y, description, body_size, body_width,
                    latin_factor=body_latin_factor)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)

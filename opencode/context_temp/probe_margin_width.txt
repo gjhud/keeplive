@@ -1,0 +1,21 @@
+card_width_template=422.000 max_width=413.560 old_width=360
+size=11 lines=1 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机，改为召集2个。 endswith动=False widest=358.0 min_margin_out=37.91
+size=12 lines=1 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机，改为召集2个。 endswith动=False widest=388.0 min_margin_out=20.14
+size=13 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机，改为召集2个 endswith动=False widest=409.0 min_margin_out=7.70
+size=14 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机，改为召 endswith动=False widest=403.0 min_margin_out=11.26
+size=15 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机，改 endswith动=False widest=401.0 min_margin_out=12.44
+size=16 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸机， endswith动=False widest=411.0 min_margin_out=6.52
+size=17 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰炸 endswith动=False widest=404.0 min_margin_out=10.66
+size=18 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友方轰 endswith动=False widest=407.0 min_margin_out=8.89
+size=19 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有友 endswith动=False widest=395.0 min_margin_out=16.00
+size=20 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有 endswith动=False widest=394.0 min_margin_out=16.59
+size=21 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若有 endswith动=False widest=413.0 min_margin_out=5.33
+size=22 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。若 endswith动=False widest=412.0 min_margin_out=5.92
+size=23 lines=2 first=召集一个“P-40 战鹰”，使其获得动员。 endswith动=False widest=408.0 min_margin_out=8.29
+size=24 lines=2 first=召集一个“P-40 战鹰”，使其获得动员 endswith动=False widest=399.0 min_margin_out=13.63
+size=25 lines=3 first=召集一个“P-40 战鹰”，使其获得动 endswith动=True widest=393.0 min_margin_out=17.18
+size=26 lines=3 first=召集一个“P-40 战鹰”，使其获得动 endswith动=True widest=408.0 min_margin_out=8.29
+size=27 lines=3 first=召集一个“P-40 战鹰”，使其获得 endswith动=False widest=405.0 min_margin_out=10.07
+size=28 lines=3 first=召集一个“P-40 战鹰”，使其获得 endswith动=False widest=411.0 min_margin_out=6.52
+size=29 lines=3 first=召集一个“P-40 战鹰”，使其获 endswith动=False widest=406.0 min_margin_out=9.48
+size=30 lines=3 first=召集一个“P-40 战鹰”，使其获 endswith动=False widest=409.0 min_margin_out=7.70

@@ -1,4 +1,4 @@
-FILES 2506
+FILES 2525
 SECRET_HITS 0
 REQUIRED astrbot/config/cmd_config.json True
 REQUIRED astrbot/config/bilikards_config.json True

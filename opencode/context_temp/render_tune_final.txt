@@ -1,0 +1,20 @@
+卡图文字微调已全部完成上线：卡名/关键词/正文同步上移 7px，飞虎队第一行到「动」，非中文字符字号补偿 1.35 倍，单位卡不变；已热重载并同步 gjhud/keeplive，远端 SHA aeb65b2。
+
+做了什么：
+1. 备份：C:\Users\Administrator\Desktop\备份\diy_scope_fix_20261129_1150\card_template.py（本轮更早还有 diy_shift7_size22_20261129_1145）
+2. 修改：C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py
+   - EXTRA_LIFT_PX=7：卡名与正文在已上移 10px 基础上共上移 17px，关键词标签上移 7px
+   - ORDER_BODY_MAX_SIZE=22 只用于指令/反制卡；单位卡仍 BODY_MAX_SIZE=30
+   - LATIN_BODY_FACTOR=1.35：正文与关键词中的非中文字符字号放大 1.35 倍，中文保持基准
+3. 验证：py_compile 通过；verify_diy_tune.py 15 项 PASS / 0 FAIL；三者上移均精确 7.000000 输出像素；飞虎队字号 22，第一行「召集一个“P-40 战鹰”，使其获得动」；P/4/0 确实使用放大字体；单位卡整图像素完全一致；输出 500×702
+4. 同步：提交 aeb65b2 并 push，本地远端 SHA 一致；GitHub API 复核 8 个标记全部存在
+
+验证命令：
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' -m py_compile 'C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py'
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune_remote.py'
+Get-Content 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune_remote.txt' -Encoding UTF8
+& 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe' 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py' bilikards
+
+下一步：无阻塞。刚才问「有什么需要确认的吗」时没有阻塞项，所有假设已按最合理口径落地；插画比例仍等你发具体值。

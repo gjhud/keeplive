@@ -1,0 +1,15 @@
+
+WROTE C:\Users\Administrator\AppData\Local\Temp\2\opencode\verify_diy_tune_remote.txt SHA aeb65b2
+
+
+
+BRANCH_SHA aeb65b2f5e929dfb8ab8febec2222f3ce92991cf
+MARKER EXTRA_LIFT_PX = 7 True
+MARKER BODY_MAX_SIZE = 30 True
+MARKER ORDER_BODY_MAX_SIZE = 22 True
+MARKER LATIN_BODY_FACTOR = 1.35 True
+MARKER latin_factor: float = 1.0 True
+MARKER max_size=body_max_size True
+MARKER latin_factor=body_latin_factor True
+MARKER name_y = 486 - (10 + EXTRA_LIFT_PX) / OUT_PER_TEMPLATE_Y True
+
