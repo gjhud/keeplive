@@ -1,0 +1,4 @@
+﻿[2026-12-14 00:37:27] === 备份开始 2026-12-14 00:37:27 ===
+[2026-12-14 00:37:27] robocopy C:\Users\Administrator\Documents\默认项目\data\plugins -> 退出码 0
+[2026-12-14 00:37:27] robocopy C:\Users\Administrator\Documents\默认项目\data\config -> 退出码 0
+[2026-12-14 00:37:27] robocopy C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards -> 退出码 0
