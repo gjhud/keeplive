@@ -9,7 +9,8 @@
     :root { --bg:#f4f6f9; --panel:#fff; --text:#1c2430; --muted:#68727f;
             --line:#d8dee7; --accent:#c9962b; --accent-soft:#f6edd8; }
     body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 "Microsoft YaHei",sans-serif; }
-    .wrap { display:flex; gap:24px; padding:24px; max-width:1100px; margin:auto; }
+    .wrap { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+      gap:24px; padding:24px; max-width:1280px; margin:auto; align-items:start; }
     .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
     .form { flex:1; display:grid; grid-template-columns:92px 1fr; gap:10px 12px; align-items:center; }
     .form h2 { grid-column:1/-1; margin:0 0 8px; color:var(--accent); }
@@ -21,17 +22,30 @@
     button { background:var(--accent); color:#fff; border:0; border-radius:6px;
       padding:8px 18px; cursor:pointer; font-weight:bold; }
     button.ghost { background:var(--accent-soft); color:var(--accent); }
-    .preview { width:500px; text-align:center; }
-    .preview img { width:400px; border-radius:8px; border:1px solid var(--line); background:#000; }
+    .preview { min-width:0; text-align:center; }
+    .preview img { width:100%; max-width:560px; height:auto; border-radius:8px; border:1px solid var(--line); background:#000;
+      cursor:grab; touch-action:none; user-select:none; -webkit-user-drag:none; }
+    .preview img.dragging { cursor:grabbing; }
+    .preview .hint { color:var(--muted); font-size:12px; margin-top:6px; }
+    @media (max-width:900px) {
+      .panel { padding:16px; }
+      .form { grid-template-columns:78px 1fr; gap:8px 10px; }
+    }
+    @media (max-width:720px) {
+      .wrap { grid-template-columns:1fr; }
+    }
     #msg { color:var(--accent); min-height:20px; margin-top:8px; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="panel form">
-    <h2>DIY 卡牌编辑器</h2>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+      <h2 style="margin:0;">DIY 卡牌编辑器</h2>
+      <button id="btn-switch-manual" class="ghost" type="button" style="white-space:nowrap;">切换手动卡组</button>
+    </div>
     <label>载入本地卡</label>
-    <div style="display:flex;gap:8px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
       <input id="load-query" placeholder="本地卡表的卡名或 ID，例：1005th_rifles">
       <button id="do-load" class="ghost" style="white-space:nowrap">读取 JSON + 卡图</button>
     </div>
@@ -58,10 +72,24 @@
       <option value="Token">衍生牌</option>
     </select>
     <label>费用</label><input id="cost" type="number" value="3">
+    <label>行动费用</label><input id="operation_cost" type="number" value="1">
     <label>攻击</label><input id="attack" type="number" value="2">
     <label>防御</label><input id="defense" type="number" value="4">
     <label>描述</label><textarea id="description">部署：每有 1 个友方动员单位，获得一次 +2 攻击力。</textarea>
     <label>关键词</label><input id="keywords" placeholder="闪击, 守护">
+    <label>正文字号（11-30，留空默认）</label><input id="fontsize" type="number" min="11" max="30" step="1" placeholder="默认">
+    <label>正文行距（0.8-2.0，留空默认）</label><input id="line_spacing" type="number" min="0.8" max="2" step="0.1" placeholder="默认">
+    <label>右下角版本角标</label><select id="set">
+      <option value="">不显示</option>
+      <option value="基础">基础 Base</option><option value="忠诚">忠诚 Allegiance</option>
+      <option value="战区">战区 Theaters</option><option value="突破">突破 Breakthrough</option>
+      <option value="军团">军团 Legions</option><option value="世纪大战">世纪大战 World</option>
+      <option value="战友">战友 Brothers</option><option value="冬季战争">冬季战争 Winter</option>
+      <option value="秘密行动">秘密行动 Covert</option><option value="血与铁">血与铁 Blood</option>
+      <option value="海战">海战 Naval</option><option value="国土阵线">国土阵线 Homefront</option>
+      <option value="澳新风暴">澳新风暴 Oceania</option><option value="同人创作">同人创作 FanMade</option>
+      <option value="战火号召">战火号召 Call to Arms</option>
+    </select>
     <label>插画左移 px（负为右移）</label><input id="art_x" type="number" step="1" value="0">
     <label>插画上移 px（负为下移）</label><input id="art_y" type="number" step="1" value="0">
     <label>插画缩放（1 默认，&gt;1 放大）</label><input id="art_scale" type="number" step="0.05" min="0.2" max="5" value="1">
@@ -74,7 +102,8 @@
     </div>
   </div>
   <div class="panel preview">
-    <img id="preview" alt="预览区">
+    <img id="preview" alt="预览区" draggable="false">
+    <div class="hint">按住预览图拖动，可直接调整插画位置</div>
     <div id="msg"></div>
   </div>
 </div>
@@ -82,6 +111,23 @@
 const $ = (id) => document.getElementById(id);
 const api = window.AstrBotPluginView;
 let artData = "";
+const SET_CN = {
+  Base:"基础", base:"基础", 基础:"基础",
+  Allegiance:"忠诚", allegiance:"忠诚", 忠诚:"忠诚",
+  Theaters:"战区", theaters:"战区", theater:"战区", 战区:"战区",
+  Breakthrough:"突破", breakthrough:"突破", 突破:"突破",
+  Legions:"军团", legions:"军团", 军团:"军团",
+  World:"世纪大战", world:"世纪大战", 世纪大战:"世纪大战", 世界:"世纪大战",
+  Brothers:"战友", brothers:"战友", brother:"战友", 战友:"战友", 兄弟:"战友",
+  Winter:"冬季战争", winter:"冬季战争", 冬季战争:"冬季战争", 冬季:"冬季战争",
+  Covert:"秘密行动", covert:"秘密行动", 秘密行动:"秘密行动", 隐蔽:"秘密行动",
+  Blood:"血与铁", blood:"血与铁", 血与铁:"血与铁", 鲜血:"血与铁",
+  Naval:"海战", naval:"海战", 海战:"海战", 海军:"海战",
+  Homefront:"国土阵线", homefront:"国土阵线", 国土阵线:"国土阵线", 本土:"国土阵线",
+  Oceania:"澳新风暴", oceania:"澳新风暴", 澳新风暴:"澳新风暴", 大洋洲:"澳新风暴",
+  FanMade:"同人创作", fanmade:"同人创作", 同人创作:"同人创作", 同人:"同人创作",
+  CallToArms:"战火号召", calltoarms:"战火号召", "call to arms":"战火号召", call_to_arms:"战火号召", 战火号召:"战火号召", 战火:"战火号召"
+};
 
 if (!api) {
   $("msg").textContent = "插件页面通道不可用，请在 AstrBot 面板内打开";
@@ -103,24 +149,98 @@ function spec() {
   return {
     id: $("id").value.trim(), name: $("name").value.trim(), name_en: $("name_en").value.trim(),
     faction: $("faction").value, card_type: $("card_type").value, rarity: $("rarity").value,
-    cost: num("cost"), attack: num("attack"), defense: num("defense"),
+    cost: num("cost"), operation_cost: num("operation_cost"), attack: num("attack"), defense: num("defense"),
     description: $("description").value.trim(),
     keywords: $("keywords").value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+    fontsize: num("fontsize"), line_spacing: num("line_spacing"),
+    set: $("set").value || null,
     art_x: num("art_x") || 0, art_y: num("art_y") || 0,
     art_scale: num("art_scale") || 1,
   };
 }
 
-async function renderPreview() {
-  $("msg").textContent = "渲染中…";
+async function renderPreview(opts = {}) {
+  const silent = !!opts.silent;
+  if (!silent) $("msg").textContent = "渲染中…";
   const r = await api.apiPost("manual/diy/render", { spec: spec(), art: artData });
   if (!r || !r.ok) { $("msg").textContent = "失败：" + ((r && r.message) || "无返回"); return false; }
   $("preview").src = r.image;
-  $("msg").textContent = "预览 500×702";
+  if (!silent) $("msg").textContent = "预览 500×702（可拖动图片移动插画）";
   return true;
 }
 
 $("do-render").addEventListener("click", renderPreview);
+
+// ---- 拖动预览图调整插画 ----
+let dragState = null;
+let dragTimer = 0;
+let rendering = false;
+let renderQueued = false;
+
+const clampOffset = (v) => Math.max(-200, Math.min(200, v));
+
+async function renderQueuedNow() {
+  if (rendering) { renderQueued = true; return; }
+  rendering = true;
+  try {
+    await renderPreview({ silent: true });
+  } finally {
+    rendering = false;
+    if (renderQueued) { renderQueued = false; renderQueuedNow(); }
+  }
+}
+
+function scheduleDragRender() {
+  if (dragTimer) return;
+  dragTimer = setTimeout(() => {
+    dragTimer = 0;
+    renderQueuedNow();
+  }, 120);
+}
+
+const previewEl = $("preview");
+previewEl.addEventListener("pointerdown", (e) => {
+  if (!artData) { $("msg").textContent = "请先读取或上传卡图"; return; }
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const rect = previewEl.getBoundingClientRect();
+  if (!rect.width) return;
+  dragState = {
+    id: e.pointerId,
+    startX: e.clientX,
+    startY: e.clientY,
+    baseX: Number($("art_x").value) || 0,
+    baseY: Number($("art_y").value) || 0,
+    scale: 500 / rect.width,
+  };
+  previewEl.setPointerCapture(e.pointerId);
+  previewEl.classList.add("dragging");
+  e.preventDefault();
+});
+
+previewEl.addEventListener("pointermove", (e) => {
+  if (!dragState || e.pointerId !== dragState.id) return;
+  const x = Math.round(clampOffset(dragState.baseX - (e.clientX - dragState.startX) * dragState.scale));
+  const y = Math.round(clampOffset(dragState.baseY - (e.clientY - dragState.startY) * dragState.scale));
+  $("art_x").value = x;
+  $("art_y").value = y;
+  $("msg").textContent = `拖动中… 插画 X=${x}px Y=${y}px`;
+  scheduleDragRender();
+  e.preventDefault();
+});
+
+function finishDrag(e) {
+  if (!dragState || e.pointerId !== dragState.id) return;
+  dragState = null;
+  previewEl.classList.remove("dragging");
+  try { previewEl.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  if (dragTimer) { clearTimeout(dragTimer); dragTimer = 0; }
+  $("msg").textContent = `插画位置 X=${$("art_x").value}px Y=${$("art_y").value}px`;
+  renderQueuedNow();
+}
+
+previewEl.addEventListener("pointerup", finishDrag);
+previewEl.addEventListener("pointercancel", finishDrag);
+previewEl.addEventListener("lostpointercapture", finishDrag);
 
 $("do-load").addEventListener("click", async () => {
   const q = $("load-query").value.trim();
@@ -136,10 +256,15 @@ $("do-load").addEventListener("click", async () => {
   $("card_type").value = s.card_type || "infantry";
   $("rarity").value = s.rarity || "Standard";
   $("cost").value = s.cost == null ? "" : s.cost;
+  $("operation_cost").value = s.operation_cost == null ? "" : s.operation_cost;
   $("attack").value = s.attack == null ? "" : s.attack;
   $("defense").value = s.defense == null ? "" : s.defense;
   $("description").value = s.description || "";
   $("keywords").value = (s.keywords || []).join(", ");
+  $("fontsize").value = s.fontsize == null ? "" : s.fontsize;
+  $("line_spacing").value = s.line_spacing == null ? "" : s.line_spacing;
+  const rawSet = s.set || s.版本 || "";
+  $("set").value = SET_CN[rawSet] || rawSet;
   $("card-json").value = JSON.stringify(r.json || {}, null, 2);
   artData = r.art || "";
   const note = r.has_art ? "已读取本地卡图" : "本地卡图不存在，可手动上传";
@@ -152,6 +277,23 @@ $("do-save").addEventListener("click", async () => {
   $("msg").textContent = r && r.ok ? "已保存 " + r.id : "保存失败";
 });
 
+function switchPluginView(page) {
+  const hash = "#/plugin-view/bilikards/" + page;
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage(
+      { channel: "astrbot-plugin-page", kind: "navigate", hash: hash },
+      "*"
+    );
+    setTimeout(() => {
+      const msg = $("msg");
+      if (msg) msg.textContent = "若页面未切换，请从左侧插件菜单打开目标页面";
+    }, 1500);
+    return;
+  }
+  window.location.href = "/" + hash;
+}
+
+$("btn-switch-manual").addEventListener("click", () => switchPluginView("manual_deck"));
 $("do-list").addEventListener("click", async () => {
   const r = await api.apiGet("manual/diy/list");
   const cards = (r && r.cards) || [];

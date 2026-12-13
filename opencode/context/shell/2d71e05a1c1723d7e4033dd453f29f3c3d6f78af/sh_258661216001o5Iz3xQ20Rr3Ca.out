@@ -1,0 +1,10 @@
+DONE
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json
+  count=1675 meta.count=1675 dup_card_id=0 field_len_dist={12: 1629, 13: 19, 19: 27}
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_cards.json
+  count=1675 meta.count=1675 dup_card_id=0 field_len_dist={12: 1629, 13: 19, 19: 27}
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards\deck_cards.json
+  count=1675 meta.count=1675 dup_card_id=0 field_len_dist={12: 1629, 13: 19, 19: 27}
+RESULT=PASS
+--- reload bilikards ---
+bilikards 200 {"status":"ok","message":"重载成功。","data":{}}

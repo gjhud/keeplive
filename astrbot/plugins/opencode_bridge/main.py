@@ -28,7 +28,9 @@ HELP = """OpenCode 桥接（我 = 本机编码助手）
 #oc <内容>      把内容交给我处理，完成后自动推送回复
 --"内容"        插话：不等当前任务结束，立刻把内容插到我的下一步（私聊直发或 #oc --"内容"）
 #oc result      重发最近一次结果
-#oc status      查看会话、排队、当前进度与最近结果
+#oc status      查看各对话队列（每个对话单独计数）、当前进度与最近结果
+#oc list        列出会话（序号 + 标题），当前会话用 ● 标记
+#oc switch <序号|标题>  只切换后续消息的会话，不停止当前任务
 #oc stop        中断当前任务并清空排队任务
 #oc new         新建会话，清空上下文
 #oc 答案 <内容>  答复 OpenCode 提出的阻塞式问题（需开启 question_forward）
@@ -37,7 +39,7 @@ HELP = """OpenCode 桥接（我 = 本机编码助手）
 交流约定：默认中文；结论先行，再给解释与细节；长任务分多条消息主动汇报进度与下一步，
 不要只在最后回复一次；默认零提问，缺信息自行决策并直接推进。
 开启 question_forward 后，只有必要的阻塞式问题会以「需答复」发到 QQ，答复后任务继续。
- 输出图片配色：进度/完成汇报白底黑字，【需答复】问题红底白字，渲染按前缀自动识别。"""
+ 输出图片配色：进度/完成汇报白底黑字，【需答复】问题白底黑字+红色边框提醒，渲染按前缀自动识别。"""
 
 
 class StaleSessionError(Exception):
@@ -54,11 +56,13 @@ class Job:
     text: str
     timeout: int
     epoch: int
+    sid: str = ""
     queued_at: float = field(default_factory=time.monotonic)
     pushed_ids: set = field(default_factory=set)
     final_pushed: bool = False
     progress_at: float = 0.0
     progress_sig: tuple = None
+    progress_total: int = 0
     pushed_forms: set = field(default_factory=set)
 
 
@@ -116,7 +120,7 @@ def _parse_interject(text: str) -> str | None:
     "opencode_bridge",
     "OpenCode",
     "把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度",
-    "v1.6.1",
+    "v1.7.0",
 )
 class OpenCodeBridge(Star):
     def __init__(self, context, config=None):
@@ -125,6 +129,7 @@ class OpenCodeBridge(Star):
         self.data_dir = Path(__file__).resolve().parents[2] / "plugin_data" / "opencode_bridge"
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.state_file = self.data_dir / "state.json"
+        self.queue_file = self.data_dir / "queue.json"
         self.state = self._load_state()
         self._generation = int(self.state.get("session_epoch") or 0)
         self._queue: asyncio.Queue = asyncio.Queue()
@@ -135,6 +140,7 @@ class OpenCodeBridge(Star):
         self._pending_questions: dict[str, tuple] = {}
         self._session = None
         self._tasks = set()
+        self._restore_queue()
 
     # ---------- config / state ----------
 
@@ -209,7 +215,49 @@ class OpenCodeBridge(Star):
         token = base64.b64encode(f"opencode:{password}".encode("utf-8")).decode("ascii")
         return {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
 
-    async def _oc_request(self, method: str, path: str, payload=None, timeout: int = 60):
+    def _normalize_model_name(self, model_name: str) -> str:
+        """规范化模型名称：处理大小写、符号，分离提供商和模型名"""
+        if not model_name:
+            return model_name
+        
+        # 标准化：转为小写，替换空格为下划线，移除特殊符号
+        model_name = model_name.lower().strip()
+        model_name = model_name.replace(" ", "_")
+        model_name = model_name.replace("-", "_")
+        model_name = model_name.replace(".", "_")
+        model_name = model_name.replace(" ", "_")
+        
+        # 如果包含斜杠，分割为提供商和模型名
+        if "/" in model_name:
+            parts = model_name.split("/", 1)
+            provider = parts[0].strip()
+            model = parts[1].strip() if len(parts) > 1 else ""
+            
+            # 映射常见提供商名称
+            provider_mapping = {
+                "sensenova": "sensenova",
+                "sensenovaai": "sensenova",
+                "sensenova_ai": "sensenova",
+                "opencode": "opencode",
+                "opencodeai": "opencode",
+                "opencode_ai": "opencode",
+                "duanyan": "duanyan",
+                "duanyan_ai": "duanyan",
+                "intern": "duanyan",
+                "intern_ai": "duanyan",
+                "deepseek": "deepseek",
+                "glm": "glm",
+                "kimi": "kimi",
+                "qwen": "qwen",
+                "agents": "agents",
+            }
+            
+            provider = provider_mapping.get(provider, provider)
+            return f"{provider}/{model}" if model else provider
+        
+        return model_name
+
+    async def _oc_request(self, method: str, path: str, payload=None, timeout: int = 60, force_model=None, use_fallback=True, check_per_sentence=False):
         url = self._service_url() + path
         try:
             async with self._http().request(
@@ -221,6 +269,18 @@ class OpenCodeBridge(Star):
             ) as resp:
                 text = await resp.text()
                 if resp.status >= 400:
+                    # 检测 429 限流错误 - 每句话都检测
+                    if resp.status == 429:
+                        if use_fallback and force_model != "fallback":
+                            # 添加模型参数尝试备用模型 - sensenova/6.7-flash-lite
+                            fallback_payload = payload.copy() if payload else {}
+                            fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")
+                            fallback_payload["model"] = fallback_model
+                            try:
+                                return await self._oc_request(method, path, fallback_payload, timeout, force_model="fallback", use_fallback=False, check_per_sentence=check_per_sentence)
+                            except Exception as fallback_exc:
+                                raise RuntimeError(f"OpenCode 服务限流（429），备用模型也失败：{fallback_exc}")
+                        raise RuntimeError(f"OpenCode 服务限流（429）。请稍后重试，或检查服务状态：{text[:300]}")
                     raise RuntimeError(f"OpenCode {resp.status}: {text[:300]}")
                 return json.loads(text) if text else None
         except aiohttp.ClientError as exc:
@@ -261,6 +321,186 @@ class OpenCodeBridge(Star):
         messages = await self._assistant_messages(sid, limit=1)
         return str(messages[0].get("id") or "") if messages else ""
 
+    # ---------- session list / switch ----------
+
+    @staticmethod
+    def _short_sid(sid: str) -> str:
+        sid = str(sid or "")
+        return f"…{sid[-5:]}" if sid else "…"
+
+    @staticmethod
+    def _clean_title(value) -> str:
+        title = re.sub(r"\s+", " ", str(value or "")).strip()
+        title = title.replace("\ufffd", "?")
+        return title[:40] or "未命名会话"
+
+    def _session_label(self, sid: str) -> str:
+        sid = str(sid or "")
+        if not sid:
+            return "未建立"
+        for item in self.state.get("session_choices") or []:
+            if isinstance(item, dict) and str(item.get("id") or "") == sid:
+                return f"{self._clean_title(item.get('title'))}（{self._short_sid(sid)}）"
+        return f"会话（{self._short_sid(sid)}）"
+
+    def _queue_groups(self) -> dict[str, int]:
+        """按目标会话统计待执行任务数，保证每个对话单独成行。"""
+        groups: dict[str, int] = {}
+        for job in list(getattr(self._queue, "_queue", [])):
+            sid = str(getattr(job, "sid", "") or "")
+            groups[sid] = groups.get(sid, 0) + 1
+        return groups
+
+    async def _list_sessions(self) -> list:
+        """拉取顶层会话（排除子代理），按最近更新排序并缓存为序号列表。"""
+        result = await self._oc_request("GET", "/api/session", timeout=20)
+        data = (result or {}).get("data")
+        sessions = []
+        if isinstance(data, list):
+            for item in data:
+                if not isinstance(item, dict):
+                    continue
+                if not str(item.get("id") or ""):
+                    continue
+                if item.get("parentID"):
+                    continue
+                sessions.append(item)
+        location = str(self.config.get("location") or "").strip().lower()
+        if location:
+            same = []
+            for item in sessions:
+                directory = str((item.get("location") or {}).get("directory") or "")
+                if directory.strip().lower().rstrip("\\/") == location.rstrip("\\/"):
+                    same.append(item)
+            if same:
+                sessions = same
+        sessions.sort(
+            key=lambda item: int((item.get("time") or {}).get("updated") or 0),
+            reverse=True,
+        )
+        cap = max(1, self._int_config("session_list_limit", 20))
+        total = len(sessions)
+        choices = []
+        for item in sessions[:cap]:
+            choices.append(
+                {
+                    "id": str(item.get("id") or ""),
+                    "title": self._clean_title(item.get("title")),
+                    "updated": int((item.get("time") or {}).get("updated") or 0),
+                    "directory": str((item.get("location") or {}).get("directory") or ""),
+                }
+            )
+        self.state["session_choices"] = choices
+        self.state["session_choices_total"] = total
+        self.state["session_choices_at"] = int(time.time())
+        self._save_state()
+        return choices
+
+    @staticmethod
+    def _relative_time(ms: int) -> str:
+        if not ms:
+            return "时间未知"
+        seconds = max(0, int(time.time() - ms / 1000))
+        if seconds < 60:
+            return "刚刚"
+        if seconds < 3600:
+            return f"{seconds // 60} 分钟前"
+        if seconds < 86400:
+            return f"{seconds // 3600} 小时前"
+        return f"{seconds // 86400} 天前"
+
+    def _format_session_list(self, choices: list) -> str:
+        current = str(self.state.get("session_id") or "")
+        total = int(self.state.get("session_choices_total") or len(choices))
+        groups = self._queue_groups()
+        lines = [f"当前会话：{self._session_label(current)}"]
+        if not choices:
+            lines.append("没有找到可用会话（已排除子代理会话）。")
+            return "\n".join(lines)
+        for index, item in enumerate(choices, 1):
+            mark = "●" if item.get("id") == current else " "
+            pending = groups.get(str(item.get("id") or ""), 0)
+            suffix = f"  [排队 {pending}]" if pending else ""
+            lines.append(
+                f"{index:>2}. {mark} {item.get('title') or '未命名会话'}"
+                f"  [{self._relative_time(int(item.get('updated') or 0))}]{suffix}"
+            )
+        if total > len(choices):
+            lines.append(f"……共 {total} 个，仅显示最近 {len(choices)} 个")
+        lines.append("发送 #oc switch 序号 或 #oc switch 标题关键字 切换；● 为当前会话。")
+        return "\n".join(lines)
+
+    @staticmethod
+    def _match_session(choices: list, raw: str):
+        target = (raw or "").strip()
+        if not target:
+            return None, "请提供序号或标题关键字"
+        if target.isdigit():
+            index = int(target)
+            if 1 <= index <= len(choices):
+                return choices[index - 1], ""
+            return None, f"序号超出范围（1-{len(choices)}）"
+        lowered = target.lower()
+        exact = [item for item in choices if str(item.get("title") or "").lower() == lowered]
+        if len(exact) == 1:
+            return exact[0], ""
+        partial = [
+            item for item in choices if lowered in str(item.get("title") or "").lower()
+        ]
+        if len(partial) == 1:
+            return partial[0], ""
+        if len(partial) > 1:
+            preview = "、".join(
+                f"{choices.index(item) + 1}.{item.get('title')}"
+                for item in partial[:6]
+            )
+            return None, f"匹配到多个会话，请改用序号：{preview}"
+        return None, "没有匹配的会话"
+
+    async def _switch_session(self, raw: str) -> str:
+        choices = [
+            item
+            for item in (self.state.get("session_choices") or [])
+            if isinstance(item, dict)
+        ]
+        if not (raw or "").strip():
+            try:
+                choices = await self._list_sessions()
+            except Exception as exc:
+                return f"读取会话列表失败：{exc}"
+            return self._format_session_list(choices)
+
+        chosen, error = self._match_session(choices, raw)
+        if chosen is None:
+            # 缓存可能为空或过期，刷新后重试一次。
+            try:
+                choices = await self._list_sessions()
+            except Exception as exc:
+                return f"读取会话列表失败：{exc}"
+            chosen, error = self._match_session(choices, raw)
+        if chosen is None:
+            return f"{error}。可发送 #oc list 查看最新列表。"
+
+        sid = str(chosen.get("id") or "")
+        try:
+            result = await self._oc_request("GET", f"/api/session/{sid}", timeout=15)
+        except Exception as exc:
+            return f"该会话不可用（可能已删除）：{exc}。可发送 #oc list 刷新。"
+        data = (result or {}).get("data") or {}
+        title = self._clean_title(data.get("title") or chosen.get("title"))
+        current = str(self.state.get("session_id") or "")
+        if sid == current:
+            return f"当前已经是：{title}（{self._short_sid(sid)}）"
+
+        # 切换会话只改变消息发送目标，不影响当前任务
+        self.state["session_id"] = sid
+        try:
+            await self._list_sessions()
+        except Exception as exc:
+            self.logger.debug("切换会话后刷新列表失败: %s", exc)
+        self._save_state()
+        return f"已切换到会话：{title}（{self._short_sid(sid)}）。\n后续 #oc 消息都会发到这里。"
+
     def _question_forward_enabled(self) -> bool:
         return _as_bool(self.config.get("question_forward", False), False)
 
@@ -281,7 +521,7 @@ class OpenCodeBridge(Star):
     def _image_policy(self) -> str:
         return (
             "输出图片配色约定：回复经 watchmode 拦截渲染成图片发送。"
-            "普通进度与完成汇报使用白底黑字；以【需答复】开头的阻塞式问题使用红底白字；"
+            "普通进度与完成汇报使用白底黑字；以【需答复】开头的阻塞式问题使用白底黑字+红色边框提醒；"
             "渲染时按文本前缀自动识别配色，无需手动指定颜色。"
         )
 
@@ -295,8 +535,16 @@ class OpenCodeBridge(Star):
         blocks.append(text)
         return "\n\n".join(blocks)
 
-    async def _submit(self, text: str) -> tuple[str, str]:
-        sid = await self._ensure_session()
+    async def _submit(self, text: str, preferred_sid: str = "") -> tuple[str, str]:
+        sid = str(preferred_sid or "")
+        if sid:
+            try:
+                await self._oc_request("GET", f"/api/session/{sid}", timeout=15)
+            except Exception as exc:
+                self.logger.info("任务指定的 OpenCode 会话不可用，改用当前会话: %s", exc)
+                sid = ""
+        if not sid:
+            sid = await self._ensure_session()
         baseline_id = await self._latest_assistant_id(sid)
         await self._oc_request(
             "POST",
@@ -486,17 +734,26 @@ class OpenCodeBridge(Star):
         return running, total
 
     async def _progress(self, job: Job, elapsed: float, signature, messages: list) -> None:
-        seconds = self._int_config("progress_seconds", 30)
+        seconds = self._int_config("progress_seconds", 20)
         delay = self._int_config("progress_delay", 20)
-        if seconds <= 0 or elapsed < delay:
-            return
+        progress_steps = max(1, self._int_config("progress_steps", 10))
         now = time.monotonic()
-        if getattr(job, "progress_at", 0) and now - job.progress_at < seconds:
-            return
-        if getattr(job, "progress_sig", None) == signature:
-            return
 
         running, total = self._tool_activity(messages)
+        # 不逐条推完成文本；只在每进行 progress_steps 步（默认 10 步）时推一条进度，
+        # 或在 progress_delay 秒后且 progress_seconds 安静期/进度心跳满足且内容有变化时推进度。
+        # stream_steps 永远保持关闭；最终结果、阻塞式问题和错误单独推送。
+        step_reached = total - job.progress_total >= progress_steps
+        progress_changed = job.progress_sig != signature
+        time_reached = (
+            seconds > 0
+            and elapsed >= delay
+            and (not job.progress_at or now - job.progress_at >= seconds)
+            and progress_changed
+        )
+        if not (step_reached or time_reached):
+            return
+
         latest_text = ""
         for message in messages:
             value = self._extract_text(message)
@@ -510,16 +767,35 @@ class OpenCodeBridge(Star):
         await self._safe_push(job.umo, body, prefix=prefix)
         job.progress_at = now
         job.progress_sig = signature
+        job.progress_total = total
 
     async def _wait_for_reply(self, job: Job, sid: str, baseline_id: str):
-        timeout = job.timeout
+        # timeout 现在表示"无进度超时时间"（秒）
+        no_progress_timeout = job.timeout
         started = time.monotonic()
-        deadline = started + timeout
         final_text = ""
         latest_text = ""
-        stream_steps = _as_bool(self.config.get("stream_steps", True), True)
+        # 初始化进度时间
+        job.progress_at = started
+        # 兼容保留 stream_steps 配置键，但永远关闭，不逐条推完成文本；
+        # QQ 只收每 progress_steps=10 步/有进度时的进度、最终结果和阻塞式问题。
+        stream_steps = False
 
-        while time.monotonic() < deadline:
+        while True:
+            elapsed = time.monotonic() - started
+            
+            # 检查总时间是否过长（防止无限循环，比如24小时）
+            if elapsed > 86400:  # 24小时
+                if latest_text:
+                    return latest_text + "\n\n（任务超时，以上为当前进展）"
+                raise TimeoutError(f"OpenCode 运行时间过长")
+            
+            # 检查无进度超时：15分钟内没有任何进度产生
+            if (time.monotonic() - job.progress_at) > no_progress_timeout:
+                if latest_text:
+                    return latest_text + "\n\n（任务超时，以上为当前进展）"
+                raise TimeoutError(f"OpenCode 在 {no_progress_timeout} 秒内没有返回新回复")
+
             if job.epoch != self._generation:
                 raise StaleSessionError()
             if self._interrupt_requested:
@@ -554,7 +830,7 @@ class OpenCodeBridge(Star):
                 if is_final:
                     final_text = text
                 mid = str(message.get("id") or "")
-                # 每个完成的文本轮次立刻推一条，用户不用等任务结束也能看到多次回复。
+                # 不在这里逐条推完成文本；进度由 _progress 统一节流，最终结果由 _deliver 单独推送。
                 if stream_steps and completed and mid not in job.pushed_ids:
                     if await self._safe_push(job.umo, text):
                         job.pushed_ids.add(mid)
@@ -569,12 +845,8 @@ class OpenCodeBridge(Star):
                 tuple(running),
                 latest_text,
             )
-            await self._progress(job, time.monotonic() - started, signature, messages)
+            await self._progress(job, elapsed, signature, messages)
             await asyncio.sleep(POLL_SECONDS)
-
-        if latest_text:
-            return latest_text + "\n\n（任务超时，以上为当前进展）"
-        raise TimeoutError(f"OpenCode 在 {timeout} 秒内没有返回新回复")
 
     # ---------- dashboard push ----------
 
@@ -635,7 +907,7 @@ class OpenCodeBridge(Star):
             self.state["last_result"] = text
             self.state["last_result_at"] = int(time.time())
             self._save_state()
-            # 逐条推送模式下最终轮次已经发过了，避免重复发同一条。
+            # 最终结果始终推送；仅在 final_pushed 已置位时避免重复发同一条。
             if not job.final_pushed:
                 await self._safe_push(job.umo, text)
         except asyncio.CancelledError:
@@ -650,6 +922,92 @@ class OpenCodeBridge(Star):
 
     # ---------- background queue ----------
 
+    @staticmethod
+    def _jsonable(value):
+        """Convert queue metadata (sets/tuples) into JSON-safe values."""
+        if isinstance(value, (set, frozenset, tuple)):
+            return [OpenCodeBridge._jsonable(v) for v in value]
+        if isinstance(value, list):
+            return [OpenCodeBridge._jsonable(v) for v in value]
+        if isinstance(value, dict):
+            return {str(k): OpenCodeBridge._jsonable(v) for k, v in value.items()}
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        return str(value)
+
+    @classmethod
+    def _job_to_json(cls, job: Job) -> dict:
+        return {
+            "umo": job.umo,
+            "text": job.text,
+            "timeout": job.timeout,
+            "epoch": job.epoch,
+            "sid": job.sid,
+            "queued_at": job.queued_at,
+            "pushed_ids": sorted(str(x) for x in job.pushed_ids),
+            "final_pushed": job.final_pushed,
+            "progress_at": job.progress_at,
+            "progress_sig": cls._jsonable(job.progress_sig),
+            "progress_total": job.progress_total,
+            "pushed_forms": sorted(str(x) for x in job.pushed_forms),
+        }
+
+    @classmethod
+    def _job_from_json(cls, data: dict) -> Job:
+        # monotonic timestamps are process-local; restored pending jobs start a fresh queue age.
+        return Job(
+            umo=str(data.get("umo") or ""),
+            text=str(data.get("text") or ""),
+            timeout=max(30, int(data.get("timeout") or 900)),
+            epoch=int(data.get("epoch") or 0),
+            sid=str(data.get("sid") or ""),
+            queued_at=time.monotonic(),
+            pushed_ids=set(str(x) for x in data.get("pushed_ids") or []),
+            final_pushed=bool(data.get("final_pushed", False)),
+            progress_at=float(data.get("progress_at") or 0.0),
+            progress_sig=data.get("progress_sig"),
+            progress_total=int(data.get("progress_total") or 0),
+            pushed_forms=set(str(x) for x in data.get("pushed_forms") or []),
+        )
+
+    def _save_queue(self) -> None:
+        """Atomically persist only pending queue, not `_active_job`, to one local file."""
+        try:
+            self.queue_file.parent.mkdir(parents=True, exist_ok=True)
+            pending = [self._job_to_json(job) for job in list(getattr(self._queue, "_queue", []))]
+            payload = {
+                "version": 1,
+                "saved_at": int(time.time()),
+                "pending_count": len(pending),
+                "pending": pending,
+            }
+            tmp = self.queue_file.with_name(self.queue_file.name + ".tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            tmp.replace(self.queue_file)
+        except Exception as exc:
+            self.logger.warning("保存 OpenCode 排队列表失败: %s", exc)
+
+    def _restore_queue(self) -> None:
+        """Restore pending jobs from queue.json; invalid data is ignored safely."""
+        try:
+            data = json.loads(self.queue_file.read_text(encoding="utf-8"))
+            pending = data.get("pending") if isinstance(data, dict) else []
+            if not isinstance(pending, list):
+                pending = []
+            for item in pending:
+                if isinstance(item, dict):
+                    self._queue.put_nowait(self._job_from_json(item))
+        except FileNotFoundError:
+            return
+        except Exception as exc:
+            self.logger.warning("读取 OpenCode 排队列表失败: %s", exc)
+            return
+        # Start processing restored jobs if AstrBot is already in an event loop.
+        try:
+            self._ensure_worker()
+        except RuntimeError:
+            pass
+
     def _ensure_worker(self) -> None:
         if self._worker_task is None or self._worker_task.done():
             self._worker_task = asyncio.create_task(self._worker_loop())
@@ -658,6 +1016,7 @@ class OpenCodeBridge(Star):
     def _enqueue(self, job: Job) -> int:
         self._ensure_worker()
         self._queue.put_nowait(job)
+        self._save_queue()
         return self._queue.qsize()
 
     def _clear_queue(self) -> int:
@@ -669,17 +1028,20 @@ class OpenCodeBridge(Star):
                 break
             self._queue.task_done()
             count += 1
+        self._save_queue()
         return count
 
     async def _worker_loop(self) -> None:
         while True:
             job = await self._queue.get()
+            self._save_queue()  # persist pending list after removing active job
             self._active_job = job
             self._active_stage = "准备中"
             try:
                 if job.epoch != self._generation:
                     continue
-                sid, baseline_id = await self._submit(job.text)
+                sid, baseline_id = await self._submit(job.text, job.sid)
+                job.sid = sid
                 if job.epoch != self._generation or self._interrupt_requested:
                     continue
                 await self._deliver(job, sid, baseline_id)
@@ -693,16 +1055,19 @@ class OpenCodeBridge(Star):
                 self._active_stage = ""
                 self._interrupt_requested = False
                 self._queue.task_done()
+                self._save_queue()
 
     # ---------- commands ----------
 
     def _enqueue_request(self, event: AstrMessageEvent, text: str, silent: bool = False) -> str:
         timeout = max(30, self._int_config("timeout_seconds", 900))
+        sid = str(self.state.get("session_id") or "")
         job = Job(
             umo=str(event.unified_msg_origin or ""),
             text=text,
             timeout=timeout,
             epoch=self._generation,
+            sid=sid,
         )
         position = self._enqueue(job)
         self.state["last_request"] = text
@@ -710,16 +1075,19 @@ class OpenCodeBridge(Star):
         self._save_state()
         if silent:
             return ""
-        sid = str(self.state.get("session_id") or "未建立")[:16]
+        label = self._session_label(sid) if sid else "自动新建会话"
         if position > 1 and _as_bool(self.config.get("queue_notice", True), True):
             return f"已排队第 {position} 位，前面任务完成后自动执行。可用 #oc status 查看。"
-        return f"已交给 OpenCode（会话 {sid}…），完成后自动推送回复；进度可用 #oc status 查看。"
+        return f"已交给 OpenCode（{label}），完成后自动推送回复；进度可用 #oc status 查看。"
 
     async def _interject(
         self, event: AstrMessageEvent, text: str, silent: bool = False
     ) -> str:
         """Deliver a mid-task interjection via delivery=steer (no queue wait)."""
-        sid = str(self.state.get("session_id") or "")
+        active = self._active_job
+        sid = str(getattr(active, "sid", "") or "") if active else ""
+        if not sid:
+            sid = str(self.state.get("session_id") or "")
         if not sid:
             sid = await self._ensure_session()
         baseline_id = await self._latest_assistant_id(sid)
@@ -744,6 +1112,7 @@ class OpenCodeBridge(Star):
                 text=text,
                 timeout=max(30, self._int_config("timeout_seconds", 900)),
                 epoch=self._generation,
+                sid=sid,
             )
             self._active_job = job
             self._active_stage = "插话处理中"
@@ -761,7 +1130,7 @@ class OpenCodeBridge(Star):
             task.add_done_callback(self._tasks.discard)
         if silent:
             return ""
-        return f"已插话到 OpenCode 会话 {sid[:16]}…，会在下一步生效；回复照常推送。"
+        return f"已插话到 OpenCode {self._session_label(sid)}，会在下一步生效；回复照常推送。"
 
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
@@ -770,6 +1139,11 @@ class OpenCodeBridge(Star):
         """Handle bare --"..." interjections without needing bridge_all or #oc."""
         if not self._enabled() or not self._allowed(event):
             return
+        try:
+            if event.is_stopped():
+                return
+        except Exception:
+            pass
         text = (event.get_message_str() or "").strip()
         payload = _parse_interject(text)
         if payload is None:
@@ -808,22 +1182,45 @@ class OpenCodeBridge(Star):
             return
 
         if sub in {"status", "状态", "progress", "进度"}:
-            sid = str(self.state.get("session_id") or "未建立")[:16]
-            queued = self._queue.qsize()
+            sid = str(self.state.get("session_id") or "")
+            groups = self._queue_groups()
+            lines = [f"OpenCode 会话：{self._session_label(sid)}"]
             if self._active_job:
                 elapsed = time.monotonic() - self._active_job.queued_at
                 active = f"当前任务：{self._active_stage}（{_duration(elapsed)}）"
+                active_sid = str(getattr(self._active_job, "sid", "") or "")
+                if active_sid:
+                    active += f"\n任务所在会话：{self._session_label(active_sid)}"
+                lines.append(active)
             else:
-                active = "当前任务：无"
+                lines.append("当前任务：无")
+            if groups:
+                lines.append("排队（每个对话单独计数）：")
+                for jsid, count in groups.items():
+                    if jsid:
+                        label = self._session_label(jsid)
+                        marker = "（当前）" if jsid == sid else ""
+                    else:
+                        label = "未绑定会话（发送时并入当前会话）"
+                        marker = ""
+                    lines.append(f"  {label}{marker}：{count} 个")
+            else:
+                lines.append("排队：0 个")
             last = str(self.state.get("last_result") or "暂无")
             last_at = self.state.get("last_result_at")
             last_time = (
                 time.strftime("%H:%M:%S", time.localtime(last_at)) if last_at else "—"
             )
-            yield event.plain_result(
-                f"OpenCode 会话：{sid}\n{active}\n排队：{queued}\n"
-                f"最近结果（{last_time}）：{last}"
-            )
+            lines.append(f"最近结果（{last_time}）：{last}")
+            yield event.plain_result("\n".join(lines))
+            return
+
+        if sub in {"list", "列表", "sessions", "会话"}:
+            yield event.plain_result(await self._switch_session(rest))
+            return
+
+        if sub in {"switch", "切换", "use", "使用", "选择", "select"}:
+            yield event.plain_result(await self._switch_session(rest))
             return
 
         if sub in {"result", "结果", "last"}:
@@ -883,14 +1280,22 @@ class OpenCodeBridge(Star):
             self._save_state()
             try:
                 sid = await self._ensure_session()
+                try:
+                    await self._list_sessions()
+                except Exception as exc:
+                    self.logger.debug("新建会话后刷新列表失败: %s", exc)
                 extra = f"；已清理 {cleared} 个排队任务" if cleared else ""
-                yield event.plain_result(f"已新建 OpenCode 会话：{sid}{extra}")
+                yield event.plain_result(
+                    f"已新建 OpenCode 会话：{self._session_label(sid)}{extra}"
+                )
             except Exception as exc:
                 yield event.plain_result(f"新建会话失败：{exc}")
             return
 
         if sub in {"stop", "停止", "interrupt"}:
-            sid = str(self.state.get("session_id") or "")
+            sid = str(getattr(self._active_job, "sid", "") or "") if self._active_job else ""
+            if not sid:
+                sid = str(self.state.get("session_id") or "")
             if not sid:
                 yield event.plain_result("当前没有 OpenCode 会话。")
                 return
@@ -906,6 +1311,41 @@ class OpenCodeBridge(Star):
             yield event.plain_result(f"已请求中断 OpenCode 当前任务{extra}。")
             return
 
+        if sub in {"test", "检测", "check", "检查"}:
+            # 手动触发模型检测，尝试创建临时会话
+            try:
+                # 先尝试默认模型（opencode/BIG PICKLE）
+                test_payload = {"title": "OpenCode 检测"}
+                try:
+                    result = await self._oc_request("POST", "/api/session", test_payload, timeout=15)
+                    if result:
+                        yield event.plain_result("✅ 默认模型（opencode/BIG PICKLE）可用。")
+                        # 清理临时会话
+                        sid = str((result or {}).get("data", {}).get("id") or "")
+                        if sid:
+                            await self._oc_request("DELETE", f"/api/session/{sid}", timeout=5)
+                except Exception as default_exc:
+                    # 默认模型失败，尝试备用模型
+                    yield event.plain_result(f"❌ 默认模型不可用：{str(default_exc)[:100]}")
+                    try:
+                        fallback_payload = test_payload.copy()
+                        fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")
+                        fallback_payload["model"] = fallback_model
+                        result = await self._oc_request("POST", "/api/session", fallback_payload, timeout=15)
+                        if result:
+                            yield event.plain_result(f"✅ 备用模型（{fallback_model}）可用。")
+                            # 清理临时会话
+                            sid = str((result or {}).get("data", {}).get("id") or "")
+                            if sid:
+                                await self._oc_request("DELETE", f"/api/session/{sid}", timeout=5)
+                        else:
+                            yield event.plain_result("❌ 备用模型也失败。")
+                    except Exception as fallback_exc:
+                        yield event.plain_result(f"❌ 备用模型也不可用：{str(fallback_exc)[:100]}")
+            except Exception as exc:
+                yield event.plain_result(f"检测失败：{exc}")
+            return
+
         message = rest if rest else raw
         yield event.plain_result(self._enqueue_request(event, message))
 
@@ -916,6 +1356,22 @@ class OpenCodeBridge(Star):
     async def tool_oc_status(self, event: AstrMessageEvent):
         """查看 OpenCode 桥接会话、排队数量、当前进度和最近结果。"""
         async for result in self.oc(event, GreedyStr("status")):
+            yield result
+
+    @llm_tool(name="oc_sessions")
+    async def tool_oc_sessions(self, event: AstrMessageEvent):
+        """列出可切换的 OpenCode 会话（序号、标题、最近更新时间）。"""
+        async for result in self.oc(event, GreedyStr("list")):
+            yield result
+
+    @llm_tool(name="oc_switch")
+    async def tool_oc_switch(self, event: AstrMessageEvent, target: str):
+        """按序号或标题关键字切换后续消息使用的 OpenCode 会话，不停止当前任务。
+
+        Args:
+            target(string): 会话序号（如 2）或标题关键字（如 AstrBot）。
+        """
+        async for result in self.oc(event, GreedyStr(f"switch {target}")):
             yield result
 
     @llm_tool(name="oc_result")
@@ -966,6 +1422,11 @@ class OpenCodeBridge(Star):
         """可选透明桥接：开启 bridge_all 后，普通私聊消息也进入同一会话队列。"""
         if not self._enabled() or not self._allowed(event):
             return
+        try:
+            if event.is_stopped():
+                return
+        except Exception:
+            pass
         if not _as_bool(self.config.get("bridge_all", False), False):
             return
         text = (event.get_message_str() or "").strip()

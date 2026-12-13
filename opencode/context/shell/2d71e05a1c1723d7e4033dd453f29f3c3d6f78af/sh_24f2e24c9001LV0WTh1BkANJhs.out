@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:\\Users\\Administrator\\Documents\\????\\data\\plugins\\bilikards\\views\\diy_editor\\index.html'
+node:internal/modules/cjs/loader:1252
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\Administrator\AppData\Local\Temp\2\opencode\oc_switch_test\diy_inline.js'
+    at node:internal/modules/cjs/loader:1249:15
+    at node:internal/main/check_syntax:33:20 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.12.0
+NODE_CHECK_EXIT=1

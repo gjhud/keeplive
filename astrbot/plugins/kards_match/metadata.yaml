@@ -1,0 +1,18 @@
+name: kards_match
+display_name: kards_match · QQ KARDS 对局
+short_desc: QQ simplified KARDS match state machine
+desc: |
+  独立 QQ 模拟 KARDS 对局插件。
+  当前为 simplified 双人状态机，不自动执行完整 KARDS 卡牌效果。
+  搞好后再并入 bilikards。
+version: 0.1.0
+author: "OpenCode"
+astrbot_version: ">=4.25.0"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - webchat
+tags:
+  - kards
+  - qq
+  - match

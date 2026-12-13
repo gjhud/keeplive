@@ -1,0 +1,13 @@
+DONE
+deck legacy main= ally= n=0 hits=[]
+  cards={}
+deck web:astrbot main= ally= n=0 hits=[]
+  cards={}
+deck chat:default_1905724871:9409958429924D11CEF91CC938C59FE5 main=USA ally=France n=14 hits=[]
+  cards={'Eb': 2, 'bI': 1, 'bO': 4, 'bq': 2, 'cr': 2, 'dv': 4, 'rV': 4, 'v6': 1, 'vS': 4, 'vc': 2, 'xc': 3, 'xj': 3, 'yS': 3, 'yt': 4}
+deck chat:default_1905724871:test_sender main= ally= n=0 hits=[]
+  cards={}
+deck chat:default_1905724871:restore main= ally= n=0 hits=[]
+  cards={}
+kards_match/kards_matches.json size=126476 hits=[]
+kards_match/kards_engine_state.json size=134425 hits=[]

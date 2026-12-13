@@ -1,0 +1,4 @@
+TABLES ['account', 'account_state', 'automation', 'blob', 'blob_ref', 'blob_v2', 'control_account', 'credential', 'event', 'event_sequence', 'instruction_blob', 'instruction_entry', 'instruction_state', 'job', 'kv', 'machine', 'migration', 'permission', 'project', 'project_directory', 'session_inbox', 'session_message', 'session_part', 'session_v2', 'space', 'workspace', 'worktree']
+TABLE account COLS ['id', 'email', 'url', 'access_token', 'refresh_token', 'token_expiry', 'time_created', 'time_updated']
+TABLE account_state COLS ['id', 'active_account_id', 'active_org_id']
+TABLE control_account COLS ['email', 'url', 'access_token', 'refresh_token', 'token_expiry', 'active', 'time_created', 'time_updated']

@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\__init__.py", line 3, in <module>
+    from astrbot.core.config import AstrBotConfig
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\__init__.py", line 1, in <module>
+    from .astrbot_config import *
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\astrbot_config.py", line 18, in <module>
+    from astrbot.core.utils.migra_helper import migrate_config_on_load
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\migra_helper.py", line 6, in <module>
+    import platform
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\__init__.py", line 1, in <module>
+    from .astr_message_event import AstrMessageEvent
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py", line 16, in <module>
+    from astrbot.core.agent.tool import ToolSet
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\tool.py", line 6, in <module>
+    import jsonschema
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jsonschema\__init__.py", line 13, in <module>
+    from jsonschema._format import FormatChecker
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jsonschema\_format.py", line 11, in <module>
+    from jsonschema.exceptions import FormatError
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jsonschema\exceptions.py", line 14, in <module>
+    from attrs import define
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\attrs\__init__.py", line 3, in <module>
+    from attr import (
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\attr\__init__.py", line 10, in <module>
+    from . import converters, exceptions, filters, setters, validators
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\attr\converters.py", line 9, in <module>
+    from ._compat import _AnnotationExtractor
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\attr\_compat.py", line 12, in <module>
+    PYPY = platform.python_implementation() == "PyPy"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: partially initialized module 'platform' has no attribute 'python_implementation' (most likely due to a circular import)

@@ -1,0 +1,14 @@
+
+  
+  
+> def get_astrbot_skills_path() -> str:
+      """Return the AstrBot skills directory path."""
+      return os.path.realpath(os.path.join(get_astrbot_data_path(), "skills"))
+  
+  
+  def get_astrbot_workspaces_path() -> str:
+      """Return the AstrBot workspaces directory path."""
+      return os.path.realpath(os.path.join(get_astrbot_data_path(), "workspaces"))
+  
+
+

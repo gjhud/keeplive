@@ -1,0 +1,58 @@
+README.md:21:| 卡牌更新 | 插件页面 / `kards import` / `kards update` | 上传卡图自动识别，或导入官方新卡 JSON；不带参数会生成二位临时短码，识别后需“同意”才同步正式卡表；`kards update` �?DIY 模式内改为保存并渲染当前�?|
+README.md:22:| 本地卡表 | `deck_cards.json` | 1646 张卡的离线数据，含描述与关键字，解析卡组码不依赖网络 |
+README.md:23:| DIY 卡编辑器 | 插件页面 `diy_editor` / `kards diy` | 用真�?KARDS 模板出图：卡�?阵营/类型/稀有度/费用/攻防/描述/关键�?卡图，实时预览并保存设计；聊天端 `kards diy` 进入连续出图模式，单独发「退出�?`exit`/`结束` �?`kards diy exit` 退出；`kards diy last` 继续最近一张、`kards diy new` 强制新建；不写入官方卡表 |
+README.md:24:| 管理员审�?| `kards review` / `kards approve` / `kards reject` | `import`、`confirm`、`cancel`、`fix`、`setid` 只有管理员可直接执行；其他人提交后进入审核队列，卡表不改动，由管理员批准或驳�?|
+README.md:52:  自动退回文字卡表，动态配图会跳过拼接�?
+README.md:87:kards diy load <卡名/ID>               读取本地卡表 JSON 与卡图，存为�?DIY 卡并进入模式
+README.md:89:kards update                           保存并渲染当�?DIY 卡（无需字段）；模式外同 kards import
+README.md:101:`kards diy help/list/show/last/new/exit` �?`kards update` 等命令不会被当成字段。按会话 + 发送者区分，群聊里多人互不干扰�?
+README.md:104:读取本地卡表原有卡牌：聊天端�?`kards diy load <卡名/ID>`，网页编辑器点「读�?JSON + 卡图」�?
+README.md:105:两者都会把卡表 13 字段（卡名、阵营、类型、稀有度、费�?行动费、攻防、描述、关键词、标签）
+README.md:107:不联网、不改官方卡表。载入后存为新的 `DIY-NN`，可继续增量编辑�?
+README.md:118:- **截图导入的卡**（`kards import`，含 `DIY-` 临时 ID）：卡面 JPEG 缩略图写�?
+README.md:120:  卡牌字段写进 `deck_cards.json` / `manual_decks.sqlite3`；这部分属于卡表，不�?`diy_cards.json`�?
+README.md:143:保存的设计在 `data/plugin_data/bilikards/diy_cards.json`，与官方卡表隔离�?
+README.md:214:主国与卡表之间的竖直分隔�?`|` 也可写成 `～`（例�?`%%53�?ucCbn;...`）�?
+README.md:220:2. **信息�?*：主�?盟国、完整卡表、费用曲线、单�?指令/反制数量、平均费用�?
+README.md:225:退回纯文字卡表；把配置�?`deck_image` 设为 `false` 则始终只发文字�?
+README.md:235:kards import                   # 生成二位临时短码，发卡图后先出草�?
+README.md:236:kards import <ID/JSON/文件�?  # 按指�?ID 导入，或私聊发卡图识别并导入
+README.md:237:kards update                   # 模式外同 kards import；DIY 模式内保存并渲染当前�?
+README.md:238:kards confirm / 回复“同意�?    # 把草稿同步到正式卡表
+README.md:259:- 卡图识别不带 ID 时会生成二位 base62 临时短码，识别结果先存草稿；确认后才写入卡表。也可用 `kards setid <短码> <正式ID>` 在确认前改号�?
+README.md:281:kards import                         # 生成二位临时短码，进入“发卡图 �?草稿 �?同意”流�?
+README.md:282:kards import new_cards.json          # 读取数据目录或插件目录内的文�?
+README.md:283:kards import [{"importId":"Zz",...}] # 直接粘贴 JSON
+README.md:286:- 要导入旧�?`new_cards.json`，请显式写文件名 `kards import new_cards.json`�?
+README.md:316:kards import
+README.md:323:kards import 101_infantry_regiment
+README.md:327:1. 不带参数会随机生成二�?base62 短码，识别结果先存草稿；回复“同意”或 `kards confirm` 后才同步到正式卡表，`kards cancel` 放弃。指�?ID 时仍直接写入。以上命令均受下方「管理员权限与审核流程」约束�?
+README.md:331:   识别结果会回复名称、阵营、类型、稀有度、费用、攻防和关键字；不带参数时进草稿，确认后才写入卡表�?
+README.md:336:没有执行 `kards import <卡牌 ID>` 时，只有图片说明文字或文件名�?*卡表里已有的卡牌 ID / 导入 ID**
+README.md:338:全新卡牌 ID 请先�?`kards import <卡牌 ID>` 显式声明�?
+README.md:342:会改动本地卡表或卡牌草稿的调用只有管理员能直接执行：
+README.md:346:| 卡牌导入 | `kards import` | `kards_import` |
+README.md:347:| 双模式更�?| `kards update` | `kards_update` |
+README.md:348:| 确认写入卡表 | `kards confirm`、纯文本「同意�?| `kards_confirm` |
+README.md:356:其他人执行上述调用时**不会写入卡表**，而是收到一�?`RV-` 开头的审核编号�?
+README.md:362:kards reject RV-a1b2c3       # 驳回：不改卡表、不改草�?
+README.md:372:- 插件页面�?`manual/cards/import` �?`manual/cards/import-image` 同样会写卡表�?
+README.md:468:├── deck_cards.json        随包种子卡表；首次运行复制到数据目录，之后只�?
+README.md:470:├── manual_deck.py         手动卡组读写、阵营推断、别名库、卡表查询与导入、合成导入码
+README.md:482:├── tools/                 卡表同步等开发工�?
+README.md:486:├── deck_cards.json        运行时卡表（新卡导入实际写入这里�?
+README.md:490:├── diy_cards.json         DIY 编辑器保存的自绘卡设计（与官方卡表隔离）
+README.md:507:4. 本地卡表没有的短码不报错，标记为「未收录」并写入 `warnings`�?
+README.md:525:from astrbot_plugin_bili_kards import manual_deck, deck_image
+CHANGELOG.md:6:1. **管理员门�?*：`import`、`confirm`、`cancel`、`fix`、`setid` 五类会改动卡表或草稿的调用，
+CHANGELOG.md:39:- **DIY 读取本地卡表**：`kards diy load <卡名/ID>` 与网页「读�?JSON + 卡图」按钮，
+CHANGELOG.md:43:- **卡牌识别与导�?*：`kards import` 支持两位临时短码、指�?ID、JSON/文件与截图识别；
+CHANGELOG.md:44:  草稿需「同意」后才写正式卡表，`kards confirm` / `kards cancel` / `kards fix` / `kards setid` 配套�?CHANGELOG.md:55:## 2026-11-28 DIY 载入本地卡表原有卡牌（JSON + 卡图�?CHANGELOG.md:100:   - `DIY_MODE_TIP`、`HELP`、`DIY_HELP_TEXT`、`README.md` 同步说明�?CHANGELOG.md:104:   - 截图导入卡（`kards import`，含 `DIY-` 临时 ID）：JPEG 缩略图写�?CHANGELOG.md:250:- `HELP_TEXT`、`DIY_HELP_TEXT`、`README.md`：同步单卡模式、自动保存与字号说明�?CHANGELOG.md:277:- `import_pending_card_image`：DIY 模式下跳过卡图导入钩子，避免�?DIY 卡图误导入正式卡表�?CHANGELOG.md:391:  - 保存的设计写�?`data/plugin_data/bilikards/diy_cards.json`，与官方卡表 `deck_cards.json` 完全隔离，不影响卡组码解析和卡牌搜索�?CHANGELOG.md:403:- `README.md`：功能一览表新增 DIY 卡编辑器行；文件结构新增 `diy_card.py`、`views/diy_editor/`、`diy_cards.json`；卡表数量按当前实际更新�?1646�?help.txt:31:  deck_image             卡组是否生成卡组图片，关闭后只发送文字卡�?help.txt:81:   - 数据来源：数据目�?deck_cards.json（运行时卡表）、card_aliases.json（别名库�?help.txt:90:   - 私聊卡图识别流（`kards import <id>` 后送图即识别导入）
+help.txt:124:  `kards import`（不带参数）�?随机生成二位 base62 临时短码，当前会�?pending 有效�?1 分钟
+help.txt:126:       �?识别结果先存为草稿，不写入卡表；回复“同意”或 kards confirm 后才同步正式 ID
+help.txt:128:  `kards import <卡牌ID>` �?直接按指�?ID 识别并写入卡�?help.txt:129:       �?未执�?import 命令时，仅当说明文字/文件名是卡表中已有的卡牌ID或导入ID才识�?help.txt:134:       �?确认�?import_cards 合并进本地卡�?help.txt:140:   - 其他用户执行上述命令不会改动卡表，而是生成 RV- 开头的审核编号
+help.txt:153:  kards s <关键�?      搜索本地卡表（含别名/描述/标签/属性）
+help.txt:160:  kards import          生成二位临时短码，发卡图后出草稿（不立即写卡表）
+help.txt:161:  kards import <ID/JSON/文件�?  按指�?ID 导入，或发完整卡图自动识�?help.txt:162:  kards confirm / 回复“同意�?   把草稿同步到正式卡表
+help.txt:193:  插件目录：data/plugins/astrbot_plugin_bili_kards（只读代码与种子卡表�?help.txt:195:  运行时卡表：data/plugin_data/bilikards/deck_cards.json
+help.txt:201:  工具：tools/monitor_dynamics.py tools/sync_deck_cards.py

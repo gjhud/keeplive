@@ -1,0 +1,28 @@
+EXISTS C:\Users\Administrator\.config\opencode
+
+Name          Mode   Length
+----          ----   ------
+duanyan.key   -a----     67
+opencode.json -a----   3866
+sensenova.key -a----     35
+service.json  -a----     64
+
+
+
+NO C:\Users\Administrator\AppData\Roaming\opencode
+NO C:\Users\Administrator\AppData\Local\opencode
+NO C:\Users\Administrator\.opencode
+EXISTS C:\Users\Administrator\.local\share\opencode
+
+Name            Mode   Length  
+----            ----   ------  
+log             d-----         
+repos           d-----         
+shell           d-----         
+tool-output     d-----         
+opencode.db     -a---- 74035200
+opencode.db-shm -a---- 32768   
+opencode.db-wal -a---- 18235152
+
+
+

@@ -1,0 +1,46 @@
+=== provider_stats 最近 15 次 ===
+2026-12-08 04:39:09.217361 | Sage-S2.1-Flash | status=completed | agent=internal | in=195684+9043520 out=17770 | dur=1136.4s | umo_match=True
+2026-12-08 03:46:24.945342 | Sage-S2.1-Flash | status=completed | agent=internal | in=87624+2765696 out=9375 | dur=632.92s | umo_match=True
+2026-12-08 03:35:24.285899 | Sage-S2.1-Flash | status=completed | agent=internal | in=4265+802752 out=1098 | dur=95.85s | umo_match=True
+2026-12-08 03:33:39.797182 | Sage-S2.1-Flash | status=completed | agent=internal | in=942+197568 out=147 | dur=9.53s | umo_match=True
+2026-12-08 03:33:19.434745 | Sage-S2.1-Flash | status=completed | agent=internal | in=13309+1044032 out=2583 | dur=103.94s | umo_match=True
+2026-12-08 03:30:52.026674 | Sage-S2.1-Flash | status=completed | agent=internal | in=1330+90688 out=39 | dur=14.36s | umo_match=True
+2026-12-08 03:30:18.154985 | Sage-S2.1-Flash | status=completed | agent=internal | in=332+183296 out=190 | dur=12.07s | umo_match=True
+2026-12-08 03:29:01.198933 | Sage-S2.1-Flash | status=completed | agent=internal | in=2135+361472 out=315 | dur=19.8s | umo_match=True
+2026-12-08 03:28:15.627586 | Sage-S2.1-Flash | status=completed | agent=internal | in=3453+266624 out=555 | dur=35.41s | umo_match=True
+2026-12-08 03:27:13.044339 | Sage-S2.1-Flash | status=completed | agent=internal | in=1525+176384 out=976 | dur=51.25s | umo_match=True
+2026-12-08 03:25:37.365149 | Sage-S2.1-Flash | status=completed | agent=internal | in=43488+2987200 out=9191 | dur=448.37s | umo_match=True
+2026-12-08 03:01:10.807181 | Sage-S2.1-Flash | status=completed | agent=internal | in=96+66432 out=2 | dur=1.44s | umo_match=True
+2026-12-08 03:00:45.658153 | Sage-S2.1-Flash | status=completed | agent=internal | in=1730+260992 out=764 | dur=22.56s | umo_match=True
+2026-12-08 03:00:21.531564 | Sage-S2.1-Flash | status=completed | agent=internal | in=8226+920256 out=1823 | dur=108.7s | umo_match=True
+2026-12-08 02:54:36.660758 | Sage-S2.1-Flash | status=completed | agent=internal | in=22531+1712768 out=4514 | dur=270.33s | umo_match=True
+=== 最近 24h 各模型调用次数/状态 ===
+sensenova-6.8-flash-lite | completed | 87
+Sage-S2.1-Flash | completed | 20
+Agents-A1 | completed | 1
+=== preferences ===
+scope=global scope_id=global key=migration_done_token_usage_1 value={"val": true}
+scope=global scope_id=global key=inactivated_llm_tools_plugin_state_migrated_v1 value={"val": true}
+scope=unknown scope_id=unknown key=session_groups value={"val": {}}
+scope=global scope_id=global key=umop_config_routing value={"val": {}}
+scope=umo scope_id=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5 key=sel_conv_id value={"val": "d3617f2a-7f43-4c51-9bcb-4bce58b88c34"}
+scope=global scope_id=global key=plugin_install_sources value={"val": {"bilikards": {"schema_version": 1, "root_dir_name": "bilikards", "install_method": "market", "registry_url": null, "registry_name": "Default", "repo": ...
+scope=umo scope_id=default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 key=sel_conv_id value={"val": "c4f11946-7809-4b2d-a63d-70285bf75415"}
+scope=umo scope_id=default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5 key=sel_conv_id value={"val": "bd9f21e8-051f-4ff3-b8b3-7255001ea7b8"}
+scope=umo scope_id=default_1905724871:GroupMessage:2FCE820D74BC246886D42CDD151C7443_AE1CFC665B75D11A217A4BDB2DBC057A key=sel_conv_id value={"val": "45410d98-9e71-4e50-96f4-fa6771f907cf"}
+scope=umo scope_id=default_1905724871:GroupMessage:661DCF251569E52DB71C000ADEB09206_AE1CFC665B75D11A217A4BDB2DBC057A key=sel_conv_id value={"val": "5b7db249-e733-4bc6-8893-f48ba48d82d5"}
+scope=umo scope_id=default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A key=sel_conv_id value={"val": "151c4d62-23c8-41d3-afe6-9b2dd64be7f5"}
+scope=umo scope_id=default_1905724871:GroupMessage:CCD8EB1F96B6CF239A7B39EB66C79AD2_D5A12AC4F1FFE33A5472686CD476AAE6 key=sel_conv_id value={"val": "c469668d-bfa1-4f3f-bbc0-f32bd7a57fdc"}
+scope=umo scope_id=webchat:FriendMessage:webchat!astrbot!e6346a23-356b-4fbb-a4a8-4d39bd5f7191 key=sel_conv_id value={"val": "a6107dd1-616b-4850-8f13-83bd20241f58"}
+scope=umo scope_id=default_1905724871:GroupMessage:BEF6DFD99478233DD6F37E9B6B08B2D0_AE1CFC665B75D11A217A4BDB2DBC057A key=sel_conv_id value={"val": "559de3ed-e673-48bd-a107-ec49bfe108e7"}
+scope=umo scope_id=webchat:FriendMessage:webchat!astrbot!a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82 key=sel_conv_id value={"val": "da7078ac-71c3-44eb-8e2d-505391c1feaa"}
+scope=global scope_id=global key=abconf_mapping value={"val": {"c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca": {"path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json", "name": "111111"}}}
+=== 当前会话 conversation ===
+{'conversation_id': 'd3617f2a-7f43-4c51-9bcb-4bce58b88c34', 'platform_id': 'default_1905724871', 'user_id': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'title': None, 'persona_id': None, 'token_usage': 101545, 'updated_at': '2026-12-08 04:39:09.219423'}
+=== 最近 platform_message_history 6 条 ===
+{'created_at': '2026-12-07 01:38:21.037928', 'platform_id': 'webchat', 'user_id': 'a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82', 'sender_id': 'bot', 'content': '{"type": "bot", "message": [{"type": "think", "think": "The user sent just a \\".'}
+{'created_at': '2026-12-07 01:38:07.828405', 'platform_id': 'webchat', 'user_id': 'a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82', 'sender_id': 'astrbot', 'content': '{"type": "user", "message": [{"type": "plain", "text": "."}]}'}
+{'created_at': '2026-11-28 03:02:22.534813', 'platform_id': 'webchat', 'user_id': 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sender_id': 'bot', 'content': '{"type": "bot", "message": [{"type": "think", "think": "Thinking Process:\\n\\n1. '}
+{'created_at': '2026-11-28 03:01:55.243751', 'platform_id': 'webchat', 'user_id': 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sender_id': 'astrbot', 'content': '{"type": "user", "message": [{"type": "plain", "text": "\\u8bf7\\u53ea\\u56de\\u590d'}
+{'created_at': '2026-11-28 03:01:40.827494', 'platform_id': 'webchat', 'user_id': 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sender_id': 'bot', 'content': '{"type": "bot", "message": [{"type": "think", "think": "The user is asking me to'}
+{'created_at': '2026-11-28 03:01:37.244994', 'platform_id': 'webchat', 'user_id': 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sender_id': 'astrbot', 'content': '{"type": "user", "message": [{"type": "plain", "text": "\\u8bf7\\u53ea\\u56de\\u590d'}

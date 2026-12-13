@@ -1,0 +1,14 @@
+DONE
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json
+  count=1675 meta.count=1675 bad_entries=1668
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_cards.json
+  count=1675 meta.count=1675 bad_entries=1668
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards\deck_cards.json
+  count=1675 meta.count=1675 bad_entries=1668
+deck_code._load_cards -> 1675
+deck user=legacy main= ally= owned=0 missing_ids=0
+deck user=web:astrbot main= ally= owned=0 missing_ids=0
+deck user=chat:default_1905724871:9409958429924D11CEF91CC938C59FE5 main=USA ally=France owned=14 missing_ids=0
+deck user=chat:default_1905724871:test_sender main= ally= owned=0 missing_ids=0
+deck user=chat:default_1905724871:restore main= ally= owned=0 missing_ids=0
+RESULT=FAIL

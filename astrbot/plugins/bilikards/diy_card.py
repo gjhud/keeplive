@@ -131,17 +131,45 @@ def _wrap(draw, text, font, max_width):
     return lines or [""]
 
 
-def _cover_art(art: Image.Image, box) -> Image.Image:
+def _cover_art(art: Image.Image, box, offset_x=0.0, offset_y=0.0,
+               zoom=1.0) -> Image.Image:
+    """Cover-fit art inside *box*, honouring the same offsets/zoom as templates.
+
+    Offsets use final 500x702 output pixels: positive x moves the art LEFT and
+    positive y moves it UP. Values are clamped the same way as card_template.
+    """
+    try:
+        offset_x = max(-200.0, min(200.0, float(offset_x)))
+    except (TypeError, ValueError):
+        offset_x = 0.0
+    try:
+        offset_y = max(-200.0, min(200.0, float(offset_y)))
+    except (TypeError, ValueError):
+        offset_y = 0.0
+    try:
+        zoom = max(0.2, min(5.0, float(zoom)))
+    except (TypeError, ValueError):
+        zoom = 1.0
+
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
-    scale = max(bw / art.width, bh / art.height)
+    scale = max(bw / art.width, bh / art.height) * zoom
     resized = art.convert("RGB").resize(
         (max(1, round(art.width * scale)), max(1, round(art.height * scale))),
         Image.LANCZOS,
     )
-    left = (resized.width - bw) // 2
-    top = (resized.height - bh) // 2
-    return resized.crop((left, top, left + bw, top + bh))
+    gap_x = (bw - resized.width) / 2.0
+    gap_y = (bh - resized.height) / 2.0
+    pad = int(max(abs(offset_x), abs(offset_y))
+              + max(0.0, gap_x) + max(0.0, gap_y) + 8)
+    padded = Image.new("RGB", (bw + 2 * pad, bh + 2 * pad), (58, 64, 72))
+    padded.paste(resized, (int(round(pad + gap_x)), int(round(pad + gap_y))))
+    crop_x = int(round(pad + offset_x))
+    crop_y = int(round(pad + offset_y))
+    crop = padded.crop((crop_x, crop_y, crop_x + bw, crop_y + bh))
+    resized.close()
+    padded.close()
+    return crop
 
 
 def _circle_number(draw, center, radius, fill, text, font):
@@ -195,7 +223,16 @@ def render_card(spec: dict, art: Image.Image | None = None) -> Image.Image:
 
     # art
     if art is not None:
-        canvas.paste(_cover_art(art, ART_BOX), (ART_BOX[0], ART_BOX[1]))
+        canvas.paste(
+            _cover_art(
+                art,
+                ART_BOX,
+                spec.get("art_x", 0),
+                spec.get("art_y", 0),
+                spec.get("art_scale", 1),
+            ),
+            (ART_BOX[0], ART_BOX[1]),
+        )
     else:
         draw.rectangle(ART_BOX, fill=(58, 64, 72))
         for i in range(0, ART_BOX[2] - ART_BOX[0], 28):

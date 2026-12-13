@@ -1,0 +1,15 @@
+所在位置 行:1 字符: 3
++ @'\nfrom pathlib import Path\nimport glob\nsearch_paths = [\n    r"C: ...
++   ~
+here-string 标题后面和行尾之前不允许包含任何字符。
+所在位置 行:1 字符: 764
++ ... ne.strip())\n        except Exception as e:\n            pass\n'@\n",
++                                                                        ~~
+字符串缺少终止符: "。
+所在位置 行:1 字符: 762
++ ... ne.strip())\n        except Exception as e:\n            pass\n'@\n",
++                                                                      ~~~~
+表达式或语句中包含意外的标记“\n",”。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedCharactersAfterHereStringHeader
+ 

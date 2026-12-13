@@ -18,7 +18,7 @@ KARDS 社区向 AstrBot 插件。它把 KARDS 官方 B 站动态、相关视频�
 | 手动卡组 | 插件页面 | 逐张加卡、减卡、设置主国盟国，生成同样的两张图（聊天中不提供组建卡组指令） |
 | 卡牌搜索 | 插件页面 / `kards s` | 按名称、别名、关键字、阵营、类型、稀有度、费用/攻防范围筛选；QQ 返回卡图拼图 |
 | 别名库 | 插件页面 / `kards alias` | 给卡牌起常用别名，聊天和页面搜索都能用 |
-| 卡牌更新 | 插件页面 / `kards import` | 上传卡图自动识别，或导入官方新卡 JSON；不带参数会生成二位临时短码，识别后需“同意”才同步正式卡表 |
+| 卡牌更新 | 插件页面 / `kards import` / `kards update` | 上传卡图自动识别，或导入官方新卡 JSON；不带参数会生成二位临时短码，识别后需“同意”才同步正式卡表；`kards update` 在 DIY 模式内改为保存并渲染当前卡 |
 | 本地卡表 | `deck_cards.json` | 1646 张卡的离线数据，含描述与关键字，解析卡组码不依赖网络 |
 | DIY 卡编辑器 | 插件页面 `diy_editor` / `kards diy` | 用真实 KARDS 模板出图：卡名/阵营/类型/稀有度/费用/攻防/描述/关键词/卡图，实时预览并保存设计；聊天端 `kards diy` 进入连续出图模式，单独发「退出」/`exit`/`结束` 或 `kards diy exit` 退出；`kards diy last` 继续最近一张、`kards diy new` 强制新建；不写入官方卡表 |
 | 管理员审核 | `kards review` / `kards approve` / `kards reject` | `import`、`confirm`、`cancel`、`fix`、`setid` 只有管理员可直接执行；其他人提交后进入审核队列，卡表不改动，由管理员批准或驳回 |
@@ -86,6 +86,7 @@ kards diy list                         列出已保存的 DIY 卡
 kards diy show <ID>                    渲染并继续编辑这张已保存的卡
 kards diy load <卡名/ID>               读取本地卡表 JSON 与卡图，存为新 DIY 卡并进入模式
 kards diy save 字段=值 ...             保存并渲染，如 save 名=闪电部队 阵营=德国 费=3
+kards update                           保存并渲染当前 DIY 卡（无需字段）；模式外同 kards import
 kards diy 字段=值 ...                  新建一张卡，保存并渲染后进入模式
 kards diy {"name":"测试卡","faction":"USA","cost":2}
 ```
@@ -97,7 +98,7 @@ kards diy {"name":"测试卡","faction":"USA","cost":2}
 避免看起来像没保存。重新进入时 `kards diy` 仍新建空白卡，要接着编辑请用
 `kards diy last` 或 `kards diy show <ID>`。
 单独发「退出」「exit」「结束」「quit」「bye」「退出diy」也能退出（`kards diy` 前缀不需要）；
-`kards diy help/list/show/last/new/exit` 等命令不会被当成字段。按会话 + 发送者区分，群聊里多人互不干扰。
+`kards diy help/list/show/last/new/exit` 与 `kards update` 等命令不会被当成字段。按会话 + 发送者区分，群聊里多人互不干扰。
 模式本身保存在进程内存中，插件重载后自动清空，已保存的卡不受影响。
 
 读取本地卡表原有卡牌：聊天端用 `kards diy load <卡名/ID>`，网页编辑器点「读取 JSON + 卡图」。
@@ -233,6 +234,7 @@ kards alias list               # 查看别名库
 kards alias del 虎E            # 删除别名
 kards import                   # 生成二位临时短码，发卡图后先出草稿
 kards import <ID/JSON/文件名>  # 按指定 ID 导入，或私聊发卡图识别并导入
+kards update                   # 模式外同 kards import；DIY 模式内保存并渲染当前卡
 kards confirm / 回复“同意”     # 把草稿同步到正式卡表
 kards cancel                   # 放弃待确认草稿
 kards fix <字段> <新值>        # 修正刚导入卡牌的识别错误（如 kards fix 攻击 6）
@@ -342,6 +344,7 @@ kards import 101_infantry_regiment
 | 受管控调用 | 聊天命令 | LLM 工具 |
 | --- | --- | --- |
 | 卡牌导入 | `kards import` | `kards_import` |
+| 双模式更新 | `kards update` | `kards_update` |
 | 确认写入卡表 | `kards confirm`、纯文本「同意」 | `kards_confirm` |
 | 放弃草稿 | `kards cancel`、纯文本「取消」 | `kards_cancel` |
 | 修改卡牌字段 | `kards fix <字段> <新值>` | `kards_fix` |

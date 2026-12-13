@@ -1,4 +1,4 @@
-{
+﻿{
   "enabled": true,
   "service_url": "http://127.0.0.1:28894",
   "password": "",
@@ -13,9 +13,10 @@
   "timeout_seconds": 900,
   "reply_prefix": "【OpenCode】",
   "push_limit": 0,
-  "stream_steps": true,
+  "progress_steps": 10,
   "progress_seconds": 20,
   "progress_delay": 15,
   "progress_prefix": "【进度】",
-  "queue_notice": true
+  "queue_notice": true,
+  "session_list_limit": 20
 }

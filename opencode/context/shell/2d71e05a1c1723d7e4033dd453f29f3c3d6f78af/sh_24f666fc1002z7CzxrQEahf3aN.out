@@ -1,0 +1,12 @@
+{
+  "query": "AstrBot plugin documentation",
+  "limit": 3,
+  "count": 0,
+  "results": [],
+  "error": "search_failed_or_blocked",
+  "details": [
+    "https://html.duckduckgo.com/html/?q=AstrBot+plugin+documentation -> <urlopen error timed out>",
+    "https://lite.duckduckgo.com/lite/?q=AstrBot+plugin+documentation -> <urlopen error timed out>",
+    "https://duckduckgo.com/html/?q=AstrBot+plugin+documentation -> <urlopen error timed out>"
+  ]
+}

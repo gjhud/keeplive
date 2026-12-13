@@ -1,0 +1,19 @@
+python.exe : C:\Users\Administrator\AppData\Local\Temp\2\camoufox_verify.py:15: LeakWarning: Canvas and WebGL readback 
+return random data, as privacy.resistFingerprinting does in LibreWolf, Tor Browser and Mullvad Browser. Stock Firefox d
+oes not do this, so the browser reads as a privacy-hardened Firefox. It is on because the identity claims another OS or
+ GPU than this machine's, whose canvas would show the real one. Pass `canvas_noise=False` to keep stock canvas behaviou
+r.
+所在位置 行:1 字符: 32
++ ... NG='utf-8'; & "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Admini...nvas behaviour.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+If this is intentional, pass `i_know_what_im_doing=True`.
+  with Camoufox(headless=True, geoip=False) as browser:
+active path: C:\Users\Administrator\AppData\Local\camoufox\camoufox\Cache\browsers\official\158.0.1-beta.41-2644bd14
+launch path: C:\Users\Administrator\AppData\Local\camoufox\camoufox\Cache\browsers\official\158.0.1-beta.41-2644bd14\camoufox.exe
+version: 158.0.1-beta.41
+title: Example Domain
+ua: Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0
+LAUNCH OK

@@ -1,0 +1,12 @@
+{
+  "broadcast_sessions": {
+    "description": "定时广播的会话列表，逗号分隔 unified_msg_origin，如 default_1905724871:GroupMessage:XXXX",
+    "type": "string",
+    "default": ""
+  },
+  "broadcast_hours": {
+    "description": "每天广播时间点，小时.分钟 逗号分隔，如 8.30,16.30,21.30 表示 8:30/16:30/21:30",
+    "type": "string",
+    "default": "8.30,16.30,21.30"
+  }
+}

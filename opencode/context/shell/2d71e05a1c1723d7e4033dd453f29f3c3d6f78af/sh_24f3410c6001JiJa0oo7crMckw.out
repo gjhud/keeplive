@@ -1,0 +1,10 @@
+25779 [07:59:59.576] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (61)
+26248 [08:04:52.180] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (75)
+26262 [08:04:52.180] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (61)
+26945 Battlefield board uses KARDS-style card images from the bilikards card cache
+27780 [08:28:16.226] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (75)
+27794 [08:28:16.226] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (61)
+28430 Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Temp\2\opencode\scan_bili_import.py", line 10, in <module>
+    print(i, line)
+UnicodeEncodeError: 'gbk' codec can't encode character '\u012c' in position 35: illegal multibyte sequence

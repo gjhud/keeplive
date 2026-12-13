@@ -1,0 +1,29 @@
+agent/runners/tool_loop_agent_runner.py:206:        if llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:207:            parts.append(TextPart(text=llm_resp.completion_text))
+agent/runners/tool_loop_agent_runner.py:565:                completion_text="No messages remain for the LLM request.",
+agent/runners/tool_loop_agent_runner.py:662:                completion_text=(
+agent/runners/tool_loop_agent_runner.py:670:            completion_text="All available chat models are unavailable.",
+agent/runners/tool_loop_agent_runner.py:868:                if llm_response.result_chain:
+agent/runners/tool_loop_agent_runner.py:871:                        data=AgentResponseData(chain=llm_response.result_chain),
+agent/runners/tool_loop_agent_runner.py:873:                elif llm_response.completion_text:
+agent/runners/tool_loop_agent_runner.py:877:                            chain=MessageChain().message(llm_response.completion_text),
+agent/runners/tool_loop_agent_runner.py:926:                f"LLM 响应错误: {llm_resp.completion_text or '未知错误'}"
+agent/runners/tool_loop_agent_runner.py:955:                if llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:956:                    parts.append(TextPart(text=llm_resp.completion_text))
+agent/runners/tool_loop_agent_runner.py:987:        if llm_resp.result_chain:
+agent/runners/tool_loop_agent_runner.py:990:                data=AgentResponseData(chain=llm_resp.result_chain),
+agent/runners/tool_loop_agent_runner.py:992:        elif llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:996:                    chain=MessageChain().message(llm_resp.completion_text),
+agent/runners/tool_loop_agent_runner.py:1021:                    if llm_resp.result_chain:
+agent/runners/tool_loop_agent_runner.py:1024:                            data=AgentResponseData(chain=llm_resp.result_chain),
+agent/runners/tool_loop_agent_runner.py:1026:                    elif llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:1030:                                chain=MessageChain().message(llm_resp.completion_text),
+agent/runners/tool_loop_agent_runner.py:1047:                        chain = llm_resp.result_chain
+agent/runners/tool_loop_agent_runner.py:1048:                        if not chain and llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:1049:                            chain = MessageChain().message(llm_resp.completion_text)
+agent/runners/tool_loop_agent_runner.py:1141:            if llm_resp.completion_text:
+agent/runners/tool_loop_agent_runner.py:1142:                parts.append(TextPart(text=llm_resp.completion_text))
+agent/runners/tool_loop_agent_runner.py:1519:        text = (llm_resp.completion_text or "").strip()
+agent/runners/tool_loop_agent_runner.py:1522:        chain = getattr(llm_resp, "result_chain", None)
+agent/runners/tool_loop_agent_runner.py:1564:        text = (llm_resp.completion_text or "").strip()
+agent/runners/tool_loop_agent_runner.py:1688:            completion_text=self.USER_INTERRUPTION_MESSAGE,

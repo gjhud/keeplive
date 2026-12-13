@@ -1,0 +1,17 @@
+253 '        <button class="btn" id="btn-refresh">\u5237\u65b0</button>'
+1070 '      $("btn-render").addEventListener("click", async () => {'
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 1
++ C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\pytho ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_bilikards.py", line 7, in <module>
+    import jwt
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jwt\__init__.py", line 1, in <module>
+    from .api_jwk import PyJWK, PyJWKSet
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jwt\api_jwk.py", line 8, in <module>
+    from .algorithms import get_default_algorithms, has_crypto, requires_cryptography
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\jwt\algorithms.py", line 71, in <modu
+le>

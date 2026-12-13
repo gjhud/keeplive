@@ -1,0 +1,188 @@
+# Default configurations
+default:
+  browser: Official
+  geoip: GeoIP AIO by daijro
+
+# Browser repositories
+browsers:
+  # Fallback to camoufox org
+  - repo: daijro/camoufox, camoufox/camoufox
+    name: Official
+    pattern: "{name}-{version}-{build}-{os}.{arch}.zip"
+    versions:
+      - python_library:
+          min: "0.5.0"
+          max: "1"
+        browser:
+          # Stable channel
+          stable:
+            min: "beta.19"
+            max: "1"
+          # Prerelease channel (including "alpha.*" builds) matches all versions
+
+  - repo: coryking/camoufox
+    name: CoryKing
+    pattern: "{name}-{version}-{build}-{os}.{arch}.zip"
+    versions:
+      - python_library:
+          min: "0.5.0"
+          max: "1"
+        # Assume all browsers
+
+  - repo: JWriter20/camoufox
+    name: JWriter20
+    pattern: "{name}-{version}-{build}-{os}.{arch}.zip"
+    versions:
+      - python_library:
+          min: "0.5.0"
+          max: "1"
+        # Assume all browsers
+
+# GeoIP database repositories
+#
+# Every URL points at the source's newest build, never a pinned one: the
+# launcher re-downloads once the build it has is a week old (see
+# needs_update() in geolocation.py), and tests/test_geoip_sources.py fails CI
+# and the release when a source stops publishing.
+#
+# `deprecated: true` sources still work when chosen by name, with a warning.
+# A cache that holds one without an explicit `camoufox set --geoip` choice
+# (every install that predates the switch to AIO) moves to the default.
+geoip:
+  # GeoIP All-in-One - Combined IPv4/IPv6 with all fields. Merges several
+  # databases per range; rebuilt weekly by daijro/geoip-all-in-one.
+  - name: GeoIP AIO by daijro
+    extract: true
+    urls:
+      combined:
+        - https://github.com/daijro/geoip-all-in-one/releases/latest/download/geoip-aio-all.mmdb.zip
+    paths:
+      iso_code: country.iso_code
+      longitude: location.longitude
+      latitude: location.latitude
+      timezone: location.time_zone
+
+  # GeoLite2 City via sapics/ip-location-db, which publishes to GitHub
+  # Releases since 2026-06-18 (URLs from daijro/camoufox#815).
+  - name: MaxMind GeoLite2
+    deprecated: true
+    urls:
+      ipv4:
+        - https://github.com/sapics/ip-location-db/releases/download/latest/geolite2-city-ipv4.mmdb
+      ipv6:
+        - https://github.com/sapics/ip-location-db/releases/download/latest/geolite2-city-ipv6.mmdb
+    paths:
+      iso_code: country_code
+      longitude: longitude
+      latitude: latitude
+      timezone: timezone
+---pin---
+"""
+The browser build this copy of the library was released with.
+
+Every published camoufox package (PyPI and npm) is stamped at release time with
+the one browser release built from the same sources: `browser-pin.json` names
+it. By default the library fetches and launches exactly that build, so a
+library upgrade can never silently run against a browser whose Juggler, prefs
+or patches it was not tested with -- and a new browser release can never be
+picked up by an older library.
+
+A user who explicitly chooses something else (`camoufox set official/stable`,
+`camoufox set 156.0.1-beta.33`, ...) keeps that choice; launching then warns
+that the build differs from the one this library was released with.
+
+A development checkout carries an empty pin (`{}`): nothing is pinned and the
+channel logic applies unchanged, because there is no release to pair with yet.
+The release workflow writes the real file (ci/release.py stamp).
+"""
+
+import warnings
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+import orjson
+
+PIN_FILE = Path(__file__).parent / "browser-pin.json"
+
+
+@dataclass(frozen=True)
+class BrowserPin:
+    tag: str
+    repo: str
+    repo_name: str
+    version: str
+    build: str
+
+    @property
+    def spec(self) -> str:
+        """`<firefox version>-<build>`, the form `camoufox set` and the cache use."""
+        return f"{self.version}-{self.build}"
+
+
+def load_pin(path: Optional[Path] = None) -> Optional[BrowserPin]:
+    """The stamped pin, or None for an unpinned (development) copy."""
+    try:
+        data: Dict[str, Any] = orjson.loads((path or PIN_FILE).read_bytes())
+    except (FileNotFoundError, orjson.JSONDecodeError):
+        return None
+    if not data or not data.get("tag"):
+        return None
+    return BrowserPin(
+        tag=data["tag"],
+        repo=data["repo"],
+        repo_name=data["repo_name"].lower(),
+        version=data["version"],
+        build=data["build"],
+    )
+
+
+def is_explicit_choice(config: Dict[str, Any]) -> bool:
+    """Whether the user chose a channel or a build themselves."""
+    return bool(config.get("channel") or config.get("pinned"))
+
+
+def effective_pin(config: Optional[Dict[str, Any]] = None) -> Optional[BrowserPin]:
+    """The package pin, unless the user explicitly chose otherwise."""
+    pin = load_pin()
+    if pin is None:
+        return None
+    if config is None:
+        from .multiversion import load_config
+
+        config = load_config()
+    return None if is_explicit_choice(config) else pin
+
+
+def matches(pin: BrowserPin, repo_name: str, version: str, build: str) -> bool:
+    return (repo_name.lower(), version, build) == (pin.repo_name, pin.version, pin.build)
+
+---constraints---
+"""
+Camoufox version constants.
+"""
+
+
+class CONSTRAINTS:
+    """
+    The minimum and maximum supported versions of the Camoufox browser.
+    """
+
+    MIN_VERSION = 'alpha.1'
+    MAX_VERSION = '1'
+
+    # (playwright_version, required_browser_build): from that Playwright on, the
+    # browser must be at least that build. Playwright 1.61 sends viewport fields
+    # only beta.30's Juggler schema accepts; keying the floor on Playwright moves
+    # only the users who would break, where a flat MIN_VERSION would move all.
+    PLAYWRIGHT_BROWSER_FLOORS = (((1, 61), 'beta.30'),)
+
+    # The browser interface built from this tree. Every browser release
+    # declares it in its manifest.json (ci/release.py reads it from here), and
+    # this library accepts browsers from MIN_INTERFACE up to it. Raise it when a
+    # browser change would break released libraries; raise MIN_INTERFACE when
+    # this library can no longer drive older browsers. Releases from before
+    # manifests carried the field are interface 1.
+    INTERFACE = 1
+    MIN_INTERFACE = 1
+

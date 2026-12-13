@@ -1,0 +1,41 @@
+===== in_the_navy =====
+2150: {"card_id": "in_the_navy", "name_zh": "海军服役", "batch": 61, "index": 6, "reason": "countermeasure_not_implemented"},
+===== m4_firefly_pl =====
+4101: {"card_id": "m4_firefly_pl", "name_zh": "M4 萤火虫 PL", "batch": 126, "index": 1, "reason": "friendly_attacked_buff_trigger_not_implemented"},
+===== 1st_signal_regiment =====
+1108: {"card_id": "1st_signal_regiment", "name_zh": "电信第一联队", "batch": 32, "index": 3, "reason": "other_friendly_destroyed_trigger_not_implemented"},
+5850: "1st_signal_regiment": [
+===== 7th_regiment =====
+2179: {"card_id": "7th_regiment", "name_zh": "第 7 步兵团", "batch": 62, "index": 6, "reason": "move_to_front_draw_trigger_not_implemented"},
+===== type_94_tk_early =====
+3569: {"card_id": "type_94_tk_early", "name_zh": "九四式轻装甲车早期型", "batch": 108, "index": 5, "reason": "hq_damage_attack_trigger_not_implemented"},
+===== type_92_jyushokosha =====
+4198: {"card_id": "type_92_jyushokosha", "name_zh": "九二式重装甲车", "batch": 129, "index": 7, "reason": "hq_damage_attack_trigger_not_implemented"},
+===== sykes_regulars =====
+4394: {"card_id": "sykes_regulars", "name_zh": "赛克斯正规军", "batch": 135, "index": 8, "reason": "move_front_draw_trigger_not_implemented"},
+===== t3485 =====
+1654: {"card_id": "t3485", "name_zh": "T-34-85", "batch": 45, "index": 1, "reason": "targeted_by_enemy_order_draw_not_implemented"},
+6170: "t3485": [
+===== 1005th_rifles =====
+1657: {"card_id": "1005th_rifles", "name_zh": "步兵第 1005 团", "batch": 45, "index": 8, "reason": "targeted_by_enemy_order_draw_not_implemented"},
+6185: "1005th_rifles": [
+===== 28th_infantry_regiment =====
+2008: {"card_id": "28th_infantry_regiment", "name_zh": "第 28 步兵团", "batch": 57, "index": 5, "reason": "combat_survivor_trigger_not_implemented"},
+===== raf_buffalo_mk_i =====
+2747: {"card_id": "raf_buffalo_mk_i", "name_zh": "RAF 水牛 Mk I", "batch": 81, "index": 5, "reason": "combat_survive_buff_not_implemented"},
+===== 5th_legions_regiment =====
+2927: {"card_id": "5th_legions_regiment", "name_zh": "第 5 军团步兵团", "batch": 87, "index": 9, "reason": "combat_survive_trigger_not_implemented"},
+===== bloody_eleventh =====
+4291: {"card_id": "bloody_eleventh", "name_zh": "血腥第十一团", "batch": 132, "index": 9, "reason": "battle_survive_buff_trigger_not_implemented"},
+===== kv1_1941 =====
+1590: {"card_id": "kv1_1941", "name_zh": "KV-1 1941", "batch": 43, "index": 6, "reason": "enemy_draw_hq_damage_trigger_not_implemented"},
+6134: "kv1_1941": [
+===== bt7_1937_vet =====
+1764: {"card_id": "bt7_1937_vet", "name_zh": "BT-7 1937", "batch": 49, "index": 3, "reason": "enemy_draw_hq_damage_trigger_not_implemented"},
+6355: "bt7_1937_vet": [
+===== blohm_voss_bv_138 =====
+689: {"card_id": "blohm_voss_bv_138", "name_zh": "Bv 138 海龙", "batch": 20, "index": 5, "reason": "friendly_counter_trigger_not_implemented"},
+5661: "blohm_voss_bv_138": [
+===== mig_3 =====
+1618: {"card_id": "mig_3", "name_zh": "米格-3", "batch": 44, "index": 1, "reason": "hand_cost_reduction_on_enemy_counter_not_implemented"},
+6149: "mig_3": [

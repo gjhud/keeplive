@@ -1,0 +1,16 @@
+.\web_api.py:335:            (data_paths.CARD_CACHE_DIR / f"{name}.webp", "image/webp"),
+.\web_api.py:336:            (data_paths.CARD_CACHE_DIR / f"{name}.jpg", "image/jpeg"),
+.\web_api.py:337:            (data_paths.CARD_CACHE_DIR / f"{name}.png", "image/png"),
+.\deck_image.py:43:CARD_CACHE_DIR = data_paths.CARD_CACHE_DIR
+.\deck_image.py:48:    "https://www.kards.com/images/card/v53/zh-Hans/{card_id}.avif"
+.\deck_image.py:52:    "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:57:    "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:199:            CARD_CACHE_DIR / f"{name}.webp",
+.\deck_image.py:200:            CARD_CACHE_DIR / f"{name}.jpg",
+.\deck_image.py:201:            CARD_CACHE_DIR / f"{name}.png",
+.\deck_image.py:219:    CARD_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+.\deck_image.py:220:    cache_path = CARD_CACHE_DIR / f"{card.card_id.lower()}.webp"
+.\deck_image.py:221:    cached = _load_cached_image(cache_path)
+.\deck_image.py:253:                    tmp = cache_path.with_suffix(".tmp")
+.\deck_image.py:255:                    tmp.replace(cache_path)
+.\data_paths.py:54:CARD_CACHE_DIR = DATA_DIR / "deck_card_cache"

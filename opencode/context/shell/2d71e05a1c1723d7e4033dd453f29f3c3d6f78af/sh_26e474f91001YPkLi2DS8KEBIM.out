@@ -1,0 +1,24 @@
+
+Path                                                                                               LineNumber Line                                  
+----                                                                                               ---------- ----                                  
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                186     "persona_pool": [                 
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                191     "show_tool_use_status": true,     
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                192     "show_tool_call_result": true,    
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                258       "persona": {                    
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                259         "persona_id": "default",      
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                275         "tool_call_timeout": 120,     
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                                425   "persona": [],                      
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json         71     "persona_pool": [                 
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json         76     "show_tool_use_status": true,     
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json         77     "show_tool_call_result": false,   
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json        143       "persona": {                    
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json        144         "persona_id": "11111",        
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json        160         "tool_call_timeout": 120,     
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json        299   "persona": [],                      
+C:\Users\Administrator\Documents\默认项目\data\config\astrbot_plugin_playwright_tools_config.json              10         "context_mode": "personal",   
+C:\Users\Administrator\Documents\默认项目\data\config\astrbot_plugin_playwright_tools_config.json              53         "compress_use_persona": false,
+C:\Users\Administrator\Documents\默认项目\data\config\astrbot_plugin_playwright_tools_config.json              54         "compress_persona_id": "",    
+C:\Users\Administrator\Documents\默认项目\bot_persona.txt                                                      14 ⑤回复时应当不暴露人格的存在。                       
+
+
+

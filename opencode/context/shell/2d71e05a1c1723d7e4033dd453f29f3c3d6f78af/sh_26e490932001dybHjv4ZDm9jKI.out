@@ -1,0 +1,26 @@
+def _sign_jwt(secret: str, username: str, ttl: int = 3600) -> str:
+    header = _b64url(
+        json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()
+    )
+    payload = _b64url(
+        json.dumps(
+            {"username": username, "exp": int(time.time()) + ttl},
+            separators=(",", ":"),
+        ).encode()
+    )
+    signing_input = f"{header}.{payload}".encode("ascii")
+    signature = _b64url(
+        hmac.new(secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
+    )
+    return f"{header}.{payload}.{signature}"
+
+
+def _duration(seconds: float) -> str:
+    seconds = max(0, int(seconds))
+    minutes, sec = divmod(seconds, 60)
+    return f"{minutes}·Ö{sec}Ãë" if minutes else f"{sec}Ãë"
+
+
+def _as_bool(value, default=False) -> bool:
+    if value is None:
+        return default

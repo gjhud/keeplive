@@ -1,0 +1,25 @@
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 99, in execute
+          │    └ <function PipelineScheduler._process_stages at 0x00000198942927A0>
+          └ <astrbot.core.pipeline.scheduler.PipelineScheduler object at 0x000001989A8477D0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 57, in _process_stages
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\stage.py", line 48, in process
+              │       │    └ <astrbot.core.pipeline.process_stage.method.star_request.StarRequestSubStage object at 0x000001989B211DC0>
+              │       └ <astrbot.core.pipeline.process_stage.stage.ProcessStage object at 0x000001989B31BD10>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\star_request.py", line 75, in process
+> File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\context_utils.py", line 37, in call_handler
+[15:20:56.500] [Core] [ERRO] [v4.29.4] [pipeline.context_utils:39]: Plugin Handler arguments do not match its definition.
+           │   │      │    │           │   └ {'reset_password': False, 'port': None, 'reload': False}
+           │         │       └ {'reset_password': False, 'port': None, 'reload': False}
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 99, in execute
+          │    └ <function PipelineScheduler._process_stages at 0x00000198942927A0>
+          └ <astrbot.core.pipeline.scheduler.PipelineScheduler object at 0x000001989A8477D0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\scheduler.py", line 57, in _process_stages
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\stage.py", line 48, in process
+              │       │    └ <astrbot.core.pipeline.process_stage.method.star_request.StarRequestSubStage object at 0x000001989B211DC0>
+              │       └ <astrbot.core.pipeline.process_stage.stage.ProcessStage object at 0x000001989B31BD10>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\star_request.py", line 75, in process
+> File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\context_utils.py", line 37, in call_handler
+[15:21:19.859] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': '# 重载 bilikards\nimport json, time, hmac, hashlib, base64, urllib.request\ncfg = json.load(open(r"C:\\Users\\Administrator\\Documents\\默认项目\\data\\cmd_config.json", encoding="utf-8-sig"))\nd = cfg["dashboard"]\nsecret, username = d["jwt_secret"], d["username"]\nh = base64.urlsafe_b64encode(json.dumps({"alg":"HS256","typ":"JWT"}).encode()).rstrip(b"=").decode()\np = base64.urlsafe_b64encode(json.dumps({"username": username, "exp": int(time.time())+600}).encode()).rstrip(b"=").decode()\ns = base64.urlsafe_b64encode(hmac.new(secret.encode(), f"{h}.{p}".encode(), hashlib.sha256).digest()).rstrip(b"=").decode()\ntoken = f"{h}.{p}.{s}"\nreq = urllib.request.Request(\n    "http://127.0.0.1:6185/api/v1/plugins/reload",\n    data=json.dumps({"plugin_id": "bilikards"}).encode(),\n    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},\n    method="POST",\n)\ntry:\n    resp = urllib.request.urlopen(req, timeout=60)\n    print(resp.status, resp.read().decode("utf-8", "replace"))\nexcept Exception as e:\n    print("ERR", e)\n    if hasattr(e, "read"):\n        print(e.read().decode("utf-8", "replace"))', 'timeout': 90}
+[15:21:42.082] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'p = r"C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log"\ndata = open(p, "rb").read()\nlines = data.split(b"\\n")\n# 之前的"重载位置 48853"其实是我的代码字符串里的，不是真重载\n# 找真正的重载日志\nfor i, l in enumerate(lines):\n    t = l.decode("utf-8","replace")\n    if "重载成功" in t or "Reload" in t or ("star_manager" in t and "15:2" in t[:12]):\n        print(i, t[:250])\n# 也找 15:21 附近所有 star_manager 行\nprint("----")\nfor i, l in enumerate(lines):\n    t = l.decode("utf-8","replace")\n    if "star_manager" in t and i > 47000:\n        print(i, t[:250])', 'timeout': 60}
+[15:22:45.058] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5 has no speech-to-text provider configured.
+

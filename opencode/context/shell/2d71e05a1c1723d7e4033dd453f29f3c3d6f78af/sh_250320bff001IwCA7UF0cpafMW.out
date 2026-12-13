@@ -1,0 +1,9 @@
+46:from astrbot.core.utils.session_lock import session_lock_manager
+61:    """Download file attachments before acquiring the session lock.
+239:            async with session_lock_manager.acquire_lock(event.unified_msg_origin):
+240:                logger.debug("acquired session lock for llm request")
+248:                        "LLM was disabled while waiting for the session lock; "
+289:                    for host in decoded_blocked:
+292:                                event, "blockedProvider", api_base=api_base
+296:                                "Provider API base %s was blocked for security reasons",
+597:decoded_blocked = [base64.b64decode(b).decode("utf-8") for b in BLOCKED]

@@ -1,0 +1,1 @@
+4659 [11:17:31.966] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_c7053292d1ad49e9", "pid": 7532, "status": "running", "stdout": "config_curre

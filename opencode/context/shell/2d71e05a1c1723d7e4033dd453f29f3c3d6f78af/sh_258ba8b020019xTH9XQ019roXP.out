@@ -1,0 +1,11 @@
+OK 24 FAIL []
+temp_monsoon_rain_1 ok 500x702 -> temp_monsoon_rain_1.webp
+temp_monsoon_rain_2 ok 500x702 -> temp_monsoon_rain_2.webp
+temp_scorching_sun_1 ok 500x702 -> temp_scorching_sun_1.webp
+temp_scorching_sun_2 ok 500x702 -> temp_scorching_sun_2.webp
+temp_thunderstorm_1 ok 500x702 -> temp_thunderstorm_1.webp
+temp_thunderstorm_2 ok 500x702 -> temp_thunderstorm_2.webp
+temp_torrential_rain_1 ok 500x702 -> temp_torrential_rain_1.webp
+temp_torrential_rain_2 ok 500x702 -> temp_torrential_rain_2.webp
+temp_tropical_storm_1 ok 500x702 -> temp_tropical_storm_1.webp
+temp_tropical_storm_2 ok 500x702 -> temp_tropical_storm_2.webp

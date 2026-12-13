@@ -1,0 +1,12 @@
+DONE
+REMOTE_SIZE=1371078
+REMOTE_SHA_HEAD=b'['
+REMOTE_TOP=list
+REMOTE_LIST_LEN=1646
+SAMPLE={"cardId": "1_infantry_regiment", "importId": "3P", "nameZh": "µÚ 1 ²½±øÍÅ", "nameEn": "1. INFANTRY REGIMENT", "description": "", "faction": "Germany", "hostFactions": ["Germany"], "isExile": false, "type": "infantry", "rarity": "Standard", "kredits": 1, "operationCost": 0, "attack": 1, "defense": 2, "attributes": [], "set": "Base", "pool": "active", "isReserved": false, "isDerived": false, "imageUrl": "https://www.kards.com/images/card/v53/zh-Hans/1_infantry_regiment.avif", "imageProxyUrl": "https://1939.kardsdecker.com/img-proxy?url=https%3A%2F%2Fwww.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F1
+REMOTE_COUNT=1646 unique_ids=1646
+LOCAL_COUNT=1675
+ONLY_REMOTE=1
+ONLY_REMOTE_SAMPLE=rout
+ONLY_LOCAL=30
+ONLY_LOCAL_SAMPLE=F5, HQ_Britain, HQ_France, HQ_Germany, HQ_Japan, HQ_Soviet, HQ_USA, L3, RA, XW, Xr, dP, temp_cyclone_1, temp_cyclone_2, temp_deluge_1, temp_deluge_2, temp_heatwave_1, temp_heatwave_2, temp_jungle_fever_1, temp_jungle_fever_2

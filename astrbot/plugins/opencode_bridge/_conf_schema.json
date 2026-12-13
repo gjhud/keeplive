@@ -31,12 +31,8 @@
     "description": "允许使用桥接的 QQ 发送者 ID",
     "hint": "留空表示不限制；默认只放行管理员账号",
     "type": "list",
-    "items": {
-      "type": "string"
-    },
-    "default": [
-      "9409958429924D11CEF91CC938C59FE5"
-    ]
+    "items": {"type": "string"},
+    "default": ["9409958429924D11CEF91CC938C59FE5"]
   },
   "bridge_all": {
     "description": "是否把所有私聊消息都转交给 OpenCode",
@@ -72,22 +68,22 @@
     "type": "int",
     "default": 0
   },
-  "stream_steps": {
-    "description": "每个执行步骤有新文本就立即推送一条消息",
-    "hint": "开启后一次任务会收到多条回复，而不是只在结束时收到一条；关闭则只推最终结果",
-    "type": "bool",
-    "default": true
+  "progress_steps": {
+    "description": "每进行多少步推一条进度消息到 QQ",
+    "hint": "默认 10；不再逐条推送每个完成步骤；最终结果和阻塞式问题始终推送",
+    "type": "int",
+    "default": 10
   },
   "progress_seconds": {
     "description": "安静期进度心跳间隔（秒）",
-    "hint": "设为 0 可关闭心跳；仅在内容有变化时推送，不会刷屏",
+    "hint": "设为 0 可关闭时间心跳；与 progress_steps=10 的步骤进度是“或”关系；仅在内容有变化时推送，不会刷屏",
     "type": "int",
     "default": 20
   },
   "progress_delay": {
     "description": "任务运行多少秒后才开始推送进度心跳",
     "type": "int",
-    "default": 15
+    "default": 20
   },
   "progress_prefix": {
     "description": "进度消息前缀",
@@ -98,5 +94,11 @@
     "description": "排队时是否提示当前位置",
     "type": "bool",
     "default": true
+  },
+  "session_list_limit": {
+    "description": "#oc list 最多显示的会话数量",
+    "hint": "默认 20；按最近更新时间倒序显示，已排除子代理会话",
+    "type": "int",
+    "default": 20
   }
 }

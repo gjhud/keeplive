@@ -1,0 +1,35 @@
+SIZE=2331625
+--- api paths ---
+/api/v1/rotation
+/api/broadcast
+/api/v1/staff/me
+/api/v1/tokens
+/api/v1/authorizations
+/api/v1/cards
+/api/v1/cards/:card_id
+/api/v1/card-backs
+/api/v1/decks
+/api/v1/decks/:slug
+/api/v1/users/:user_id/decks
+/api/v1/users/:user_id/decks/:id
+/api/v1/users/:user_id/decks/validate
+/api/v1/users/:user_id/decks/replace
+/api/v1/news
+/api/v1/staff/news/queue
+/api/v1/staff/news
+/api/balance-doc-releases
+--- json refs ---
+/data/rotation_config.json
+.json
+/.well-known/jwks.json
+/data/card_history.json
+/authors.json
+/assets_index.json
+/hq_names.json
+assets_index.json
+hq_names.json
+ alt-art cards from assets_index.json
+kards-profile-cosmetics-zh-Hans/avatars/avatar-catalog.json
+HQ2_unknown-id_Resized/hq_names.json
+Failed to load hq_names.json
+KD_Main_Poster/authors.json

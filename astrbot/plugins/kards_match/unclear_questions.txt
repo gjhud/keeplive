@@ -1,0 +1,131 @@
+KARDS_MATCH UNCLEAR QUESTIONS
+Saved at: 2026-12-01
+Mode: ask in batches of 3; no mid-task blocking required for simplified match; recommended defaults included.
+Secrets policy: no secrets in this file.
+
+UNCLEAR 1 OFFICIAL_FULL_RULES_SOURCE
+Question batch 1 candidate: need full official KARDS rulebook PDF/source for full KARDS implementation?
+Current: official support.kards.com snippets saved in kards_official_rules_sources.txt; no complete rulebook PDF; webfetch transport errors; simplified kards_match.
+Recommended default: keep simplified until official full source exists; do not invent rules.
+Priority: full KARDS fidelity.
+
+UNCLEAR 2 TD_SEMANTICS
+Question batch 1 candidate: is `td` only enter matching mode, or does it also need match_id/seed/player?
+Current: `td [seed]`, `kardsmatch td [seed]`; creates waiting match in current session; no match_id; second player `kardsmatch join`.
+Recommended default: `td` enters matching mode only; seed optional; no extra args.
+Priority: matching protocol.
+
+UNCLEAR 3 QQ_EXIT_VS_OFFICIAL_SURRENDER
+Question batch 1 candidate: should QQ `投降`/`exit` record winner/loser and official surrender, or just exit simplified match?
+Current: `投降`==`exit`; QQ exits only; no auto win/loss; `kardsmatch resign/exit/投降`; raw silent; official surrender policy separate.
+Recommended default: QQ exit only; no official KARDS surrender; no auto winner; `kardsmatch end` separate.
+Priority: matching semantics.
+
+UNCLEAR 4 RAW_EXIT_OUTPUT
+Question batch 1 candidate: raw `exit`/raw `投降` should output `KARDS_MATCH_RESIGNED` or stay silent?
+Current: raw silent; kardsmatch outputs status.
+Recommended default: raw silent; command outputs status.
+Priority: QQ noise.
+
+UNCLEAR 5 CAPTURE_ALL_FIELDS_PRIVACY
+Question batch 1 candidate: capture all message fields locally but not output QQ; what redaction is needed?
+Current: event/message_obj/raw_message/message_chain/extra/sender/group/platform saved local; no QQ raw output; no print secret; no redaction; local match state may contain secrets.
+Recommended default: keep full local capture; no QQ output; add redaction before sharing; no secret printing; not automated official gameplay.
+Priority: privacy and policy.
+
+UNCLEAR 6 SIMPLIFIED_MATCH_SCOPE
+Question batch 2 candidate: should simplified match add matchmaking/spectators/AI/timer/rematch/disconnect or stay two-player minimal?
+Current: two-player; no queue; no spectators; no AI; no timer; no rematch; no disconnect; no official botting enforcement.
+Recommended default: keep simplified two-player; no auto official KARDS.
+Priority: scope.
+
+UNCLEAR 7 FULL_KARDS_HQ_KREDITS_HAND
+Question batch 2 candidate: implement HQ=20, Kredits cap 12, hand 4/5 + mulligan, max hand 9, empty deck damage next.
+Current: official confirmed but not implemented; kards_match note only.
+Recommended default: yes implement official confirmed basics in next full KARDS phase.
+Priority: full KARDS.
+
+UNCLEAR 8 FULL_KARDS_BOARD
+Question batch 2 candidate: implement support/frontline capacities 4+HQ/5, movement/attack/long-range/retreat/destroy next.
+Current: official confirmed but not implemented.
+Recommended default: yes implement official confirmed board after HQ/Kredits/hand.
+Priority: full KARDS.
+
+UNCLEAR 9 ORDERS_COUNTERMEASURES
+Question batch 2 candidate: implement Orders and hidden activated Countermeasures, costs, trigger order next.
+Current: card types known; not implemented; note only.
+Recommended default: implement official basic order/countermeasure semantics, then per-card effects; don't invent ordering.
+Priority: full KARDS.
+
+UNCLEAR 10 CARD_EFFECTS_CONFLICTS
+Question batch 3 candidate: which `kards_1646_possible_conflicts` strong=66/order=1376 should be manually reviewed first?
+Current: 1442 candidates not confirmed; raw effects saved; no engine; official per-card effects need source.
+Recommended default: review strong=66 first; don't auto-resolve.
+Priority: effects engine.
+
+UNCLEAR 11 CARD_TABLE_SOURCE_COUNT
+Question batch 3 candidate: use runtime count=1646 or original backup count=1647?
+Current: runtime count=1646; backup count=1647; backup-only DIY-MsC0Hh; Cu tags difference; official around 800 collectible + spawned tokens not same; no active official card pool.
+Recommended default: runtime 1646 for bot; keep backup compare; no auto restore.
+Priority: card source.
+
+UNCLEAR 12 NATIONS_DECK_RULES
+Question batch 3 candidate: official five nations + main/ally vs local 11 factions + local 39+HQ?
+Current: official confirmed five + main minimum 28 incl HQ + ally max12; local has 11; kards_match not enforcing; local bilikards help 39+HQ.
+Recommended default: official for full KARDS; simplified no validation; don't delete local factions.
+Priority: deck validation.
+
+UNCLEAR 13 AUTOMATED_GAMEPLAY_POLICY
+Question batch 3 candidate: reconcile QQ automation with official no automated gameplay/botting?
+Current: official no automated gameplay; kards_match not official client; not connected to official KARDS; no enforcement.
+Recommended default: QQ simplified only; never automate official KARDS; no botting.
+Priority: policy.
+
+UNCLEAR 14 TOURNAMENT_RULES
+Question batch 4 candidate: apply tournament or World Championship rules?
+Current: separate official sources; not applied.
+Recommended default: no; QQ simplified only; separate tournament phase.
+Priority: scope.
+
+UNCLEAR 15 REAL_QQ_VERIFICATION
+Question batch 4 candidate: real QQ test `td`, arbitrary message, `kardsmatch status`, `kardsmatch log`, raw `exit`, raw `投降`, no-Markdown, capture raw_message/extra?
+Current: synthetic smoke 42 fields; kards_match 200; no real QQ in this session.
+Recommended default: run real QQ smoke before claiming production ready.
+Priority: verification.
+
+UNCLEAR 16 OFFICIAL_SOURCE_RAW_SAVING
+Question batch 4 candidate: save raw official HTML or summary?
+Current: summary + URLs `kards_official_rules_sources.txt`; no raw HTML; transport errors.
+Recommended default: summary + URLs; raw official pages if needed.
+Priority: evidence.
+
+UNCLEAR 17 NOTE_LOG_OUTPUT
+Question batch 4 candidate: `kardsmatch log` outputs note original text; okay? `kardsmatch note` stores raw kw; capture raw not output.
+Current: note output original; log note original; no Markdown; no secret filter.
+Recommended default: keep note log but no raw capture output; add redaction later.
+Priority: privacy.
+
+UNCLEAR 18 HOT_RELOAD_LATEST
+Question batch 4 candidate: hot reload after latest changes?
+Current: kards_match 200; latest local file record no code change; no reload after writing unclear_questions.
+Recommended default: no reload needed for text-only record; reload kards_match after code changes.
+Priority: verification.
+
+BATCHING
+Batch 1: UNCLEAR 3 QQ_EXIT_VS_OFFICIAL_SURRENDER; UNCLEAR 4 RAW_EXIT_OUTPUT; UNCLEAR 5 CAPTURE_ALL_FIELDS_PRIVACY.
+Batch 2: UNCLEAR 6 SIMPLIFIED_MATCH_SCOPE; UNCLEAR 7 FULL_KARDS_HQ_KREDITS_HAND; UNCLEAR 8 FULL_KARDS_BOARD.
+Batch 3: UNCLEAR 10 CARD_EFFECTS_CONFLICTS; UNCLEAR 11 CARD_TABLE_SOURCE_COUNT; UNCLEAR 12 NATIONS_DECK_RULES.
+Batch 4: UNCLEAR 14 TOURNAMENT_RULES; UNCLEAR 15 REAL_QQ_VERIFICATION; UNCLEAR 16 OFFICIAL_SOURCE_RAW_SAVING.
+Not currently asked: UNCLEAR 1 OFFICIAL_FULL_RULES_SOURCE; UNCLEAR 2 TD_SEMANTICS already instructed; UNCLEAR 9 ORDERS_COUNTERMEASURES scheduled after UNCLEAR 8; UNCLEAR 13 AUTOMATED_GAMEPLAY_POLICY; UNCLEAR 17 NOTE_LOG_OUTPUT; UNCLEAR 18 HOT_RELOAD_LATEST.
+
+BATCH1_RESULTS
+UNCLEAR3 question=QQ 投降/exit 语义 answer=答案被排队了... other_unanswered=true default=QQ退出不记胜负 投降==exit 不等同官方 KARDS surrender
+UNCLEAR4 question=raw exit/raw 投降是否静默 answer=Unanswered default=raw静默 kardsmatch exit/投降输出KARDS_MATCH_RESIGNED
+UNCLEAR5 question=capture all fields privacy answer=Unanswered default=本地全存 QQ不输出 不打印secret 分享前脱敏
+
+BATCH2_RESULTS
+UNCLEAR6 question=simplified match scope answer=tool aborted no answer default=minimal two-player
+UNCLEAR7 question=HQ Kredits hand answer=tool aborted no answer default=implement official confirmed in full KARDS phase
+UNCLEAR8 question=support frontline answer=tool aborted no answer default=implement official confirmed board after HQ Kredits hand
+UNCLEAR9 question=orders countermeasures scheduled answer=tool aborted no answer default=implement basic order/countermeasure semantics then per-card effects
+NOTE user requested zh how-to-play and support.kards.com; websearch official content recorded in kards_official_rules_sources.txt; webfetch transport errors recorded.

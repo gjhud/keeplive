@@ -1,0 +1,29 @@
+19: from . import card_crop, data_paths, deck_code, deck_image, diy_card, manual_deck
+711: if card_id.startswith("DIY-"):
+822: card_id = "DIY-" + secrets.token_hex(4).upper()
+1000: DIY_CARDS_FILE = data_paths.DATA_DIR / "diy_cards.json"
+1003: def _diy_art(value):
+1004: """Decode an optional data-URL/base64 art image for the DIY renderer."""
+1009: return diy_card.art_from_bytes(base64.b64decode(raw))
+1012: def _load_diy_cards() -> list:
+1013: if not DIY_CARDS_FILE.exists():
+1016: data = json.loads(DIY_CARDS_FILE.read_text(encoding="utf-8"))
+1023: """Resolve a local card table entry into DIY fields, JSON and card art.
+1095: async def diy_load():
+1096: """Load a local card table entry for the DIY editor (JSON + card art)."""
+1106: async def diy_render():
+1107: """Render a DIY card face without touching the official card table."""
+1112: art = _diy_art(body.get("art") or spec.get("art"))
+1113: png = diy_card.render_card_png(spec, art)
+1123: async def diy_save():
+1124: """Save a DIY card design to diy_cards.json (not the official card table)."""
+1129: cards = _load_diy_cards()
+1131: entry["id"] = str(entry.get("id") or f"DIY-{len(cards) + 1:02d}")
+1136: DIY_CARDS_FILE.write_text(
+1142: async def diy_list():
+1143: """List saved DIY designs without the embedded art payload."""
+1147: {k: v for k, v in c.items() if k != "art"} for c in _load_diy_cards()
+1179: ("manual/diy/load", diy_load, ["POST"], "DIY 卡：载入本地卡表卡牌 JSON 与卡图"),
+1180: ("manual/diy/render", diy_render, ["POST"], "DIY 卡：渲染卡面"),
+1181: ("manual/diy/save", diy_save, ["POST"], "DIY 卡：保存设计"),
+1182: ("manual/diy/list", diy_list, ["GET"], "DIY 卡：已保存设计"),

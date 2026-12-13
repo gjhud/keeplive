@@ -1,0 +1,26 @@
+.\web_api.py:604:async def _recognize_with_provider(chosen: str, image_url: str) -> tuple[dict, str]:
+.\web_api.py:609:        image_url: JPEG data URL of the card image.
+.\web_api.py:623:            image_urls=[image_url],
+.\web_api.py:666:    image_url = "data:image/jpeg;base64," + encoded
+.\web_api.py:681:            fields, text = await _recognize_with_provider(candidate, image_url)
+.\manual_deck.py:122:    shown = row[index] if len(row) > index else ""
+.\manual_deck.py:125:    name = (row[1] or row[2]) if len(row) > 2 else import_id
+.\manual_deck.py:279:    if not info or len(info) <= 5:
+.\manual_deck.py:720:    description = str(info[10]) if len(info) > 10 and info[10] else ""
+.\manual_deck.py:721:    keywords = info[11] if len(info) > 11 and isinstance(info[11], list) else []
+.\manual_deck.py:727:    tags = info[12] if len(info) > 12 and isinstance(info[12], list) else []
+.\manual_deck.py:805:        return int(info[index] or 0) if len(info) > index else 0
+.\manual_deck.py:827:        if len(info) > index and info[index] not in (None, ""):
+.\manual_deck.py:879:    if len(info) > 12 and isinstance(info[12], list):
+.\manual_deck.py:1345:        if len(row) > 1 and row[1]:
+.\manual_deck.py:1347:        if len(row) > 2 and row[2]:
+.\manual_deck.py:1622:                name = info[1] if isinstance(info, list) and len(info) > 1 else mid
+.\manual_deck.py:1631:        name = info[1] if isinstance(info, list) and len(info) > 1 else new_id
+.\manual_deck.py:1663:        info[1] if len(info) > 1 and info[1] else (info[2] if len(info) > 2 else new_id)
+.\main.py:748:        return info[index] if len(info) > index and info[index] is not None else default
+.\main.py:1351:                lines = [f"卡牌：{(row[1] or row[2]) if len(row) > 2 else import_id}"]
+.\main.py:1353:                    shown = row[index] if len(row) > index else ""
+.\card_crop.py:345:    image_url = f"data:image/jpeg;base64,{image_data}"
+.\card_crop.py:378:    all_image_urls = [image_url] + reference_urls
+.\card_crop.py:386:                image_urls=all_image_urls,
+--- kards_match ---

@@ -1,0 +1,5 @@
+[10:58:15.366] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[10:58:15.366] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[10:58:15.379] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[10:58:15.392] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+THUMB None

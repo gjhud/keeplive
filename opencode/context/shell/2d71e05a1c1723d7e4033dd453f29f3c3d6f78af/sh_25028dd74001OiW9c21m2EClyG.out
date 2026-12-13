@@ -1,0 +1,20 @@
+.\star\context.py:184:    async def llm_generate(
+.\star\context.py:217:        llm_resp = await prov.text_chat(
+.\provider\sources\openai_source.py:1192:    async def text_chat(
+.\provider\sources\openai_source.py:1275:    async def text_chat_stream(
+.\provider\sources\gemini_source.py:941:    async def text_chat(
+.\provider\sources\gemini_source.py:1013:    async def text_chat_stream(
+.\provider\sources\anthropic_source.py:818:    async def text_chat(
+.\provider\sources\anthropic_source.py:896:    async def text_chat_stream(
+.\provider\provider.py:105:    async def text_chat(
+.\provider\provider.py:144:    async def text_chat_stream(
+.\provider\provider.py:218:            self.text_chat(prompt="REPLY `PONG` ONLY"),
+.\knowledge_base\kb_helper.py:86:                response = await repair_llm_service.text_chat(
+.\astr_main_agent.py:783:    llm_resp = await prov.text_chat(
+.\astr_main_agent.py:972:                    llm_resp = await prov.text_chat(
+.\astr_main_agent.py:1131:        llm_resp = await prov.text_chat(
+.\agent\runners\tool_loop_agent_runner.py:550:            resp = await self._await_or_stop(self.provider.text_chat(**payload))
+.\agent\runners\tool_loop_agent_runner.py:1035:                    # Re-query uses text_chat(), so its reply has no stream chunks.
+.\agent\runners\tool_loop_agent_runner.py:1605:                    self.provider.text_chat(
+.\agent\runners\tool_loop_agent_runner.py:1635:                        self.provider.text_chat(
+.\agent\context\compressor.py:278:            response = await self.provider.text_chat(

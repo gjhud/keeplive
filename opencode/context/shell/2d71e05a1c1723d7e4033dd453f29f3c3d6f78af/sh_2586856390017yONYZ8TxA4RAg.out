@@ -1,0 +1,31 @@
+.\dynamic_fetch.py:87:HOME = "https://www.bilibili.com/"
+.\dynamic_fetch.py:88:NAV = "https://api.bilibili.com/x/web-interface/nav"
+.\dynamic_fetch.py:89:SPACE_FEED = "https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space"
+.\dynamic_fetch.py:92:OPUS_DETAIL = "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/detail"
+.\dynamic_fetch.py:93:VIDEO_VIEW = "https://api.bilibili.com/x/web-interface/view"
+.\dynamic_fetch.py:94:ARTICLE_VIEW = "https://api.bilibili.com/x/article/view"
+.\dynamic_fetch.py:254:        url = str(url).replace("http://", "https://")
+.\dynamic_fetch.py:322:            url = str(entry["url"]).replace("http://", "https://")
+.\dynamic_fetch.py:342:        url = "https://www.bilibili.com" + url
+.\dynamic_fetch.py:346:            url = "https://t.bilibili.com/" + did
+.\dynamic_fetch.py:491:            f"https://www.bilibili.com/opus/{opus_id}",
+.\dynamic_fetch.py:506:            f"https://www.bilibili.com/video/{bvid}",
+.\dynamic_fetch.py:518:            f"https://www.bilibili.com/read/cv{cvid}",
+.\dynamic_fetch.py:618:                "Referer": f"https://space.bilibili.com/{self.uid}/",
+.\dynamic_fetch.py:655:                "Referer": f"https://space.bilibili.com/{self.uid}/dynamic",
+.\dynamic_fetch.py:656:                "Origin": "https://space.bilibili.com",
+.\deck_image.py:48:    "https://www.kards.com/images/card/v53/zh-Hans/{card_id}.avif"
+.\deck_image.py:51:    "https://wsrv.nl/?url="
+.\deck_image.py:56:    "https://images.weserv.nl/?url="
+.\deck_image.py:62:    "https://api.kards.com/cards/{card_id}/image"
+.\tests\test_deck_code.py:27:            normalize_deck_code("https://example.com/#deck_code=" + CODE), CODE
+.\media_cache.py:224:                "Referer": "https://www.bilibili.com/",
+.\bili_fetch.py:12:    "Referer": "https://www.bilibili.com/",
+.\bili_fetch.py:84:BILI_SPI = "https://api.bilibili.com/x/frontend/finger/spi"
+.\bili_fetch.py:85:NAV = "https://api.bilibili.com/x/web-interface/nav"
+.\bili_fetch.py:161:    "video": "https://api.bilibili.com/x/web-interface/view",
+.\bili_fetch.py:162:    "user": "https://api.bilibili.com/x/space/wbi/acc/info",
+.\bili_fetch.py:163:    "stat": "https://api.bilibili.com/x/relation/stat",
+.\bili_fetch.py:164:    "search": "https://api.bilibili.com/x/web-interface/wbi/search/type",
+.\bili_fetch.py:165:    "popular": "https://api.bilibili.com/x/web-interface/popular",
+.\bili_fetch.py:166:    "rank": "https://api.bilibili.com/x/web-interface/ranking/v2",

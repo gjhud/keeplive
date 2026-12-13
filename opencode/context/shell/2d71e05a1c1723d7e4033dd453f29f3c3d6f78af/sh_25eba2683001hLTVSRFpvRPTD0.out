@@ -1,0 +1,8 @@
+username astrbot
+storage_upgraded True
+change_required False
+pbkdf2_prefix pbkdf2_sha256$600000$72202450b
+md5 64c8d74c11bc31e6b8e5e803048227f6
+verify_new_pbkdf2 True
+verify_new_md5 True
+verify_old_md5 False

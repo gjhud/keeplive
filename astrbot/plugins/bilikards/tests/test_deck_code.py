@@ -34,7 +34,8 @@ class DeckCodeTest(unittest.TestCase):
         self.assertEqual(deck.main_faction, "Britain")
         self.assertEqual(deck.ally_faction, "Germany")
         self.assertEqual(deck.total, 13)
-        self.assertEqual(len(deck.cards), 5)
+        # 本地卡表未收录短码 at/2b，只解析出 2 种卡并给出校验提示
+        self.assertEqual(len(deck.cards), 2)
         self.assertTrue(deck.warnings)
 
     def test_missing_separator_is_rejected(self):

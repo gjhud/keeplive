@@ -1,0 +1,19 @@
+4: calibrated against existing KARDS card art by a vision model: SimHei for
+64: "infantry": "²½±ø", "tank": "Ì¹¿Ë", "artillery": "»ðÅÚ",
+93: ART_BOX = (24, 92, 476, 466)
+134: def _cover_art(art: Image.Image, box) -> Image.Image:
+137: scale = max(bw / art.width, bh / art.height)
+138: resized = art.convert("RGB").resize(
+139: (max(1, round(art.width * scale)), max(1, round(art.height * scale))),
+154: def render_card(spec: dict, art: Image.Image | None = None) -> Image.Image:
+196: # art
+197: if art is not None:
+198: canvas.paste(_cover_art(art, ART_BOX), (ART_BOX[0], ART_BOX[1]))
+200: draw.rectangle(ART_BOX, fill=(58, 64, 72))
+201: for i in range(0, ART_BOX[2] - ART_BOX[0], 28):
+202: draw.line((ART_BOX[0] + i, ART_BOX[3], ART_BOX[0] + i + 180, ART_BOX[1]),
+205: draw.rectangle(ART_BOX, outline=FRAME, width=3)
+242: def render_card_png(spec: dict, art: Image.Image | None = None) -> bytes:
+253: return card_template.render_template_png(spec, art)
+257: render_card(spec, art).save(buf, "PNG")
+261: def art_from_bytes(raw: bytes) -> Image.Image:

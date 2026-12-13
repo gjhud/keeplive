@@ -1,0 +1,144 @@
+python.exe : Downloading fpgen model model-2/2026: https://github.com/scrapfly/fingerprint-generator/releases/download/
+model-2/2026/model-release.zip
+所在位置 行:1 字符: 32
++ ... NG='utf-8'; & "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Downloading fpg...del-release.zip:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+active path: C:\Users\Administrator\AppData\Local\camoufox\camoufox\Cache\browsers\official\158.0.1-beta.41-2644bd14
+launch path: C:\Users\Administrator\AppData\Local\camoufox\camoufox\Cache\browsers\official\158.0.1-beta.41-2644bd14\camoufox.exe
+version: 158.0.1-beta.41
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connectionpool.py", line 793,
+ in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connectionpool.py", line 540,
+ in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connection.py", line 638, in 
+getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+1478, in getresponse
+    response.begin()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\adapters.py", line 696, in s
+end
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connectionpool.py", line 847,
+ in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\util\retry.py", line 510, in 
+increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\util\util.py", line 38, in re
+raise
+    raise value.with_traceback(tb)
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connectionpool.py", line 793,
+ in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connectionpool.py", line 540,
+ in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\urllib3\connection.py", line 638, in 
+getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+1478, in getresponse
+    response.begin()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 
+312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without resp
+onse'))
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Temp\2\camoufox_verify.py", line 15, in <module>
+    with Camoufox(headless=True, geoip=False) as browser:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\sync_api.py", line 42, in __
+enter__
+    self.browser = NewBrowser(self._playwright, **self.launch_options)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\sync_api.py", line 116, in N
+ewBrowser
+    return _launch(playwright, virtual_display, headless, from_options, persistent_context, debug, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\sync_api.py", line 143, in _
+launch
+    from_options = launch_options(headless=headless, debug=debug, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\utils.py", line 1244, in lau
+nch_options
+    fingerprint = generate_fingerprint(
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\fingerprints.py", line 1769,
+ in generate_fingerprint
+    fingerprint = _generator().generate(browser='Firefox', **conditions, **screen_conditions)
+                  ^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\fingerprints.py", line 55, i
+n _generator
+    _FP_GENERATOR = load_fpgen().Generator()
+                    ^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\fpgen_model.py", line 69, in
+ load_fpgen
+    ensure_fpgen_model()
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\fpgen_model.py", line 106, i
+n ensure_fpgen_model
+    _install(data_dir)
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\fpgen_model.py", line 121, i
+n _install
+    buffer = webdl(PIN['url'], progress_callback=lambda done, total: None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\camoufox\pkgman.py", line 1027, in we
+bdl
+    response = requests.get(url, stream=True, headers=headers)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\sessions.py", line 651, in r
+equest
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\sessions.py", line 784, in s
+end
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\requests\adapters.py", line 711, in s
+end
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without r
+esponse'))
+Task was destroyed but it is pending!
+task: <Task cancelling name='Task-3' coro=<Connection.run.<locals>.init() running at C:\Users\Administrator\AppData\Roa
+ming\uv\tools\astrbot\Lib\site-packages\playwright\_impl\_connection.py:344> wait_for=<Future finished result=None>>
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed

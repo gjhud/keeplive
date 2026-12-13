@@ -1,0 +1,16 @@
+PORT6185=True
+HTTP=200
+--- astrbot.log tail ---
+abase initialized: C:\Users\Administrator\Documents\??????\data\knowledge_base\kb.db
+[09:19:11.275] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[09:19:11.275] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[09:19:11.275] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[09:19:11.620] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://0.0.0.0:6185
+[09:19:11.620] [Core] [INFO] [dashboard.server:664]: WebUI listens on all interfaces. Check security. Set dashboard.host in data/cmd_config.json to change it.
+[09:19:13.669] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\??????\data\logs\event_loop_watchdog.log (rotates at 1048576 bytes).
+[09:19:13.669] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[09:19:13.674] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[09:19:14.655] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[09:19:16.582] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4221 LLMs from https://models.dev/api.json.
+--- astrbot.err.log tail ---
+[2026-12-09 09:19:13 +0800] [3116] [INFO] Running on http://0.0.0.0:6185 (CTRL + C to quit)

@@ -1,0 +1,194 @@
+
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        83 class EffectOp(str, Enum):                                                                                  
+       152 class Effect:                                                                                               
+       163     def from_dict(d: dict[str, Any]) -> "Effect":                                                           
+       180 class Card:                                                                                                 
+       214     def __post_init__(self) -> None:                                                                        
+       244     def is_token(self) -> bool:                                                                             
+       249     def is_unit(self) -> bool:                                                                              
+       253     def from_dict(d: dict[str, Any]) -> "Card":                                                             
+       294 class Unit:                                                                                                 
+       330     def from_card(card: Card, owner: str, uid: str, line: str, slot: int, turn: int) -> "Unit":             
+       359     def has(self, ability: str) -> bool:                                                                    
+       390     def blitz(self) -> bool:                                                                                
+       401     def frenzy(self) -> bool:                                                                               
+       405     def guard(self) -> bool:                                                                                
+       409     def smoke(self) -> bool:                                                                                
+       413     def charge(self) -> bool:                                                                               
+       417     def heavy_armor(self) -> int:                                                                           
+       440     def ambush(self) -> bool:                                                                               
+       444     def deals_counter(self) -> bool:                                                                        
+       450     def takes_counter(self) -> bool:                                                                        
+       456     def can_be_attacked(self) -> bool:                                                                      
+       461     def can_be_affected_by_order_or_counter(self, source_name: str = "") -> bool:                           
+       466     def max_attacks_per_turn(self) -> int:                                                                  
+       471     def apply_damage(self, amount: int) -> int:                                                             
+       482     def game_turn_ref(self) -> int:                                                                         
+       486     def heal(self, amount: int) -> int:                                                                     
+       491     def clear_all_effects_for_inhibit(self) -> None:                                                        
+       510 class Player:                                                                                               
+       545     def slots(self) -> int:                                                                                 
+       548     def reset_turn_resources(self, is_first: bool = False) -> None:                                         
+       563 class CounterorderState:                                                                                    
+       572     def intercept(self) -> bool:                                                                            
+       578 class Event:                                                                                                
+       590 class SettlementRecord:                                                                                     
+       597 class KardsEngine:                                                                                          
+       598     def __init__(self, seed: int | None = None) -> None:                                                    
+       644     def register_trigger_extension(self, trigger: str, hook: Callable[..., Any]) -> None:                   
+       652     def add_player(self, player_id: str, nation: str = "neutral", ally_nation: str = "neutral", deck: list[C
+           ard] | None = None, hq_defense: int = HQ_INITIAL_DEFENSE) -> Player:                                        
+       657     def add_card_to_deck(self, player_id: str, card: Card) -> None:                                         
+       660     def validate_deck(self, player_id: str, nation: str | None = None, standard_size: int = STANDARD_DECK_SI
+           ZE) -> list[str]:                                                                                           
+       688     def card_allowed_in_nation(self, card: Card, nation: str) -> bool:                                      
+       700     def start_game(self, first_player: str | None = None, shuffle: bool = True, initial_draw: bool = True) -
+           > None:                                                                                                     
+       747     def mulligan(self, player_id: str, replace_indices: Iterable[int]) -> list[Card]:                       
+       764     def recalc_passive_auras(self) -> None:                                                                 
+       811     def start_turn(self, player_id: str, first_turn: bool = False) -> None:                                 
+       842     def end_turn(self) -> None:                                                                             
+       891     def clear_temporary_buffs(self) -> None:                                                                
+       908     def order_operation_cost(self, player_id: str, card: Card, first_order: bool | None = None) -> int:     
+       947     def first_order_cost_modification(self, player_id: str, card: Card) -> int:                             
+       964     def effective_operation_cost(self, unit: "Unit") -> int:                                                
+       980     def pay_operation(self, player_id: str, amount: int) -> None:                                           
+       988     def other_player(self, player_id: str) -> str:                                                          
+       994     def draw(self, player_id: str, count: int = 1, trigger_morale: bool = True, only_units: bool = False) ->
+            list[Card]:                                                                                                
+      1032     def add_to_hand(self, player_id: str, card: Card) -> bool:                                              
+      1041     def discard_from_hand(self, player_id: str, index: int) -> Card:                                        
+      1051     def trigger_morale(self, player_id: str, reason: str = "", trigger_morale: bool = True) -> int:         
+      1073     def trigger_aid(self, player_id: str, nation: str) -> None:                                             
+      1081     def line_abs(self, owner: str, line: str) -> int:                                                       
+      1090     def is_adjacent_line(self, a_line: str, b_line: str, owner_a: str = "", owner_b: str = "") -> bool:     
+      1101     def global_line(self, owner: str, line: str) -> int:                                                    
+      1110     def line_rank(self, line: str) -> int:                                                                  
+      1113     def get_unit(self, unit_id: str) -> Unit:                                                               
+      1119     def remove_unit(self, unit: Unit) -> None:                                                              
+      1161     def destroy_unit(self, unit: Unit, cause: str = "") -> None:                                            
+      1171     def line_units(self, owner: str, line: str) -> list[Unit]:                                              
+      1174     def _refresh_front_controller(self) -> None:                                                            
+      1182     def capacity_for_line(self, line: str) -> int | None:                                                   
+      1189     def line_has_capacity(self, owner: str, line: str, exclude_id: str | None = None) -> bool:              
+      1196     def enemy_units(self, player_id: str) -> list[Unit]:                                                    
+      1200     def own_units(self, player_id: str) -> list[Unit]:                                                      
+      1204     def concealed_units(self, player_id: str | None = None) -> list[Unit]:                                  
+      1210     def _is_concealed(self, u: Unit) -> bool:                                                               
+      1213     def guarded(self, target: Unit) -> bool:                                                                
+      1224     def can_attack_line(self, attacker: Unit, target_line: str) -> bool:                                    
+      1233     def can_attack(self, attacker_id: str, target_kind: str, target_id: str | None = None) -> tuple[bool, st
+           r]:                                                                                                         
+      1295     def is_guarded_target(self, target: Unit) -> bool:                                                      
+      1306     def is_hq_guarded(self, hq_owner: str) -> bool:                                                         
+      1315     def bomber_target_ok(self, attacker: Unit, target: Unit) -> bool:                                       
+      1326     def target_matches_vs(self, vs: str, target: Unit) -> bool:                                             
+      1356     def attack_unit(self, attacker_id: str, target_id: str) -> dict[str, Any]:                              
+      1471     def combat_unit(self, a_id: str, d_id: str) -> dict[str, Any]:                                          
+      1500     def target_can_counter(self, defender: Unit, attacker: Unit) -> bool:                                   
+      1511     def attack_hq(self, attacker_id: str, hq_owner: str | None = None) -> dict[str, Any]:                   
+      1536     def move_unit(self, unit_id: str, line: str, slot: int | None = None, position: str | None = None) -> No
+           ne:                                                                                                         
+      1617     def _line_position_slot(self, player_id: str, line: str, position: str | None,                          
+      1668     def _resolve_deploy_slot(self, player_id: str, line: str, position: str | None, slot: int = 0) -> int:  
+      1747     def play_card(self, player_id: str, hand_index: int, line: str = FRIENDLY_SUPPORT, slot: int = 0, target
+           : Unit | None = None, source_name: str = "", choice: int | None = None, position: str | None = None) -> dict
+           [str, Any]:                                                                                                 
+      1910     def _choice_options_for(self, card: Card) -> list[str] | None:                                          
+      1919     def _choice_options(self, card: Card) -> list[str]:                                                     
+      1944     def resolve_choice(self, player_id: str, choice: int) -> int:                                           
+      1963     def intel_x(self, card: Card) -> int:                                                                   
+      1976     def activate_counterorder(self, player_id: str, card_id_or_hand_index: str | int, source_name: str = "")
+            -> CounterorderState:                                                                                      
+      2010     def card_has_cancel_order(self, card: Card) -> bool:                                                    
+      2014     def _card_matches_draw_filter(self, card: Card, names: list[str], name_contains: list[str], keywords: li
+           st[str], types: list[str]) -> bool:                                                                         
+      2025     def _own_attack_ge_4(self, player_id: str) -> bool:                                                     
+      2029     def _condition_value(self, name: str, source_owner: str) -> bool:                                       
+      2034     def _card_matches_pool_filter(self, card: Card, params: dict[str, Any]) -> bool:                        
+      2069     def trigger_counterorders(self, trigger: str, source_player: str, event: Event | None = None, source_nam
+           e: str = "", context: dict[str, Any] | None = None) -> list[CounterorderState]:                             
+      2136     def counter_condition_matches(self, cond: dict[str, Any], trigger: str, source_player: str, event: Event
+            | None, source_name: str, context: dict[str, Any] | None = None) -> bool:                                  
+      2161     def can_use_weather(self, player_id: str, card: Card) -> bool:                                          
+      2170     def play_weather(self, player_id: str, hand_index: int, line: str = FRIENDLY_SUPPORT, slot: int = 0) -> 
+           dict[str, Any]:                                                                                             
+      2182     def make_forecast_options(self, direction: str, seed: int | None = None) -> list[Card]:                 
+      2193     def _unit_has_forecast(self, u: Unit) -> bool:                                                          
+      2213     def forecast_direction(self, player_id: str, direction: str) -> list[Card]:                             
+      2228     def forecast_pick(self, player_id: str, index: int) -> Card:                                            
+      2240     def forecast(self, player_id: str, direction: str, choose_index: int = 0) -> Card:                      
+      2248     def process_pending_weather(self, player_id: str) -> None:                                              
+      2257     def register_card_effects(self, card_id: str, effects: list[Effect | dict[str, Any]] | Effect | dict[str
+           , Any], trigger: str | None = None, condition: dict[str, Any] | None = None) -> list[Effect]:               
+      2276     def clear_card_effects(self, card_id: str | None = None) -> None:                                       
+      2282     def _hq_damage_redirect_unit(self, player_id: str) -> Unit | None:                                      
+      2289     def _cond_own_hq_damaged(self, source, source_owner, target, event, context, expected=True) -> bool:    
+      2294     def _cond_enemy_hq_damaged(self, source, source_owner, target, event, context, expected=True) -> bool:  
+      2299     def _cond_deck_top_navy(self, source, source_owner, target, event, context, expected=True) -> bool:     
+      2307     def register_intercept_override(self, card_id: str) -> None:                                            
+      2311     def register_order_cost_hook(self, card_id: str, hook: Any) -> None:                                    
+      2315     def register_counterorder(self, card_id: str, condition: dict[str, Any], effects: list[Effect | dict[str
+           , Any]]) -> None:                                                                                           
+      2321     def register_trigger_hook(self, hook: Callable[..., Any]) -> Callable[..., Any]:                        
+      2326     def remove_trigger_hook(self, hook: Callable[..., Any]) -> None:                                        
+      2330     def register_replacement_hook(self, hook: Callable[..., Any]) -> Callable[..., Any]:                    
+      2335     def remove_replacement_hook(self, hook: Callable[..., Any]) -> None:                                    
+      2339     def register_condition(self, name: str, check: Callable[..., bool]) -> Callable[..., bool]:             
+      2343     def condition_matches(self, condition: dict[str, Any] | None, source: Unit | None, source_owner: str, ta
+           rget: Unit | None, event: Event | None, context: dict[str, Any] | None = None) -> bool:                     
+      2378     def apply_replacement(self, effect: Effect, source: Unit | None, source_owner: str, target: Unit | None,
+            event: Event | None, context: dict[str, Any] | None = None) -> list[Effect]:                               
+      2399     def emit_trigger(self, trigger: str, source: Unit | None = None, source_owner: str = "", target: Unit | 
+           None = None, event: Event | None = None, card_id: str | None = None, context: dict[str, Any] | None = None, 
+           extra_effects: list[Effect | dict[str, Any]] | None = None, record_unapplied: bool = True, skip_death_effect
+           s: bool = False) -> list[dict[str, Any]]:                                                                   
+      2565     def apply_effect(self, effect: Effect | dict[str, Any], source: Unit | None = None, source_owner: str = 
+           "", target: Unit | None = None, event: Event | None = None, record_unapplied: bool = True, _skip_replacement
+           : bool = False, context: dict[str, Any] | None = None) -> list[dict[str, Any]]:                             
+      3808     def resolve_targets(self, effect: Effect, source: Unit | None, source_owner: str, target: Unit | None, r
+           ecord_unapplied: bool = True) -> list[Unit | str]:                                                          
+      3983     def retreat(self, unit: Unit) -> None:                                                                  
+      4006     def transform(self, unit: Unit, new_card: Card) -> None:                                                
+      4026     def make_veteran(self, unit: Unit) -> None:                                                             
+      4042     def card_for_unit(self, unit: Unit) -> Card:                                                            
+      4045     def fresh_card_for(self, card_id: str) -> Card | None:                                                  
+      4054     def settle_event(self, event: Event, effects: list[Effect], source: Unit | None = None, source_owner: st
+           r = "") -> SettlementRecord:                                                                                
+      4071     def morale_priority(self, effect: Effect) -> int:                                                       
+      4079     def unit_order(self, unit: Unit | None) -> tuple[int, int, int, str]:                                   
+      4084     def settlement_name_order(self, effect: Effect) -> str:                                                 
+      4089     def check_victory(self) -> None:                                                                        
+      4105     def snapshot(self) -> dict[str, Any]:                                                                   
+      4130     def to_json(self) -> str:                                                                               
+      4133     def save(self, path: str | Path) -> None:                                                               
+      4136     def export_full(self) -> dict[str, Any]:                                                                
+      4160     def from_export(data: dict[str, Any]) -> "KardsEngine":                                                 
+      4194     def save_full(self, path: str | Path) -> None:                                                          
+      4198     def load_full(path: str | Path) -> "KardsEngine":                                                       
+      4202     def replay_card_log(cards: list[Card], operations: list[dict[str, Any]], first_player: str = "p1", seed:
+            int | None = None) -> "KardsEngine":                                                                       
+      4240 def derive_subtypes(name: str, card_type: str, kredits: int, keywords: list[str], card_id: str = "") -> list
+           [str]:                                                                                                      
+      4250 def card_from_bilikards(key: str, raw: Any) -> Card:                                                        
+      4321 def build_qq_deck(size: int = QQ_KARDS_MATCH_STORED_MAIN_CARDS, path: str | Path | None = None) -> list[Card
+           ]:                                                                                                          
+      4345 def build_nation_deck(nation: str, size: int = 40, path: str | Path | None = None) -> list[Card]:           
+      4360     def score(c: Card) -> tuple:                                                                            
+      4368     def take(candidates: list[Card], want: int) -> None:                                                    
+      4393 def load_semantic_card_pool(path: str | Path, key_field: str = "card_id") -> list[Card]:                    
+      4426 def load_local_card_pool(path: str | Path | None = None) -> list[Card]:                                     
+      4442 def local_card_pool_count(path: str | Path | None = None) -> int:                                           
+      4447 def generate_weather_cards() -> list[Card]:                                                                 
+      4458 def qq_result_text(text: str, prefix: str = "") -> str:                                                     
+      4461 class QQKardsAdapter:                                                                                       
+      4463     def __init__(self, engine: KardsEngine) -> None:                                                        
+      4466     def plain_result_text(self, text: str, prefix: str = "") -> str:                                        
+      4469     def status(self, player_id: str) -> str:                                                                
+      4487     def snapshot_json(self) -> str:                                                                         
+      4490     def display_deployed_units(self, player_id: str) -> str:                                                
+      4497 def display_deployed_units(engine: KardsEngine, player_id: str) -> str:                                     
+
+

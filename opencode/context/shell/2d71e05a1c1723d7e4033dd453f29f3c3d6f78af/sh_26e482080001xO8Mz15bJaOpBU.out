@@ -1,0 +1,61 @@
+
+FullName                                                                                           Length LastWriteTime      
+--------                                                                                           ------ -------------      
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json                                          11699 2026/12/10 14:53:00
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json   8471 2026/12/10 9:34:40 
+
+
+
+--- watcher/reload in astrbot core ---
+
+Path                                                                                                                                              LineNumber Line                                                                           
+----                                                                                                                                              ---------- ----                                                                           
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_tool_exec.py                                            24 from astrbot.core.config.agent_runner import resolve_context_compression_config
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_tool_exec.py                                           605             **resolve_context_compression_config(                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            102 def resolve_context_compression_config(                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            103     compression_config: dict[str, Any],                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            108         compression_config: The ``agent_runner.config.compression`` section.   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            115     max_turns = compression_config.get("max_turns", -1)                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            116     trim_turns = compression_config.get("trim_turns", 1)                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            121         "context_limit_reached_strategy": compression_config.get(              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            124         "llm_compress_instruction": compression_config.get("instruction", ""), 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            125         "llm_compress_keep_recent_ratio": compression_config.get(              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            128         "llm_compress_provider_id": compression_config.get("provider_id", ""), 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                                            131         "fallback_max_context_tokens": compression_config.get(                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\cron\manager.py                                                    16 from astrbot.core.config.agent_runner import resolve_context_compression_config
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\cron\manager.py                                                   556                 **resolve_context_compression_config(                          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py         25 from astrbot.core.config.agent_runner import resolve_context_compression_config
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py         86         compression_config = runner_config["compression"]                      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py        145             **resolve_context_compression_config(compression_config),          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\kook\kook_config.py                               84 # CONNECTION_CONFIG = {                                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\gemini_source.py                                 353         generation_config = {}                                                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\gemini_source.py                                 360                         generation_config[field] = source[alias]               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\gemini_source.py                                 367             **generation_config,                                               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                        50         session_config = (                                                     
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                        59         session_config["llm_enabled"] = enabled                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                        64             value=session_config,                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                       121         session_config = (                                                     
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                       130         session_config["tts_enabled"] = enabled                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_llm_manager.py                                       135             value=session_config,                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_plugin_manager.py                                     32         session_config = session_plugin_config.get(session_id, {})             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_plugin_manager.py                                     34         enabled_plugins = session_config.get("enabled_plugins", [])            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_plugin_manager.py                                     35         disabled_plugins = session_config.get("disabled_plugins", [])          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_plugin_manager.py                                     74         session_config = session_plugin_config.get(session_id, {})             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\session_plugin_manager.py                                     75         disabled_plugins = session_config.get("disabled_plugins", [])          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\tools\knowledge_base_tools.py                                      49     session_config = await sp.session_get(umo, "kb_config", default={})        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\tools\knowledge_base_tools.py                                      50     if session_config and "kb_ids" in session_config:                          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\tools\knowledge_base_tools.py                                      51         kb_ids = session_config.get("kb_ids", [])                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\tools\knowledge_base_tools.py                                      56         top_k = session_config.get("top_k", 5)                                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\event_loop_diagnostics.py                                   102     """Rotate the watchdog log when it reaches the configured size limit.      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\open_api.py                                              106     config_err = await open_api_service.update_session_config_route(           
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\open_api_service.py                                 313     async def update_session_config_route(                                     
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\open_api_service.py                                 399         config_err = await self.update_session_config_route(                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py                       524                 session_config = (                                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py                       529                     session_config["llm_enabled"] = llm_enabled                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py                       531                     session_config["tts_enabled"] = tts_enabled                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py                       533                     session_config["session_enabled"] = session_enabled        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py                       538                     session_config,                                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\tools_service.py                                    598             tool_info["permission_configured"] = configured                    
+
+
+

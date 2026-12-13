@@ -1,0 +1,4 @@
+top keys: ['status', 'message', 'data']
+show_tool_use_status = True
+show_tool_call_result = True
+config key count: 46

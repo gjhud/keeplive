@@ -1,0 +1,12 @@
+{
+  "query": "OpenAI official site",
+  "limit": 2,
+  "count": 0,
+  "results": [],
+  "error": "search_failed_or_blocked",
+  "details": [
+    "https://html.duckduckgo.com/html/?q=OpenAI+official+site -> <urlopen error timed out>",
+    "https://lite.duckduckgo.com/lite/?q=OpenAI+official+site -> <urlopen error timed out>",
+    "https://duckduckgo.com/html/?q=OpenAI+official+site -> <urlopen error timed out>"
+  ]
+}

@@ -1,0 +1,9 @@
+platform/sources/qqofficial\qqofficial_platform_adapter.py:374:    async def send_by_session(
+platform/sources/qqofficial\qqofficial_platform_adapter.py:379:        await self._send_by_session_common(session, message_chain)
+platform/sources/qqofficial\qqofficial_platform_adapter.py:381:    async def _send_by_session_common(
+platform/sources/qqofficial\qqofficial_platform_adapter.py:407:                await self._send_by_session_common(session, split_message_chain)
+platform/sources/qqofficial\qqofficial_platform_adapter.py:459:                "[QQOfficial] No cached msg_id for session: %s, skip send_by_session",
+platform/sources/qqofficial\qqofficial_platform_adapter.py:619:                "[QQOfficial] Unsupported message type for send_by_session: %s",
+platform/sources/qqofficial\qqofficial_platform_adapter.py:627:        await Platform.send_by_session(self, session, message_chain)
+platform/sources/qqofficial\qqofficial_message_event.py:201:    async def send(self, message: MessageChain) -> None:
+platform/sources/qqofficial\qqofficial_message_event.py:251:    async def send_streaming(self, generator, use_fallback: bool = False):

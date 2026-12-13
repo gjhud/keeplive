@@ -249,6 +249,7 @@
         <span>网页和聊天指令共享同一份卡组</span>
       </div>
       <div class="toolbar">
+        <button class="btn" id="btn-switch-diy">切换DIY</button>
         <button class="btn" id="btn-refresh">刷新</button>
         <button class="btn danger" id="btn-clear">清空</button>
         <button class="btn primary" id="btn-render">生成图片</button>
@@ -1053,6 +1054,18 @@
         } catch (err) {
           toast(err.message || "清空失败");
         }
+      });
+      $("btn-switch-diy").addEventListener("click", () => {
+        const hash = "#/plugin-view/bilikards/diy_editor";
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(
+            { channel: "astrbot-plugin-page", kind: "navigate", hash: hash },
+            "*"
+          );
+          setTimeout(() => toast("若页面未切换，请从左侧插件菜单打开目标页面"), 1500);
+          return;
+        }
+        window.location.href = "/" + hash;
       });
       $("btn-render").addEventListener("click", async () => {
         const btn = $("btn-render");

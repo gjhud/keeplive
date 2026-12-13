@@ -1,0 +1,21 @@
+
+
+ProcessId    : 3388
+Name         : astrbot.exe
+CreationDate : 2026/12/9 8:39:32
+CommandLine  : "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId    : 3784
+Name         : python.exe
+CreationDate : 2026/12/9 8:39:32
+CommandLine  : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.lo
+               cal\bin\astrbot.exe" run 
+
+ProcessId    : 3468
+Name         : python.exe
+CreationDate : 2026/12/9 8:39:32
+CommandLine  : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Us
+               ers\Administrator\.local\bin\astrbot.exe" run 
+
+
+

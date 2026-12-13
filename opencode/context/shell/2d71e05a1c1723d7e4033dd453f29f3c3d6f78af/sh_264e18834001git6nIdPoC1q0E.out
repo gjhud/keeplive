@@ -1,0 +1,10 @@
+exe: True
+files: 2241
+sizeGB: 2.41
+ver: 158.0.1-beta.41
+Installed versions:
+
+official/
+    └── v158.0.1-beta.41 (stable) (Oct 29) (active)
+
+geoip/

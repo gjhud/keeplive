@@ -1,0 +1,20 @@
+=== tail 15 ===
+Traceback (most recent call last):
+  File "<string>", line 14, in <module>
+NameError: name 'traceback' is not defined. Did you forget to import 'traceback'?
+
+[12:40:26.435] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --???
+[12:40:26.444] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5 has no speech-to-text provider configured.
+[12:40:26.461] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ??èa?? OpenCode AstrBot ??????AqGMV???????????????ßπ????????????? [??]
+[12:40:27.762] [kards_match] [INFO] [kards_match.main:883]: [ktd-debug] capture sender=9409958429924D11CEF91CC938C59FE5 sid=9409958429924D11CEF91CC938C59FE5 match=9a8d6aad
+[12:40:29.301] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ??®¥???: ['astrbot_execute_python']
+[12:40:29.301] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ??®¥????astrbot_execute_python????????{'code': 'import re, textwrap, json, time, uuid, traceback\nfrom pathlib import Path\nsrc = open(r\'C:\\Users\\Administrator\\Documents\\??????\\data\\plugins\\kards_match\\main.py\', encoding=\'utf-8\').read()\nns = {\'time\': time, \'uuid\': uuid, \'json\': json, \'re\': re, \'Path\': Path,\n      \'PROJECT_ROOT\': r\'C:\\Users\\Administrator\\Documents\\??????\',\n      \'DATA_DIR\': Path(r\'C:\\Users\\Administrator\\Documents\\??????\\data\\plugin_data\\kards_match\'),\n      \'STATE_FILE\': Path(r\'C:\\Users\\Administrator\\Documents\\??????\\data\\plugin_data\\kards_match\\kards_matches.json\')}\nfor fn in [\'_now\', \'_capture_event\', \'_append_capture\', \'_append_log\', \'_save_state\', \'_load_state\']:\n    m = re.search(rf\'^def {fn}\\(.*?(?=^def |^class |^@|^async def|^KE_MODE)\', src, re.M | re.S)\n    if m: exec(textwrap.dedent(m.group(0)), ns)\n\nclass FakeMsg:\n    def __init__(self, s): self.message_str = s\nclass FakeEvent:\n    def __init__(self, s):\n        self.message_obj = FakeMsg(s)\n        self.message_str = s\n    def get_message_str(self): return self.message_str\n\nev = FakeEvent("p0")\ntry:\n    cap = ns[\'_capture_event\'](ev)\n    print("capture OK keys:", sorted(cap.keys()))\nexcept Exception:\n    traceback.print_exc()\n\nmatch = {"match_id":"9a8d6aad","captures":[],"capture_count":0,"log":[]}\ntry:\n    ns[\'_append_capture\'](match, "9409958429924D11CEF91CC938C59FE5", cap)\n    print("append OK, count:", match[\'capture_count\'])\nexcept Exception:\n    traceback.print_exc()\n'}
+[12:40:30.667] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: No output.
+[12:40:32.386] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ??®¥???: ['astrbot_execute_python']
+[12:40:32.401] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ??®¥????astrbot_execute_python????????{'code': 'print("test")\n'}
+[12:40:33.781] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: test
+
+=== SILENCE_CONTINUE √¸÷– ===
+30
+=== ◊ÓΩ¸ ERROR/Traceback ===
+53

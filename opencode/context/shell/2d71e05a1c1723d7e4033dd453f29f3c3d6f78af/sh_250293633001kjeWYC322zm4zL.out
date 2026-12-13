@@ -1,0 +1,4 @@
+STREAMING_RESPONSE False
+KEYS ['streaming_response', 'unsupported_streaming_strategy']
+UNSUPPORTED_STRATEGY realtime_segmenting
+SEG_ENABLE False

@@ -1,0 +1,8 @@
+DONE
+decode %%21|at;4g5h;;112b -> main=Britain ally=Germany cards=2 total=13 warnings=['本地卡表未收录短码：2b、at', '码里 13 张，标准卡组应为 39 张（HQ 不进码）', '第 1 空降旅 带 4 张，精英上限 1 张', '已移除其他国家卡牌（只能使用主国/盟国/中立）：未知卡牌(at), 第 3 山地团, 未知卡牌(2b)', '主国 12 张（含 HQ），至少 28 张']
+unknown_in_sample=[]
+deck legacy n=0 missing=[]
+deck web:astrbot n=0 missing=[]
+deck chat:default_1905724871:9409958429924D11CEF91CC938C59FE5 n=14 missing=[]
+deck chat:default_1905724871:test_sender n=0 missing=[]
+deck chat:default_1905724871:restore n=0 missing=[]

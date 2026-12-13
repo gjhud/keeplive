@@ -1,0 +1,2 @@
+data/config/bilikards_config.json OK -> vision_provider_id = openai-responses/deepseek-v4.1-flash-1017
+data/config/bilikards_backup_config.json OK -> vision_provider_id = openai_1/Gemma-4-31B-IT

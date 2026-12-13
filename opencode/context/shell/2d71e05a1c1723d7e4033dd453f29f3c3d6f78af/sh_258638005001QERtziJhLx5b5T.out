@@ -1,0 +1,5 @@
+seed_deck_cards.json <- C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_cards.json | SHA256=F2DE5E193C7A6914A40DDF32F9B6B82680505ABD035740CA7EACF4A178EB8C48
+runtime_deck_cards.json <- C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json | SHA256=73BBE67A1D52828EE4BD69981D0297541FA06AADF9B7182CB3DF41D710472821
+card_aliases.json <- C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\card_aliases.json | SHA256=E65E6BA42FA80BBF4F1EE1959B78EDE1FFFBD69A7D40CFD50078844A63141FED
+diy_cards.json <- C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\diy_cards.json | SHA256=603420F3633FB5196FCB53E1451F7BECDB55F062324DBA0B97803ACD0EA0BAC9
+BACKUP_DIR=C:\Users\Administrator\Desktop\备份\kards_sync_20261209_092054

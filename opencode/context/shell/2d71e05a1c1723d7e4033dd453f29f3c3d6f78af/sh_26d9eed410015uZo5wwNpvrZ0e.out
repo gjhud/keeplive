@@ -1,0 +1,176 @@
+===== su85 =====
+    {"card_id": "su85", "name_zh": "SU-85", "batch": 44, "index": 8, "reason": "friendly_soviet_tank_attack_trigger_not_implemented"},
+    {"card_id": "t34_1942_b", "name_zh": "T-34 1942", "batch": 44, "index": 10, "reason": "end_turn_self_destroy_timing_not_implemented"},
+]
+VANILLA_BATCH_44 = {"petlyakov_pe2", "polikarpov_po2", "t34_1942"}
+
+# Batch 45: current raw CARD_INDEX 441-450.
+BATCH_45 = {
+    "su85": [
+        Effect(op="heal_hq", target="own_hq", params={"amount": 3}, trigger="friendly_attack",
+               condition={"attacker_is_tank": True, "attacker_nation": "Soviet"}),
+    ],
+    # 440 t34_1942_b「回合结束时，消灭本单位。」
+    # t34_1942_b-1（原 t34_1942_b）「回合结束时，消灭本单位。」——衍生牌
+    "t34_1942_b-1": [
+===== in_the_navy =====
+    {"card_id": "in_the_navy", "name_zh": "海军服役", "batch": 61, "index": 6, "reason": "countermeasure_not_implemented"},
+    {"card_id": "magic", "name_zh": "魔法", "batch": 61, "index": 8, "reason": "choice_not_implemented"},
+    {"card_id": "mobilization", "name_zh": "动员", "batch": 61, "index": 9, "reason": "draw_units_and_end_turn_discard_not_implemented"},
+    {"card_id": "naval_bombardment", "name_zh": "海军轰炸", "batch": 61, "index": 10, "reason": "return_to_hand_and_conditional_cost_not_implemented"},
+]
+VANILLA_BATCH_61: set[str] = set()
+
+===== m4_firefly_pl =====
+    {"card_id": "m4_firefly_pl", "name_zh": "M4 萤火虫 PL", "batch": 126, "index": 1, "reason": "friendly_attacked_buff_trigger_not_implemented"},
+    {"card_id": "vystrel_course", "name_zh": "高级步兵战术进修", "batch": 126, "index": 2, "reason": "target_and_delayed_buff_not_implemented"},
+    {"card_id": "turning_point", "name_zh": "转折点", "batch": 126, "index": 3, "reason": "t34_op_zero_and_overflow_not_implemented"},
+    {"card_id": "iron_victory", "name_zh": "百炼成钢", "batch": 126, "index": 4, "reason": "discard_and_add_t34_not_implemented"},
+    {"card_id": "hull_down", "name_zh": "车体隐蔽", "batch": 126, "index": 5, "reason": "select_hand_tank_and_random_fight_not_implemented"},
+    {"card_id": "front_formation", "name_zh": "方面军", "batch": 126, "index": 6, "reason": "hq_persistent_ability_not_implemented"},
+    {"card_id": "shock_tactics", "name_zh": "突击战术", "batch": 126, "index": 7, "reason": "choice_not_implemented"},
+===== 28th_infantry_regiment =====
+    {"card_id": "28th_infantry_regiment", "name_zh": "第 28 步兵团", "batch": 57, "index": 5, "reason": "combat_survivor_trigger_not_implemented"},
+    {"card_id": "4th_alpini_regiment", "name_zh": "第 4 山地团", "batch": 57, "index": 6, "reason": "deploy_deck_token_not_implemented"},
+    {"card_id": "last_ditch_force", "name_zh": "最后一搏", "batch": 57, "index": 8, "reason": "destroy_all_and_k_slots_and_deck_attack_not_implemented"},
+    {"card_id": "7th_recon", "name_zh": "搜索第七联队", "batch": 57, "index": 9, "reason": "death_conditional_face_up_draw_not_implemented"},
+    {"card_id": "j2m_raiden", "name_zh": "J2M 雷电局地战", "batch": 57, "index": 10, "reason": "enemy_order_trigger_not_implemented"},
+]
+VANILLA_BATCH_57: set[str] = set()
+===== 1st_signal_regiment =====
+    {"card_id": "1st_signal_regiment", "name_zh": "电信第一联队", "batch": 32, "index": 3, "reason": "other_friendly_destroyed_trigger_not_implemented"},
+    {"card_id": "b5n_kate", "name_zh": "B5N 九七舰攻", "batch": 32, "index": 9, "reason": "friendly_discard_trigger_not_implemented"},
+]
+VANILLA_BATCH_32 = {"15th_cavalry_regiment", "kumamoto_regiment", "osaka_regiment"}
+
+# Batch 33: current raw CARD_INDEX 321-330.
+BATCH_33 = {
+    "1st_signal_regiment": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 1}, trigger="unit_destroyed",
+               condition={"friendly_destroyed": True, "not_self": True}),
+    ],
+    # 322 f1m2_pete「在支援阵线时，无法被陆军攻击。」
+    "f1m2_pete": [
+        Effect(op="grant", target="source", params={"ability": "support_immune_infantry"}, trigger="static"),
+===== type_94_tk_early =====
+    {"card_id": "type_94_tk_early", "name_zh": "九四式轻装甲车早期型", "batch": 108, "index": 5, "reason": "hq_damage_attack_trigger_not_implemented"},
+    {"card_id": "3rd_maizuru_snlf", "name_zh": "舞镇第三特别陆战队", "batch": 108, "index": 7, "reason": "friendly_mountain_join_random_not_implemented"},
+    {"card_id": "take_liberty", "name_zh": "池鱼笼鸟", "batch": 108, "index": 10, "reason": "shuffle_hands_and_draw_four_not_implemented"},
+]
+VANILLA_BATCH_108: set[str] = {"20th_infantry_regiment", "118th_mixed_regiment"}
+
+# Batch 109: current raw CARD_INDEX 1081-1090.
+===== type_92_jyushokosha =====
+    {"card_id": "type_92_jyushokosha", "name_zh": "九二式重装甲车", "batch": 129, "index": 7, "reason": "hq_damage_attack_trigger_not_implemented"},
+    {"card_id": "hirosaki_brigade", "name_zh": "弘前旅团", "batch": 129, "index": 8, "reason": "lose_smoke_trigger_not_implemented"},
+    {"card_id": "cedar_division", "name_zh": "杉兵团", "batch": 129, "index": 9, "reason": "slots_le_4_veteran_passive_not_implemented"},
+]
+VANILLA_BATCH_129: set[str] = set()
+
+# Batch 130: current raw CARD_INDEX 1291-1300.
+===== 7th_regiment =====
+    {"card_id": "7th_regiment", "name_zh": "第 7 步兵团", "batch": 62, "index": 6, "reason": "move_to_front_draw_trigger_not_implemented"},
+    {"card_id": "8th_cavalry_regiment", "name_zh": "第 8 骑兵团", "batch": 62, "index": 7, "reason": "friendly_turn_hq_immune_aura_not_implemented"},
+]
+VANILLA_BATCH_62 = {"506th_airborne", "75mm_pack_howitzer", "a26_invader"}
+
+# Batch 63: current raw CARD_INDEX 621-630.
+BATCH_63 = {
+===== sykes_regulars =====
+    {"card_id": "sykes_regulars", "name_zh": "赛克斯正规军", "batch": 135, "index": 8, "reason": "move_front_draw_trigger_not_implemented"},
+    {"card_id": "the_american_guard", "name_zh": "美国人卫队", "batch": 135, "index": 9, "reason": "deploy_convert_deck_top_not_implemented"},
+    {"card_id": "la_division_leclerc", "name_zh": "勒克莱尔师", "batch": 135, "index": 10, "reason": "friendly_shuffle_trigger_not_implemented"},
+]
+VANILLA_BATCH_135: set[str] = set()
+
+# Batch 136: current raw CARD_INDEX 1361-1370.
+===== kv1_1941 =====
+    {"card_id": "kv1_1941", "name_zh": "KV-1 1941", "batch": 43, "index": 6, "reason": "enemy_draw_hq_damage_trigger_not_implemented"},
+    {"card_id": "kv2", "name_zh": "KV-2", "batch": 43, "index": 7, "reason": "friendly_heavy_armor_order_damage_reduction_not_implemented"},
+    {"card_id": "37_mm_antiaircraft_gun", "name_zh": "37 毫米高射炮", "batch": 43, "index": 9, "reason": "enemy_air_op_cost_aura_not_implemented"},
+]
+VANILLA_BATCH_43 = {"i16_ishak", "kv1_1939", "la5", "light_infantry"}
+
+# Batch 44: current raw CARD_INDEX 431-440.
+    "kv1_1941": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="enemy_draw",
+               condition={"enemy_turn": True}),
+    ],
+    # 427 kv2「友方单位的重甲也降低指令伤害。」
+    "kv2": [
+        Effect(op="grant", target="own_unit", params={"ability": "heavy_armor_reduces_order_damage"},
+===== bt7_1937_vet =====
+    {"card_id": "bt7_1937_vet", "name_zh": "BT-7 1937", "batch": 49, "index": 3, "reason": "enemy_draw_hq_damage_trigger_not_implemented"},
+    {"card_id": "advanced_soviet_research", "name_zh": "高级苏联研发", "batch": 49, "index": 4, "reason": "choice_not_implemented"},
+    {"card_id": "aerosani", "name_zh": "气动雪橇", "batch": 49, "index": 5, "reason": "ground_hq_and_adjacent_splash_not_implemented"},
+    {"card_id": "expanded_soviet_research", "name_zh": "扩展苏联研发", "batch": 49, "index": 6, "reason": "choice_not_implemented"},
+    {"card_id": "sloped_armor", "name_zh": "倾斜装甲", "batch": 49, "index": 7, "reason": "is2_token_combat_return_not_implemented"},
+    {"card_id": "stalins_organ", "name_zh": "斯大林管风琴", "batch": 49, "index": 8, "reason": "random_distribution_not_implemented"},
+    {"card_id": "standard_ammo", "name_zh": "标准弹药", "batch": 49, "index": 9, "reason": "hand_and_deck_cost_modifier_not_implemented"},
+    "bt7_1937_vet": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="enemy_draw",
+               condition={"enemy_turn": True}),
+    ],
+    # 484 advanced_soviet_research「抉择：将 1 张“倾斜装甲” 或 3 张“斯大林管风琴”加入手中。」
+    "advanced_soviet_research": [
+        Effect(op="add_to_hand", target="owner",
+===== blohm_voss_bv_138 =====
+    {"card_id": "blohm_voss_bv_138", "name_zh": "Bv 138 海龙", "batch": 20, "index": 5, "reason": "friendly_counter_trigger_not_implemented"},
+    {"card_id": "ju_87_b_stuka", "name_zh": "Ju 87 B 斯图卡", "batch": 20, "index": 9, "reason": "on_hq_damage_random_discard_not_implemented"},
+    {"card_id": "marder_iii_h", "name_zh": "黄鼠狼 III H 型", "batch": 20, "index": 10, "reason": "friendly_kill_draw_unit_not_implemented"},
+]
+
+VANILLA_BATCH_20 = {"junkers_ju_188_e", "junkers_ju_88_a"}
+
+    "blohm_voss_bv_138": [
+        Effect(op="draw", target="owner", params={"amount": 1}, trigger="counter_triggered"),
+    ],
+    # 199 ju_87_b_stuka「本单位对敌方总部造成伤害时，敌方随机弃 1 张牌。」
+    "ju_87_b_stuka": [
+        Effect(op="random_discard", target="enemy_hand", params={"amount": 1}, trigger="damage_dealt", condition={"target_is_hq": True, "damaged_by_self": True}),
+    ],
+===== mig_3 =====
+    {"card_id": "mig_3", "name_zh": "米格-3", "batch": 44, "index": 1, "reason": "hand_cost_reduction_on_enemy_counter_not_implemented"},
+    {"card_id": "shturmovik_il2m", "name_zh": "伊尔-2M", "batch": 44, "index": 5, "reason": "overflow_damage_to_hq_not_implemented"},
+    {"card_id": "su85", "name_zh": "SU-85", "batch": 44, "index": 8, "reason": "friendly_soviet_tank_attack_trigger_not_implemented"},
+    {"card_id": "t34_1942_b", "name_zh": "T-34 1942", "batch": 44, "index": 10, "reason": "end_turn_self_destroy_timing_not_implemented"},
+]
+VANILLA_BATCH_44 = {"petlyakov_pe2", "polikarpov_po2", "t34_1942"}
+
+    "mig_3": [
+        Effect(op="hand_cost_mod", target="source", params={"amount": -2},
+               trigger="enemy_counter"),
+    ],
+    # 435 shturmovik_il2m「本单位攻击并消灭 1 个单位后，溢出的伤害会转移到敌方总部。」
+    "shturmovik_il2m": [
+        Effect(op="grant", target="source", params={"ability": "overflow_damage_to_hq"},
+===== t3485 =====
+    {"card_id": "t3485", "name_zh": "T-34-85", "batch": 45, "index": 1, "reason": "targeted_by_enemy_order_draw_not_implemented"},
+    {"card_id": "ot34", "name_zh": "OT-34", "batch": 45, "index": 2, "reason": "double_damage_vs_infantry_and_hq_not_implemented"},
+    {"card_id": "t70_b", "name_zh": "T-70", "batch": 45, "index": 4, "reason": "next_friendly_turn_end_destroy_timing_not_implemented"},
+    {"card_id": "1005th_rifles", "name_zh": "步兵第 1005 团", "batch": 45, "index": 8, "reason": "targeted_by_enemy_order_draw_not_implemented"},
+]
+VANILLA_BATCH_45 = {"t70"}
+# t70_b 已在 BATCH_500 用 next_friendly_turn_end 条件补注册（下个友方回合结束消灭）
+    "t3485": [
+        Effect(op="draw", target="owner", params={"amount": 1}, trigger="enemy_order",
+               condition={"targeted_by_enemy_order": True}),
+    ],
+    # 442 ot34「对步兵和总部造成双倍伤害。」
+    "ot34": [
+        Effect(op="grant", target="source", params={"ability": "double_damage_vs_infantry_hq"},
+===== 1005th_rifles =====
+    {"card_id": "1005th_rifles", "name_zh": "步兵第 1005 团", "batch": 45, "index": 8, "reason": "targeted_by_enemy_order_draw_not_implemented"},
+]
+VANILLA_BATCH_45 = {"t70"}
+# t70_b 已在 BATCH_500 用 next_friendly_turn_end 条件补注册（下个友方回合结束消灭）
+
+# Batch 46: current raw CARD_INDEX 451-460.
+BATCH_46 = {
+    "1005th_rifles": [
+        Effect(op="draw", target="owner", params={"amount": 1}, trigger="enemy_order",
+               condition={"targeted_by_enemy_order": True}),
+    ],
+    # 451 retribution_l「友方单位被消灭时，随机消灭 1 个敌方单位。」
+    "retribution_l": [
+        Effect(op="destroy", target="random_enemy", params={}, trigger="unit_destroyed",

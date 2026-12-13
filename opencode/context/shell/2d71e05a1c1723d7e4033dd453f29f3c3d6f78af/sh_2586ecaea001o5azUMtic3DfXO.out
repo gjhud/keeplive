@@ -1,0 +1,41 @@
+DONE True
+DRY=True local=1675 remote=1745 result=1769
+UPDATED 178 ADDED 100 KEPT_LOCAL 0 REMOVED 6
+TOKEN_RARITY_KEPT 21
+DUP_CARD_ID 0: {}
+
+--- updated (first 80) ---
+  ~ [fR] 35(t) 指挥车: description
+  ~ [2Y] 包围: description
+  ~ [4m] 豹式坦克 A 型: description
+  ~ [nx] 第 13 山地猎兵团: description
+  ~ [ny] 第 139 山地猎兵团: description
+  ~ [xq] 第 18 步兵团: description
+  ~ [3R] 第 25 装甲掷弹兵团: description
+  ~ [i9] 第 28 猎兵团: description
+  ~ [za] 第 3 装甲掷弹兵团: description
+  ~ [oV] 第 342 燧发枪兵营: description
+  ~ [xy] 第 36 摩托化步兵营: description
+  ~ [4H] 第 361 非洲兵团: description
+  ~ [lV] 第 50 步兵团: description
+  ~ [wB] 第二战线: description
+  ~ [jg] 合围: description
+  ~ [lM] 破竹之势: description
+  ~ [nA] 山地攻势: description
+  ~ [36] 失踪: description
+  ~ [oO] 遥远的桥: description
+  ~ [qi] 一号坦克 DAK: description
+  ~ [wM] 暂避锋芒: card_type,description
+  ~ [4o] BP-42 装甲列车: description
+  ~ [1E] 40 毫米高射炮  Mk III: description
+  ~ [1b] 阿盖尔和萨瑟兰高地人团: description
+  ~ [04] 大西洋护航队: description
+  ~ [10] 第 1 伞兵旅: description
+  ~ [DR] 第 2 西非旅: kredits,defense
+  ~ [ot] 第一响应: description
+  ~ [ls] 合作关系: description
+  ~ [hQ] 紧急措施: description
+  ~ [rd] 砍杀者团: description
+  ~ [gp] 空降: description
+  ~ [0r] 雷达警报: description
+  ~ [lp] 戮力同心: description

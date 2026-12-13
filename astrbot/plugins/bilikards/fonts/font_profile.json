@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-28",
+  "source": "vision model analysis of existing KARDS card art in deck_card_cache",
+  "model": "Sage-S2.1-Flash",
+  "analysis": {
+    "title_font": "Heavy-weight CJK sans-serif",
+    "body_font": "Medium-weight CJK sans-serif",
+    "number_font": "Condensed bold sans-serif digits",
+    "characteristics": [
+      "sans-serif",
+      "bold title",
+      "condensed numerals",
+      "square terminals"
+    ]
+  },
+  "model_recommendations": [
+    "simhei.ttf",
+    "msyhbd.ttc",
+    "Dengb.ttf"
+  ],
+  "selected": "simhei.ttf",
+  "bundled_font": "kards_card_font.ttf",
+  "note": "Bundled TTF is derived from the model-recommended system font so the DIY renderer stays consistent with real card art.",
+  "bundled_number_font": "kards_card_number.ttf",
+  "number_font_source": "bahnschrift.ttf",
+  "number_recommendations": [
+    "bahnschrift.ttf",
+    "arialbd.ttf",
+    "framd.ttf"
+  ],
+  "generated_names": {
+    "kards_card_font.ttf": "KARDS Card Font",
+    "kards_card_number.ttf": "KARDS Card Number"
+  }
+}

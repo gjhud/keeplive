@@ -1,0 +1,15 @@
+name: astrbot_plugin_vote
+display_name: 投票
+short_desc: 群聊投票插件，支持发起/投票/结束/查看结果
+desc: |
+  群聊投票插件。发起人用 /vote new <标题> 创建投票，用 /vote add <选项> 逐个添加
+  选项（最多 10 个），/vote start 开始投票，群成员用 /vote <序号> 或 <选项文本> 投票，
+  /vote result 查看实时结果，发起人 /vote end 提前结束，/vote close 删除投票。
+  支持多投票并行，按会话隔离。数据持久化到 plugin_data/astrbot_plugin_vote/votes.json。
+version: 1.0.0
+author: "AstrBot"
+astrbot_version: ">=4.25.0"
+tags:
+  - vote
+  - group
+  - tool

@@ -43,16 +43,34 @@ LOCAL_THUMB_DIR = data_paths.THUMB_DIR
 CARD_CACHE_DIR = data_paths.CARD_CACHE_DIR
 IMAGE_CACHE_DIR = data_paths.IMAGE_CACHE_DIR
 
-# 卡图下载优先级：1.wsrv.nl中转 2.weserv.nl中转 3.官网直连 4.kardscm API
+# 卡图下载优先级：1.wsrv.nl中转 2.weserv.nl中转 3.kardsdecker代理 4.官网直连 5.v53旧版回退 6.kardscm API
+# 2026-12 官方卡图版本升级到 v55，新增卡（如 CallToArms 系列）在 v53 下为 404。
 CARD_IMAGE_OFFICIAL = (
-    "https://www.kards.com/images/card/v53/zh-Hans/{card_id}.avif"
+    "https://www.kards.com/images/card/v55/zh-Hans/{card_id}.avif"
 )
 CARD_IMAGE_WSsrv = (
+    "https://wsrv.nl/?url="
+    "www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+    "&output=webp&w=400"
+)
+CARD_IMAGE_weserv = (
+    "https://images.weserv.nl/?url="
+    "www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+    "&output=webp&w=400"
+)
+# kardsdecker 图片代理，返回官方原图（avif）
+CARD_IMAGE_kardsdecker = (
+    "https://1939.kardsdecker.com/img-proxy?url="
+    "https%3A%2F%2Fwww.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+    "&v=2"
+)
+# v53 旧版回退，仅用于极少数未迁移到 v55 的卡图
+CARD_IMAGE_WSsrv_v53 = (
     "https://wsrv.nl/?url="
     "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
     "&output=webp&w=400"
 )
-CARD_IMAGE_weserv = (
+CARD_IMAGE_weserv_v53 = (
     "https://images.weserv.nl/?url="
     "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
     "&output=webp&w=400"
@@ -74,13 +92,13 @@ TILE_H = IMG_H + LABEL_H
 GAP_Y = 18
 
 # The cards-only montage uses a fixed 8 x 5 grid (40 slots).
-CARD_COLS = 8
+CARD_COLS = 10
 CARD_TILE_W = WIDTH // CARD_COLS
 CARD_TILE_H = round(CARD_TILE_W * 702 / 500)
 CARD_SLOTS = 40
 
-BG_TOP = (13, 17, 23)
-BG_BOTTOM = (22, 28, 36)
+BG_TOP = (58, 66, 44)
+BG_BOTTOM = (74, 82, 58)
 PANEL = (26, 33, 43)
 PANEL_LIGHT = (34, 43, 55)
 GOLD = (216, 180, 90)
@@ -165,15 +183,15 @@ def _rounded_image(
     return result
 
 
-def _background(height: int) -> Image.Image:
-    image = Image.new("RGB", (WIDTH, height), BG_TOP)
+def _background(height: int, width: int = WIDTH) -> Image.Image:
+    image = Image.new("RGB", (width, height), BG_TOP)
     draw = ImageDraw.Draw(image)
     for y in range(height):
         ratio = y / max(1, height - 1)
         color = tuple(
             int(BG_TOP[i] + (BG_BOTTOM[i] - BG_TOP[i]) * ratio) for i in range(3)
         )
-        draw.line((0, y, WIDTH, y), fill=color)
+        draw.line((0, y, width, y), fill=color)
     return image
 
 
@@ -232,9 +250,14 @@ async def _download_card_image(
         CARD_IMAGE_WSsrv.format(card_id=card_id),
         # 2. weserv.nl 中转
         CARD_IMAGE_weserv.format(card_id=card_id),
-        # 3. 官网直连
+        # 3. kardsdecker 图片代理（官方原图）
+        CARD_IMAGE_kardsdecker.format(card_id=card_id),
+        # 4. 官网直连
         CARD_IMAGE_OFFICIAL.format(card_id=card_id),
-        # 4. kardscm API
+        # 5. v53 旧版回退
+        CARD_IMAGE_WSsrv_v53.format(card_id=card_id),
+        CARD_IMAGE_weserv_v53.format(card_id=card_id),
+        # 6. kardscm API
         CARD_IMAGE_kardscm.format(card_id=card_id),
     ]
     
@@ -337,28 +360,9 @@ def _draw_card_tile(
             anchor="ma",
         )
 
+    # 需求：卡图不带数量角标，重复卡按张数直接平铺多格
     if card.count > 1:
-        badge_text = f"×{card.count}"
-        font = _font(20)
-        text_w = int(draw.textlength(badge_text, font=font))
-        badge_w = max(44, text_w + 20)
-        badge_h = 30
-        bx = x + TILE_W - badge_w - 6
-        by = y + 6
-        draw.rounded_rectangle(
-            (bx, by, bx + badge_w, by + badge_h),
-            8,
-            fill=(9, 13, 18),
-            outline=GOLD,
-            width=2,
-        )
-        draw.text(
-            (bx + badge_w / 2, by + badge_h / 2 - 1),
-            badge_text,
-            font=font,
-            fill=GOLD,
-            anchor="mm",
-        )
+        pass  # 已按张数展开成独立卡格，不再叠加 ×N 角标
 
     cost_text = f"{card.kredits if card.kredits is not None else '?'}K"
     pill_font = _font(15)
@@ -656,28 +660,9 @@ def _draw_card_only_tile(
             anchor="ma",
         )
 
+    # 需求：卡图不带数量角标，重复卡按张数直接平铺多格
     if card.count > 1:
-        badge_text = f"×{card.count}"
-        font = _font(18)
-        text_w = int(draw.textlength(badge_text, font=font))
-        badge_w = max(38, text_w + 16)
-        badge_h = 26
-        bx = x + CARD_TILE_W - badge_w - 5
-        by = y + 5
-        draw.rounded_rectangle(
-            (bx, by, bx + badge_w, by + badge_h),
-            7,
-            fill=(9, 13, 18),
-            outline=GOLD,
-            width=2,
-        )
-        draw.text(
-            (bx + badge_w / 2, by + badge_h / 2 - 1),
-            badge_text,
-            font=font,
-            fill=GOLD,
-            anchor="mm",
-        )
+        pass  # 已按张数展开成独立卡格，不再叠加 ×N 角标
 
 
 def _draw_hq_tile(
@@ -764,6 +749,107 @@ def _draw_empty_tile(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
     )
 
 
+_FACTION_ICON_DIR = Path(__file__).parent / "assets" / "faction_icons"
+_LEIYA_SEAL_PATH = Path(__file__).parent / "assets" / "leiya_seal.png"
+
+
+def _load_leiya_seal() -> Image.Image | None:
+    """Load the Leiya Foundry seal logo (RGBA), or None."""
+    if not _LEIYA_SEAL_PATH.exists():
+        return None
+    try:
+        with Image.open(_LEIYA_SEAL_PATH) as image:
+            return image.convert("RGBA")
+    except (OSError, ValueError):
+        return None
+
+
+def _load_faction_icon(faction: str) -> Image.Image | None:
+    """Load the faction icon PNG (RGBA) for the given faction, or None."""
+    if not faction:
+        return None
+    key = str(faction).lower()
+    # 阵营名映射到图标文件名
+    alias = {
+        "usa": "usa", "america": "usa", "美国": "usa",
+        "anzac": "anzac", "英联邦": "anzac",
+        "britain": "britain", "uk": "britain", "英国": "britain",
+        "germany": "germany", "德国": "germany",
+        "soviet": "soviet", "ussr": "soviet", "苏联": "soviet",
+        "japan": "japan", "日本": "japan",
+        "france": "france", "法国": "france",
+        "italy": "italy", "意大利": "italy",
+        "finland": "finland", "芬兰": "finland",
+        "poland": "poland", "波兰": "poland",
+        "neutral": "neutral", "中立": "neutral",
+    }
+    name = alias.get(key, key)
+    path = _FACTION_ICON_DIR / f"{name}.png"
+    if not path.exists():
+        return None
+    try:
+        with Image.open(path) as image:
+            return image.convert("RGBA")
+    except (OSError, ValueError):
+        return None
+
+
+def _draw_curve_compact(
+    draw: ImageDraw.ImageDraw,
+    cards: list[deck_code.DeckCard],
+    y: int,
+    chart_h: int,
+    x_offset: int = 0,
+    width: int = 760,
+) -> None:
+    """紧凑版费用曲线（折线图），用于卡图顶部留白区域。"""
+    buckets: list[int] = [0] * 8
+    for card in cards:
+        cost = card.kredits if card.kredits is not None else 0
+        buckets[min(max(cost, 0), 7)] += card.count
+
+    label_y = y
+    draw.text((x_offset, label_y), "费用曲线", font=_font(20), fill=TEXT)
+
+    chart_top = y + 34
+    max_count = max(1, max(buckets))
+    step = width / 7  # 8 个费用点，0~7+
+    points = []
+    for cost, total in enumerate(buckets):
+        px = x_offset + cost * step
+        py = chart_top + chart_h - int(chart_h * total / max_count)
+        points.append((px, py))
+
+    # 折线主体
+    draw.line(points, fill=GOLD, width=3, joint="curve")
+    for cost, (px, py) in enumerate(points):
+        # 数据点圆点
+        draw.ellipse((px - 5, py - 5, px + 5, py + 5), fill=GOLD)
+        # 数值标注
+        if buckets[cost]:
+            draw.text(
+                (px, py - 16),
+                str(buckets[cost]),
+                font=_font(14),
+                fill=TEXT,
+                anchor="mm",
+            )
+        # 费用刻度
+        draw.text(
+            (px, chart_top + chart_h + 8),
+            str(cost) if cost < 7 else "7+",
+            font=_font(13),
+            fill=TEXT,
+            anchor="ma",
+        )
+    # 基线
+    draw.line(
+        (x_offset, chart_top + chart_h, x_offset + width, chart_top + chart_h),
+        fill=(90, 100, 80),
+        width=1,
+    )
+
+
 def _render_cards(
     deck: deck_code.DecodedDeck,
     images: dict[str, Image.Image | None],
@@ -773,6 +859,13 @@ def _render_cards(
     expanded: list[deck_code.DeckCard] = []
     for card in deck.cards:
         expanded.extend([card] * max(1, card.count))
+    # 排序规则：第一顺序费用，第二顺序同费用按 base62 短码（import_id）排序
+    expanded.sort(
+        key=lambda card: (
+            card.kredits if card.kredits is not None else 99,
+            card.import_id,
+        )
+    )
 
     # Keep the HQ as the final slot.  A standard code has 39 cards, so the
     # grid is exactly 8 x 5; partial manual decks keep empty slots visible.
@@ -786,11 +879,57 @@ def _render_cards(
     rows = math.ceil(total_tiles / CARD_COLS)
     height = rows * CARD_TILE_H
 
-    canvas = Image.new("RGB", (WIDTH, height), BG_TOP)
+    # 画布扩展：左右和下各 50px，上 120px 用于渲染卡组曲线与主盟国信息
+    pad_left = pad_right = pad_bottom = 50
+    pad_top = 120
+    canvas = Image.new(
+        "RGB",
+        (WIDTH + pad_left + pad_right, pad_top + height + pad_bottom),
+        BG_TOP,
+    )
+    # 全画布铺军绿渐变背景（宽度和画布一致，避免右侧黑边）
+    bg = _background(canvas.height, canvas.width)
+    canvas.paste(bg, (0, 0))
+
     draw = ImageDraw.Draw(canvas)
+    # 顶部留白：主盟国信息（带国旗）放左侧，费用曲线（折线图）放右侧
+    grid_x, grid_y = pad_left, pad_top
+    main_cn = deck_code.FACTION_CN.get(deck.main_faction, deck.main_faction)
+    ally_cn = (
+        deck_code.FACTION_CN.get(deck.ally_faction, deck.ally_faction)
+        if deck.ally_faction
+        else "无"
+    )
+    # 左上角：雷雅制牌商标
+    seal = _load_leiya_seal()
+    if seal is not None:
+        seal = seal.resize((110, 110), Image.LANCZOS)
+        canvas.paste(seal, (grid_x - 4, -2), seal)
+    # 商标右侧：主盟国信息（带国旗）
+    info_x = grid_x + 130
+    icon_main = _load_faction_icon(deck.main_faction)
+    icon_ally = _load_faction_icon(deck.ally_faction) if deck.ally_faction else None
+    icon_size = 34
+    # 统一图标显示尺寸，避免不同源图大小不一
+    if icon_main is not None:
+        icon_main = icon_main.resize((icon_size, icon_size), Image.LANCZOS)
+    if icon_ally is not None:
+        icon_ally = icon_ally.resize((icon_size, icon_size), Image.LANCZOS)
+    y_main = 14
+    if icon_main is not None:
+        canvas.paste(icon_main, (info_x, y_main), icon_main)
+    draw.text((info_x + icon_size + 10, y_main - 2), f"主国  {main_cn}", font=_font(30), fill=TEXT)
+    y_ally = 58
+    if icon_ally is not None:
+        canvas.paste(icon_ally, (info_x, y_ally), icon_ally)
+    draw.text((info_x + icon_size + 10, y_ally - 2), f"盟国  {ally_cn}", font=_font(30), fill=TEXT)
+    draw.text((info_x, 100), f"卡表 {deck.total} 张", font=_font(20), fill=MUTED)
+    # 中间偏右：费用曲线
+    _draw_curve_compact(draw, deck.cards, 8, 62, x_offset=grid_x + 560, width=640)
+
     for index in range(rows * CARD_COLS):
-        x = (index % CARD_COLS) * CARD_TILE_W
-        y = (index // CARD_COLS) * CARD_TILE_H
+        x = grid_x + (index % CARD_COLS) * CARD_TILE_W
+        y = grid_y + (index // CARD_COLS) * CARD_TILE_H
         if index < len(slots):
             card = slots[index]
             _draw_card_only_tile(canvas, draw, card, images.get(card.import_id), x, y)

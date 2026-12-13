@@ -37,9 +37,7 @@
   "allowed_senders": {
     "description": "允许使用 /watch 命令的发送者 ID，留空不限制",
     "type": "list",
-    "items": {
-      "type": "string"
-    },
+    "items": {"type": "string"},
     "default": []
   },
   "allow_grow": {
@@ -57,12 +55,8 @@
   "question_prefixes": {
     "description": "以这些前缀开头的消息视为阻塞式问题，合并渲染成一张不截断图片",
     "type": "list",
-    "items": {
-      "type": "string"
-    },
-    "default": [
-      "【需答复】"
-    ]
+    "items": {"type": "string"},
+    "default": ["【需答复】"]
   },
   "question_image_size": {
     "description": "问题图片高度，宽度固定为高度的 5 倍；内容过多时自动增高，不截断",

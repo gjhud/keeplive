@@ -1,0 +1,15 @@
+PY_COMPILE OK
+.\deck_image.py:46:# 卡图下载优先级：1.wsrv.nl中转 2.weserv.nl中转 3.kardsdecker代理 4.官网直连 5.v53旧版回退 6.kardscm API
+.\deck_image.py:47:# 2026-12 官方卡图版本升级到 v55，新增卡（如 CallToArms 系列）在 v53 下为 404。
+.\deck_image.py:49:    "https://www.kards.com/images/card/v55/zh-Hans/{card_id}.avif"
+.\deck_image.py:53:    "www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:58:    "www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:64:    "https%3A%2F%2Fwww.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:67:# v53 旧版回退，仅用于极少数未迁移到 v55 的卡图
+.\deck_image.py:68:CARD_IMAGE_WSsrv_v53 = (
+.\deck_image.py:70:    "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:73:CARD_IMAGE_weserv_v53 = (
+.\deck_image.py:75:    "www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2F{card_id}.avif"
+.\deck_image.py:257:        # 5. v53 旧版回退
+.\deck_image.py:258:        CARD_IMAGE_WSsrv_v53.format(card_id=card_id),
+.\deck_image.py:259:        CARD_IMAGE_weserv_v53.format(card_id=card_id),

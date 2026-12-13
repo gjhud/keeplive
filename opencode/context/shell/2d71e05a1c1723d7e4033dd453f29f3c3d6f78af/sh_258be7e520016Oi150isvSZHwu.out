@@ -1,0 +1,53 @@
+268:async def render_deck():
+269-    """Render the current user's manual deck and return both images."""
+270-    deck = manual_deck.load_deck(_deck_user_key())
+271-    try:
+272-        decoded = manual_deck.build_decoded(deck)
+273-        cards_path, info_path = await deck_image.render_deck_images(decoded)
+274-    except ValueError as exc:
+275-        return error_response(str(exc), status_code=400)
+276-    except Exception as exc:
+277-        logger.warning("Manual deck render failed: %s", exc)
+278-        return error_response("生成图片失败，请查看 AstrBot 日志", status_code=500)
+279-
+280-    def data_url(path: Path) -> str:
+281-        return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode(
+282-            "ascii"
+283-        )
+284-
+285-    return json_response(
+286-        {
+287-            "cards": data_url(cards_path),
+288-            "info": data_url(info_path),
+289-            "code": decoded.raw,
+290-            "deck": manual_deck.deck_payload(deck),
+291-        }
+292-    )
+293-
+--
+1177:    ("manual/render", render_deck, ["POST"], "手动卡组：生成图�?),
+1178-    ("manual/thumb", card_thumb, ["GET"], "手动卡组：卡�?),
+1179-    ("manual/card-image", card_image_data, ["GET"], "手动卡组：单卡预览图"),
+1180-    ("manual/diy/load", diy_load, ["POST"], "DIY 卡：载入本地卡表卡牌 JSON 与卡�?),
+1181-    ("manual/diy/render", diy_render, ["POST"], "DIY 卡：渲染卡面"),
+1182-    ("manual/diy/save", diy_save, ["POST"], "DIY 卡：保存设计"),
+1183-    ("manual/diy/list", diy_list, ["GET"], "DIY 卡：已保存设�?),
+1184-]
+1185-
+1186-
+1187-def register(context, config=None) -> None:
+1188-    """Register the page bridge routes on the AstrBot context.
+1189-
+1190-    Args:
+1191-        context: The plugin ``Context`` instance.
+1192-        config: The plugin configuration dictionary.
+1193-    """
+1194-    global _context, _plugin_config
+1195-    _context = context
+1196-    _plugin_config = dict(config or {})
+1197-    register_api = getattr(context, "register_web_api", None)
+1198-    if not callable(register_api):
+1199-        logger.warning(
+1200-            "This AstrBot version does not support register_web_api; "
+1201-            "the manual deck page is unavailable."
+1202-        )

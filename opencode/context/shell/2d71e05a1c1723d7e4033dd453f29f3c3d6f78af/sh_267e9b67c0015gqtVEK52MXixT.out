@@ -1,0 +1,29 @@
+
+Name                                    MB LastWriteTime      
+----                                    -- -------------      
+oc-wal.bak                            17.8 2026/12/10 16:29:35
+.bun-3859825750-b40495bfee7752e2.dll   8.9 2026/12/6 17:20:45 
+.bun-3859825750-144a5c35fc4d6bf.dll    8.9 2026/12/4 15:45:52 
+.bun-3859825750-bdbc5c03cc84ac2a.dll   8.9 2026/11/26 8:40:01 
+.bun-3859825750-efb4802116a9c3ef.dll   3.6 2026/12/3 15:45:20 
+.bun-3859825750-3cba9b8dc4fa4e45.node  0.5 2026/11/26 8:40:02 
+camoufox_dl.log                          0 2026/12/11 18:44:05
+batch500.txt                             0 2026/12/10 11:07:45
+cv_debug.log                             0 2026/12/12 5:56:25 
+camoufox_dl.py                           0 2026/12/11 18:19:02
+
+
+--- Temp 子目录占用 Top ---
+
+目录                                    MB
+----                                    --
+opencode                             830.2
+_MEI52042                            250.2
+playwright_firefoxdev_profile-gMq2UX 120.5
+oc_xdg                                70.6
+chocolatey                              67
+pip-unpack-vpna7vv7                   11.7
+.astrbot                               9.9
+pip-build-env-heud6gj0                   5
+
+

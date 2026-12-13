@@ -1,0 +1,5 @@
+OK https://1939.kardsdecker.com/ STATUS=200 LEN=44243 MS=1512
+  BODY=<!DOCTYPE html> <html lang="zh-CN">  <head>   <meta charset="UTF-8" />   <meta name="viewport" content="width=device-width, initial-scale=1.0" />   <title>KARDS Decker — 智能配卡与深度构筑引擎</title>   <link re
+FAIL https://kardsdecker.com/ ERR=未能解析此远程名称: 'kardsdecker.com'
+FAIL https://1939.kardsdecker.com/api/cards ERR=远程服务器返回错误: (404) 未找到。
+FAIL https://1939.kardsdecker.com/data/cards.json ERR=远程服务器返回错误: (404) 未找到。

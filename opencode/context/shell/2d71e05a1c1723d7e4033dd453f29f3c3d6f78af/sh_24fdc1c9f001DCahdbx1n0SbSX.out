@@ -1,0 +1,6 @@
+PASS tool+empty: got=True expect=True
+PASS tool+task_end: got=False expect=False
+PASS tool+text: got=False expect=False
+PASS no_tool+empty: got=False expect=False
+PASS tool+more_tools: got=False expect=False
+ALL_PASS

@@ -1,0 +1,4 @@
+  File "<string>", line 1
+    import sqlite3; con=sqlite3.connect(r'C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿\data\plugin_data\bilikards\manual_decks.sqlite3'); print([r[0] for r in con.execute(" SELECT name FROM sqlite_master WHERE type=table\)])
+                                                                                                                                                                    ^
+SyntaxError: unterminated string literal (detected at line 1)

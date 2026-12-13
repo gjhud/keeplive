@@ -1,0 +1,18 @@
+{
+    "skills": {
+        "documents": {
+            "active": true
+        },
+        "pdf": {
+            "active": true
+        },
+        "skill-creator": {
+            "active": true
+        },
+        "spreadsheets": {
+            "active": true
+        }
+    }
+}
+===
+

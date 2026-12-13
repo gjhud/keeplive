@@ -1,0 +1,9 @@
+MAX_RETRIES_N = 2
+PASS N_remaining + 直接任务已完成: would_retry=False expect=False
+PASS N_remaining + 全部完成: would_retry=False expect=False
+PASS N_remaining + task completed: would_retry=False expect=False
+PASS N_remaining + 真空输出: would_retry=True expect=True
+PASS N_exhausted + 空输出: would_retry=False expect=False
+PASS no_tool + 空输出: would_retry=False expect=False
+PASS 工具后又要调工具: would_retry=False expect=False
+ALL_PASS

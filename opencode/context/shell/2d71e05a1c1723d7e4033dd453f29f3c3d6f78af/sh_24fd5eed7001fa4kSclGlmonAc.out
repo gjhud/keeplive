@@ -1,0 +1,2 @@
+303:        self._last_tool_round_had_result = False
+1156:            self.req.append_tool_calls_result(tool_calls_result)

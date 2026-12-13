@@ -1,0 +1,10 @@
+.\utils\session_waiter.py:14:USER_SESSIONS: dict[str, "SessionWaiter"] = {}  # 存储 SessionWaiter 实例
+.\utils\session_waiter.py:104:class SessionWaiter:
+.\utils\session_waiter.py:174:    """装饰器：自动将函数注册为 SessionWaiter 处理函数，并等待外部输入触发执行�?.\utils\session_waiter.py:198:            waiter = SessionWaiter(session_filter, session_id, record_history_chains)
+.\pipeline\process_stage\stage.py:6:from astrbot.core.utils.session_waiter import FILTERS, USER_SESSIONS, SessionWaiter
+.\pipeline\process_stage\stage.py:39:                await SessionWaiter.trigger(session_id, event)
+.\pipeline\process_stage\method\agent_sub_stages\internal.py:55:    try_capture_follow_up,
+.\pipeline\process_stage\method\agent_sub_stages\internal.py:203:            follow_up_capture = try_capture_follow_up(event)
+.\pipeline\process_stage\follow_up.py:176:def try_capture_follow_up(event: AstrMessageEvent) -> FollowUpCapture | None:
+.\pipeline\process_stage\follow_up.py:231:async def finalize_follow_up_capture(
+.\event_bus.py:73:            task = asyncio.create_task(scheduler.execute(event))

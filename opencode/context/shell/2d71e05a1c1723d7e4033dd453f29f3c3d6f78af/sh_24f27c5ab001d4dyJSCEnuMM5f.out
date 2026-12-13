@@ -1,0 +1,7 @@
+Invoke-RestMethod : {"status":"error","message":"未授权"}
+所在位置 行:1 字符: 94
++ ... ertTo-Json; Invoke-RestMethod -Uri $uri -Method Post -Body $body -Con ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod]，WebExce
+    ption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand

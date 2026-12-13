@@ -1,0 +1,18 @@
+=== npm-cache 内部 ===
+
+Name                          Mode   LastWriteTime      
+----                          ----   -------------      
+_cacache                      d----- 2026/11/20 13:07:59
+_logs                         d----- 2026/12/10 16:36:17
+_update-notifier-last-checked -a---- 2026/12/10 16:36:14
+
+
+=== 进程是否占用 _MEI ===
+
+ProcessId Name          
+--------- ----          
+     1956 powershell.exe
+    11164 powershell.exe
+
+
+none above = 未被占用

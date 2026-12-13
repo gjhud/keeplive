@@ -1,0 +1,40 @@
+.\tools\message_tools.py:350:            context.context.event._has_send_oper = True
+.\star\context.py:694:                await platform.send_by_session(session, message_chain)
+.\platform\sources\weixin_official_account\weixin_offacc_event.py:89:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\weixin_official_account\weixin_offacc_adapter.py:392:    async def send_by_session(
+.\platform\sources\weixin_official_account\weixin_offacc_adapter.py:397:        await super().send_by_session(session, message_chain)
+.\platform\sources\weixin_oc\weixin_oc_event.py:62:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\weixin_oc\weixin_oc_event.py:65:        await self.platform.send_by_session(self.session, message)
+.\platform\sources\weixin_oc\weixin_oc_adapter.py:1659:    async def send_by_session(
+.\platform\sources\weixin_oc\weixin_oc_adapter.py:1732:        await super().send_by_session(session, message_chain)
+.\platform\sources\wecom_ai_bot\wecomai_event.py:178:    async def send(self, message: MessageChain | None) -> None:
+.\platform\sources\wecom_ai_bot\wecomai_adapter.py:717:    async def send_by_session(
+.\platform\sources\wecom_ai_bot\wecomai_adapter.py:736:        await super().send_by_session(session, message_chain)
+.\platform\sources\wecom\wecom_kf_message.py:45:    def send(self, user_id, open_kfid, msgid="", msg=None):
+.\platform\sources\wecom\wecom_event.py:92:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\wecom\wecom_adapter.py:269:    async def send_by_session(
+.\platform\sources\wecom\wecom_adapter.py:276:            await super().send_by_session(session, message_chain)
+.\platform\sources\wecom\wecom_adapter.py:277:            raise Exception("企业微信客服模式不支�?send_by_session 主动发送�?)
+.\platform\sources\wecom\wecom_adapter.py:279:            await super().send_by_session(session, message_chain)
+.\platform\sources\wecom\wecom_adapter.py:281:                f"send_by_session 失败：无法为会话 {session.session_id} 推断 agent_id�?,
+.\platform\sources\wecom\wecom_adapter.py:296:        await super().send_by_session(session, message_chain)
+.\platform\sources\webchat\webchat_event.py:201:    async def send(self, message: MessageChain | None) -> None:
+.\platform\sources\webchat\webchat_adapter.py:86:    async def send_by_session(
+.\platform\sources\webchat\webchat_adapter.py:110:            await super().send_by_session(session, message_chain)
+.\platform\sources\webchat\webchat_adapter.py:134:        await super().send_by_session(session, message_chain)
+.\platform\sources\telegram\tg_event.py:426:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\telegram\tg_event.py:707:        self._has_send_oper = True
+.\platform\sources\telegram\tg_adapter.py:228:    async def send_by_session(
+.\platform\sources\telegram\tg_adapter.py:239:        await super().send_by_session(session, message_chain)
+.\platform\sources\slack\slack_event.py:316:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\slack\slack_adapter.py:86:    async def send_by_session(
+.\platform\sources\slack\slack_adapter.py:99:        await super().send_by_session(session, message_chain)
+.\platform\sources\satori\satori_event.py:258:    async def send(self, message: MessageChain) -> None:
+.\platform\sources\satori\satori_adapter.py:93:    async def send_by_session(
+.\platform\sources\satori\satori_adapter.py:105:        await super().send_by_session(session, message_chain)
+.\platform\sources\qqofficial_webhook\qo_webhook_adapter.py:143:    async def send_by_session(
+.\platform\sources\qqofficial_webhook\qo_webhook_adapter.py:148:        await QQOfficialPlatformAdapter._send_by_session_common(
+.\platform\sources\qqofficial\qqofficial_platform_adapter.py:374:    async def send_by_session(
+.\platform\sources\qqofficial\qqofficial_platform_adapter.py:379:        await self._send_by_session_common(session, message_chain)
+.\platform\sources\qqofficial\qqofficial_platform_adapter.py:381:    async def _send_by_session_common(
+.\platform\sources\qqofficial\qqofficial_platform_adapter.py:407:                await self._send_by_session_common(session, split_message_chain)

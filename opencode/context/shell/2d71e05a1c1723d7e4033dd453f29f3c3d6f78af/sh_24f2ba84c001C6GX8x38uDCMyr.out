@@ -1,0 +1,18 @@
+OUT_DIR C:\Users\Administrator\AppData\Local\Temp\2\opencode\oc_switch_test\drag_test
+base=(500, 702)
+left100=(500, 702)
+up100=(500, 702)
+right100=(500, 702)
+down100=(500, 702)
+zoom2=(500, 702)
+diff_left100=205496
+diff_up100=255135
+diff_right100=203282
+diff_down100=253794
+diff_zoom2=30297
+template_available=True
+tpl_size_base=(500, 702)
+tpl_size_left100=(500, 702)
+tpl_size_zoom2=(500, 702)
+tpl_diff_left100=142528
+tpl_diff_zoom2=58142

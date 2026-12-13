@@ -1,0 +1,100 @@
+                            continue
+                        skill_name = skill_dir.name
+                        if not _SKILL_NAME_RE.match(skill_name):
+                            continue
+                        if (
+                            _normalize_skill_markdown_path(
+                                skill_dir, rename_legacy=False
+                            )
+                            is None
+                        ):
+                            continue
+                        result.append((skill_name, plugin_name, skill_dir, preset))
+                    except OSError as exc:
+                        logger.warning(
+                            f"Skip unreadable plugin skill directory {skill_dir}: {exc}"
+                        )
+            except OSError as exc:
+                logger.warning(
+                    f"Skip unreadable plugin skills directory {skills_dir}: {exc}"
+                )
+        return result
+
+    def _get_plugin_skill_dir(self, name: str) -> Path | None:
+        for (
+            skill_name,
+            _plugin_name,
+            skill_dir,
+            _preset,
+        ) in self._iter_plugin_skill_dirs():
+            if skill_name == name:
+                return skill_dir
+        return None
+
+    def list_workspace_skills(
+        self, workspace_root: str | Path | None
+    ) -> list[SkillInfo]:
+        """List request-scoped skills from a session workspace.
+
+        Args:
+            workspace_root: The current session workspace directory.
+
+        Returns:
+            Skills discovered under ``<workspace_root>/skills``.
+        """
+        if not workspace_root:
+            return []
+
+        raw_workspace_root = Path(workspace_root)
+        skills_root = raw_workspace_root / WORKSPACE_SKILLS_ROOT
+        if not skills_root.is_dir():
+            return []
+
+        try:
+            resolved_workspace_root = raw_workspace_root.resolve(strict=True)
+            resolved_skills_root = skills_root.resolve(strict=True)
+            if not resolved_skills_root.is_relative_to(resolved_workspace_root):
+                return []
+            skill_dirs = sorted(
+                resolved_skills_root.iterdir(), key=lambda item: item.name
+            )
+        except OSError:
+            return []
+
+        skills: list[SkillInfo] = []
+        for skill_dir in skill_dirs:
+            if not skill_dir.is_dir():
+                continue
+            skill_name = skill_dir.name
+            if not _SKILL_NAME_RE.match(skill_name):
+                continue
+            try:
+                entry_names = {entry.name for entry in skill_dir.iterdir()}
+            except OSError:
+                continue
+            if "SKILL.md" not in entry_names:
+                continue
+            skill_md = skill_dir / "SKILL.md"
+            if not skill_md.is_file():
+                continue
+
+            try:
+                resolved_skill_md = skill_md.resolve(strict=True)
+            except OSError:
+                continue
+            if not resolved_skill_md.is_relative_to(resolved_skills_root):
+                continue
+
+            description = ""
+            try:
+                with resolved_skill_md.open(encoding="utf-8") as f:
+                    content = f.read(WORKSPACE_SKILL_FRONTMATTER_MAX_CHARS)
+                description = _parse_frontmatter_description(content)
+            except (OSError, UnicodeError):
+                description = ""
+
+            skills.append(
+                SkillInfo(
+                    name=skill_name,
+                    description=description,
+                    path=resolved_skill_md.as_posix(),

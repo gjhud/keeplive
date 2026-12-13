@@ -1,0 +1,19 @@
+==== /api/v1/config-routes ====
+{
+  "routing": {}
+}
+==== /api/v1/config-profiles ====
+{
+  "info_list": [
+    {
+      "path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json",
+      "name": "111111",
+      "id": "c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca"
+    },
+    {
+      "id": "default",
+      "name": "default",
+      "path": "C:\\Users\\Administrator\\Documents\\Ä¬ÈÏÏîÄ¿\\data\\cmd_config.json"
+    }
+  ]
+}

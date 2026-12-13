@@ -1,0 +1,30 @@
+
+LineNumber Line                                                                                           
+---------- ----                                                                                           
+       146     HAND_COST_MOD = "hand_cost_mod"                                                            
+       529     hand_cost_mod_this_turn: int = 0          # 本回合手牌花费修正（raid：敌方手牌 +2）                        
+       556         self.hand_cost_mod_this_turn = 0                                                       
+       912             cost = max(0, int(card.cost) + int(getattr(p0, "hand_cost_mod_this_turn", 0) or 0))
+       944         amount += int(getattr(p, "hand_cost_mod_this_turn", 0) or 0)                           
+      2981             elif op in (EffectOp.HAND_COST_MOD.value, "hand_cost_mod"):                        
+      2987                 self.players[pid].hand_cost_mod_this_turn = amount                             
+      2988                 applied.append({"op": op, "target": pid, "hand_cost_mod": amount})             
+
+
+
+--- per_card usage of hand_cost_mod ---
+
+LineNumber Line                                                                                                                                                                                         
+---------- ----                                                                                                                                                                                         
+       187     {"card_id": "raid", "name_zh": "奇袭", "batch": 4, "index": 7, "reason": "next_enemy_turn_hand_cost_modifier_not_implemented"},                                                            
+      2475     {"card_id": "mikawa_regiment", "name_zh": "丰桥联队", "batch": 72, "index": 8, "reason": "hand_cost_modifier_not_implemented"},                                                              
+      5781         Effect(op="hand_cost_mod", target="owner_hand_cards", params={"card_ids": ["39th_bologna_regiment"], "amount": 1}, trigger="unit_destroyed", condition={"friendly_destroyed": True}),
+      5801         Effect(op="hand_cost_mod", target="enemy_hand_cards", params={"counterorders": True, "amount": 2}, trigger="static"),                                                                
+      6098         Effect(op="hand_cost_mod", target="source",                                                                                                                                          
+      6150         Effect(op="hand_cost_mod", target="source", params={"amount": -2},                                                                                                                   
+      6238         Effect(op="hand_cost_mod", target="source",                                                                                                                                          
+      6398         Effect(op="hand_cost_mod", target="owner",                                                                                                                                           
+      6400         Effect(op="hand_cost_mod", target="owner",                                                                                                                                           
+
+
+

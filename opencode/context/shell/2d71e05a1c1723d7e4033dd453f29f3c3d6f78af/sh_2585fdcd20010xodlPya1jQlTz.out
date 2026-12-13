@@ -1,0 +1,60 @@
+help.txt:126:       �?识别结果先存为草稿，不写入卡表；回复“同意”或 kards confirm 后才同步正式 ID
+help.txt:162:  kards confirm / 回复“同意�?   把草稿同步到正式卡表
+help.txt:201:  工具：tools/monitor_dynamics.py tools/sync_deck_cards.py
+main.py:1:import asyncio
+main.py:460:    "kards confirm / 回复“同意�?          把草稿同步到正式卡表（确认后才写入）\n"
+main.py:805:    async def sess_get(self):
+main.py:843:    async def _manual_add(self, event: AstrMessageEvent, kw):
+main.py:878:    async def _manual_remove(self, event: AstrMessageEvent, kw):
+main.py:912:    async def _manual_list(self, event: AstrMessageEvent):
+main.py:933:    async def _manual_clear(self, event: AstrMessageEvent):
+main.py:940:    async def _manual_show(self, event: AstrMessageEvent):
+main.py:987:    async def _send_search_page(self, event: AstrMessageEvent, state: SearchPage):
+main.py:1012:            path = await asyncio.to_thread(
+main.py:1033:    async def _manual_search(self, event: AstrMessageEvent, kw):
+main.py:1060:            async for result in self._send_single_card(event, state, 1, sole=True):
+main.py:1063:        async for result in self._send_search_page(event, state):
+main.py:1069:    async def search_next_page(self, event: AstrMessageEvent):
+main.py:1092:        async for result in self._send_search_page(event, state):
+main.py:1095:    async def _send_single_card(
+main.py:1124:                path = await asyncio.to_thread(
+main.py:1141:    async def search_pick_card(self, event: AstrMessageEvent):
+main.py:1165:        async for result in self._send_single_card(event, state, int(match.group(1))):
+main.py:1168:    async def _manual_alias(self, event: AstrMessageEvent, kw):
+main.py:1246:    async def _manual_set_id(self, event: AstrMessageEvent, kw):
+main.py:1279:                "回复“同意”或发�?kards confirm 后同步到正式卡表�?
+main.py:1316:    async def _manual_fix(self, event: AstrMessageEvent, kw):
+main.py:1409:    async def _manual_import(self, event: AstrMessageEvent, kw):
+main.py:1454:                async for result in self._import_card_image(event, images[0], text):
+main.py:1483:                async for result in self._import_card_image(event, images[0], code):
+main.py:1489:                "识别后先不写入卡表；回复“同意”或发�?kards confirm 才会同步正式 ID�?
+main.py:1552:    async def _import_card_image(self, event, image, card_id, original_card_id=None):
+main.py:1644:                "尚未写入卡表。确认无误请回复“同意”或发�?kards confirm 同步正式 ID�?
+main.py:1653:    async def _manual_set_faction(self, event: AstrMessageEvent, kw, ally=False):
+main.py:1691:    async def _diy_render(self, event: AstrMessageEvent, spec: dict, art="", caption=""):
+main.py:1695:            png = await asyncio.to_thread(diy_card.render_card_png, spec, art_img)
+main.py:1712:    async def _diy_art_from_event(self, event: AstrMessageEvent) -> str:
+main.py:1730:    async def _diy_exit(self, event: AstrMessageEvent):
+main.py:1754:    async def _manual_diy(self, event: AstrMessageEvent, kw):
+main.py:1766:            async for result in self._diy_exit(event):
+main.py:1798:            async for result in self._diy_render(event, spec, art, caption=caption):
+main.py:1834:            async for result in self._diy_render(event, spec, art, caption=caption):
+main.py:1866:            async for result in self._diy_render(event, spec, art, caption=caption):
+main.py:1892:        async for result in self._diy_render(event, spec, art, caption=caption):
+main.py:1896:    async def _diy_update(self, event: AstrMessageEvent):
+main.py:1908:            async for result in self._manual_import(event, ""):
+main.py:1970:        async for result in self._manual_import(event, payload):
+main.py:1973:    async def _deck_reply(self, event: AstrMessageEvent, code):
+main.py:2027:    async def kardsdeck(self, event: AstrMessageEvent, code: GreedyStr):
+main.py:2028:        async for result in self._deck_reply(event, code):
+main.py:2034:    async def import_pending_card_image(self, event: AstrMessageEvent):
+main.py:2129:            async for result in self._import_card_image(event, image, temp_id, raw_card_id):
+main.py:2135:    async def diy_mode_message(self, event: AstrMessageEvent):
+main.py:2157:            async for result in self._diy_exit(event):
+main.py:2187:        async for result in self._diy_render(
+main.py:2196:    async def kards(self, event: AstrMessageEvent, args: GreedyStr):
+main.py:2232:            async for result in self._manual_search(event, kw):
+main.py:2237:            async for result in self._manual_alias(event, kw):
+main.py:2242:            async for result in self._manual_import(event, kw):
+main.py:2248:                async for result in self._diy_update(event):
+main.py:2251:                async for result in self._manual_import(event, kw):

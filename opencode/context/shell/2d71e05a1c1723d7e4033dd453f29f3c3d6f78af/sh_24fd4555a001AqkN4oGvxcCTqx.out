@@ -1,0 +1,19 @@
+所在位置 行:1 字符: 102
++ ... ming\uv\tools\astrbot\Lib\site-packages\astrbot\core; python - <<'PY'
++                                                                     ~
+重定向运算符后面缺少文件规范。
+所在位置 行:1 字符: 101
++ ... ming\uv\tools\astrbot\Lib\site-packages\astrbot\core; python - <<'PY'
++                                                                    ~
+“<”运算符是为将来使用而保留的。
+所在位置 行:1 字符: 102
++ ... ming\uv\tools\astrbot\Lib\site-packages\astrbot\core; python - <<'PY'
++                                                                     ~
+“<”运算符是为将来使用而保留的。
+所在位置 行:2 字符: 1
++ from pathlib import Path
++ ~~~~
+此语言版本中不支持“from”关键字。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingFileSpecification
+ 

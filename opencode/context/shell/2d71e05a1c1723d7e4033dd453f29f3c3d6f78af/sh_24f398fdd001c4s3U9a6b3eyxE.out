@@ -1,0 +1,51 @@
+[14:38:35.037] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[14:38:35.049] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[14:38:35.058] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[14:38:35.068] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[14:38:35.079] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[14:38:35.089] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[14:38:35.099] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[14:38:35.110] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[14:38:35.119] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[14:38:35.128] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[14:38:35.140] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[14:38:35.155] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[14:38:35.166] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[14:38:35.179] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[14:38:35.190] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[14:38:35.203] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[14:38:35.213] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[14:38:35.223] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[14:38:35.236] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[14:38:35.247] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[14:38:35.260] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[14:38:35.274] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[14:38:35.284] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[14:38:35.299] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[14:38:35.308] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[14:38:35.320] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe : EF.E.
+所在位置 行:1 字符: 1
++ C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\pytho ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (EF.E.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+ERROR: test_all_image_providers_are_candidates (__main__.VisionCandidatesTest.test_all_image_providers_are_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\默认项目\test_vision_candidates.py", line 31, in test_all_image_providers_are_
+candidates
+    _make_providers(
+  File "C:\Users\Administrator\Documents\默认项目\test_vision_candidates.py", line 11, in _make_providers
+    {"id": i, "model": i.split("/", 1)[1], "source": i.split("/", 1)[0]}
+                       ~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+======================================================================
+ERROR: test_max_attempts_capped (__main__.VisionCandidatesTest.test_max_attempts_capped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\默认项目\test_vision_candidates.py", line 78, in test_max_attempts_capped
+    self._install(_make_providers(*[f"p{n}" for n in range(10)]), {})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

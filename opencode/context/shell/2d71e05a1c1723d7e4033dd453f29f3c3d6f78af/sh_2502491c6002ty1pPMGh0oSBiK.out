@@ -1,0 +1,4 @@
+192:    async def _complete_with_assistant_response(self, llm_resp: LLMResponse) -> None:
+973:            await self._complete_with_assistant_response(llm_resp)
+1034:                    await self._complete_with_assistant_response(llm_resp)
+1197:    async def step_until_done(

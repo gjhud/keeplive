@@ -1,7 +1,7 @@
 """Render intercepted plain text into a horizontal image.
 
-Background follows the text prefix: ``【需答复】`` uses red with white text,
-all other progress output uses white with black text.
+Background follows the text prefix: ``【需答复】`` uses white with black
+text and a red border reminder, all other progress output uses white with black text.
 """
 
 from __future__ import annotations
@@ -13,8 +13,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 BACKGROUND = (255, 255, 255)  # 进度图片：白底黑字
-QUESTION_BACKGROUND = (255, 0, 0)  # 【需答复】图片：红底
-QUESTION_TEXT = (255, 255, 255)  # 红底配白字，保证可读
+QUESTION_BACKGROUND = (255, 255, 255)  # 【需答复】图片：白底
+QUESTION_TEXT = (0, 0, 0)  # 白底配黑字，保证可读
+QUESTION_BORDER = (255, 0, 0)  # 【需答复】图片：红色边框提醒
+QUESTION_BORDER_WIDTH = 4
 QUESTION_PREFIX = "【需答复】"
 
 FONT_CANDIDATES = (
@@ -82,13 +84,14 @@ def render_text_image(
     margin = max(8, int(margin))
     min_font_size = max(10, int(min_font_size))
 
-    # 输出时按前缀识别配色：【需答复】红底白字，其余白底黑字。
+    # 输出时按前缀识别配色：【需答复】白底黑字 + 红色边框，其余白底黑字。
+    is_question = (text or "").lstrip().startswith(QUESTION_PREFIX)
     bg = background if background is not None else (
         QUESTION_BACKGROUND
-        if (text or "").lstrip().startswith(QUESTION_PREFIX)
+        if is_question
         else BACKGROUND
     )
-    text_color = QUESTION_TEXT if bg == QUESTION_BACKGROUND else (0, 0, 0)
+    text_color = QUESTION_TEXT if is_question else (0, 0, 0)
 
     # 用临时画布计算换行，最终画布按实际需要的高度创建。
     scratch = Image.new("RGB", (10, 10), bg)
@@ -119,6 +122,13 @@ def render_text_image(
 
     image = Image.new("RGB", (width, height), bg)
     draw = ImageDraw.Draw(image)
+    if is_question:
+        inset = max(0, QUESTION_BORDER_WIDTH - 1)
+        draw.rectangle(
+            (inset, inset, width - 1 - inset, height - 1 - inset),
+            outline=QUESTION_BORDER,
+            width=QUESTION_BORDER_WIDTH,
+        )
     y = margin
     for line in lines:
         draw.text((margin, y), line, font=font, fill=text_color)

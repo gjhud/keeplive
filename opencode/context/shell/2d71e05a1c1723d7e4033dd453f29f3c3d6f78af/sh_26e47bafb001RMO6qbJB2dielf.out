@@ -1,0 +1,24 @@
+
+Name   
+----   
+include
+Lib    
+Scripts
+share  
+
+Path                                                                                                          LineNumber Line                                                                             
+----                                                                                                          ---------- ----                                                                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        202     show_tool_call_result: bool = False,                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        293                     elif show_tool_use and show_tool_call_result:                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        322                         if show_tool_call_result and isinstance(tool_info, dict):
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        462     show_tool_call_result: bool = False,                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        473         show_tool_call_result: 是否显示工具返回结果                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        485             show_tool_call_result=show_tool_call_result,                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        519             show_tool_call_result,                                               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        611     show_tool_call_result: bool,                                                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py        622             show_tool_call_result=show_tool_call_result,                         
+
+
+
+
+

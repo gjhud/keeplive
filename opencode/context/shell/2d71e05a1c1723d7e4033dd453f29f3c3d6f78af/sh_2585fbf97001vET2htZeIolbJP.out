@@ -1,0 +1,9 @@
+DECK type dict keys ['meta', 'cards']
+DECK cards type dict count 1675
+DECK sample ids ['01', '02', '03', '04', '05']
+DIY type list count 6
+DIY sample keys ['name', 'faction', 'attack', 'defense', 'cost', 'operation_cost', 'rarity', 'keywords', 'art_scale', 'art_x', 'art_y', 'card_type', 'set', '¹Ø¼ü×Ö', 'description', 'fontsize', 'id', 'art']
+DIY sample ids ['DIY-02', 'DIY-01', 'DIY-03', 'DIY-04', 'DIY-05', 'DIY-06']
+DIY_NOT_IN_DECK 6
+DECK_NOT_IN_DIY 1675
+DIY sample missing ['DIY-01', 'DIY-02', 'DIY-03', 'DIY-04', 'DIY-05', 'DIY-06']

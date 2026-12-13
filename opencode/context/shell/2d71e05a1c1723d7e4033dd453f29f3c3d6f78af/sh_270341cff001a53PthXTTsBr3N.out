@@ -1,0 +1,75 @@
+
+@router.get("/config-profiles/{config_id}")
+async def get_config_profile(
+    config_id: str,
+    _auth: AuthContext = Depends(require_config_scope),
+    service: ConfigProfileService = Depends(get_service),
+):
+    return ok(service.get_profile(config_id))
+
+
+@router.put(
+    "/config-profiles/{config_id}",
+    openapi_extra={"x-astrbot-sensitive-scopes": [CONFIG_EDIT_ADMIN_SCOPE]},
+)
+async def update_config_profile(
+    config_id: str,
+    payload: ConfigContentRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_config_scope),
+    service: ConfigProfileService = Depends(get_service),
+):
+    message = await service.update_profile(
+        config_id,
+        _model_dict(payload),
+        two_factor_code=request.headers.get("X-2FA-Code"),
+        allow_admin_id_change=_can_edit_admin_ids(auth),
+    )
+    return ok(message=message or "保存成功")
+
+
+@router.patch("/config-profiles/{config_id}")
+async def rename_config_profile(
+    config_id: str,
+    payload: RenameRequest,
+    _auth: AuthContext = Depends(require_config_scope),
+    service: ConfigProfileService = Depends(get_service),
+):
+    await service.rename_profile(config_id, payload.name)
+    return ok(message="更新成功")
+
+
+@router.delete("/config-profiles/{config_id}")
+async def delete_config_profile(
+    config_id: str,
+    _auth: AuthContext = Depends(require_config_scope),
+    service: ConfigProfileService = Depends(get_service),
+):
+    await service.delete_profile(config_id)
+    return ok(message="删除成功")
+
+
+--- service update_profile signature/body ---
+    async def update_profile(
+        self,
+        config_id: str,
+        config: dict,
+    async def update_profile_from_dashboard_payload(
+        self,
+        payload: object,
+        *,
+        two_factor_code: str | None = None,
+    ) -> str | None:
+        data = payload if isinstance(payload, dict) else {}
+        if not isinstance(payload, dict):
+            raise ValueError("Invalid request payload")
+        config = data.get("config")
+        conf_id = data.get("conf_id")
+        if not isinstance(config, dict):
+            raise ValueError("Invalid config payload")
+        return await self.update_profile(
+            str(conf_id),
+            config,
+            two_factor_code=two_factor_code,
+        )
+

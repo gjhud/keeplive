@@ -11,6 +11,9 @@ import aiohttp
 
 logger = logging.getLogger(__name__)
 
+HTML_CARD_RE = re.compile(r'class="bili-dyn-list__item[^"]*"(.*?)class="bili-dyn-list__item', re.S)
+OPUS_LINK_RE = re.compile(r'(?:(?:https?:)?//)?(?:www\.bilibili\.com/opus|t\.bilibili\.com)/(\d+)')
+
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -347,6 +350,74 @@ def _pick_url(item, module_dynamic):
     return url
 
 
+def parse_dynamic_html(html_text, limit=20):
+    """Parse the Bilibili space opus/dynamics page HTML into the item dict shape.
+
+    Returns a list of dicts compatible with ``extract_item`` output so the
+    rest of the plugin (text rendering, image caching) needs no changes.
+
+    The rendered opus list is a flat sequence of cards like::
+
+        <a href="https://www.bilibili.com/opus/1280541029021253672" ...>
+            <img src="https://i1.hdslb.com/bfs/new_dyn/....webp" alt="标题">
+            <p ...>标题</p>
+        </a>
+
+    So we split on each opus link and read the title/cover from the chunk
+    that follows it.
+    """
+    limit = max(1, int(limit))
+    items = []
+    seen = set()
+    matches = list(OPUS_LINK_RE.finditer(html_text))
+    for i, m in enumerate(matches):
+        opus_id = m.group(1)
+        if opus_id in seen:
+            continue
+        seen.add(opus_id)
+        url = f"https://www.bilibili.com/opus/{opus_id}"
+        # 标题和封面在链接开标签之后的片段里，到下一条链接为止。
+        end = matches[i + 1].start() if i + 1 < len(matches) else m.end() + 4000
+        seg = html_text[m.start():end]
+        title = ""
+        # 1) 封面图的 alt 往往就是完整标题
+        tm = re.search(r'<img[^>]*\balt="([^"]{4,300})"', seg)
+        if tm:
+            title = tm.group(1)
+        # 2) 标题文本节点（a/p/span/div 内的纯文本）
+        if not title:
+            tm = re.search(r'>\s*([^<>]{6,300})\s*<', seg)
+            if tm:
+                title = tm.group(1)
+        title = title.replace("&#x200b;", "").replace("​", "")
+        title = re.sub(r"\s+", " ", title).strip()
+        pic = ""
+        pm = re.search(r'((?:https:)?//i[01]\.hdslb\.com/bfs/[^\s"\'<>\\]+?\.(?:jpg|png|webp|jpeg))', seg)
+        if pm:
+            pic = pm.group(1)
+            if pic.startswith("//"):
+                pic = "https:" + pic
+        if not title:
+            title = "（无标题动态）"
+        items.append({
+            "id": opus_id,
+            "type": "DYNAMIC_TYPE_OPUS",
+            "type_label": "动态",
+            "author": "KARDS官方",
+            "pub_time": "",
+            "title": title,
+            "body": "",
+            "url": url,
+            "pics": [pic] if pic else [],
+            "like": 0,
+            "comment": 0,
+            "forward": 0,
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
 def extract_item(item):
     """把一条 B 站动态整理成插件内部使用的短结构。"""
     modules = item.get("modules") or {}
@@ -355,6 +426,13 @@ def extract_item(item):
     stat = modules.get("module_stat") or {}
 
     title, body = _pick_body(module_dynamic)
+
+    # 浏览器路径返回的 item 已带 title/body 字段（无 modules 结构），直接采用。
+    if not title and not body:
+        html_title = (item.get("title") or "").strip()
+        html_body = (item.get("body") or "").strip()
+        if html_title or html_body:
+            title, body = html_title, html_body
 
     origin = item.get("orig")
     if isinstance(origin, dict):
@@ -406,12 +484,17 @@ class DynamicClient:
     再用 wbi 签名请求动态接口；遇到空列表/风控时换会话重试。
     """
 
-    def __init__(self, uid="2127596945", cache_ttl=300, timeout=15, proxy=None, cookie=None):
+    def __init__(self, uid="2127596945", cache_ttl=300, timeout=15, proxy=None, cookie=None,
+                 browser_service=None, browser_plugin="bilikards"):
         self.uid = str(uid)
         self.cache_ttl = max(0, int(cache_ttl))
         self.timeout = aiohttp.ClientTimeout(total=max(5, int(timeout)))
         self.proxy = str(proxy or "").strip() or None
         self.cookie = str(cookie or "").strip() or None
+        # 可选：走 PlaywrightTool（Camoufox 指纹浏览器）抓页面，绕过 API 风控。
+        self.browser_service = browser_service
+        self.browser_plugin = str(browser_plugin or "bilikards")
+        self._browser_page = None
         self.session = None
         self._warmed = False
         self._mixin_key = ""
@@ -670,10 +753,20 @@ class DynamicClient:
             text = await resp.text()
         return json.loads(text) if text else {"code": -1, "message": "空响应"}
 
+    @staticmethod
+    def _title_fallback(items):
+        for it in items:
+            if not (it.get('title') or '').strip():
+                body = (it.get('body') or '').strip().split(chr(10), 1)[0]
+                body = _re.sub(r'\s+', ' ', body).strip()
+                it['title'] = (body[:28] + ('…' if len(body) > 28 else '')) or '（无标题动态）'
+        return items
+
     async def fetch(self, limit=5):
         """拉取最新动态，返回按时间倒序排列的列表。"""
         limit = max(1, int(limit))
         async with self._lock:
+            await self._sync_cookie_from_browser()
             now = time.time()
             if (
                 self._cache_items
@@ -683,6 +776,12 @@ class DynamicClient:
                 return self._cache_items[:limit]
 
             items = []
+            # 优先走 Camoufox 指纹浏览器抓页面，绕过 API 风控；失败再退回 API。
+            try:
+                items = await self._browser_fetch(limit)
+            except Exception as exc:
+                logger.warning("Camoufox 抓取异常，退回 API：%s", exc)
+                items = []
             offset = ""
             attempt = 0
             while len(items) < limit and attempt < 4:
@@ -726,6 +825,7 @@ class DynamicClient:
 
             if items:
                 parsed = await self._enrich(items)
+                self._title_fallback(parsed)
                 self._cache_ts = time.time()
                 self._cache_items = parsed
                 return parsed[:limit]
@@ -739,3 +839,141 @@ class DynamicClient:
 
     async def close(self):
         await self._reset()
+        await self._close_browser()
+
+    # ---------- Camoufox / PlaywrightTool 抓取 ----------
+
+    async def _close_browser(self):
+        page, self._browser_page = self._browser_page, None
+        if page is None:
+            return
+        try:
+            await page.close()
+        except Exception:
+            pass
+
+    async def _sync_cookie_from_browser(self):
+        """从 PlaywrightTool 共享浏览器导出 Cookie，更新 self.cookie。
+
+        只在配置了 bili_cookie 时跳过。导出成功后把 SESSDATA 等
+        bilibili.com 域的 Cookie 拼成请求头字符串，后续 API 请求直接带登录态。
+        """
+        if self.cookie:
+            return
+        service = self.browser_service
+        if callable(service):
+            try:
+                service = service()
+            except Exception:
+                service = None
+        if service is None:
+            return
+        adapter = getattr(service, "_plugin", None)
+        adapter = getattr(adapter, "adapter", None) if adapter else None
+        export = getattr(adapter, "export_cookies", None)
+        if not callable(export):
+            return
+        import os
+        import tempfile
+
+        path = os.path.join(tempfile.gettempdir(), "bilikards_pw_cookies.json")
+        try:
+            ok = await export(path)
+        except Exception as exc:
+            logger.warning("从浏览器导出 Cookie 失败：%s", exc)
+            return
+        if not ok or not os.path.exists(path):
+            return
+        try:
+            with open(path, encoding="utf-8") as fh:
+                cookies = json.load(fh)
+        except Exception as exc:
+            logger.warning("Cookie 文件解析失败：%s", exc)
+            return
+        pairs = [
+            f"{c.get('name')}={c.get('value')}"
+            for c in cookies
+            if "bilibili" in str(c.get("domain", ""))
+        ]
+        if not pairs:
+            return
+        self.cookie = "; ".join(pairs)
+        self.logger = logger
+        logger.info("已从共享浏览器同步 %s 条 B 站 Cookie 到动态客户端", len(pairs))
+
+    async def _get_browser_page(self):
+        """Return a cached page from the PlaywrightTool shared browser, or None."""
+        if self._browser_page is not None and not self._browser_page.is_closed():
+            return self._browser_page
+        service = self.browser_service
+        if callable(service):
+            try:
+                service = service()
+            except Exception as exc:
+                logger.warning("Camoufox 浏览器服务获取失败：%s", exc)
+                return None
+        if service is None:
+            return None
+        try:
+            await service.wait_ready(timeout=20)
+            b_ctx = await service.get_browser_context(self.browser_plugin)
+            page = await b_ctx.new_page()
+        except Exception as exc:
+            logger.warning("Camoufox 浏览器不可用，退回 API 抓取：%s", exc)
+            return None
+        self._browser_page = page
+        return page
+
+    async def _browser_fetch(self, limit):
+        """Fetch the dynamics list via the Camoufox browser. Returns [] on failure."""
+        page = await self._get_browser_page()
+        if page is None:
+            return []
+        # 图文列表页比动态页渲染稳定，动态卡片常被风控页吞掉。
+        url = f"https://space.bilibili.com/{self.uid}/upload/opus"
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            await page.wait_for_timeout(4000)
+            # 首次访问常触发 412 风控页，等它自行识别放行。
+            for _ in range(4):
+                content = await page.content()
+                if "错误号" not in content and "412" not in content[:2000]:
+                    break
+                await page.wait_for_timeout(4000)
+            else:
+                logger.warning("Camoufox 打开 B 站动态仍被风控：%s", url)
+                return []
+            # 图文列表是懒加载，滚几触发加载更多。
+            for _ in range(4):
+                await page.mouse.wheel(0, 2500)
+                await page.wait_for_timeout(1000)
+            content = await page.content()
+        except Exception as exc:
+            logger.warning("Camoufox 抓取 B 站动态失败：%s", exc)
+            return []
+        items = parse_dynamic_html(content, limit)
+        # 骨架屏/懒加载未完成时只有链接没有标题，等一下重试。
+        for attempt in range(4):
+            if items and any(it.get("title") not in ("", "（无标题动态）") for it in items):
+                break
+            await page.wait_for_timeout(3000)
+            for _ in range(2):
+                await page.mouse.wheel(0, 2500)
+                await page.wait_for_timeout(800)
+            content = await page.content()
+            items = parse_dynamic_html(content, limit)
+        else:
+            try:
+                with open(r"C:\Users\Administrator\Documents\默认项目\opus_plugin_dump.html", "w", encoding="utf-8") as fh:
+                    fh.write(content)
+                logger.warning("Camoufox 拉到 %s 条但全部无标题，页面已转存 opus_plugin_dump.html", len(items))
+            except Exception:
+                pass
+        # 浏览器 item 需要 id_str/modules 才能走 _fill_full 补正文。
+        for it in items:
+            if not it.get("id_str"):
+                it["id_str"] = it.get("id") or ""
+            if not it.get("modules"):
+                it["modules"] = {"module_dynamic": {"major": {"opus": {"title": it.get("title") or ""}}}}
+        return items
+

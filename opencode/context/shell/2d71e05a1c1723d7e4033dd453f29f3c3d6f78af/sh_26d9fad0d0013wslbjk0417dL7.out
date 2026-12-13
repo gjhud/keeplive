@@ -1,0 +1,28 @@
+===== friendly_attack =====
+per_card_effects.py:6160: Effect(op="heal_hq", target="own_hq", params={"amount": 3}, trigger="friendly_attack",
+===== friendly_attacked =====
+per_card_effects_backfill.py:9: Effect(op="buff", target="specified", params={'attack': 1, 'defense': 2}, trigger="friendly_attacked"),
+per_card_effects_backfill.py:16: Effect(op="buff", target="specified", params={'attack': 1, 'defense': 1}, trigger="friendly_attacked"),
+===== engage_survive =====
+per_card_effects_backfill.py:71: Effect(op="buff", target="source", params={'attack': 1, 'defense': 1}, trigger="engage_survive"),
+per_card_effects_backfill.py:95: Effect(op="buff", target="source", params={'attack': 1, 'defense': 1}, trigger="engage_survive"),
+per_card_effects_backfill.py:104: Effect(op="buff", target="source", params={'attack': 1, 'defense': 1}, trigger="engage_survive"),
+per_card_effects_backfill.py:122: Effect(op="buff", target="source", params={'attack': 2, 'defense': 2}, trigger="engage_survive"),
+===== friendly_death =====
+per_card_effects_backfill.py:23: Effect(op="damage_hq", target="enemy_hq", params={'amount': 1}, trigger="friendly_death"),
+===== hq_damage_dealt =====
+per_card_effects_backfill.py:41: Effect(op="buff", target="source", params={'attack': 1}, trigger="hq_damage_dealt"),
+per_card_effects_backfill.py:44: Effect(op="buff", target="source", params={'attack': 1}, trigger="hq_damage_dealt"),
+===== move_to_front =====
+per_card_effects_backfill.py:35: Effect(op="draw", target="owner", params={'amount': 1}, trigger="move_to_front"),
+per_card_effects_backfill.py:47: Effect(op="draw", target="owner", params={'amount': 3}, trigger="move_to_front"),
+===== enemy_draw =====
+per_card_effects.py:6135: Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="enemy_draw",
+per_card_effects.py:6356: Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="enemy_draw",
+===== counter_triggered =====
+per_card_effects.py:5662: Effect(op="draw", target="owner", params={"amount": 1}, trigger="counter_triggered"),
+===== enemy_counter =====
+per_card_effects.py:6151: trigger="enemy_counter"),
+===== targeted_by_enemy_order =====
+per_card_effects_backfill.py:56: Effect(op="draw", target="owner", params={'amount': 1}, trigger="targeted_by_enemy_order"),
+per_card_effects_backfill.py:59: Effect(op="draw", target="owner", params={'amount': 1}, trigger="targeted_by_enemy_order"),

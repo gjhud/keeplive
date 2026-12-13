@@ -1,0 +1,54 @@
+
+LineNumber Line                                                                                           
+---------- ----                                                                                           
+        32 MMDB_DIR = GEOIP_DIR / "mmdb"                                                                  
+        39 # download a day rather than one per launch.                                                   
+        41 # A freshly downloaded build older than this means its source is frozen.                       
+        45 def _find_in(data: Dict, key: str) -> Any:                                                     
+        58 def _load_geoip_repos() -> Tuple[List[Dict], str]:                                             
+        69 def _get_geoip_config_by_name(name: Optional[str] = None) -> Dict:                             
+        76     def _validate_repo(repo: Dict) -> Dict:                                                    
+        78             raise ValueError(f"GeoIP repo '{repo.get('name')}' missing required urls")         
+        80             raise ValueError(f"GeoIP repo '{repo.get('name')}' missing required paths")        
+        89         raise ValueError(f"GeoIP database '{name}' not found. Available: {available}")         
+        93     raise ValueError("No GeoIP repos configured in repos.yml")                                 
+        96 def warn_if_deprecated(config: Dict) -> None:                                                  
+       108 def load_geoip_config() -> Dict:                                                               
+       128 def save_geoip_config(config: Dict, explicit: bool = False) -> None:                           
+       141 def get_mmdb_path(ip_version: str = 'ipv4', config: Optional[Dict] = None) -> Path:            
+       143     Get path to the mmdb file for the specified IP version                                     
+       150         return MMDB_DIR / f"{name}-combined.mmdb"                                              
+       151     return MMDB_DIR / f"{name}-{ip_version}.mmdb"                                              
+       154 def geoip_allowed() -> None:                                                                   
+       159         raise NotInstalledGeoIPExtra(                                                          
+       164 def download_mmdb(                                                                             
+       170     Downloads the GeoIP database(s) to geoip/mmdb/. A named `source` becomes                   
+       179     MMDB_DIR.mkdir(parents=True, exist_ok=True)                                                
+       186         dl_desc = f'Downloading {config["name"]}{suffix}'                                      
+       192         mmdb_path = MMDB_DIR / f"{name}-{ip_ver}.mmdb"                                         
+       200                 with tempfile.NamedTemporaryFile(suffix='.zip' if extract else '.mmdb') as tmp:
+       211                             mmdb_files = list(Path(tmpdir).rglob('*.mmdb'))                    
+       212                             if not mmdb_files:                                                 
+       213                                 raise ValueError("No .mmdb file found in archive")             
+       214                             write_atomic(mmdb_path, mmdb_files[0].read_bytes())                
+       217                         with open(mmdb_path, 'wb') as dst:                                     
+       220                 os.utime(mmdb_path)                                                            
+       226             raise last_error or Exception(f"Failed to download {ip_ver}")                      
+       228         age = _build_age_days(mmdb_path)                                                       
+       241 def _chosen_explicitly(config: Dict) -> bool:                                                  
+       252 def _remove_deprecated_databases(keep: Dict) -> None:                                          
+       254     Delete downloaded databases of deprecated sources other than `keep`                        
+       260         for path in MMDB_DIR.glob(f"{repo['name'].lower()}-*.mmdb"):                           
+       264 def _build_age_days(mmdb_path: Path) -> Optional[float]:                                       
+       271         with maxminddb.open_database(str(mmdb_path)) as reader:                                
+       277 def needs_update(config: Optional[Dict] = None) -> bool:                                       
+       280     UPDATE_DAYS ago and it was last downloaded over RECHECK_DAYS ago.                          
+       288     ipv4_path = get_mmdb_path('ipv4', config)                                                  
+       299 def get_geolocation(ip: str, geoip_db: Optional[str] = None) -> Geolocation:                   
+       311     mmdb_path = get_mmdb_path(ip_version, config)                                              
+       313     if not mmdb_path.exists() or needs_update(config):                                         
+       314         download_mmdb(geoip_db, activate=not geoip_db)                                         
+       317     with maxminddb.open_database(str(mmdb_path)) as reader:                                    
+       321             raise UnknownIPLocation(f"IP not found in database: {ip}")                         
+
+

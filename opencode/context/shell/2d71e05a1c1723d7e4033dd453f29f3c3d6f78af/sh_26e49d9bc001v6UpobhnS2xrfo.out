@@ -1,0 +1,4 @@
+/api/v1/config/system-config -> ERR HTTP Error 404: 
+/api/config/system-config -> ERR HTTP Error 404: 
+/api/v1/openapi.json -> 200 {"openapi":"3.1.0","info":{"title":"AstrBot OpenAPI","version":"1.0.0"},"paths":{"/api/v1/auth/login":{"post":{"tags":["Auth"],"summary":"Login","operationId":"
+/api/v1/config/system-config/schema -> ERR HTTP Error 404: 

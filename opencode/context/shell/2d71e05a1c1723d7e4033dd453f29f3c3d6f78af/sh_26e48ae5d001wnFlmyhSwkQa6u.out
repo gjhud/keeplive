@@ -1,0 +1,38 @@
+{
+  "enable": true,
+  "username": "astrbot",
+  "password": "64c8d74c11bc31e6b8e5e803048227f6",
+  "pbkdf2_password": "pbkdf2_sha256$600000$72202450b6d91ceb61a403da0810e216$2949ede986a5843a1b4ff698c11f5fc831a6f3ec7285e4a8621fdd8ba8c530bc",
+  "password_storage_upgraded": true,
+  "password_change_required": false,
+  "jwt_secret": "71227750b8e852dfb72fd41e36852a26b5e085ac0ecf79e5b7ba6f40c1acfb5b",
+  "host": "0.0.0.0",
+  "port": 6185,
+  "disable_access_log": true,
+  "trust_proxy_headers": false,
+  "auth_rate_limit": {
+    "enable": true,
+    "average_interval": 1,
+    "max_burst": 3
+  },
+  "totp": {
+    "enable": false,
+    "secret": "",
+    "recovery_code_hash": ""
+  },
+  "ssl": {
+    "enable": false,
+    "cert_file": "",
+    "key_file": "",
+    "ca_certs": ""
+  }
+}
+platform: ['default_1905724871']
+--- listening ports ---
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+0.0.0.0           6185          3568
+
+
+

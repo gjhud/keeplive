@@ -1,0 +1,7 @@
+所在位置 行:1 字符: 124
++ ... python.exe -m py_compile data\plugins\bilikards\web_api.py && echo "S ...
++                                                                ~~
+标记“&&”不是此版本中的有效语句分隔符。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

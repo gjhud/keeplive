@@ -1,5 +1,48 @@
 # bilikards 更新日志
 
+## 2026-12-12 B 站动态登录态修复（v2.0.0 增量）
+
+### 问题
+`kards_news` 长期报「官方动态拉取失败」：bilikards 自己的 API 请求被 B 站风控拦截
+（HTTP 412，重试 4 次均失败），退回 Camoufox 抓页面又拿不到标题，错误文本直接发给用户。
+根因是匿名请求没有登录态，B 站 feed/space 接口对无 Cookie 请求直接拒掉。
+
+### 修复方案
+不走「往配置里手贴 SESSDATA」的老路，改为运行时自动同步：
+playwright_tools 插件的共享浏览器里已有扫码登录态（isLogin=true，
+账号 想长眠于海aaa），让 bilikards 在拉动态前从该浏览器导出 Cookie 拼进请求头。
+
+### 改动文件
+- `data/plugins/astrbot_plugin_playwright_tools/adapts/camoufox_adapter.py`：
+  新增 `export_cookies(file_path)`，遍历适配器上所有已存在浏览器上下文合并 Cookie
+  （去重按 name+domain+path），写入 JSON 并返回路径；空浏览器返回空串。
+  另加 `_owner_plugin` 反查钩子，兜底从插件主类的 `service.context_manager.contexts`
+  多租户上下文池读取 `browser_context` 的 Cookie。
+- `data/plugins/astrbot_plugin_playwright_tools/main.py`：
+  初始化适配器后 `setattr(self.adapter, "_owner_plugin", self)`；
+  新增管理员命令 `/cookieexport [域名过滤]`，可手动导出 Cookie 到工作目录
+  `pw_cookies.json`（注意保管，含登录凭证）。
+- `data/plugins/bilikards/dynamic_fetch.py`：
+  新增 `_sync_cookie_from_browser()`，在 `fetch_latest` 拿锁后、缓存判断前调用；
+  仅在 `self.cookie` 为空时执行，从 playwright_tools 共享浏览器导出 Cookie，
+  过滤 bilibili.com 域后拼成 `k=v; k=v` 请求头字符串赋给 `self.cookie`，
+  后续 API 请求自动带上登录态。成功时日志记「已从共享浏览器同步 N 条 B 站 Cookie」。
+
+### 验证
+- 两插件热重载通过（dashboard /api/v1/plugins/reload 返回 ok）。
+- `kards_news list` 成功返回最新 20 条官方动态标题；
+  `kards_news 1` / `kards_news 2` 能正常查看单条动态详情。
+- 临时 Cookie 文件用完即删（含登录凭证，不落盘）。
+
+### 备注
+- Cookie 同步是运行时行为，bilikards 配置里的 `bili_cookie` 字段仍留空，
+  手动配置该字段会跳过自动同步（以手动值为准）。
+- 登录态失效时（Cookie 过期）需重新扫码：用 playwright_tools 开 B 站页面扫码登录即可，
+  bilikards 下次拉动态会自动拿新 Cookie。
+- 备份：桌面/备份/pw_main.py.bak_20261212、camoufox_adapter.py.bak_20261212、
+  camoufox_adapter.py.bak2_20261212、camoufox_adapter.py.bak3_20261212、
+  pw_main.py.bak2_20261212、dynamic_fetch.py.bak_20261212。
+
 ## 2026-11-28 管理员权限与审核流程（v2.0.0 增量）
 
 ### 新增

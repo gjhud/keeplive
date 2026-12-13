@@ -1,0 +1,120 @@
+import asyncio
+import base64
+import json
+import re
+import secrets
+import string
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import aiohttp
+
+from astrbot.api import llm_tool, logger
+from astrbot.api.event import AstrMessageEvent, filter
+from astrbot.api.star import Star, register
+from astrbot.core.message.components import Image, Plain
+from astrbot.core.star.filter.command import GreedyStr
+
+from . import bili_fetch as bf
+from . import data_paths, deck_code, deck_image, diy_card, manual_deck, web_api
+from . import dynamic_fetch as df
+from . import dynamic_render as dr
+from .media_cache import ImageCache
+
+COOLDOWN = 3.0
+PENDING_IMPORT_TTL = 60
+SEARCH_PAGE_SIZE = 15
+SEARCH_PAGE_TTL = 300
+_last = {}
+# Persist the "command then image" state so a plugin reload cannot silently
+# swallow the card images the user sends afterwards.
+PENDING_IMPORT_FILE = data_paths.PENDING_IMPORT_FILE
+
+
+def _load_pending_imports() -> dict[str, tuple[str, float, str]]:
+    """Read pending card imports left over from a previous plugin process."""
+    try:
+        data = json.loads(PENDING_IMPORT_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    result: dict[str, tuple[str, float, str]] = {}
+    for key, item in data.items():
+        if isinstance(item, list) and len(item) in (2, 3):
+            try:
+                result[str(key)] = (
+                    str(item[0]),
+                    float(item[1]),
+                    str(item[2]) if len(item) == 3 else "",
+                )
+            except (TypeError, ValueError):
+                continue
+    return result
+
+
+@dataclass
+class SearchPage:
+    """One paged card search kept per sender."""
+
+    query: str
+    ids: list[str] = field(default_factory=list)
+    page: int = 1
+    expires_at: float = 0.0
+
+    @property
+    def pages(self) -> int:
+        return max(1, (len(self.ids) + SEARCH_PAGE_SIZE - 1) // SEARCH_PAGE_SIZE)
+
+
+# session_id -> (card_id, expires_at, sender_id) for the "command then image" flow.
+_pending_import: dict[str, tuple[str, float, str]] = _load_pending_imports()
+# sender_id -> paged search results, advanced by sending `#`.
+_search_pages: dict[str, SearchPage] = {}
+# sender_id -> import id of the most recently imported/recognized card.
+_last_import: dict[str, str] = {}
+# session+sender -> DIY mode.  A mode stays active until `kards diy exit`.
+_diy_mode: dict[str, dict] = {}
+DIY_MODE_EXIT_ALIASES = {"exit", "quit", "退出", "退出diy", "结束", "bye", "bye diy"}
+DIY_MODE_TIP = "已进入 DIY 模式，后续每条消息都修改并保存这张卡；单独发「退出」或 kards diy exit 退出"
+# A wake prefix (`#`, `/`, `??`) may precede the command; anything else is art text.
+_DIY_COMMAND_RE = re.compile(r"^\s*(?:[#/??]\s*)?kards\b", re.IGNORECASE)
+
+
+def _diy_mode_key(event) -> str:
+    """Key DIY mode by both session and sender so group users stay isolated."""
+    try:
+        session = str(event.get_session_id() or "")
+    except Exception:
+        session = ""
+    try:
+        sender = str(event.get_sender_id() or "")
+    except Exception:
+        sender = ""
+    return f"{session}::{sender}" if session else sender
+
+
+def _diy_next_id(designs: list) -> str:
+    """Return the next unused DIY id, even if earlier cards were deleted."""
+    used = {str(card.get("id", "")).strip().upper() for card in designs}
+    index = 1
+    while True:
+        candidate = f"DIY-{index:02d}"
+        if candidate not in used:
+            return candidate
+        index += 1
+
+
+def _diy_save_card(entry: dict) -> None:
+    """Upsert one DIY design into diy_cards.json, preserving the other cards."""
+    designs = web_api._load_diy_cards()
+    card_id = str(entry.get("id") or _diy_next_id(designs))
+    saved = {k: v for k, v in entry.items() if k not in ("id", "art")}
+    saved["id"] = card_id
+    art = str(entry.get("art") or "")
+    if art:
+        saved["art"] = art
+    designs = [
+        card for card in designs
+        if str(card.get("id", "")).strip().lower() != card_id.strip().lower()

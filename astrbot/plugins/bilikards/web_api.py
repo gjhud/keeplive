@@ -32,7 +32,12 @@ _plugin_config: dict = {}
 DEFAULT_VISION_PROVIDER = "openai-responses/Sage-S2.1-Flash"
 # Tried in order when the configured provider is missing, times out, or does
 # not return usable card data.  Every entry must accept image input.
-VISION_FALLBACK_PROVIDERS = ("openai-responses/Sage-S2.1-Flash",)
+#
+# Kept empty on purpose: `_vision_candidates()` appends every image-capable
+# provider AstrBot knows about after the preferred/default entries, so all
+# available vision models act as fallbacks and a newly added provider is picked
+# up without editing this module.
+VISION_FALLBACK_PROVIDERS = ()
 # Agents-A1 is declared image-capable but the current gateway rejects its
 # multimodal requests (HTTP 400, invalid message content).  Skip it for card
 # recognition instead of wasting time on a request that cannot succeed.
@@ -813,9 +818,10 @@ async def _recognize_one_card(
 
 def _temp_card_id() -> str:
     """Return an unused temporary id for an extra card in a batch."""
+    reserved = manual_deck.existing_card_ids()
     while True:
         card_id = "DIY-" + secrets.token_hex(4).upper()
-        if card_id not in deck_code.CARDS:
+        if card_id not in reserved:
             return card_id
 
 

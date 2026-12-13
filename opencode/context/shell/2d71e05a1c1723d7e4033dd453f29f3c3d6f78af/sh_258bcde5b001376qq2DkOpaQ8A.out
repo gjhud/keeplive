@@ -1,0 +1,35 @@
+1:"""WebUI bridge routes for the manual KARDS deck builder."""
+25:# Filled in by :func:`register` so the image-import route can call the
+295:async def card_thumb():
+346:async def card_image_data():
+564:        status_code: HTTP status code to use when serving the web route.
+813:            "thumb": f"manual/thumb?card_id={card_id}",
+905:            os.path.dirname(__file__), "deck_card_thumbs", "reference.jpg"
+1154:    ("manual/catalog", get_catalog, ["GET"], "手动卡组：卡牌目�?),
+1155:    ("manual/aliases", get_aliases, ["GET"], "手动卡组：别名库"),
+1156:    ("manual/alias/add", add_alias, ["POST"], "手动卡组：添加别�?),
+1157:    ("manual/alias/remove", remove_alias, ["POST"], "手动卡组：删除别�?),
+1158:    ("manual/cards/fix", fix_card, ["POST"], "手动卡组：修改卡牌字�?),
+1159:    ("manual/cards/import", import_cards, ["POST"], "手动卡组：导入官方卡�?),
+1161:        "manual/cards/import-image",
+1167:        "manual/vision/providers",
+1172:    ("manual/deck", get_deck, ["GET"], "手动卡组：当前卡�?),
+1173:    ("manual/add", add_card, ["POST"], "手动卡组：添加卡�?),
+1174:    ("manual/remove", remove_card, ["POST"], "手动卡组：移除卡�?),
+1175:    ("manual/set", set_factions, ["POST"], "手动卡组：设置阵�?),
+1176:    ("manual/clear", clear_deck, ["POST"], "手动卡组：清�?),
+1177:    ("manual/render", render_deck, ["POST"], "手动卡组：生成图�?),
+1178:    ("manual/thumb", card_thumb, ["GET"], "手动卡组：卡�?),
+1179:    ("manual/card-image", card_image_data, ["GET"], "手动卡组：单卡预览图"),
+1180:    ("manual/diy/load", diy_load, ["POST"], "DIY 卡：载入本地卡表卡牌 JSON 与卡�?),
+1181:    ("manual/diy/render", diy_render, ["POST"], "DIY 卡：渲染卡面"),
+1182:    ("manual/diy/save", diy_save, ["POST"], "DIY 卡：保存设计"),
+1183:    ("manual/diy/list", diy_list, ["GET"], "DIY 卡：已保存设�?),
+1187:def register(context, config=None) -> None:
+1188:    """Register the page bridge routes on the AstrBot context.
+1197:    register_api = getattr(context, "register_web_api", None)
+1198:    if not callable(register_api):
+1200:            "This AstrBot version does not support register_web_api; "
+1205:        for route, handler, methods, desc in ROUTES:
+1206:            register_api(f"/{prefix}/{route}", handler, methods, desc)
+1207:    logger.info("Manual deck Web API routes registered")

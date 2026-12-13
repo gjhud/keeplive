@@ -1,0 +1,5 @@
+BACKUP 11699 bytes -> C:\Users\Administrator\Desktop\±¸·Ý\cmd_config_20261210_password
+345: "password": "b55fa4e44202381590f23fa995bcd041",
+346: "pbkdf2_password": "pbkdf2_sha256$600000$0426f7b143857063372217be8a623fa1$e2a8e03dac20cfd6e235ea82560f7a84699d6dc066f5df5f799efea5e999d6b4",
+347: "password_storage_upgraded": true,
+348: "password_change_required": false,

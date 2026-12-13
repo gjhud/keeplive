@@ -1,0 +1,3 @@
+26:LOCAL_CARD_POOL = r"C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json"
+27:LOCAL_CARD_POOL_FALLBACK = r"C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_cards.json"
+2912:    candidates = [Path(path)] if path else [Path(LOCAL_CARD_POOL), Path(LOCAL_CARD_POOL_FALLBACK)]

@@ -1,0 +1,21 @@
+task_end: continue=False state=DONE rounds=0 msgs=0
+no_tools: continue=False state=DONE rounds=0 msgs=0
+idle_continue: continue=True state=AgentState.RUNNING rounds=1 msgs=1
+already_replied: continue=False state=DONE rounds=0 msgs=0
+[19:09:22.096] [Core] [INFO] [core.astr_agent_run_util:188]: SILENCE_CONTINUE: 触发第 1/2 次续跑 (umo=test:private:1, receipt=True)
+reply_in_window: continue=False state=DONE rounds=0 msgs=0
+no_receipt: continue=True state=AgentState.RUNNING rounds=1 msgs=1
+max_rounds: continue=False state=DONE rounds=2 msgs=0
+empty_text: continue=False state=DONE rounds=0 msgs=0
+  task_end: got=False want=False PASS
+  no_tools: got=False want=False PASS
+  idle_continue: got=True want=True PASS
+  already_replied: got=False want=False PASS
+  reply_in_window: got=False want=False PASS
+  no_receipt: got=True want=True PASS
+  max_rounds: got=False want=False PASS
+  empty_text: got=False want=False PASS
+ALL_PASS
+[19:09:22.601] [Core] [WARN] [v4.29.4] [core.astr_agent_run_util:176]: SILENCE_CONTINUE: 未检测到消息投递回执，立即续跑 (umo=test:private:1)
+[19:09:22.601] [Core] [INFO] [core.astr_agent_run_util:188]: SILENCE_CONTINUE: 触发第 1/2 次续跑 (umo=test:private:1, receipt=False)
+EXIT=0

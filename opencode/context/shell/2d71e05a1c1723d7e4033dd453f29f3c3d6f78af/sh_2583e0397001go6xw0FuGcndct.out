@@ -1,0 +1,18 @@
+PORT6185=True
+HTTP=200
+--- astrbot.log tail ---
+ing model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+[08:39:47.378] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+[08:39:47.427] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\??????\data\knowledge_base\kb.db
+[08:39:49.450] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[08:39:49.464] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[08:39:49.464] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[08:39:49.765] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://0.0.0.0:6185
+[08:39:49.765] [Core] [INFO] [dashboard.server:664]: WebUI listens on all interfaces. Check security. Set dashboard.host in data/cmd_config.json to change it.
+[08:39:51.879] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\??????\data\logs\event_loop_watchdog.log (rotates at 1048576 bytes).
+[08:39:51.879] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[08:39:51.879] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[08:39:52.694] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[08:39:54.283] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4223 LLMs from https://models.dev/api.json.
+--- astrbot.err.log tail ---
+[2026-12-09 08:39:51 +0800] [3468] [INFO] Running on http://0.0.0.0:6185 (CTRL + C to quit)

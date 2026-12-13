@@ -1,0 +1,80 @@
+agent\tool.py:79:class ToolSet:
+agent\tool.py:122:    def get_light_tool_set(self) -> "ToolSet":
+agent\tool.py:140:        return ToolSet(light_tools)
+agent\tool.py:142:    def get_param_only_tool_set(self) -> "ToolSet":
+agent\tool.py:161:        return ToolSet(param_tools)
+agent\tool.py:382:    def merge(self, other: "ToolSet") -> None:
+agent\tool.py:383:        """Merge another ToolSet into this one."""
+agent\tool.py:397:        return f"ToolSet(tools={self.tools})"
+agent\tool.py:400:        return f"ToolSet(tools={self.tools})"
+agent\runners\tool_loop_agent_runner.py:29:from astrbot.core.agent.tool import FunctionTool, ToolSet
+agent\runners\tool_loop_agent_runner.py:305:            tool_set = self.req.func_tool
+agent\runners\tool_loop_agent_runner.py:311:            # MODIFIE the req.func_tool to use light tool schemas
+agent\runners\tool_loop_agent_runner.py:312:            self.req.func_tool = light_set
+agent\runners\tool_loop_agent_runner.py:512:            "func_tool": self._func_tool_for_provider(),
+agent\runners\tool_loop_agent_runner.py:677:    def _func_tool_for_provider(self) -> ToolSet | None:
+agent\runners\tool_loop_agent_runner.py:678:        if not self.req.func_tool:
+agent\runners\tool_loop_agent_runner.py:687:        return self.req.func_tool
+agent\runners\tool_loop_agent_runner.py:1166:                self.req.func_tool = None
+agent\runners\tool_loop_agent_runner.py:1197:        for func_tool_name, func_tool_args, func_tool_id in zip(
+agent\runners\tool_loop_agent_runner.py:1204:                func_tool_name,
+agent\runners\tool_loop_agent_runner.py:1205:                func_tool_args,
+agent\runners\tool_loop_agent_runner.py:1213:                                "id": func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1214:                                "name": func_tool_name,
+agent\runners\tool_loop_agent_runner.py:1215:                                "args": func_tool_args,
+agent\runners\tool_loop_agent_runner.py:1223:                if not req.func_tool:
+agent\runners\tool_loop_agent_runner.py:1230:                    # in 'skills_like' mode, raw.func_tool is light schema, does not have handler
+agent\runners\tool_loop_agent_runner.py:1232:                    func_tool = self._skill_like_raw_tool_set.get_tool(func_tool_name)
+agent\runners\tool_loop_agent_runner.py:1235:                    func_tool = req.func_tool.get_tool(func_tool_name)
+agent\runners\tool_loop_agent_runner.py:1236:                    available_tools = req.func_tool.names()
+agent\runners\tool_loop_agent_runner.py:1239:                if func_tool_args is None:
+agent\runners\tool_loop_agent_runner.py:1240:                    func_tool_args = {}
+agent\runners\tool_loop_agent_runner.py:1241:                logger.info(f"使用工具：{func_tool_name}，参数：{func_tool_args}")
+agent\runners\tool_loop_agent_runner.py:1243:                if not func_tool:
+agent\runners\tool_loop_agent_runner.py:1244:                    logger.warning(f"未找到指定的工具: {func_tool_name}，将跳过�?)
+agent\runners\tool_loop_agent_runner.py:1246:                        func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1247:                        f"error: Tool {func_tool_name} not found. Available tools are: {', '.join(available_tools)}",
+agent\runners\tool_loop_agent_runner.py:1254:                if func_tool.handler:
+agent\runners\tool_loop_agent_runner.py:1256:                        f"工具 {func_tool_name} 期望的参�? {func_tool.parameters}",
+agent\runners\tool_loop_agent_runner.py:1258:                    if func_tool.parameters and func_tool.parameters.get("properties"):
+agent\runners\tool_loop_agent_runner.py:1259:                        expected_params = set(func_tool.parameters["properties"].keys())
+agent\runners\tool_loop_agent_runner.py:1263:                            for k, v in func_tool_args.items()
+agent\runners\tool_loop_agent_runner.py:1268:                    ignored_params = set(func_tool_args.keys()) - set(
+agent\runners\tool_loop_agent_runner.py:1273:                            f"工具 {func_tool_name} 忽略非期望参�? {ignored_params}",
+agent\runners\tool_loop_agent_runner.py:1277:                    valid_params = func_tool_args
+agent\runners\tool_loop_agent_runner.py:1282:                        func_tool,
+agent\runners\tool_loop_agent_runner.py:1289:                    tool=func_tool,
+agent\runners\tool_loop_agent_runner.py:1301:                                func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1314:                                    tool_call_id=func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1315:                                    tool_name=func_tool_name,
+agent\runners\tool_loop_agent_runner.py:1340:                                        tool_call_id=func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1341:                                        tool_name=func_tool_name,
+agent\runners\tool_loop_agent_runner.py:1361:                                tool_call_id=func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1365:                                func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1368:                                    func_tool_name, tool_call_streak
+agent\runners\tool_loop_agent_runner.py:1377:                            f"{func_tool_name} 没有返回值，或者已将结果直接发送给用户�?
+agent\runners\tool_loop_agent_runner.py:1382:                            func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1385:                                func_tool_name, tool_call_streak
+agent\runners\tool_loop_agent_runner.py:1394:                            func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1397:                                func_tool_name, tool_call_streak
+agent\runners\tool_loop_agent_runner.py:1404:                        func_tool,
+agent\runners\tool_loop_agent_runner.py:1405:                        func_tool_args,
+agent\runners\tool_loop_agent_runner.py:1415:                    func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1418:                        func_tool_name, tool_call_streak
+agent\runners\tool_loop_agent_runner.py:1430:                                    "id": func_tool_id,
+agent\runners\tool_loop_agent_runner.py:1438:                logger.info(f"Tool `{func_tool_name}` Result: {tool_result_content}")
+agent\runners\tool_loop_agent_runner.py:1471:    def _build_tool_subset(self, tool_set: ToolSet, tool_names: list[str]) -> ToolSet:
+agent\runners\tool_loop_agent_runner.py:1473:        subset = ToolSet()
+agent\runners\tool_loop_agent_runner.py:1483:    ) -> tuple[LLMResponse, ToolSet | None]:
+agent\runners\tool_loop_agent_runner.py:1487:            return llm_resp, self.req.func_tool
+agent\runners\tool_loop_agent_runner.py:1488:        full_tool_set = self.req.func_tool
+agent\runners\tool_loop_agent_runner.py:1489:        if not isinstance(full_tool_set, ToolSet):
+agent\runners\tool_loop_agent_runner.py:1490:            return llm_resp, self.req.func_tool
+agent\runners\tool_loop_agent_runner.py:1496:        if isinstance(self._tool_schema_param_set, ToolSet):
+agent\runners\tool_loop_agent_runner.py:1505:                        func_tool=param_subset,
+agent\runners\tool_loop_agent_runner.py:1537:                            func_tool=param_subset,
+pipeline\process_stage\method\agent_sub_stages\internal.py:337:                        tools=req.func_tool.names() if req.func_tool else [],
+provider\sources\gemini_source.py:22:from astrbot.core.provider.func_tool_manager import ToolSet
+provider\sources\gemini_source.py:204:        tools: ToolSet | None = None,
+provider\sources\gemini_source.py:684:        tools: ToolSet | None,
+provider\sources\gemini_source.py:787:        tools: ToolSet | None,

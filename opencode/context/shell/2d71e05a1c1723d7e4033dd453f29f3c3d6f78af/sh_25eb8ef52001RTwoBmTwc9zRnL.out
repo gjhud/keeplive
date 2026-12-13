@@ -1,0 +1,8 @@
+
+Name   Mode  
+----   ----  
+config d-----
+.\config\astrbot_config.py:33:class AstrBotConfig(dict):
+.\astrbot_config_mgr.py:32:class AstrBotConfigManager:
+
+

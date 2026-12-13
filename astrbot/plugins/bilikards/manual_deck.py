@@ -22,6 +22,20 @@ from datetime import datetime
 
 from . import data_paths, deck_code
 
+
+def _engine_subtypes(card_id: str, name: str, card_type: str, kredits: int, keywords: list) -> list[str]:
+    """Read engine subtypes for a card (spitfire/commando/research tags)."""
+    try:
+        import sys
+        import os
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from kards_engine.kards_engine import derive_subtypes
+        return derive_subtypes(name, card_type, kredits, keywords, card_id=card_id)
+    except Exception:
+        return []
+
 PLUGIN_DIR = data_paths.PLUGIN_DIR
 DECK_FILE = data_paths.DECK_FILE
 DECK_DB = data_paths.DECK_DB
@@ -680,9 +694,39 @@ def build_decoded(deck: dict) -> deck_code.DecodedDeck:
     cards = deck.get("cards") or {}
     if not cards:
         raise ValueError("手动卡组还是空的，先添加几张卡吧")
+    
     main, ally = resolve_factions(deck)
     code = _synthesize_code(cards, main, ally)
-    return deck_code.decode_deck_code(code)
+    
+    # 调用 decode_deck_code 进行验证和过滤
+    decoded = deck_code.decode_deck_code(code)
+    
+    # 手动过滤无效卡牌
+    valid_cards = []
+    for card in decoded.cards:
+        # 检查是否是衍生牌
+        if card.rarity == "Token":
+            continue
+        
+        # 检查是否来自主国或盟国
+        if card.faction not in ("neutral", main, ally):
+            continue
+        
+        # 检查精英牌是否来自主国
+        if card.rarity == "Elite" and card.faction != main:
+            continue
+        
+        valid_cards.append(card)
+    
+    # 更新 decoded.cards
+    decoded.cards = valid_cards
+    
+    # 添加警告信息
+    if len(valid_cards) < len(decoded.cards):
+        removed_count = len(decoded.cards) - len(valid_cards)
+        decoded.warnings.append(f"已移除 {removed_count} 张无效卡牌（主国/盟国规则）")
+    
+    return decoded
 
 
 def _row_extra(info: list) -> tuple[str, list[str]]:
@@ -841,6 +885,12 @@ def card_tag_text(import_id: str, info: list, aliases=None) -> str:
         *keywords,
         *(deck_code.keyword_label(k) for k in keywords),
         description,
+        # 子兵种标签（喷火/突击队/研发等），搜索可直接用
+        *[
+            x
+            for x in _engine_subtypes(card_id, name_zh, card_type, cost, list(keywords))
+            if x != "NONE"
+        ],
     ]
     # ``6K2`` is the standard way to write cost 6 with operation cost 2.
     if operation:
@@ -933,6 +983,65 @@ def _parse_stat_token(token: str) -> list[tuple[str, int]]:
     return []
 
 
+_ID_FILTER_RE = re.compile(r"^:([^:]+):$")
+
+
+def _split_id_filter(query: object) -> tuple[set[str], str]:
+    """Pull ``:ID:`` tokens out of a query.
+
+    ``:SE:`` restricts results to cards whose import id or card_id is exactly
+    ``SE``.  IDs are case-sensitive.  Multiple id tokens widen the restriction
+    to any of those ids; the rest of the query keeps working as ordinary terms.
+    """
+    ids: set[str] = set()
+    rest: list[str] = []
+    text = str(query or "")
+    # 整段是一个 :全名: 过滤器（名字可含空格）
+    whole = re.fullmatch(r"\s*(:[^:]+:)\s*", text)
+    if whole:
+        inner = whole.group(1)[1:-1].strip()
+        if inner:
+            ids.add(inner)
+        return ids, ""
+    for token in text.split():
+        match = _ID_FILTER_RE.match(token)
+        if match:
+            ids.add(match.group(1).strip())
+        else:
+            rest.append(token)
+    return ids, " ".join(rest)
+
+
+def _matches_id_filter(id_filter: set[str], import_id: str, info) -> bool:
+    """True when a card satisfies the ``:xx:`` restriction.
+
+    ``:xx:`` matches, in order: exact full card name (zh or en), exact card id
+    (incl. the 2-char base62 import short code like ``1L``), or a subtype tag
+    (e.g. ``:喷火:`` / ``:突击队:``).  Multiple tokens widen the restriction
+    to any of them.
+    """
+    if not id_filter:
+        return True
+    if not isinstance(info, list) or not info:
+        return False
+    card_id = str(info[0] or "").strip()
+    name_zh = str(info[1] or "").strip()
+    name_en = str(info[2] or "").strip()
+    card_type = str(info[4] or "")
+    try:
+        cost = int(info[6])
+    except (TypeError, ValueError):
+        cost = 0
+    _, keywords = _row_extra(info)
+    subtypes = [
+        x
+        for x in _engine_subtypes(card_id, name_zh, card_type, cost, list(keywords))
+        if x != "NONE"
+    ]
+    used = {import_id.strip(), card_id, name_zh, name_en, *subtypes}
+    return bool(id_filter & used)
+
+
 def search_cards(query: str, limit: int = 10) -> list[str]:
     """Search cards by space-separated tags and stat filters.
 
@@ -946,8 +1055,10 @@ def search_cards(query: str, limit: int = 10) -> list[str]:
     Returns:
         Matching import ids, exact name/alias hits first.
     """
-    text = unicodedata.normalize("NFKC", str(query or "")).strip().lower()
-    if not text:
+    raw = unicodedata.normalize("NFKC", str(query or "")).strip()
+    id_filter, text = _split_id_filter(raw)
+    text = text.lower()
+    if not text and not id_filter:
         return []
     stats: list[tuple[str, int]] = []
     free: list[str] = []
@@ -962,6 +1073,8 @@ def search_cards(query: str, limit: int = 10) -> list[str]:
     hits: list[tuple[int, int, int, str, str]] = []
     for import_id, info in deck_code.CARDS.items():
         if not isinstance(info, list) or not info:
+            continue
+        if not _matches_id_filter(id_filter, import_id, info):
             continue
         if any(_card_stat(info, _STAT_INDEX[field]) != value for field, value in stats):
             continue
@@ -1063,11 +1176,28 @@ def find_cards(query: str, limit: int = 8, deep: bool = False) -> list[str]:
     Returns:
         Matching import ids, best matches first.
     """
-    text = str(query or "").strip().lower()
+    raw = str(query or "").strip()
+    id_filter, rest = _split_id_filter(raw)
+    text = rest.lower()
     compact = compact_text(text)
+    if id_filter and not compact:
+        hits: list[str] = []
+        for import_id, info in deck_code.CARDS.items():
+            if not isinstance(info, list) or not info:
+                continue
+            if _matches_id_filter(id_filter, import_id, info) and import_id not in hits:
+                hits.append(import_id)
+        return hits if limit <= 0 else hits[:limit]
     if not compact:
         return []
-    if compact in deck_code.CARDS:
+    if id_filter:
+        # With an explicit :ID: filter, the direct key lookup is exact too.
+        direct = rest.strip()
+        if direct in deck_code.CARDS and _matches_id_filter(
+            id_filter, direct, deck_code.CARDS[direct]
+        ):
+            return [direct]
+    elif compact in deck_code.CARDS:
         return [compact]
 
     aliases = load_aliases()
@@ -1080,6 +1210,8 @@ def find_cards(query: str, limit: int = 8, deep: bool = False) -> list[str]:
             bucket.append(import_id)
 
     for import_id, info in deck_code.CARDS.items():
+        if not _matches_id_filter(id_filter, import_id, info):
+            continue
         name_zh = compact_text(info[1])
         name_en = compact_text(info[2])
         card_id = compact_text(info[0])
@@ -1126,6 +1258,19 @@ def _random_base62(length: int = 6) -> str:
     return "".join(secrets.choice(_BASE62) for _ in range(max(1, length)))
 
 
+def existing_card_ids() -> set[str]:
+    """All identifiers already used by the card table.
+
+    Both the import ids (card table keys) and the per-card ``card_id`` values
+    are reserved: a newly created card must not reuse either one.
+    """
+    used = {str(key) for key in deck_code.CARDS}
+    for row in deck_code.CARDS.values():
+        if isinstance(row, list) and row:
+            used.add(str(row[0]))
+    return used
+
+
 def _generate_temp_import_id(existing: dict, length: int = 6) -> str:
     """Generate a collision-free temporary import id for a new card.
 
@@ -1139,9 +1284,10 @@ def _generate_temp_import_id(existing: dict, length: int = 6) -> str:
     Returns:
         A temporary import id not present in ``existing``.
     """
+    reserved = existing_card_ids()
     for _ in range(10000):
         import_id = "DIY-" + _random_base62(length)
-        if import_id not in existing:
+        if import_id not in existing and import_id not in reserved:
             return import_id
     raise ValueError("无法生成临时卡牌 ID，请稍后重试")
 
@@ -1266,6 +1412,11 @@ def import_cards(payload) -> dict:
         import_id = str(raw_import or "").strip() if has_import else ""
         has_card, raw_card = first(entry, "cardId", "card_id")
         card_id = str(raw_card or "").strip() if has_card else ""
+        # A brand-new import id must not collide with any existing card id.
+        # Without this check an explicit id such as ``SE`` could silently turn
+        # into an update of an unrelated card with that card_id.
+        if import_id and import_id not in table and import_id in existing_card_ids():
+            raise ValueError("新 ID 与现有卡牌重复：" + import_id)
         has_zh, raw_zh = first(entry, "nameZh", "name_zh", "name", "title")
         name_zh = localized(raw_zh).strip() if has_zh else ""
         has_en, raw_en = first(entry, "nameEn", "name_en", "english", "titleEn")

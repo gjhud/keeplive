@@ -1,0 +1,6 @@
+MISSING 123
+OK 99
+SKIP 0
+FAIL 24
+FAILED ['HQ_Britain', 'HQ_France', 'HQ_Germany', 'HQ_Japan', 'HQ_Soviet', 'HQ_USA', 'temp_cyclone_1', 'temp_cyclone_2', 'temp_deluge_1', 'temp_deluge_2', 'temp_heatwave_1', 'temp_heatwave_2', 'temp_jungle_fever_1', 'temp_jungle_fever_2', 'temp_monsoon_rain_1', 'temp_monsoon_rain_2', 'temp_scorching_sun_1', 'temp_scorching_sun_2', 'temp_thunderstorm_1', 'temp_thunderstorm_2', 'temp_torrential_rain_1', 'temp_torrential_rain_2', 'temp_tropical_storm_1', 'temp_tropical_storm_2']
+SECONDS 30.9

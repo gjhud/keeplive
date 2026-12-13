@@ -1,0 +1,5 @@
+25:_CARD_DATA_PATH = data_paths.CARDS_FILE
+85:# Ability keys come from Fards ``keywordsNormalized``.  Heavy armor and intel
+205:CARDS: dict[str, list] = _load_cards()
+308:        if one in CARDS:
+364:        info = CARDS.get(import_id)

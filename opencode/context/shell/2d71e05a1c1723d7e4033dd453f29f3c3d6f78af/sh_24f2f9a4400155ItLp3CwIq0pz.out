@@ -1,0 +1,4 @@
+  File "<string>", line 5
+    if b'api/reload' in line or b'reload' in line and (b'401' in line or b'403' in line or b'auth' in line.lower() or b'ÎÞÈ¨' in line or b'permission' in line.lower()):
+                                                                                                                      ^^^^^
+SyntaxError: bytes can only contain ASCII literal characters

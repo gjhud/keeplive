@@ -1,0 +1,76 @@
+m dataclasses import dataclass
+from enum import Enum, auto
+from pathlib import Path
+from types import ModuleType
+
+import yaml
+from packaging.specifiers import InvalidSpecifier, SpecifierSet
+from packaging.version import InvalidVersion, Version
+
+from astrbot.core import (
+    DependencyConflictError,
+    logger,
+    pip_installer,
+    sp,
+)
+from astrbot.core.agent.handoff import FunctionTool, HandoffTool
+from astrbot.core.config.astrbot_config import AstrBotConfig
+from astrbot.core.config.default import VERSION
+from astrbot.core.platform.register import unregister_platform_adapters_by_module
+from astrbot.core.provider.register import llm_tools
+from astrbot.core.utils.astrbot_path import (
+    get_astrbot_config_path,
+    get_astrbot_path,
+    get_astrbot_plugin_path,
+    get_astrbot_system_tmp_path,
+    get_astrbot_temp_path,
+)
+from astrbot.core.utils.io import remove_dir
+from astrbot.core.utils.metrics import Metric
+from astrbot.core.utils.requirements_utils import (
+    MissingRequirementsPlan,
+    plan_missing_requirements_install,
+)
+
+from . import StarMetadata
+from .command_management import sync_command_configs
+from .context import Context
+from .error_messages import format_plugin_error
+from .filter.permission import COMMAND_PERMISSION_TYPES, PermissionTypeFilter
+from .star import star_map, star_registry
+from .star_handler import EventType, star_handlers_registry
+from .updater import PLUGIN_METADATA_FILENAMES, _PluginUpdater
+
+try:
+    from watchfiles import PythonFilter, awatch
+except ImportError:
+    if os.getenv("ASTRBOT_RELOAD", "0") == "1":
+        logger.warning(
+            "watchfiles is not installed, so plugin hot reloading is unavailable."
+        )
+
+
+class PluginVersionUnsupportedError(Exception):
+    """Raised when plugin astrbot_version is not supported by current AstrBot."""
+
+
+class PluginDependencyInstallError(Exception):
+    """Raised when plugin dependency installation fails."""
+
+    def __init__(
+        self,
+        *,
+        plugin_label: str,
+        requirements_path: str,
+        error: Exception,
+    ) -> None:
+        message = f"Failed to install dependencies for plugin {plugin_label}: {error!s}"
+        super().__init__(message)
+        self.plugin_label = plugin_label
+        self.requirements_path = requirements_path
+        self.error = error
+
+
+class ImportDependencyRecoveryMode(Enum):
+    DISABLED = auto()
+    PRELOAD_AND

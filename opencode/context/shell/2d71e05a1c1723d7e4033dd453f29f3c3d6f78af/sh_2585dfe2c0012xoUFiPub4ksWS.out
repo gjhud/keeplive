@@ -1,0 +1,45 @@
+
+Name              Length LastWriteTime      
+----              ------ -------------      
+assets                   2026/11/28 20:22:28
+fonts                    2026/11/28 19:50:49
+tests                    2026/12/8 10:04:06 
+tools                    2026/11/26 15:46:17
+update_log               2026/11/26 15:46:17
+views                    2026/11/28 19:26:49
+__pycache__              2026/12/9 8:19:00  
+.gitignore        76     2026/11/26 15:46:17
+bili_fetch.py     5402   2026/11/26 15:46:17
+card_crop.py      22756  2026/11/28 14:56:19
+card_template.py  38860  2026/12/8 14:35:46 
+CHANGELOG.md      32343  2026/11/28 23:40:39
+data_paths.py     4130   2026/11/29 22:17:21
+deck_cards.json   273090 2026/11/28 18:58:15
+deck_code.py      18350  2026/12/7 0:55:06  
+deck_image.py     37337  2026/11/28 16:38:13
+diy_card.py       11219  2026/12/7 14:22:49 
+dynamic_fetch.py  24722  2026/11/27 16:00:23
+dynamic_render.py 4706   2026/11/26 15:46:17
+help.txt          12057  2026/11/28 23:39:57
+main.py           123790 2026/12/6 23:52:57 
+manual_deck.py    58030  2026/12/7 1:04:18  
+media_cache.py    10266  2026/11/26 15:46:17
+metadata.yaml     625    2026/11/28 23:10:39
+README.md         34541  2026/11/30 14:48:09
+requirements.txt  36     2026/11/26 15:46:17
+web_api.py        45073  2026/12/7 14:25:39 
+_conf_schema.json 1293   2026/11/26 18:12:30
+__init__.py       41     2026/11/26 15:46:17
+
+
+--- plugin_data ---
+
+Name            LastWriteTime      
+----            -------------      
+bilikards       2026/12/9 7:58:27  
+kards_match     2026/12/9 8:44:52  
+opencode_bridge 2026/12/9 9:14:36  
+watchmode       2026/11/27 10:32:47
+watch_mode      2026/11/27 9:09:03 
+
+

@@ -1,0 +1,10 @@
+PORT6185=False
+PROC_COUNT=3
+
+ProcessId Name        CreationDate      
+--------- ----        ------------      
+     5756 astrbot.exe 2026/12/8 16:02:12
+     7416 python.exe  2026/12/8 16:02:12
+     7664 python.exe  2026/12/8 16:02:12
+
+

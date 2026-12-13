@@ -222,6 +222,25 @@ def _strip_extended(code: str) -> str:
     return code
 
 
+_DECK_CODE_PATTERNS = (
+    re.compile(r"%%[^\s`'\"“”‘’]+"),
+    re.compile(r"(?<![\w%])[0-9A-Za-z]{1,2}\|[0-9A-Za-z;]+"),
+)
+
+
+def _extract_deck_code_substring(text: str) -> str:
+    """Extract a deck-code substring from a longer message.
+
+    Returns the first ``%%...`` or ``xx|...`` looking token surrounded by
+    non-code text; empty string when nothing looks like a deck code.
+    """
+    for pattern in _DECK_CODE_PATTERNS:
+        match = pattern.search(text)
+        if match:
+            return match.group(0)
+    return ""
+
+
 def normalize_deck_code(text: str) -> str:
     """Normalize a user-supplied deck code or share link.
 
@@ -237,6 +256,11 @@ def normalize_deck_code(text: str) -> str:
     code = str(text or "").strip()
     if not code:
         raise DeckCodeError("卡组码为空")
+
+    # 从一段文本中提取卡组码（允许前后有其他文字）
+    extracted = _extract_deck_code_substring(code)
+    if extracted:
+        code = extracted
 
     if re.match(r"^https?://", code, re.I):
         parsed = urlparse(code)
@@ -412,15 +436,80 @@ def decode_deck_code(text: str, allow_partial: bool = True) -> DecodedDeck:
         )
 
     ally_cards = 0
+    elite_cards = 0
+    # 收集卡组中出现的国家
+    deck_nations = {main_faction}
+    if ally_faction:
+        deck_nations.add(ally_faction)
+    
+    # 移除衍生牌，衍生牌不能加入卡组
+    removed_tokens = []
+    # 移除非主国的精英牌，精英牌必须由主国携带
+    removed_non_main_elite = []
+    # 移除其他国家的牌（包括盟国的精英牌）
+    removed_other_nations = []
+    # 记录每种卡牌的总数，用于限制数量
+    card_total_counts = {}
+    
+    new_cards = []
     for card in cards:
+        if card.rarity == "Token":
+            removed_tokens.append(card.display_name)
+            continue
+        
+        # 统计卡牌总数
+        total_count = card_total_counts.get(card.import_id, 0) + card.count
+        card_total_counts[card.import_id] = total_count
+        
+        # 检查精英牌是否来自主国
+        if card.rarity == "Elite":
+            elite_cards += card.count
+            if card.faction != main_faction:
+                removed_non_main_elite.append(card.display_name)
+                continue  # 移除非主国的精英牌（包括盟国的精英牌）
+        
+        # 检查卡牌所属国家是否在卡组中（主国或盟国）
+        if card.faction not in ("neutral", main_faction, ally_faction):
+            removed_other_nations.append(card.display_name)
+            continue  # 移除其他国家的牌
+        
         if ally_faction and card.faction == ally_faction:
             ally_cards += card.count
+        
+        # 记录卡组中出现的国家
+        if card.faction not in ("neutral",):
+            deck_nations.add(card.faction)
+        
         cap = MAX_COPIES.get(card.rarity)
-        if cap and card.count > cap:
+        if cap and total_count > cap:
             warnings.append(
-                f"{card.display_name} 带 {card.count} 张，"
+                f"{card.display_name} 带 {total_count} 张，"
                 f"{RARITY_CN.get(card.rarity, card.rarity)}上限 {cap} 张"
             )
+        
+        new_cards.append(card)
+    
+    # 更新 cards 列表为新的列表
+    cards = new_cards
+    
+    # 如果移除了衍生牌，记录警告
+    if removed_tokens:
+        warnings.append(
+            f"已移除衍生牌（不能加入卡组）：{', '.join(removed_tokens)}"
+        )
+    
+    # 如果移除了非主国的精英牌，记录警告
+    if removed_non_main_elite:
+        warnings.append(
+            f"已移除非主国精英牌（必须由主国携带）：{', '.join(removed_non_main_elite)}"
+        )
+    
+    # 如果移除了其他国家的牌，记录警告
+    if removed_other_nations:
+        warnings.append(
+            f"已移除其他国家卡牌（只能使用主国/盟国/中立）：{', '.join(removed_other_nations)}"
+        )
+    
     if ally_cards > ALLY_MAX:
         warnings.append(f"盟国 {ally_cards} 张，上限 {ALLY_MAX} 张")
     main_cards = total - ally_cards + HQ_COUNT

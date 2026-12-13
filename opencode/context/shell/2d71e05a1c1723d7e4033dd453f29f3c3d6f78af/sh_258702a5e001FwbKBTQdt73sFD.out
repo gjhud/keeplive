@@ -1,0 +1,38 @@
+
+emoved handler tool_fix from plugin bilikards (90)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (89)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (88)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (87)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (86)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (85)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (84)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (83)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (82)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (81)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (80)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (79)
+[09:34:30.854] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (78)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1934]: Terminating plugin kards_match ...
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsmatch from plugin kards_match (77)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler capture_message from plugin kards_match (76)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler ktd from plugin kards_match (75)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler td from plugin kards_match (74)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler cards from plugin kards_match (73)
+[09:34:31.188] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kards_card_search from plugin kards_match (
+72)
+[09:34:31.198] [Core] [INFO] [star.star_manager:1131]: Loading plugin kards_match ...
+[09:34:31.245] [Core] [INFO] [star.star_manager:1215]: Plugin kards_match (0.1.0) by OpenCode: ???? QQ ??? KARDS ??????
+?
+??¨²?????? bilikards??
+[09:34:31.245] [Core] [INFO] [star.base:44]: Plugin kards_match log level: INFO.
+[09:34:31.859] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ??¨´????astrbot_execute_python????????{'code': "impo
+rt sys\nfrom pathlib import Path\nsys.path.insert(0, r'C:\\Users\\Administrator\\Documents\\??????')\nsys.path.insert(0
+, r'C:\\Users\\Administrator\\Documents\\??????\\data\\plugins\\kards_match')\nimport engine_bridge as eb\neng = eb.loa
+d_engine(Path(r'C:\\Users\\Administrator\\Documents\\??????\\data\\plugin_data\\kards_match'))\nprint('players:', eng.p
+layers, 'units:', len(eng.units))\nprint('root used by bridge:', eb.PROJECT_ROOT if hasattr(eb, 'PROJECT_ROOT') else '?
+')\n"}
+[09:34:34.993] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ??¨´????astrbot_execute_python????????{'code': "from
+ pathlib import Path\nimport re\nt = Path(r'C:\\Users\\Administrator\\Documents\\??????\\data\\plugins\\kards_match\\en
+gine_bridge.py').read_text(encoding='utf-8')\ni = t.find('def load_engine')\nprint(t[i:i+900])\n"}
+
+

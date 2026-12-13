@@ -1,0 +1,23 @@
+
+Name                           
+----                           
+astrbot_plugin_playwright_tools
+astrbot_plugin_vote            
+bilikards                      
+data                           
+kards_match                    
+opencode_bridge                
+watchmode                      
+web_access                     
+
+
+
+
+Path                                                                       LineNumber Line                                                                         
+----                                                                       ---------- ----                                                                         
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py              256         config_path = data_paths.DATA_DIR.parent.parent / "cmd_config.json"  
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\main.py        854         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\main.py        858             raise RuntimeError("cmd_config.json 缺少 dashboard.jwt_secret")    
+
+
+

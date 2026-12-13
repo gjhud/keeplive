@@ -1,0 +1,22 @@
+DONE
+LOCAL[DIY-Hs7v6f] = ["XW", "OB-3装甲列车", "OB-3 Armored Train", "Soviet", "tank", "Elite", 4, 4, 3, 6, "无法攻击。友方回合结束时，获得动员。", ["guard", "heavyArmor:1"], ["装甲列车", "火车", "防御单位", "守护", "重甲", "无法攻击", "动员"]]
+LOCAL[DIY-KOQbzL] = ["F5", "步兵第二十八联队", "28th Infantry Regiment", "Japan", "infantry", "Standard", 1, 0, 1, 1, "闪击\n部署：若友方总部防御力不大于10，获得+3+3。", ["blitz"], ["日本", "步兵", "闪击", "部署效果", "总部防御", "增益", "低费"]]
+LOCAL[DIY-qgeAB8] = ["Xr", "铁背团", "Ironback Regiment", "Britain", "infantry", "Elite", 7, 2, 5, 8, "一回合一次，反制1个敌方指令。", ["guard"], ["法国", "步兵", "守护", "反制指令", "每回合一次", "防御型", "精英"]]
+LOCAL[DIY-zi42Wf] = ["dP", "空中突袭", "Air Raid", "Japan", "order", "Special", 5, 0, 0, 0, "压制所有陆军。下个敌方回合中，敌方无法使用指令。", [], ["指令", "范围压制", "封锁指令", "控制", "空军"]]
+LOCAL[L3] = ["L3", "埃塞克斯团", "Essex Regiment", "Britain", "infantry", "Limited", 3, 1, 1, 7, "友方总部获得防御力后，使所有友方喷火获得+1/+1和-1行动花费。", ["guard"], ["英国", "步兵", "守护", "喷火兵", "增益", "减费", "总部防御"]]
+LOCAL[lK] = ["RA", "击溃", "Rout", "Germany", "order", "Special", 3, 0, 0, 0, "对 2 个敌方单位造成 3 点伤害。每消灭 1 个单位，敌方召集 1 个“溃军”。", [], ["直伤", "群体伤害", "伤害", "溃军", "撤退主题"]]
+LOCAL[XW] MISSING
+LOCAL[Xr] MISSING
+LOCAL[dP] MISSING
+LOCAL[F5] MISSING
+
+REMOTE[EU] card_id=ob3_armored_train name_zh=OB-3 装甲列车 type=tank rarity=Elite k=4 desc=无法攻击。友方回合结束时，获得动员。
+REMOTE[FX] card_id=28th_infantry_detachment name_zh=步兵第二十八联队 type=infantry rarity=Limited k=1 desc=部署：若友方总部防御力不大于 10，获得 +3+3。
+REMOTE[EL] card_id=the_steelbacks name_zh=铁背团 type=infantry rarity=Elite k=7 desc=一回合一次，反制 1 个敌方指令。
+REMOTE[FM] card_id=air_raid name_zh=空中突袭 type=order rarity=Special k=5 desc=压制所有陆军。下个敌方回合中，敌方无法使用指令。
+REMOTE[Fu] card_id=l335 name_zh=L3/35 type=tank rarity=Limited k=1 desc=部署：若友方总部防御力大于敌方总部，获得 +1+1。
+REMOTE[lK] card_id=rout name_zh=溃敌 type=order rarity=Standard k=1 desc=将 1 个花费不大于 2 的单位转换为“溃军”。
+REMOTE[Fa] card_id=humble name_zh=击溃 type=order rarity=Special k=3 desc=对 2 个敌方单位造成 3 点伤害。每消灭 1 个单位，敌方召集 1 个“溃军”。
+REMOTE[F5] MISSING
+
+no card_id F5

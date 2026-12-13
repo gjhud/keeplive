@@ -1,0 +1,4 @@
+OK
+TABLES user_decks,deck_meta
+user_decks cols=['user_key', 'main', 'ally', 'cards', 'updated'] rows=5
+deck_meta cols=['key', 'value'] rows=1
