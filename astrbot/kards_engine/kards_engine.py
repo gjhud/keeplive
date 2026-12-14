@@ -105,6 +105,7 @@ class EffectOp(str, Enum):
     ADD_TO_HAND = "add_to_hand"
     ADD_TOKEN = "add_token"
     ADD_EXTRA_SLOTS = "add_extra_slots"
+    LOSE_SLOTS = "lose_slots"
     ADD_K = "add_k"
     SET_K = "set_k"
     DAMAGE_HQ = "damage_hq"
@@ -158,6 +159,22 @@ class Effect:
     order: int = 0
     explicit_order: int | None = None
     condition: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        """按触发类型推断默认结算优先级（规则：部署 < 反制 < 单位主动效果 < 指令）。
+
+        仅当调用方未显式指定 priority（即仍为默认 ORDER_ACTIVE）时自动推断，
+        显式指定过的保持原值。
+        """
+        if self.priority != ORDER_ACTIVE:
+            return
+        t = str(self.trigger or "").lower()
+        if t in ("deploy", "on_deploy"):
+            self.priority = ORDER_DEPLOY
+        elif t in ("counter", "on_counter"):
+            self.priority = ORDER_COUNTER
+        elif t in ("order", "on_use", "use", "friendly_order", "enemy_order"):
+            self.priority = ORDER_ORDER
 
     @staticmethod
     def from_dict(d: dict[str, Any]) -> "Effect":
@@ -519,6 +536,7 @@ class Player:
     k: int = 0
     natural_slots: int = 0
     extra_slots: int = 0
+    slots_lost: int = 0  # 本局对战中失去的指挥点槽数（炸槽体系）
     morale: int = 0
     mulligan_used: bool = False
     turns_started: int = 0
@@ -671,6 +689,10 @@ class KardsEngine:
                 continue
             if c.out_of_deck:
                 errors.append(f"构筑外卡牌不能放入初始卡组: {c.id} {c.name}")
+                continue
+            # 老兵卡不可进构筑（新兵原版满足条件后升为老兵；_vet 版只能由升级产生）
+            if str(c.id).endswith("_vet"):
+                errors.append(f"老兵卡不可加入卡组构筑（只能由新兵升级获得）: {c.id} {c.name}")
                 continue
             # 检查国家规则：主国或中立，或盟国（但主国不能带盟国牌）
             if c.nation not in ("neutral", nation, ally_nation):
@@ -942,6 +964,27 @@ class KardsEngine:
         # 手牌花费修正（raid：下个敌方回合敌方手牌 +2）
         p = self.players[player_id]
         amount += int(getattr(p, "hand_cost_mod_this_turn", 0) or 0)
+        # 敌方场上单位的静态手牌花费光环（black_watch：敌方指令具有 +2 花费）
+        # 由对方玩家场上的 static hand_cost_mod 效果施加到本方手牌
+        enemy_pid = self.other_player(player_id)
+        for eu in self.own_units(enemy_pid):
+            for eff in self.card_effects.get(eu.card_id, []):
+                if eff.trigger not in ("static", "passive"):
+                    continue
+                if eff.op not in ("hand_cost_mod",):
+                    continue
+                if str(eff.target) not in ("enemy_hand_cards", "opponent_hand_cards"):
+                    continue
+                params = eff.params or {}
+                # 类型过滤：card_type=order 只影响指令；counterorders=True 只影响反制
+                if params.get("counterorders") and card.type != "counterorder":
+                    continue
+                want_type = str(params.get("card_type", "") or "")
+                if want_type and card.type != want_type:
+                    continue
+                if card.is_unit and want_type == "order":
+                    continue
+                amount += int(params.get("amount", 0) or 0)
         return max(0, int(card.cost) + int(amount))
 
     def first_order_cost_modification(self, player_id: str, card: Card) -> int:
@@ -1418,7 +1461,7 @@ class KardsEngine:
                     damage *= dmg_mult
                 damage = max(0, damage - reduction_vs)
                 final = t.apply_damage(damage)
-                self.emit_trigger("damage_dealt", source=a, source_owner=a.owner, target=t, event=Event(kind="damage_dealt", source_owner=a.owner, source_id=a.id), context={"amount": final, "target_unit": t, "cause": "attack"})
+                self.emit_trigger("damage_dealt", source=a, source_owner=a.owner, target=t, event=Event(kind="damage_dealt", source_owner=a.owner, source_id=a.id), context={"amount": final, "target_unit": t, "cause": "attack", "killed": bool(t.defense <= 0)})
                 self.emit_trigger("damage_received", source=t, source_owner=t.owner, event=Event(kind="damage_received", source_owner=t.owner, source_id=t.id), context={"amount": final, "attacker": a})
                 # 受伤响应：受到本单位伤害的单位获得 -3 攻（b4_203mm_howitzer）
                 for eff in self.card_effects.get(a.card_id, []):
@@ -1544,6 +1587,10 @@ class KardsEngine:
             a.abilities = [x for x in a.abilities if x not in ("烟幕", "smoke", "smokescreen")]
         if a.charge:
             a.abilities = [x for x in a.abilities if x not in ("冲击", "charge", "shock")]
+        # 攻击总部的单位效果广播（a34_comet：本单位对敌方总部造成伤害时抽 1 张牌）
+        self.emit_trigger("attack_hq", source=a, source_owner=a.owner, target=None,
+                          event=Event(kind="attack_hq", source_owner=a.owner, source_id=a.id),
+                          context={"amount": damage, "target_is_hq": True, "hq_owner": owner})
         self.check_victory()
         return {"damage": damage, "hq_defense": p.hq_defense}
 
@@ -1883,6 +1930,8 @@ class KardsEngine:
             # 例：P-40B 战斧「友方步兵部署或加入时，使其获得 +1+1」
             for other in [x for x in self.units if x.owner == player_id and x.id != unit.id]:
                 self.emit_trigger("friendly_deploy", source=other, source_owner=player_id, target=unit, event=event, context={"deployed": unit.id, "deployed_unit": unit, "line": line, "slot": slot})
+            # 部署者自己也响应友方部署（119 掷弹兵：自己部署时场上已有 35，应立即升级）
+            self.emit_trigger("friendly_deploy", source=unit, source_owner=player_id, target=unit, event=event, context={"deployed": unit.id, "deployed_unit": unit, "line": line, "slot": slot})
             # 敌方部署广播：敌方场上单位作为来源（pak_36：敌方坦克部署时对其造成 1 点伤害）
             enemy_pid = self.other_player(player_id)
             for other in [x for x in self.units if x.owner == enemy_pid]:
@@ -2083,6 +2132,9 @@ class KardsEngine:
             return False
         name_filter = params.get("name_filter")
         if name_filter and str(name_filter) not in str(card.name):
+            return False
+        # 老兵卡不可被开发/随机召集（除非显式 include_veterans=True）
+        if not params.get("include_veterans") and str(card.id).endswith("_vet"):
             return False
         return True
 
@@ -2466,10 +2518,28 @@ class KardsEngine:
                         elif eff.trigger == "friendly_order":
                             effects.append((eff, u))
                 # 敌方使用指令时触发（shibata_regiment / type_95_hago）
+                # 注意：friendly_order 只绑定友方单位，敌方单位不应响应（否则敌方阿德莱德会被我方出牌治疗）
                 _enemy_pid = self.other_player(so)
                 for u in list(self.own_units(_enemy_pid)):
                     for eff in self.card_effects.get(u.card_id, []):
-                        if eff.trigger in ("enemy_order", "friendly_order"):
+                        if eff.trigger == "enemy_order":
+                            effects.append((eff, u))
+        # lose_slots 全局广播：扫场上单位（e13a_jake：友方失去指挥点槽时全体 +1+1）
+        if trigger == "lose_slots":
+            _ls_pid = source_owner or self.current_player
+            for u in list(self.own_units(_ls_pid)):
+                for eff in self.card_effects.get(u.card_id, []):
+                    if eff.trigger == "lose_slots":
+                        effects.append((eff, u))
+        # retreat 全局广播：扫场上单位（typhoon_mk_ib：陆军撤退时抽 1 张牌）
+        if trigger == "retreat":
+            so = source_owner or self.current_player
+            for pid, p in self.players.items():
+                for u in list(self.own_units(pid)):
+                    if isinstance(source, Unit) and u.id == source.id:
+                        continue
+                    for eff in self.card_effects.get(u.card_id, []):
+                        if eff.trigger == "retreat":
                             effects.append((eff, u))
         # turn_start/turn_end 全局广播时也扫场上单位 + 本回合使用过的卡的触发效果（order 触发的回合结束效果）
         # 场上单位以 (eff, unit) 绑定来源，避免 target="source" 的效果拿不到单位（16th_rifles 等）
@@ -2547,6 +2617,26 @@ class KardsEngine:
                                 effects.append(Effect.from_dict(item))
                 except Exception as exc:
                     self.unapplied.append({"trigger": trigger, "error": f"trigger_extension:{exc}", "source_owner": source_owner})
+        # ---- 结算顺序排序 ----
+        # 规则：部署(0) < 反制(1) < 单位主动/被动效果(2) < 指令(3)
+        # 同优先级：卡面明确顺序(explicit_order)优先 → 单位前线到后线 → 单位从左到右 → 默认 order
+        _line_rank = {"front": 0, "friendly_support": 1, "enemy_support": 2}
+        def _resolve_sort_key(item):
+            eff, src_u = (item if isinstance(item, tuple) else (item, None))
+            pr = int(getattr(eff, "priority", ORDER_ACTIVE))
+            eo = getattr(eff, "explicit_order", None)
+            if eo is not None:
+                return (pr, 0, int(eo), 0, 0, 0)
+            if src_u is not None:
+                lr = _line_rank.get(str(getattr(src_u, "line", "")), 3)
+                _sl = getattr(src_u, "slot", 99)
+                sl = int(_sl) if _sl is not None else 99
+                return (pr, 1, 0, lr, sl, int(getattr(eff, "order", 0)))
+            return (pr, 2, 0, 0, 0, int(getattr(eff, "order", 0)))
+        try:
+            effects = sorted(effects, key=_resolve_sort_key)
+        except Exception as _sort_exc:
+            self.unapplied.append({"trigger": trigger, "error": f"resolve_sort:{_sort_exc}"})
         for eff in effects:
             _eff_source = None
             if isinstance(eff, tuple):
@@ -2641,6 +2731,11 @@ class KardsEngine:
                     amount = len(types) + 1
                 if params.get("amount_from") == "friendly_bomber_count":
                     amount = sum(1 for u in self.own_units(source_owner or self.current_player) if u.type == "bomber") + 1
+                # 本局对战中失去的指挥点槽数（144th_infantry_regiment：亡计伤害等于此值）
+                if params.get("amount_from") == "lost_command_slots":
+                    amount = int(getattr(self.players[source_owner or self.current_player], "slots_lost", 0))
+                if params.get("amount_from") == "lost_command_slots_plus_1":
+                    amount = int(getattr(self.players[source_owner or self.current_player], "slots_lost", 0)) + 1
                 if params.get("amount_from") == "friendly_unit_count":
                     amount = len(self.own_units(source_owner or self.current_player))
                 if params.get("amount_from") == "own_k":
@@ -2747,6 +2842,11 @@ class KardsEngine:
                     amount = sum(1 for u in self.own_units(source_owner or self.current_player) if str(u.nation).lower() != "france")
                 if params.get("amount_from") == "source_attack":
                     amount = source.attack if (source is not None and isinstance(source, Unit)) else 0
+                # 本局对战中失去的指挥点槽数（144th_infantry_regiment / shinyo_motorboats）
+                if params.get("amount_from") == "lost_command_slots":
+                    amount = int(getattr(self.players[source_owner or self.current_player], "slots_lost", 0))
+                if params.get("amount_from") == "lost_command_slots_plus_1":
+                    amount = int(getattr(self.players[source_owner or self.current_player], "slots_lost", 0)) + 1
                 p = self.players[pid]
                 if _hq_immune:
                     applied.append({"op": op, "target": pid, "immune": "enemy_turn"})
@@ -2883,6 +2983,11 @@ class KardsEngine:
                     a = len({u.nation for u in self.own_units(source_owner or self.current_player)})
                 elif params.get("attack_from") == "friendly_keyword_ge_2_count":
                     a = sum(1 for u in self.own_units(source_owner or self.current_player) if len(getattr(u, "abilities", []) or []) >= 2)
+                elif params.get("attack_from") == "enemy_slot_diff":
+                    # 敌方槽数比友方多出的差值（78th_yongsan：敌方每多 1 个槽 +1 攻）
+                    _p = self.players[source_owner or self.current_player]
+                    _e = self.players[self.other_player(source_owner or self.current_player)]
+                    a = max(0, int(_e.slots) - int(_p.slots))
                 else:
                     a = int(params.get("attack", params.get("atk", 1)))
                 if params.get("defense_from") == "friendly_infantry_excl_source":
@@ -3098,6 +3203,11 @@ class KardsEngine:
                     count = sum(1 for u in self.own_units(source_owner or self.current_player) if len(getattr(u, "abilities", []) or []) >= 2)
                 if params.get("amount_from") == "own_distinct_unit_type_count":
                     count = len({u.type for u in self.own_units(source_owner or self.current_player)})
+                # 补抽到手牌数 N（4th_brigade_nz：若手牌数小于 3，抽牌直至手牌数为 3）
+                if params.get("to_hand_size") is not None:
+                    _target_hand = int(params["to_hand_size"])
+                    _cur = len(self.players[pid].hand)
+                    count = max(0, _target_hand - _cur)
                 applied.extend({"op": op, "card": c.id} for c in self.draw(pid, count, only_units=bool(params.get("only_units", False))))
             elif op in (EffectOp.DISCARD.value, "discard", "弃置"):
                 pid = params.get("player", source_owner)
@@ -3375,10 +3485,36 @@ class KardsEngine:
                     applied.append({"op": op, "card": picked.id, "marked": True, "marks": marks, "added": added, "discarded_if_full": not added})
                 if not candidates:
                     self.unapplied.append({"op": op, "error": "no_matching_card_in_pool", "pool_params": pool_params})
+            elif op in ("lose_slots", "lose_command_slots", "失去指挥点槽"):
+                amount = int(params.get("amount", params.get("x", 1)))
+                # target 显式指定玩家：owner=自己，opponent=对方
+                _explicit = params.get("player") or params.get("target_player")
+                if not _explicit:
+                    if str(effect.target) in ("opponent", "enemy", "enemy_player"):
+                        _explicit = self.other_player(source_owner)
+                    elif str(effect.target) in ("all_players", "both_players"):
+                        _explicit = None
+                    else:
+                        _explicit = source_owner
+                if str(effect.target) in ("all_players", "both_players"):
+                    pids = list(self.players.keys())
+                else:
+                    player_ids = [t for t in targets if isinstance(t, str) and t in self.players]
+                    pids = list(dict.fromkeys(player_ids)) or [_explicit]
+                for pid in pids:
+                    self.players[pid].slots_lost += amount
+                    # 同步减少实际可用槽（slots 属性依赖 extra_slots）
+                    self.players[pid].extra_slots -= amount
+                    applied.append({"op": op, "player": pid, "slots_lost": self.players[pid].slots_lost, "slots": self.players[pid].slots})
+                    # 失去指挥点槽广播（日本炸槽体系：e13a_jake / 5th_regiment / 38th_independent 等）
+                    self.emit_trigger("lose_slots", source=None, source_owner=pid, target=None,
+                                      event=Event(kind="lose_slots", source_owner=pid),
+                                      context={"amount": amount, "player": pid,
+                                               "total_lost": self.players[pid].slots_lost})
             elif op in (EffectOp.ADD_EXTRA_SLOTS.value, "add_extra_slots", "额外槽数", "增加槽数"):
                 amount = int(params.get("amount", params.get("x", 1)))
                 player_ids = [t for t in targets if isinstance(t, str) and t in self.players]
-                pids = player_ids or [params.get("player", source_owner)]
+                pids = list(dict.fromkeys(player_ids)) or [params.get("player", source_owner)]
                 for pid in pids:
                     self.players[pid].extra_slots += amount
                     applied.append({"op": op, "player": pid, "extra_slots": self.players[pid].extra_slots, "slots": self.players[pid].slots})
@@ -3584,12 +3720,37 @@ class KardsEngine:
             elif op in (EffectOp.COPY.value, "copy", "复制"):
                 for t in targets:
                     if isinstance(t, Unit):
-                        clone = Card(id=t.card_id, name=t.name, type=t.type, nation=t.nation, rarity=None, token=True, cost=t.extra.get("cost", 0), attack=t.max_attack, defense=t.max_defense, abilities=list(t.abilities), effects=list(t.effects), salvaged=t.salvaged)
+                        # 复制老兵单位得到新兵形态（去掉 _vet 后缀）
+                        _csrc = t.card_id
+                        _cname = t.name
+                        if str(_csrc).endswith("_vet"):
+                            _recruit_id = str(_csrc)[:-4]
+                            _pool = None
+                            try:
+                                _pool = load_local_card_pool()
+                            except Exception:
+                                _pool = None
+                            _base = next((c for c in _pool if c.id == _recruit_id), None) if _pool else None
+                            if _base is not None:
+                                clone = Card(id=_base.id, name=_base.name, type=_base.type, nation=_base.nation, rarity=None, token=True, cost=_base.cost, attack=_base.attack, defense=_base.defense, abilities=list(_base.abilities), effects=list(_base.effects))
+                                self.add_to_hand(source_owner, clone); applied.append({"op": op, "target": t.id, "veteran_copy_as_recruit": True})
+                                continue
+                        clone = Card(id=_csrc, name=_cname, type=t.type, nation=t.nation, rarity=None, token=True, cost=t.extra.get("cost", 0), attack=t.max_attack, defense=t.max_defense, abilities=list(t.abilities), effects=list(t.effects), salvaged=t.salvaged)
                         self.add_to_hand(source_owner, clone); applied.append({"op": op, "target": t.id})
             elif op in (EffectOp.SALVAGE.value, "salvage", "收缴"):
                 for t in targets:
                     if isinstance(t, Unit):
-                        clone = Card(id=t.card_id, name=t.name, type=t.type, nation=source_owner and self.players[source_owner].nation or t.nation, rarity=None, token=True, cost=min(3, t.extra.get("cost", 3)), attack=1, defense=1, abilities=list(t.abilities), effects=list(t.effects), salvaged=True)
+                        # 收缴老兵单位得到新兵形态（去掉 _vet 后缀）
+                        _sid, _sname = t.card_id, t.name
+                        if str(_sid).endswith("_vet"):
+                            _rid = str(_sid)[:-4]
+                            try:
+                                _rb = next((c for c in load_local_card_pool() if c.id == _rid), None)
+                            except Exception:
+                                _rb = None
+                            if _rb is not None:
+                                _sid, _sname = _rb.id, _rb.name
+                        clone = Card(id=_sid, name=_sname, type=t.type, nation=source_owner and self.players[source_owner].nation or t.nation, rarity=None, token=True, cost=min(3, t.extra.get("cost", 3)), attack=1, defense=1, abilities=list(t.abilities), effects=list(t.effects), salvaged=True)
                         self.add_to_hand(source_owner, clone); applied.append({"op": op, "target": t.id})
             elif op in ("copy_self_to_hand", "复制自身到手牌"):
                 # 442nd_infantry_regiment：亡计敌方回合把本单位复制加入手牌
@@ -3714,8 +3875,19 @@ class KardsEngine:
                 line = str(params.get("line", FRONT))
                 for t in targets:
                     if isinstance(t, Unit):
-                        slot = len([u for u in self.units if u.owner == t.owner and u.line == line])
-                        t.line = line; t.slot = slot; t.attacked = False
+                        # 容量与前线控制权校验（do_18g：其他友方单位部署时移至前线）
+                        if not self.line_has_capacity(t.owner, line, exclude_id=t.id):
+                            applied.append({"op": op, "target": t.id, "skipped": "line_full", "line": line})
+                            continue
+                        if line == FRONT and self.front_controller not in (None, t.owner):
+                            applied.append({"op": op, "target": t.id, "skipped": "front_controlled_by_enemy"})
+                            continue
+                        if t.suppressed or t.inhibited:
+                            applied.append({"op": op, "target": t.id, "skipped": "suppressed_or_inhibited"})
+                            continue
+                        slot = len([u for u in self.units if u.owner == t.owner and u.line == line and u.id != t.id])
+                        t.line = line; t.slot = slot; t.attacked = False; t.moved = True
+                        self._refresh_front_controller()
                         applied.append({"op": op, "target": t.id, "line": line})
             elif op in (EffectOp.REMOVE_ABILITIES.value, "remove_abilities", "失去能力"):
                 abilities = [str(x) for x in (params.get("abilities") or [])]
@@ -4025,6 +4197,13 @@ class KardsEngine:
 
     def retreat(self, unit: Unit) -> None:
         p = self.players[unit.owner]
+        # 撤退广播（typhoon_mk_ib：陆军撤退时抽 1 张牌）
+        _retreat_line = unit.line
+        _retreat_type = unit.type
+        self.emit_trigger("retreat", source=unit, source_owner=unit.owner, target=unit,
+                          event=Event(kind="retreat", source_owner=unit.owner, source_id=unit.id),
+                          context={"from_line": _retreat_line, "unit_type": _retreat_type,
+                                   "retreating_unit": unit})
         if unit.line == FRONT:
             unit.line = FRIENDLY_SUPPORT
             # 支援阵线已满 -> hand; 容量未知则不阻塞
@@ -4306,11 +4485,11 @@ def card_from_bilikards(key: str, raw: Any) -> Card:
         nation = str(at(3, "neutral") or "neutral")
         card_type = str(at(4, "order") or "order")
         rarity = at(5) or None
+        # bilikards raw 顺序: [6]=kredits [7]=operation_cost [8]=attack [9]=defense
         kredits = int(at(6, 0) or 0)
-        # bilikards raw 顺序: [7]=attack [8]=defense [9]=max_defense，无独立行动费字段
-        attack = int(at(7, 0) or 0)
-        defense = int(at(8, 0) or 0)
-        operation_cost = 1
+        operation_cost = at(7)
+        attack = int(at(8, 0) or 0)
+        defense = int(at(9, 0) or 0)
         description = str(at(10, "") or "")
         keywords = list(at(11, []) or [])
         tags = list(at(12, []) or [])

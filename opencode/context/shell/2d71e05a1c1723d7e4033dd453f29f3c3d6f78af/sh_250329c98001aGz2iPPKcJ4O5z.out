@@ -1,7 +1,0 @@
-[19:10:35.793] [Core] [INFO] [core.astr_agent_run_util:188]: SILENCE_CONTINUE: 触发第 1/1 次续跑 (umo=test:private:driver, receipt=True)
-YIELDED ['中间结果', '初步答复', '续跑答复']
-STEPS 3
-ROUNDS 1
-MSGS 1
-INTEGRATION_PASS
-EXIT=0

@@ -1,0 +1,80 @@
+--- bridge session persistence ---
+
+LineNumber Line                                                                                              
+---------- ----                                                                                              
+         5 import json                                                                                       
+        75         json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()                
+        78         json.dumps(                                                                               
+       131         self.state_file = self.data_dir / "state.json"                                            
+       132         self.queue_file = self.data_dir / "queue.json"                                            
+       149             data = json.loads(self.state_file.read_text(encoding="utf-8"))                        
+       157                 json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8"            
+       160             self.logger.warning("保存 OpenCode 桥接状态失败: %s", exc)                                    
+       184             service = Path.home() / ".config" / "opencode" / "service.json"                       
+       185             return str(json.loads(service.read_text(encoding="utf-8")).get("password") or "")     
+       187             self.logger.warning("读取 OpenCode service.json 失败: %s", exc)                           
+       216         return {"Authorization": f"Basic {token}", "Content-Type": "application/json"}            
+       267                 json=payload,                                                                     
+       285                 return json.loads(text) if text else None                                         
+       290         sid = str(self.state.get("session_id") or "")                                             
+       306         self.state["session_id"] = sid                                                            
+       354     async def _list_sessions(self) -> list:                                                       
+       358         sessions = []                                                                             
+       367                 sessions.append(item)                                                             
+       371             for item in sessions:                                                                 
+       376                 sessions = same                                                                   
+       377         sessions.sort(                                                                            
+       382         total = len(sessions)                                                                     
+       384         for item in sessions[:cap]:                                                               
+       413         current = str(self.state.get("session_id") or "")                                         
+       468                 choices = await self._list_sessions()                                             
+       477                 choices = await self._list_sessions()                                             
+       491         current = str(self.state.get("session_id") or "")                                         
+       496         self.state["session_id"] = sid                                                            
+       498             await self._list_sessions()                                                           
+       602             "直接回复即可：#oc 答案 <内容>；多字段用 字段名=值，@ 隔开；也可直接发 JSON。"                                      
+       620                 parsed = json.loads(raw)                                                          
+       854         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"                     
+       855         data = json.loads(config_file.read_text(encoding="utf-8-sig"))                            
+       858             raise RuntimeError("cmd_config.json 缺少 dashboard.jwt_secret")                         
+       889                 json={"umo": umo, "message": [{"type": "plain", "text": body}]},                  
+       926     def _jsonable(value):                                                                         
+       927         """Convert queue metadata (sets/tuples) into JSON-safe values."""                         
+       929             return [OpenCodeBridge._jsonable(v) for v in value]                                   
+       931             return [OpenCodeBridge._jsonable(v) for v in value]                                   
+       933             return {str(k): OpenCodeBridge._jsonable(v) for k, v in value.items()}                
+       939     def _job_to_json(cls, job: Job) -> dict:                                                      
+       950             "progress_sig": cls._jsonable(job.progress_sig),                                      
+       956     def _job_from_json(cls, data: dict) -> Job:                                                   
+       977             pending = [self._job_to_json(job) for job in list(getattr(self._queue, "_queue", []))]
+       985             tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")   
+       988             self.logger.warning("保存 OpenCode 排队列表失败: %s", exc)                                    
+       991         """Restore pending jobs from queue.json; invalid data is ignored safely."""               
+       993             data = json.loads(self.queue_file.read_text(encoding="utf-8"))                        
+       999                     self._queue.put_nowait(self._job_from_json(item))                             
+      1064         sid = str(self.state.get("session_id") or "")                                             
+      1090             sid = str(self.state.get("session_id") or "")                                         
+      1185             sid = str(self.state.get("session_id") or "")                                         
+      1218         if sub in {"list", "列表", "sessions", "会话"}:                                               
+      1266             old = str(self.state.get("session_id") or "")                                         
+      1278             self.state.pop("session_id", None)                                                    
+      1284                     await self._list_sessions()                                                   
+      1298                 sid = str(self.state.get("session_id") or "")                                     
+      1361     @llm_tool(name="oc_sessions")                                                                 
+      1362     async def tool_oc_sessions(self, event: AstrMessageEvent):                                    
+
+
+
+--- plugin data files ---
+
+FullName                                                                                                Length LastWriteTime      
+--------                                                                                                ------ -------------      
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\main.py                               63250 2026/12/6 17:21:46 
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\README.md                              5261 2026/12/6 17:20:35 
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\_conf_schema.json                      4494 2026/12/4 13:50:58 
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__init__.py                              42 2026/11/26 21:01:29
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__\main.cpython-312.pyc      90151 2026/12/10 7:39:17 
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__\__init__.cpython-312.pyc    236 2026/12/10 7:39:17 
+
+
+

@@ -1,0 +1,14 @@
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8788          7756
+
+
+
+{"status":"ok","model":"BAAI/bge-small-zh-v1.5","dimensions":512,"loaded":true}
+--- err log ---
+INFO:     Started server process [7756]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8788 (Press CTRL+C to quit)
+

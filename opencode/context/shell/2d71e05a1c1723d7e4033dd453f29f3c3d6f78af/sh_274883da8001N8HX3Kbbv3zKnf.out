@@ -1,0 +1,33 @@
+== umo_aliases rows 32 cols ['created_at', 'updated_at', 'id', 'umo', 'creator_sender_id', 'auto_name', 'user_alias']
+== umo_senders rows 60 cols ['created_at', 'updated_at', 'id', 'umo', 'sender_id', 'sender_name']
+== platform_sessions rows 3 cols ['created_at', 'updated_at', 'inner_id', 'session_id', 'platform_id', 'creator', 'display_name', 'is_group']
+== preferences rows 20 cols ['created_at', 'updated_at', 'id', 'scope', 'scope_id', 'key', 'value']
+--- preferences all scopes ---
+('global', 'global', 'abconf_mapping', '{"val": {"c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca": {"path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json", "name": "1')
+('global', 'global', 'inactivated_llm_tools_plugin_state_migrated_v1', '{"val": true}')
+('global', 'global', 'migration_done_token_usage_1', '{"val": true}')
+('global', 'global', 'plugin_install_sources', '{"val": {"bilikards": {"schema_version": 1, "root_dir_name": "bilikards", "install_method": "market", "registry_url": nu')
+('global', 'global', 'umop_config_routing', '{"val": {"default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5": "c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca"}}')
+('umo', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'sel_conv_id', '{"val": "d3617f2a-7f43-4c51-9bcb-4bce58b88c34"}')
+('umo', 'default_1905724871:GroupMessage:2FCE820D74BC246886D42CDD151C7443_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "45410d98-9e71-4e50-96f4-fa6771f907cf"}')
+('umo', 'default_1905724871:GroupMessage:661DCF251569E52DB71C000ADEB09206_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "5b7db249-e733-4bc6-8893-f48ba48d82d5"}')
+('umo', 'default_1905724871:GroupMessage:673CF1ACD316ED7A2C03EAA4385667AE', 'sel_conv_id', '{"val": "ef3dd4d4-66a8-4d7b-ad0d-f00e2606782e"}')
+('umo', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5', 'sel_conv_id', '{"val": "bd9f21e8-051f-4ff3-b8b3-7255001ea7b8"}')
+('umo', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "151c4d62-23c8-41d3-afe6-9b2dd64be7f5"}')
+('umo', 'default_1905724871:GroupMessage:9A79758D5129175188235DCDB1354AD5', 'sel_conv_id', '{"val": "72761339-c616-46c3-a8a7-df96fb2fba69"}')
+('umo', 'default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "b58face4-0601-40c7-9eff-44c99fbeea97"}')
+('umo', 'default_1905724871:GroupMessage:BEF6DFD99478233DD6F37E9B6B08B2D0_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "559de3ed-e673-48bd-a107-ec49bfe108e7"}')
+('umo', 'default_1905724871:GroupMessage:CCD8EB1F96B6CF239A7B39EB66C79AD2_D5A12AC4F1FFE33A5472686CD476AAE6', 'sel_conv_id', '{"val": "c469668d-bfa1-4f3f-bbc0-f32bd7a57fdc"}')
+('umo', 'default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6', 'sel_conv_id', '{"val": "c4f11946-7809-4b2d-a63d-70285bf75415"}')
+('umo', 'webchat:FriendMessage:webchat!astrbot!856f2029-141a-45d5-b28c-b4bca6d9b5be', 'sel_conv_id', '{"val": "d13e972e-851b-4ca7-b80d-a5a281dcc37f"}')
+('umo', 'webchat:FriendMessage:webchat!astrbot!a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82', 'sel_conv_id', '{"val": "da7078ac-71c3-44eb-8e2d-505391c1feaa"}')
+('umo', 'webchat:FriendMessage:webchat!astrbot!e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sel_conv_id', '{"val": "a6107dd1-616b-4850-8f13-83bd20241f58"}')
+('unknown', 'unknown', 'session_groups', '{"val": {}}')
+--- umo_aliases ---
+('2026-11-26 08:32:02.033382', '2026-11-26 08:32:02.033382', 1, 'default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6', '9409958429924D11CEF91CC938C59FE5', '小爱和bilikards的故事', None)
+('2026-11-27 00:54:06.725149', '2026-11-27 00:54:06.725149', 2, 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_D5A12AC4F1FFE33A5472686CD476AAE6', '9409958429924D11CEF91CC938C59FE5', '小爱和bilikards的故事', None)
+('2026-11-27 00:54:22.941961', '2026-11-27 00:54:22.941961', 3, 'default_1905724871:GroupMessage:227CB5338AE25CCB278758C5508EAB2C_D5A12AC4F1FFE33A5472686CD476AAE6', '227CB5338AE25CCB278758C5508EAB2C', '小爱和bilikards的故事', None)
+('2026-11-27 04:24:29.894244', '2026-11-27 04:24:29.894244', 4, 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5', '9409958429924D11CEF91CC938C59FE5', 'KARDS新曙光贯虹', None)
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f92d' in position 210: illegal multibyte sequence

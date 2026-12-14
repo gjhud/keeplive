@@ -1,0 +1,26 @@
+
+LastWriteTime          MB FullName                                                                                                     
+-------------          -- --------                                                                                                     
+2026/12/14 15:26:37     0 C:\Users\Administrator\AppData\Local\uv\cache\.tmpHUplAp\onnxruntime\capi\onnxruntime_pybind11_state.pyd     
+2026/12/14 15:26:37  0.02 C:\Users\Administrator\AppData\Local\uv\cache\.tmpHUplAp\onnxruntime\capi\onnxruntime_providers_shared.dll   
+2026/12/14 15:26:35  0.08 C:\Users\Administrator\AppData\Local\uv\cache\.tmpHUplAp\onnxruntime\capi\onnxruntime_inference_collection.py
+2026/12/14 15:26:33 21.62 C:\Users\Administrator\AppData\Local\uv\cache\.tmpHUplAp\onnxruntime\capi\onnxruntime.dll                    
+2026/12/14 15:26:33     0 C:\Users\Administrator\AppData\Local\uv\cache\.tmpHUplAp\onnxruntime\capi\onnxruntime_collect_build_info.py  
+2026/12/14 15:21:17  0.01 C:\Users\Administrator\AppData\Local\uv\cache\.tmpvwkRMI\numpy\_utils\_pep440.py                             
+2026/12/14 15:21:17     0 C:\Users\Administrator\AppData\Local\uv\cache\.tmpvwkRMI\numpy\_utils\_pep440.pyi                            
+2026/12/14 15:21:17     0 C:\Users\Administrator\AppData\Local\uv\cache\.tmpvwkRMI\numpy\_utils\__init__.pyi                           
+
+
+
+--- uv connections ---
+
+RemoteAddress RemotePort       State
+------------- ----------       -----
+0.0.0.0                0       Bound
+151.101.0.223        443 Established
+
+
+
+--- mirror test ---
+https://pypi.tuna.tsinghua.edu.cn/simple/onnxruntime/ -> 200
+https://mirrors.aliyun.com/pypi/simple/onnxruntime/ -> 200

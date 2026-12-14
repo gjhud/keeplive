@@ -1,0 +1,42 @@
+openai-responses/Agents-A1
+    provider = openai
+    api_base = https://discovery-api.intern-ai.org.cn/v1
+    key = ['sk-b35b0d5...
+    model = Agents-A1
+    enable = True
+    timeout = 120
+openai-responses/Sage-S2.1-Flash
+    provider = openai
+    api_base = https://discovery-api.intern-ai.org.cn/v1
+    key = ['sk-b35b0d5...
+    model = Sage-S2.1-Flash
+    enable = True
+    timeout = 120
+openai-responses/deepseek-v4.1-flash-1017
+    provider = openai
+    api_base = https://discovery-api.intern-ai.org.cn/v1
+    key = ['sk-b35b0d5...
+    model = deepseek-v4.1-flash-1017
+    enable = True
+    timeout = 120
+openai-responses_1/sensenova-6.8-flash-lite
+    provider = openai
+    api_base = https://token.sensenova.cn/v1/
+    key = ['sk-reDAbrI...
+    model = sensenova-6.8-flash-lite
+    enable = True
+    timeout = 120
+openai-responses_1/sensenova-6.8-flash
+    provider = openai
+    api_base = https://token.sensenova.cn/v1/
+    key = ['sk-reDAbrI...
+    model = sensenova-6.8-flash
+    enable = True
+    timeout = 120
+openai-responses_1/glm-5.3
+    provider = openai
+    api_base = https://token.sensenova.cn/v1/
+    key = ['sk-reDAbrI...
+    model = glm-5.3
+    enable = True
+    timeout = 120

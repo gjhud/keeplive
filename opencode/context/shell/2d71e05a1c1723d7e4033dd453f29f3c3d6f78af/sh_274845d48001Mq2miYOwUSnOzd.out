@@ -1,0 +1,254 @@
+AVAILABLE_SESSION_RULE_KEYS = [
+    "session_service_config",
+    "session_plugin_config",
+    "kb_config",
+    f"provider_perf_{ProviderType.CHAT_COMPLETION.value}",
+    f"provider_perf_{ProviderType.SPEECH_TO_TEXT.value}",
+    f"provider_perf_{ProviderType.TEXT_TO_SPEECH.value}",
+]
+
+
+class SessionManagementServiceError(Exception):
+    pass
+
+
+class SessionManagementService:
+    def __init__(
+        self,
+        core_lifecycle: AstrBotCoreLifecycle,
+        db_helper: BaseDatabase,
+    ) -> None:
+        self.core_lifecycle = core_lifecycle
+        self.db_helper = db_helper
+
+    @staticmethod
+    def _payload(data: object) -> dict[str, Any]:
+        return data if isinstance(data, dict) else {}
+
+    @staticmethod
+    def _is_group_umo(umo: str) -> bool:
+        umo_lower = umo.lower()
+        return ":group:" in umo_lower or ":groupmessage:" in umo_lower
+                    col(Preference.key).in_(AVAILABLE_SESSION_RULE_KEYS),
+                )
+            )
+            prefs = result.scalars().all()
+            for pref in prefs:
+                umo_id = pref.scope_id
+                if umo_id not in umo_rules:
+                    umo_rules[umo_id] = {}
+                if pref.key == "session_plugin_config" and umo_id in pref.value["val"]:
+                    umo_rules[umo_id][pref.key] = pref.value["val"][umo_id]
+                else:
+                    umo_rules[umo_id][pref.key] = pref.value["val"]
+
+        if search:
+            alias_map = await self.get_umo_alias_map(list(umo_rules.keys()))
+            search_lower = search.lower()
+            filtered_rules = {}
+            for umo_id, rules in umo_rules.items():
+                if search_lower in umo_id.lower():
+                    filtered_rules[umo_id] = rules
+                    continue
+
+                svc_config = rules.get("session_service_config", {})
+                custom_name = svc_config.get("custom_name", "") if svc_config else ""
+                if custom_name and search_lower in custom_name.lower():
+                    filtered_rules[umo_id] = rules
+                    continue
+
+                alias_info = serialize_umo_alias(alias_map.get(umo_id), umo_id)
+                if any(
+                    search_lower in alias_info[key].lower()
+            "available_rule_keys": AVAILABLE_SESSION_RULE_KEYS,
+        }
+
+    async def update_session_rule(self, data: object) -> dict:
+        payload = self._payload(data)
+        umo = payload.get("umo")
+        rule_key = payload.get("rule_key")
+        rule_value = payload.get("rule_value")
+
+        if not umo:
+            raise SessionManagementServiceError("缺少必要参数: umo")
+        if not rule_key:
+            raise SessionManagementServiceError("缺少必要参数: rule_key")
+        if rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+            raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+
+        if rule_key == "session_plugin_config":
+            rule_value = {umo: rule_value}
+
+        await sp.session_put(umo, rule_key, rule_value)
+        return {"message": f"规则 {rule_key} 已更新", "umo": umo}
+
+    async def delete_session_rule(self, data: object) -> dict:
+        payload = self._payload(data)
+        umo = payload.get("umo")
+        rule_key = payload.get("rule_key")
+
+        if not umo:
+            raise SessionManagementServiceError("缺少必要参数: umo")
+
+        if rule_key:
+        if rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+            raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+
+        if rule_key == "session_plugin_config":
+            rule_value = {umo: rule_value}
+
+        await sp.session_put(umo, rule_key, rule_value)
+        return {"message": f"规则 {rule_key} 已更新", "umo": umo}
+
+    async def delete_session_rule(self, data: object) -> dict:
+        payload = self._payload(data)
+        umo = payload.get("umo")
+        rule_key = payload.get("rule_key")
+
+        if not umo:
+            raise SessionManagementServiceError("缺少必要参数: umo")
+
+        if rule_key:
+            if rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+                raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+            await sp.session_remove(umo, rule_key)
+            return {"message": f"规则 {rule_key} 已删除", "umo": umo}
+
+        await sp.clear_async("umo", umo)
+        return {"message": "所有规则已删除", "umo": umo}
+
+    async def delete_session_rules(self, data: object) -> dict:
+        payload = self._payload(data)
+        if payload.get("umo") and not payload.get("umos") and not payload.get("scope"):
+            return await self.delete_session_rule(payload)
+        return await self.batch_delete_session_rule(payload)
+            if rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+                raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+            await sp.session_remove(umo, rule_key)
+            return {"message": f"规则 {rule_key} 已删除", "umo": umo}
+
+        await sp.clear_async("umo", umo)
+        return {"message": "所有规则已删除", "umo": umo}
+
+    async def delete_session_rules(self, data: object) -> dict:
+        payload = self._payload(data)
+        if payload.get("umo") and not payload.get("umos") and not payload.get("scope"):
+            return await self.delete_session_rule(payload)
+        return await self.batch_delete_session_rule(payload)
+
+    async def batch_delete_session_rule(self, data: object) -> dict:
+        payload = self._payload(data)
+        umos = payload.get("umos", [])
+        scope = payload.get("scope", "")
+        group_id = payload.get("group_id", "")
+        rule_key = payload.get("rule_key")
+
+        if scope and not umos:
+            umos = await self.get_umos_by_scope(scope, group_id)
+
+        if not umos:
+            raise SessionManagementServiceError("缺少必要参数: umos 或有效的 scope")
+        if not isinstance(umos, list):
+            raise SessionManagementServiceError("参数 umos 必须是数组")
+        if rule_key and rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+            raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+
+        if rule_key and rule_key not in AVAILABLE_SESSION_RULE_KEYS:
+            raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")
+
+        success_count = 0
+        failed_umos = []
+        for umo in umos:
+            try:
+                if rule_key:
+                    await sp.session_remove(umo, rule_key)
+                else:
+                    await sp.clear_async("umo", umo)
+                success_count += 1
+            except Exception as exc:
+                logger.error(f"删除 umo {umo} 的规则失败: {exc!s}")
+                failed_umos.append(umo)
+
+        message = f"已删除 {success_count} 条规则"
+        if rule_key:
+            message = f"已删除 {success_count} 条 {rule_key} 规则"
+
+        result = {
+            "message": message,
+            "success_count": success_count,
+        }
+        if failed_umos:
+            result.update(
+                {
+                    "message": f"{message}，{len(failed_umos)} 条删除失败",
+                    "failed_umos": failed_umos,
+                }
+            )
+
+--- keys used when listing sessions ---
+
+LineNumber Line                                                                               
+---------- ----                                                                               
+        16 AVAILABLE_SESSION_RULE_KEYS = [                                                    
+        20     f"provider_perf_{ProviderType.CHAT_COMPLETION.value}",                         
+        21     f"provider_perf_{ProviderType.SPEECH_TO_TEXT.value}",                          
+        22     f"provider_perf_{ProviderType.TEXT_TO_SPEECH.value}",                          
+       172     async def get_umo_rules(                                                       
+       178         umo_rules = {}                                                             
+       184                     col(Preference.key).in_(AVAILABLE_SESSION_RULE_KEYS),          
+       190                 if umo_id not in umo_rules:                                        
+       191                     umo_rules[umo_id] = {}                                         
+       193                     umo_rules[umo_id][pref.key] = pref.value["val"][umo_id]        
+       195                     umo_rules[umo_id][pref.key] = pref.value["val"]                
+       198             alias_map = await self.get_umo_alias_map(list(umo_rules.keys()))       
+       200             filtered_rules = {}                                                    
+       201             for umo_id, rules in umo_rules.items():                                
+       203                     filtered_rules[umo_id] = rules                                 
+       206                 svc_config = rules.get("session_service_config", {})               
+       209                     filtered_rules[umo_id] = rules                                 
+       218                     filtered_rules[umo_id] = rules                                 
+       219             umo_rules = filtered_rules                                             
+       221         total = len(umo_rules)                                                     
+       222         all_umo_ids = list(umo_rules.keys())                                       
+       227         return {umo_id: umo_rules[umo_id] for umo_id in paginated_umo_ids}, total  
+       229     async def list_session_rules(                                                  
+       237         umo_rules, total = await self.get_umo_rules(                               
+       243         alias_map = await self.get_umo_alias_map(list(umo_rules.keys()))           
+       244         rules_list = [                                                             
+       246                 "rules": rules,                                                    
+       249             for umo, rules in umo_rules.items()                                    
+       289             "rules": rules_list,                                                   
+       305             "available_rule_keys": AVAILABLE_SESSION_RULE_KEYS,                    
+       308     async def update_session_rule(self, data: object) -> dict:                     
+       311         rule_key = payload.get("rule_key")                                         
+       312         rule_value = payload.get("rule_value")                                     
+       316         if not rule_key:                                                           
+       317             raise SessionManagementServiceError("缺少必要参数: rule_key")                
+       318         if rule_key not in AVAILABLE_SESSION_RULE_KEYS:                            
+       319             raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")            
+       321         if rule_key == "session_plugin_config":                                    
+       322             rule_value = {umo: rule_value}                                         
+       324         await sp.session_put(umo, rule_key, rule_value)                            
+       325         return {"message": f"规则 {rule_key} 已更新", "umo": umo}                       
+       327     async def delete_session_rule(self, data: object) -> dict:                     
+       330         rule_key = payload.get("rule_key")                                         
+       335         if rule_key:                                                               
+       336             if rule_key not in AVAILABLE_SESSION_RULE_KEYS:                        
+       337                 raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")        
+       338             await sp.session_remove(umo, rule_key)                                 
+       339             return {"message": f"规则 {rule_key} 已删除", "umo": umo}                   
+       344     async def delete_session_rules(self, data: object) -> dict:                    
+       347             return await self.delete_session_rule(payload)                         
+       348         return await self.batch_delete_session_rule(payload)                       
+       350     async def batch_delete_session_rule(self, data: object) -> dict:               
+       355         rule_key = payload.get("rule_key")                                         
+       364         if rule_key and rule_key not in AVAILABLE_SESSION_RULE_KEYS:               
+       365             raise SessionManagementServiceError(f"不支持的规则键: {rule_key}")            
+       371                 if rule_key:                                                       
+       372                     await sp.session_remove(umo, rule_key)                         
+       381         if rule_key:                                                               
+       382             message = f"已删除 {success_count} 条 {rule_key} 规则"                       
+       409         umo_rules, _ = await self.get_umo_rules(page=1, page_size=99999, search="")
+
+
+

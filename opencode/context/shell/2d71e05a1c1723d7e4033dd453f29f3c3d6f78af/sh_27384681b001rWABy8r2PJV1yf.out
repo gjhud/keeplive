@@ -1,0 +1,63 @@
+@router.post("/providers/test")
+async def test_provider_by_id(
+    payload: ProviderConfigRequest,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    provider_id = _required_text(payload.provider_id, "provider_id")
+    return ok(await service.test_provider(provider_id))
+
+
+@router.post("/providers/embedding-dimension")
+async def get_embedding_dimension_by_id(
+    payload: ProviderConfigRequest,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    body = _model_dict(payload)
+    provider_id = _required_text(payload.provider_id, "provider_id")
+    return ok(
+        await service.get_embedding_dimension(
+            _provider_config_for_dimension(service, provider_id, body)
+        )
+    )
+
+
+@router.patch("/providers/{provider_id:path}/enabled")
+async def set_provider_enabled(
+    provider_id: str,
+    payload: EnabledPatch,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+@router.post("/providers/{provider_id:path}/test")
+async def test_provider(
+    provider_id: str,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    return ok(await service.test_provider(provider_id))
+
+
+@router.post("/providers/{provider_id:path}/embedding-dimension")
+async def get_embedding_dimension(
+    provider_id: str,
+    payload: ProviderConfigRequest | None = None,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    body = _model_dict(payload)
+    return ok(
+        await service.get_embedding_dimension(
+            _provider_config_for_dimension(service, provider_id, body)
+        )
+    )
+
+
+@router.get("/providers/{provider_id:path}")
+async def get_provider(
+    provider_id: str,
+    merged: bool = Query(default=False),
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+

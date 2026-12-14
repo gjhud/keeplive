@@ -134,8 +134,9 @@
       "model": {
         "provider_id": "openai-responses_1/glm-5.3",
         "fallback_provider_ids": [
+          "openai-responses/Agents-A1",
+          "openai-responses/Sage-S2.1-Flash",
           "openai-responses_1/sensenova-6.8-flash",
-          "openai-responses/deepseek-v4.1-flash-1017",
           "openai-responses_1/sensenova-6.8-flash-lite"
         ],
         "request_max_retries": 5
@@ -151,7 +152,7 @@
         "overflow_strategy": "llm_compress",
         "instruction": "",
         "keep_recent_ratio": 0.15,
-        "provider_id": "openai-responses/deepseek-v4.1-flash-1017",
+        "provider_id": "openai-responses/Agents-A1",
         "fallback_max_tokens": 128000
       },
       "misc": {

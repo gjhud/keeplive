@@ -1,0 +1,55 @@
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\providers.py
+@router.put("/providers/by-id")
+async def update_provider_by_id(
+    payload: ProviderConfigRequest,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    provider_id = _required_text(payload.provider_id, "provider_id")
+    await service.update_provider(
+        provider_id,
+        payload.to_dashboard_config(fallback_id=provider_id),
+    )
+    return ok(message="更新成功，已经实时生效~")
+
+
+@router.delete("/providers/by-id")
+async def delete_provider_by_id(
+    provider_id: str = Query(...),
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    await service.delete_provider(provider_id)
+    return ok(message="删除成功，已经实时生效。")
+
+
+@router.patch("/providers/enabled")
+async def set_provider_enabled_by_id(
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\providers.py
+@router.put("/providers/{provider_id:path}")
+async def update_provider(
+    provider_id: str,
+    payload: ProviderConfigRequest,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    await service.update_provider(
+        provider_id,
+        payload.to_dashboard_config(fallback_id=provider_id),
+    )
+    return ok(message="更新成功，已经实时生效~")
+
+
+@router.delete("/providers/{provider_id:path}")
+async def delete_provider(
+    provider_id: str,
+    _auth: AuthContext = Depends(require_provider_scope),
+    service: ProviderConfigService = Depends(get_service),
+):
+    await service.delete_provider(provider_id)
+    return ok(message="删除成功，已经实时生效。")
+
+
+@legacy_router.get("/provider/template")
+async def get_dashboard_alias_provider_template(
+

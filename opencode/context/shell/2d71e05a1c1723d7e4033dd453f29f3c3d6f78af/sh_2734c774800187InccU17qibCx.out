@@ -1,0 +1,5 @@
+exists True size 94208
+tables: ['knowledge_bases', 'kb_documents', 'kb_media']
+knowledge_bases 0
+kb_documents 0
+kb_media 0

@@ -1,0 +1,34 @@
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+0.0.0.0           6185          1104
+
+
+
+--- log tail ---
+[14:37:39.602] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot ...
+[14:37:39.654] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot (4.4.0) by AstrBot Team: AstrBot's internal plugin, providing some basic capabilities.
+[14:37:39.655] [Core] [INFO] [star.star_manager:1131]: Loading plugin builtin_commands ...
+[14:37:39.737] [Core] [INFO] [star.star_manager:1215]: Plugin builtin_commands (0.0.1) by Soulter: AstrBot's internal plugin, providing all built-in commands such as /reset.
+[14:37:39.740] [astrbot_plugin_vote] [INFO] [astrbot_plugin_vote.main:107]: [vote] 定时广播已启动：sessions=['default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A'] times=['08:30', '16:30', '21:30']
+[14:37:39.751] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Agents-A1) ...
+[14:37:40.331] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Sage-S2.1-Flash) ...
+[14:37:40.332] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses/Sage-S2.1-Flash) as default chat model provider
+[14:37:40.333] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+[14:37:40.334] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+[14:37:40.336] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+[14:37:40.337] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+[14:37:40.339] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+[14:37:40.345] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: https://token.sensenova.cn/v1
+[14:37:40.640] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\默认项目\data\knowledge_base\kb.db
+[14:37:42.184] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[14:37:42.189] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[14:37:42.234] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[14:37:42.989] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://0.0.0.0:6185
+[14:37:42.990] [Core] [INFO] [dashboard.server:664]: WebUI listens on all interfaces. Check security. Set dashboard.host in data/cmd_config.json to change it.
+[14:37:45.049] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\默认项目\data\logs\event_loop_watchdog.log (rotates at 1048576 bytes).
+[14:37:45.050] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[14:37:45.059] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[14:37:46.110] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[14:37:48.758] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4259 LLMs from https://models.dev/api.json.
+

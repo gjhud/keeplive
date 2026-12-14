@@ -1,0 +1,35 @@
+
+
+ProcessId   : 1104
+CommandLine : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+
+
+--- parent 952 ---
+
+
+ProcessId   : 952
+CommandLine : "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+
+
+--- log tail ---
+
+     ___           _______.___________..______      .______     ______   .___________.
+    /   \         /       |           ||   _  \     |   _  \   /  __  \  |           |
+   /  ^  \       |   (----`---|  |----`|  |_)  |    |  |_)  | |  |  |  | `---|  |----`
+  /  /_\  \       \   \       |  |     |      /     |   _  <  |  |  |  |     |  |
+ /  _____  \  .----)   |      |  |     |  |\  \----.|  |_)  | |  `--'  |     |  |
+/__/     \__\ |_______/       |__|     | _| `._____||______/   \______/      |__|
+
+Welcome to AstrBot CLI!
+AstrBot CLI version: 4.29.4
+Dashboard is bundled with the package ¨C skipping download.
+[14:37:24.817] [Core] [INFO] [core.core_lifecycle:167]: AstrBot v4.29.4
+[14:37:25.377] [Core] [INFO] [core.persona_mgr:64]: Loaded 2 personas.
+[14:37:25.453] [Core] [INFO] [star.star_manager:306]: Plugin data has neither main.py nor data.py; skipping it.
+[14:37:25.458] [Core] [INFO] [star.star_manager:306]: Plugin web_access has neither main.py nor web_access.py; skipping it.
+[14:37:25.476] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_playwright_tools ...
+

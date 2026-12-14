@@ -1,0 +1,2 @@
+test provider: {"status": "ok", "message": null, "data": {"id": "openai_embedding", "model": "", "type": "embedding", "name": "openai_embedding", "status": "available", "error": null}}
+dimension: {"status": "ok", "message": null, "data": {"embedding_dimensions": 512}}

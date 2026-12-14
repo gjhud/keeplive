@@ -1,8 +1,0 @@
-186:        self._transition_state(AgentState.DONE)
-279:        self._state = AgentState.IDLE
-817:        if self._state == AgentState.IDLE:
-824:        self._transition_state(AgentState.RUNNING)
-910:            self._transition_state(AgentState.ERROR)
-1379:                        self._transition_state(AgentState.DONE)
-1554:        return self._state in (AgentState.DONE, AgentState.ERROR)
-1590:        self._transition_state(AgentState.DONE)

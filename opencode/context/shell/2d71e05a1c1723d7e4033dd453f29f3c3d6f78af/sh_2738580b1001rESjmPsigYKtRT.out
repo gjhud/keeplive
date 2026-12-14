@@ -1,0 +1,25 @@
+[14:37:40.333] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+[14:37:40.334] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+[14:37:40.336] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+[14:37:40.337] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+[14:37:40.339] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+[14:37:40.345] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: https://token.sensenova.cn/v1
+[14:37:42.989] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://0.0.0.0:6185
+[15:15:13.310] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[15:46:17.289] [Core] [INFO] [provider.manager:952]: Terminating provider adapter openai_embedding (6, 0, 0) ...
+[15:46:17.398] [Core] [INFO] [provider.manager:983]: Provider adapter openai_embedding terminated (6, 0, 0)
+[15:46:17.398] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+[15:46:17.422] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: http://127.0.0.1:8788/v1
+[15:46:17.649] [Core] [INFO] [provider.manager:896]: providers in user's config: ['openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/glm-5.3', 'openai_embedding']
+[15:46:35.046] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: http://127.0.0.1:8788/v1
+[15:46:35.113] [Core] [INFO] [services.config_service:1815]: 检测到 openai_embedding 的嵌入向量维度为 512
+
+--- ports ---
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8788          7756
+0.0.0.0           6185          1104
+
+
+

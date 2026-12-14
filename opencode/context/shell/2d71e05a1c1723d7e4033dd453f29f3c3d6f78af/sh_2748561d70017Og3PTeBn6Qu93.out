@@ -1,0 +1,14 @@
+
+Path                                                                                                       LineNumber Line                                                                                
+----                                                                                                       ---------- ----                                                                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\manager.py         84         """Default Provider instance. Deprecated; use get_using_provider()."""      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\manager.py         86         """Default speech-to-text Provider. Deprecated; use get_using_provider()."""
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\manager.py         88         """Default text-to-speech Provider. Deprecated; use get_using_provider()."""
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\manager.py        318     def get_using_provider(                                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py            504     def get_using_provider(self, umo: str | None = None) -> Provider | None:        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py            517         prov = self.provider_manager.get_using_provider(                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py            573         prov = self.provider_manager.get_using_provider(                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py            617         prov = self.provider_manager.get_using_provider(                            
+
+
+

@@ -1,0 +1,5 @@
+db: ('d3617f2a-7f43-4c51-9bcb-4bce58b88c34', 37479, 0, '2026-12-14 12:42:43.692538')
+file model: openai-responses/Agents-A1
+file fallback: ['openai-responses/Sage-S2.1-Flash', 'openai-responses_1/glm-5.3', 'openai-responses_1/sensenova-6.8-flash']
+file compression: openai-responses/Agents-A1
+mtime: 20:42:17

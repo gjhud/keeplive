@@ -779,11 +779,6 @@ BATCH_23 = {
         Effect(op="destroy", target="specified", trigger="order"),
         Effect(op="draw", target="owner", params={"amount": 2}, trigger="order"),
     ],
-    "desperate_measures": [
-        Effect(op="damage", target="enemy_unit", params={"amount": 2}, trigger="order"),
-        Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="order"),
-        Effect(op="add_extra_slots", target="owner", params={"amount": -1}, trigger="order"),
-    ],
 }
 
 SKIPPED_BATCH_23 = [
@@ -1907,10 +1902,6 @@ BATCH_54 = {
     # 537 7th_brigade: no-hand veteran + deploy discard not implemented -> skipped.
     # 538 4th_brigade_nz: conditional draw-to-3 not implemented -> skipped.
     # 539 3_7_inch_mountain_howitzer: attack-left-splash not implemented -> skipped.
-    "F5": [
-        Effect(op="grant", target="source", params={"ability": "blitz"}, trigger="deploy"),
-        Effect(op="buff", target="source", params={"attack": 3, "defense": 3}, trigger="deploy", condition={"own_hq_defense_le_10": True}),
-    ],
 }
 
 SKIPPED_BATCH_54 = [
@@ -1992,10 +1983,6 @@ BATCH_57 = {
     ],
     # 565 28th_infantry_regiment: combat-survivor trigger not implemented -> skipped.
     # 566 4th_alpini_regiment: deploy deck-token not implemented -> skipped.
-    "ferocious_assault": [
-        Effect(op="destroy", target="specified", trigger="order", condition={"target_type_in": ["infantry"]}),
-        Effect(op="add_extra_slots", target="owner_hand", params={"amount": -1}, trigger="order", condition={"target_attack_gt_own_slots": True}),
-    ],
     # 568 last_ditch_force: destroy-all + K-slots + deck attack not implemented -> skipped.
     # 569 7th_recon: death conditional face-up draw not implemented -> skipped.
     # 570 j2m_raiden: enemy-order trigger not implemented -> skipped.
@@ -3001,10 +2988,6 @@ BATCH_90 = {
         Effect(op="heal_hq", target="own_hq", params={"amount": 5, "self": True}, trigger="order"),
     ],
     # 893 edge_of_the_empire: shuffle-hand + end-turn draw not implemented -> skipped.
-    "southern_plan": [
-        Effect(op="add_extra_slots", target="own_hq", params={"amount": 1}, trigger="order"),
-        Effect(op="add_extra_slots", target="enemy_hq", params={"amount": -1}, trigger="order"),
-    ],
     "56th_recon": [
         Effect(op="damage", target="enemy_unit", params={"amount": 1}, trigger="death"),
     ],
@@ -3860,10 +3843,6 @@ BATCH_118 = {
     # 1177 one_roof: draw + lost-slot K not implemented -> skipped.
     # 1178 the_great_expanse: equalize slots + buff not implemented -> skipped.
     # 1179 grand_plans: discard + draw-higher not implemented -> skipped.
-    "commit_the_reserves": [
-        Effect(op="destroy", target="specified", trigger="order", condition={"target_attack_gt_own_slots": False}),
-        Effect(op="add_extra_slots", target="owner", params={"amount": -1}, trigger="order"),
-    ],
 }
 
 SKIPPED_BATCH_118 = [
@@ -6451,7 +6430,7 @@ def register_per_card_effects(engine: KardsEngine) -> None:
         register_singles_2(engine)
     except ImportError:
         pass
-    for batch in (BATCH_TURN_START, BATCH_MISC, BATCH_JAPAN_INFANTRY, BATCH_LIGHT_INFANTRY, BATCH_1, BATCH_2, BATCH_3, BATCH_4, BATCH_5, BATCH_6, BATCH_7, BATCH_8, BATCH_9, BATCH_10, BATCH_11, BATCH_12, BATCH_13, BATCH_14, BATCH_15, BATCH_16, BATCH_17, BATCH_18, BATCH_19, BATCH_20, BATCH_21, BATCH_22, BATCH_23, BATCH_24, BATCH_25, BATCH_26, BATCH_27, BATCH_28, BATCH_29, BATCH_30, BATCH_31, BATCH_32, BATCH_33, BATCH_34, BATCH_35, BATCH_36, BATCH_37, BATCH_38, BATCH_39, BATCH_40, BATCH_41, BATCH_42, BATCH_43, BATCH_44, BATCH_45, BATCH_46, BATCH_47, BATCH_48, BATCH_49, BATCH_50, BATCH_51, BATCH_52, BATCH_53, BATCH_54, BATCH_55, BATCH_56, BATCH_57, BATCH_58, BATCH_59, BATCH_60, BATCH_61, BATCH_62, BATCH_63, BATCH_64, BATCH_65, BATCH_66, BATCH_67, BATCH_68, BATCH_69, BATCH_70, BATCH_71, BATCH_72, BATCH_73, BATCH_74, BATCH_75, BATCH_76, BATCH_77, BATCH_78, BATCH_79, BATCH_80, BATCH_81, BATCH_82, BATCH_83, BATCH_84, BATCH_85, BATCH_86, BATCH_87, BATCH_88, BATCH_89, BATCH_90, BATCH_91, BATCH_92, BATCH_93, BATCH_94, BATCH_95, BATCH_96, BATCH_97, BATCH_98, BATCH_99, BATCH_100, BATCH_101, BATCH_102, BATCH_103, BATCH_104, BATCH_105, BATCH_106, BATCH_107, BATCH_108, BATCH_109, BATCH_110, BATCH_111, BATCH_112, BATCH_113, BATCH_114, BATCH_115, BATCH_116, BATCH_117, BATCH_118, BATCH_119, BATCH_120, BATCH_121, BATCH_122, BATCH_123, BATCH_124, BATCH_125, BATCH_126, BATCH_127, BATCH_128, BATCH_129, BATCH_130, BATCH_131, BATCH_132, BATCH_133, BATCH_134, BATCH_135, BATCH_136, BATCH_137, BATCH_138, BATCH_139, BATCH_140, BATCH_141, BATCH_142, BATCH_143, BATCH_144, BATCH_145, BATCH_146, BATCH_147, BATCH_148, BATCH_149, BATCH_150, BATCH_151, BATCH_152, BATCH_153, BATCH_154, BATCH_155, BATCH_156, BATCH_157, BATCH_158, BATCH_159, BATCH_160, BATCH_161, BATCH_162, BATCH_163, BATCH_164, BATCH_165, BATCH_166, BATCH_167, BATCH_200, BATCH_300, BATCH_400, BATCH_500, BATCH_600):
+    for batch in (BATCH_TURN_START, BATCH_MISC, BATCH_JAPAN_INFANTRY, BATCH_LIGHT_INFANTRY, BATCH_1, BATCH_2, BATCH_3, BATCH_4, BATCH_5, BATCH_6, BATCH_7, BATCH_8, BATCH_9, BATCH_10, BATCH_11, BATCH_12, BATCH_13, BATCH_14, BATCH_15, BATCH_16, BATCH_17, BATCH_18, BATCH_19, BATCH_20, BATCH_21, BATCH_22, BATCH_23, BATCH_24, BATCH_25, BATCH_26, BATCH_27, BATCH_28, BATCH_29, BATCH_30, BATCH_31, BATCH_32, BATCH_33, BATCH_34, BATCH_35, BATCH_36, BATCH_37, BATCH_38, BATCH_39, BATCH_40, BATCH_41, BATCH_42, BATCH_43, BATCH_44, BATCH_45, BATCH_46, BATCH_47, BATCH_48, BATCH_49, BATCH_50, BATCH_51, BATCH_52, BATCH_53, BATCH_54, BATCH_55, BATCH_56, BATCH_57, BATCH_58, BATCH_59, BATCH_60, BATCH_61, BATCH_62, BATCH_63, BATCH_64, BATCH_65, BATCH_66, BATCH_67, BATCH_68, BATCH_69, BATCH_70, BATCH_71, BATCH_72, BATCH_73, BATCH_74, BATCH_75, BATCH_76, BATCH_77, BATCH_78, BATCH_79, BATCH_80, BATCH_81, BATCH_82, BATCH_83, BATCH_84, BATCH_85, BATCH_86, BATCH_87, BATCH_88, BATCH_89, BATCH_90, BATCH_91, BATCH_92, BATCH_93, BATCH_94, BATCH_95, BATCH_96, BATCH_97, BATCH_98, BATCH_99, BATCH_100, BATCH_101, BATCH_102, BATCH_103, BATCH_104, BATCH_105, BATCH_106, BATCH_107, BATCH_108, BATCH_109, BATCH_110, BATCH_111, BATCH_112, BATCH_113, BATCH_114, BATCH_115, BATCH_116, BATCH_117, BATCH_118, BATCH_119, BATCH_120, BATCH_121, BATCH_122, BATCH_123, BATCH_124, BATCH_125, BATCH_126, BATCH_127, BATCH_128, BATCH_129, BATCH_130, BATCH_131, BATCH_132, BATCH_133, BATCH_134, BATCH_135, BATCH_136, BATCH_137, BATCH_138, BATCH_139, BATCH_140, BATCH_141, BATCH_142, BATCH_143, BATCH_144, BATCH_145, BATCH_146, BATCH_147, BATCH_148, BATCH_149, BATCH_150, BATCH_151, BATCH_152, BATCH_153, BATCH_154, BATCH_155, BATCH_156, BATCH_157, BATCH_158, BATCH_159, BATCH_160, BATCH_161, BATCH_162, BATCH_163, BATCH_164, BATCH_165, BATCH_166, BATCH_167, BATCH_200, BATCH_300, BATCH_400, BATCH_500, BATCH_600, BATCH_700, BATCH_701, BATCH_702, BATCH_703, BATCH_704, BATCH_705):
         for card_id, effects in batch.items():
             engine.register_card_effects(card_id, [dict(op=e.op, target=e.target, params=dict(e.params), trigger=e.trigger, priority=e.priority, order=e.order, explicit_order=e.explicit_order, condition=dict(e.condition)) for e in effects])
     # 条件：弃掉的牌就是自己（p1y_ginga / ki21_sally）
@@ -6609,6 +6588,12 @@ def register_per_card_effects(engine: KardsEngine) -> None:
     # 伤害来源是自己（matilda_mk_ii / ju_87_b_stuka）
     engine.register_condition("damaged_by_self", lambda source, source_owner, target, event, context, expected=True: bool(source is not None and isinstance(target, Unit) and context.get("cause") in ("attack", "damage")) is bool(expected))
     engine.register_condition("damaged_by_this", lambda source, source_owner, target, event, context, expected=True: bool(source is not None and isinstance(target, Unit)) is bool(expected))
+    # 伤害后目标被消灭（hudson_mk_iii：本单位消灭 1 个单位后）
+    def _cond_killed_by_this(source, source_owner, target, event, context, expected=True):
+        if not isinstance(context, dict):
+            return not expected
+        return bool(context.get("killed")) is bool(expected)
+    engine.register_condition("killed_by_this", _cond_killed_by_this)
     # 目标被这次伤害消灭（breakthrough / dive_bombing）
     engine.register_condition("target_destroyed_by_this", lambda source, source_owner, target, event, context, expected=True: bool(isinstance(target, Unit) and (target.defense <= 0 or target.id not in [u.id for u in engine.units])) is bool(expected))
     # 消灭来源（dornier_do_217）/ 友方消灭（marder_iii_h / 158_nachschub）
@@ -6689,6 +6674,49 @@ def register_per_card_effects(engine: KardsEngine) -> None:
         result = str(getattr(deployed, "type", "")).lower() in ("infantry", "步兵")
         return result if expected else (not result)
     engine.register_condition("deployed_is_infantry", _cond_deployed_is_infantry)
+    # deployed_is_guard（argyllshire_highlanders：友方守护单位部署或召集时）
+    def _cond_deployed_is_guard(source, source_owner, target, event, context, expected=True):
+        deployed = None
+        if isinstance(context, dict):
+            deployed = context.get("deployed_unit")
+        if deployed is None and target is not None:
+            deployed = target
+        if deployed is None:
+            return not expected
+        result = bool(getattr(deployed, "has", None) and deployed.has("guard"))
+        return result if expected else (not result)
+    engine.register_condition("deployed_is_guard", _cond_deployed_is_guard)
+    # 撤退的是陆军（typhoon_mk_ib：陆军撤退时抽 1 张牌）
+    def _cond_retreating_is_ground(source, source_owner, target, event, context, expected=True):
+        u = (context or {}).get("retreating_unit") or source or target
+        t = str(getattr(u, "type", "")).lower()
+        result = t in ("infantry", "tank", "artillery", "ground")
+        return result if expected else (not result)
+    engine.register_condition("retreating_is_ground", _cond_retreating_is_ground)
+    # 本局对战中自己失去的槽数 >= 2（one_roof）
+    engine.register_condition("own_lost_slots_ge_2",
+        lambda source, source_owner, target, event, context, expected=True:
+            bool(int(getattr(engine.players.get(source_owner or engine.current_player), "slots_lost", 0)) >= 2) is bool(expected))
+    # 目标攻击力 > 友方槽数（ferocious_assault）
+    def _cond_target_attack_gt_own_slots(source, source_owner, target, event, context, expected=True):
+        if not isinstance(target, Unit):
+            return not expected
+        p = engine.players.get(source_owner or engine.current_player)
+        result = int(target.attack) > int(p.slots if p else 0)
+        return result if expected else (not result)
+    engine.register_condition("target_attack_gt_own_slots", _cond_target_attack_gt_own_slots)
+    # 目标攻击力 <= 友方槽数（commit_the_reserves）
+    def _cond_target_attack_le_own_slots(source, source_owner, target, event, context, expected=True):
+        if not isinstance(target, Unit):
+            return not expected
+        p = engine.players.get(source_owner or engine.current_player)
+        result = int(target.attack) <= int(p.slots if p else 0)
+        return result if expected else (not result)
+    engine.register_condition("target_attack_le_own_slots", _cond_target_attack_le_own_slots)
+    def _cond_friendly_name_exists(source, source_owner, target, event, context, expected=True):
+        pid = source_owner or getattr(source, "owner", None) or engine.current_player
+        return bool(any(str(expected) in str(u.name) for u in engine.own_units(pid)))
+    engine.register_condition("friendly_name_exists", _cond_friendly_name_exists)
     # deployed_is_unit（266th_guard_rifles_vet：友方部署单位时）
     def _cond_deployed_is_unit(source, source_owner, target, event, context, expected=True):
         deployed = None
@@ -6917,7 +6945,8 @@ BATCH_600 = {
     ],
     # 596 the_adelaide_rifles「友方使用最左侧或最右侧手牌时，使友方总部获得 +1 防御力。」
     "the_adelaide_rifles": [
-        Effect(op="heal_hq", target="own_hq", params={"amount": 1}, trigger="order",
+        # 单位在场监听友方使用手牌：走 friendly_order（场上单位遍历路径），条件判断最左/最右手牌
+        Effect(op="heal_hq", target="own_hq", params={"amount": 1}, trigger="friendly_order",
                condition={"used_edge_hand_card": True}),
     ],
     # 597 usaaf_spitfire_mk_v「防御力不小于 3 的友方空军具有闪击。」
@@ -6953,3 +6982,317 @@ SKIPPED_BATCH_600: list[dict] = [
 ]
 
 VANILLA_BATCH_600: set[str] = set()
+
+# ============ BATCH_700：按卡表顺序补注册（英国单位/指令） ============
+BATCH_700 = {
+    # 注：以下 6 张反制卡已在 per_card_effects_singles.py 用 register_counterorder 正确注册，
+    # 不能再写进 BATCH dict（会覆盖 counter_condition/counter_effects，导致反制不触发）：
+    # aerial_reconnaissance / interception / the_merchant_navy /
+    # national_fire_service / secret_operatives / rescue_mission
+    # 暴风 Mk V tempest_mk_v「敌方回合中，具有 +4 攻击力。」
+    "tempest_mk_v": [
+        Effect(op="buff", target="source", params={"attack": 4, "defense": 0},
+               trigger="static", condition={"enemy_turn": True}),
+    ],
+    # 黑卫士兵团 black_watch「敌方指令具有 +2 花费。」
+    "black_watch": [
+        Effect(op="hand_cost_mod", target="enemy_hand_cards",
+               params={"card_type": "order", "amount": 2}, trigger="static"),
+    ],
+    # A34 彗星 a34_comet「本单位对敌方总部造成伤害时，抽 1 张牌。」
+    "a34_comet": [
+        Effect(op="draw", target="owner", params={"amount": 1}, trigger="attack_hq"),
+    ],
+    # 十字军 Mk II crusader_mk_ii「友方使用英国指令时，抽 1 张牌。」
+    "crusader_mk_ii": [
+        Effect(op="draw", target="owner", params={"amount": 1},
+               trigger="friendly_order", condition={"nation": "Britain"}),
+    ],
+    # 第 1 突击队 no_1_commando「消灭受到本单位对战伤害的单位。」
+    "no_1_commando": [
+        Effect(op="destroy", target="unit", trigger="damage_dealt",
+               condition={"damaged_by_this": True}),
+    ],
+}
+
+VANILLA_BATCH_700: set[str] = set()
+
+
+# ============ BATCH_701：英国/苏联单位补注册 ============
+BATCH_701 = {
+    # 阿盖尔和萨瑟兰高地人团 argyllshire_highlanders「友方守护单位部署或召集时，本单位获得 +1+1。」
+    "argyllshire_highlanders": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1},
+               trigger="friendly_deploy", condition={"deployed_is_guard": True}),
+    ],
+    # 9.2 英寸岸防炮 9_2_coastal_gun「本单位造成伤害时，使友方总部获得同等防御力。」
+    "9_2_coastal_gun": [
+        Effect(op="heal_hq", target="own_hq",
+               params={"amount_from": "context_damage_amount"}, trigger="damage_dealt"),
+    ],
+    # 兰开斯特 B.III lancaster_b_iii「本单位对总部造成伤害时，使敌方手牌获得 +1 花费。」
+    "lancaster_b_iii": [
+        Effect(op="hand_cost_mod", target="enemy_hand_cards",
+               params={"amount": 1}, trigger="attack_hq"),
+    ],
+    # 哈德逊 Mk III hudson_mk_iii「本单位消灭 1 个单位后，具有奋战，直到回合结束。」
+    "hudson_mk_iii": [
+        Effect(op="grant", target="source", params={"ability": "fury"},
+               trigger="damage_dealt", condition={"killed_by_this": True}),
+    ],
+    # Ki-27 九七战 ki27_nate「亡计：随机将 1 张花费不大于 1 的日本单位加入手牌。」
+    # 虚空生成：从卡池随机取牌（不是从牌库抽）
+    "ki27_nate": [
+        Effect(op="add_token", target="owner",
+               params={"count": 1,
+                       "pool": {"nation": "Japan", "is_unit": True, "max_cost": 1}},
+               trigger="death"),
+    ],
+    # 144th_infantry_regiment「亡计：对敌方总部造成等同于本局对战友方失去的指挥点槽数的伤害。」
+    # 引擎无槽位受损机制（natural_slots 只会递增），无法表达 -> 跳过
+}
+
+VANILLA_BATCH_701: set[str] = set()
+
+
+SKIPPED_BATCH_701: list[dict] = [
+    {"card_id": "144th_infantry_regiment", "name_zh": "步兵第百四十四联队", "batch": 701,
+     "reason": "no_command_slot_loss_mechanic"},
+]
+
+# ============ BATCH_702：第三批（20 张） ============
+BATCH_702 = {
+    # 丛林热 jungle_fever「本回合，使所有单位获得 +3 攻击力。压制未攻击的友方单位。」
+    "jungle_fever": [
+        Effect(op="buff", target="all_units", params={"attack": 3, "defense": 0}, trigger="order"),
+        Effect(op="suppress", target="own_all_units", params={"not_attacked_this_turn": True}, trigger="order"),
+    ],
+    # 反击攻势 counter_offensive「每有 1 个受伤单位，使 1 个步兵或坦克获得一次 +2+1。」
+    "counter_offensive": [
+        Effect(op="buff", target="specified",
+               params={"attack_from": "wounded_unit_count_x2", "defense_from": "wounded_unit_count"},
+               trigger="order"),
+    ],
+    # 第 35 掷弹兵团 35_grenadier_vet「友方回合结束时，对敌方总部造成 4 点伤害。」
+    "35_grenadier_vet": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 4}, trigger="turn_end"),
+    ],
+    # 第 119 掷弹兵团 119_grenadier_vet「友方回合结束时，使所有敌方单位获得 -1-2。」
+    "119_grenadier_vet": [
+        Effect(op="buff", target="enemy_all_units", params={"attack": -1, "defense": -2}, trigger="turn_end"),
+    ],
+    # 黑桃 A 师 ace_of_spades_vet「友方回合开始时，将所有单位返回手牌。」
+    "ace_of_spades_vet": [
+        Effect(op="return_to_hand", target="all_units", trigger="turn_start"),
+    ],
+    # 四号坦克 H 型 panzer_ivh_vet「所有攻击力不小于 4 的友方陆军具有闪击。」
+    "panzer_ivh_vet": [
+        Effect(op="grant", target="own_all_units", params={"ability": "blitz"},
+               trigger="static", condition={"target_attack_ge_4": True}),
+    ],
+    # 新西兰第 4 旅 4th_brigade_nz「部署：若手牌数小于 3，抽牌直至手牌数为 3。」
+    "4th_brigade_nz": [
+        Effect(op="draw", target="owner", params={"to_hand_size": 3}, trigger="deploy"),
+    ],
+    # 前沿基地 forward_base「弃掉最左侧手牌。对 1 个单位造成等同于其花费的伤害。」
+    "forward_base": [
+        Effect(op="discard", target="owner", params={"leftmost": True}, trigger="order"),
+        Effect(op="damage", target="specified", params={"amount_from": "discarded_cost"}, trigger="order"),
+    ],
+    # 美国陆军航空队 usaaf「抽 1 张美国轰炸机和 1 张美国战斗机。」
+    "usaaf": [
+        Effect(op="draw_filtered", target="owner",
+               params={"nation": "USA", "card_type": "bomber", "amount": 1}, trigger="order"),
+        Effect(op="draw_filtered", target="owner",
+               params={"nation": "USA", "card_type": "fighter", "amount": 1}, trigger="order"),
+    ],
+    # 伞降突袭 parachute_assault「召集数个第 506 空降步兵团，直到已满。使其获得闪击和冲击。」
+    "parachute_assault": [
+        Effect(op="add_token", target="owner",
+               params={"count": "fill_line", "line": "front", "grant": ["blitz", "charge"],
+                       "card": {"id": "506th_airborne_infantry", "name": "第 506 空降步兵团",
+                                "type": "infantry", "nation": "USA", "rarity": None, "token": True,
+                                "cost": 4, "attack": 4, "defense": 4, "abilities": ["airborne"]}},
+               trigger="order"),
+    ],
+    # 击退进攻 repel_the_attack「使所有敌方单位撤退。若不是最右侧手牌，结束回合。」
+    "repel_the_attack": [
+        Effect(op="retreat", target="enemy_all_units", trigger="order"),
+        Effect(op="force_end_turn", target="owner",
+               params={"unless_rightmost_hand": True}, trigger="order"),
+    ],
+    # 3.7 英寸山地榴弹炮 3_7_inch_mountain_howitzer「本单位攻击时，也对被攻击目标左侧所有敌方目标造成伤害。」
+    "3_7_inch_mountain_howitzer": [
+        Effect(op="damage_adjacent_enemies", target="source", params={"amount": 1, "side": "left"},
+               trigger="attack"),
+    ],
+    # 老虎团 the_tigers「友方使用构筑之外的牌时，获得 +1+1。」
+    "the_tigers": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1},
+               trigger="friendly_play", condition={"card_outside_deck": True}),
+    ],
+    # 台风 Mk Ib typhoon_mk_ib「陆军撤退时，抽 1 张牌。」
+    "typhoon_mk_ib": [
+        Effect(op="draw", target="owner", params={"amount": 1},
+               trigger="retreat", condition={"retreating_is_ground": True}),
+    ],
+    # Ju 87 G 斯图卡 stuka_87g_vet「友方单位攻击并消灭 1 个陆军时，敌方随机弃 1 张牌。」
+    "stuka_87g_vet": [
+        Effect(op="random_discard", target="enemy", params={"count": 1},
+               trigger="friendly_kill", condition={"victim_type": "ground"}),
+    ],
+    # Ta 152 fw_ta_152_vet「敌方单位行动或部署后，将其压制，直到回合结束。」
+    "fw_ta_152_vet": [
+        Effect(op="suppress", target="unit", trigger="enemy_deploy"),
+        Effect(op="suppress", target="unit", trigger="enemy_move"),
+    ],
+}
+
+VANILLA_BATCH_702: set[str] = set()
+
+SKIPPED_BATCH_702: list[dict] = [
+    {"card_id": "scorching_sun", "name_zh": "骄阳", "batch": 702,
+     "reason": "deploy_all_hand_units_with_suppress_not_implemented"},
+    {"card_id": "7075_aluminium", "name_zh": "7075 铝", "batch": 702,
+     "reason": "token_custom_death_copy_cost_zero_not_implemented"},
+    {"card_id": "corps_command", "name_zh": "军司令部", "batch": 702,
+     "reason": "edge_hand_card_grant_ability_not_implemented"},
+    {"card_id": "deluge", "name_zh": "暴雨", "batch": 702,
+     "reason": "random_defense_distribution_not_implemented"},
+]
+
+
+# ============ BATCH_703：日本炸槽体系 ============
+BATCH_703 = {
+    # 亡命之计 desperate_measures「对所有敌方目标造成 2 点伤害。友方失去 1 个指挥点槽。」
+    "desperate_measures": [
+        # enemy_all_units 已含敌方总部，不额外加 damage_hq
+        Effect(op="damage", target="enemy_all_units", params={"amount": 2}, trigger="order"),
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="order"),
+    ],
+    # 步兵第百四十四联队 144th_infantry_regiment「亡计：对敌方总部造成等同于本局对战友方失去的指挥点槽数的伤害。」
+    "144th_infantry_regiment": [
+        Effect(op="damage_hq", target="enemy_hq",
+               params={"amount_from": "lost_command_slots"}, trigger="death"),
+    ],
+    # 猛袭 ferocious_assault「消灭 1 个步兵。若其攻击力大于友方指挥点槽数，失去 1 个指挥点槽。」
+    "ferocious_assault": [
+        Effect(op="destroy", target="specified", params={"type": "infantry"}, trigger="order"),
+        Effect(op="lose_slots", target="owner", params={"amount": 1},
+               trigger="order", condition={"target_attack_gt_own_slots": True}),
+    ],
+    # 最后一搏 last_ditch_force「消灭所有单位。双方失去 6 个指挥点槽。使双方卡组中的单位获得 +3 攻击力。」
+    "last_ditch_force": [
+        Effect(op="destroy", target="all_units", trigger="order"),
+        Effect(op="lose_slots", target="all_players", params={"amount": 6}, trigger="order"),
+        Effect(op="buff", target="both_decks_units", params={"attack": 3, "defense": 0}, trigger="order"),
+    ],
+    # 拂晓行动 dawn_operations「本回合，使所有友方的空军行动花费为 0。失去 1 个指挥点槽。」
+    "dawn_operations": [
+        Effect(op="set_operation_cost", target="friendly_air", params={"cost": 0}, trigger="order"),
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="order"),
+    ],
+    # 南进计划 southern_plan「额外获得 1 个指挥点槽。敌方失去 1 个指挥点槽。」
+    "southern_plan": [
+        Effect(op="add_extra_slots", target="owner", params={"amount": 1}, trigger="order"),
+        Effect(op="lose_slots", target="opponent", params={"amount": 1}, trigger="order"),
+    ],
+    # 虚妄之梦 one_roof「抽 2 张牌。若本局对战友方失去的指挥点槽数不小于 2，获得 4 个指挥点。」
+    "one_roof": [
+        Effect(op="draw", target="owner", params={"amount": 2}, trigger="order"),
+        Effect(op="add_k", target="owner", params={"amount": 4}, trigger="order",
+               condition={"own_lost_slots_ge_2": True}),
+    ],
+    # 穷兵黩武 commit_the_reserves「消灭 1 个攻击力不大于友方指挥点槽数的单位。失去 1 个指挥点槽。」
+    "commit_the_reserves": [
+        Effect(op="destroy", target="specified", trigger="order",
+               condition={"target_attack_le_own_slots": True}),
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="order"),
+    ],
+    # E13A 零式水侦 e13a_jake「友方失去 1 个指挥点槽时，使所有友方单位获得 +1+1。」
+    "e13a_jake": [
+        Effect(op="buff", target="own_all_units", params={"attack": 1, "defense": 1},
+               trigger="lose_slots"),
+    ],
+    # 步兵第五联队 5th_regiment「友方失去 1 个指挥点槽时，若在场上，获得 +2+1，若在手中，获得 -2 花费。」
+    "5th_regiment": [
+        Effect(op="buff", target="source", params={"attack": 2, "defense": 1}, trigger="lose_slots"),
+    ],
+    # 骑兵第四十联队 40th_cavalry_regiment「部署：失去 1 个指挥点槽。亡计：使手牌获得 -1 花费。」
+    "40th_cavalry_regiment": [
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="deploy"),
+        Effect(op="hand_cost_mod", target="owner_hand_cards", params={"amount": -1}, trigger="death"),
+    ],
+    # 福冈联队 fukuoka_regiment「亡计：敌方额外获得 1 个指挥点槽。」
+    "fukuoka_regiment": [
+        Effect(op="add_extra_slots", target="opponent", params={"amount": 1}, trigger="death"),
+    ],
+    # 震洋特攻摩托艇 shinyo_motorboats「失去 1 个指挥点槽。对 1 个单位造成等同于本局对战友方失去的指挥点槽数 +1 的伤害。」
+    "shinyo_motorboats": [
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="order"),
+        Effect(op="damage", target="specified",
+               params={"amount_from": "lost_command_slots_plus_1"}, trigger="order"),
+    ],
+    # 特攻 special_attack「失去 1 个指挥点槽。使所有友方单位获得：亡计：对敌方总部造成 1 点伤害。获得 1 个指挥点槽。」
+    "special_attack": [
+        Effect(op="lose_slots", target="owner", params={"amount": 1}, trigger="order"),
+        Effect(op="grant", target="own_all_units", params={"ability": "special_attack_death"}, trigger="order"),
+    ],
+    # 步兵第七十八联队 78th_yongsan「敌方每比友方多 1 个指挥点槽，具有 +1 攻击力。」
+    "78th_yongsan": [
+        Effect(op="buff", target="source", params={"attack_from": "enemy_slot_diff"},
+               trigger="static"),
+    ],
+    # 村濑大队 murase_battalion「一回合一次，友方失去指挥点槽时，获得 3 个指挥点。」
+    "murase_battalion": [
+        Effect(op="add_k", target="owner", params={"amount": 3},
+               trigger="lose_slots", condition={"once_per_turn": True}),
+    ],
+}
+
+VANILLA_BATCH_703: set[str] = set()
+
+SKIPPED_BATCH_703: list[dict] = [
+    {"card_id": "the_great_expanse", "name_zh": "阔土", "batch": 703,
+     "reason": "slot_equalize_and_per_slot_buff_not_implemented"},
+    {"card_id": "air_land_sea", "name_zh": "海陆空", "batch": 703,
+     "reason": "develop_from_deck_not_implemented"},
+    {"card_id": "238th_regiment", "name_zh": "步兵第二百三十八联队", "batch": 703,
+     "reason": "conditional_slot_double_damage_passive_not_implemented"},
+    {"card_id": "38th_independent", "name_zh": "独立混成第三十八旅团", "batch": 703,
+     "reason": "self_copy_inhibit_and_summon_copy_not_implemented"},
+]
+
+
+# ============ BATCH_704：新兵升老兵条件（互为条件型） ============
+BATCH_704 = {
+    # 第 35 掷弹兵团（新兵）「若有友方"第 119 掷弹兵团"，升为老兵。」
+    "35_grenadier": [
+        # 部署时立刻判定 + 友方回合开始再判定（互为条件，后部署的那张在下回合补升）
+        Effect(op="veteran", target="source", trigger="friendly_deploy",
+               condition={"friendly_name_exists": "第 119 掷弹兵团"}),
+        Effect(op="veteran", target="source", trigger="turn_start",
+               condition={"friendly_name_exists": "第 119 掷弹兵团"}),
+    ],
+    # 第 119 掷弹兵团（新兵）「若有友方"第 35 掷弹兵团"，升为老兵。」
+    "119_grenadier": [
+        # 部署时立刻判定 + 友方回合开始再判定（互为条件，后部署的那张在下回合补升）
+        Effect(op="veteran", target="source", trigger="friendly_deploy",
+               condition={"friendly_name_exists": "第 35 掷弹兵团"}),
+        Effect(op="veteran", target="source", trigger="turn_start",
+               condition={"friendly_name_exists": "第 35 掷弹兵团"}),
+    ],
+}
+
+VANILLA_BATCH_704: set[str] = set()
+
+# ============ BATCH_705：Do 18 G 等其他单位部署时移至前线 ============
+BATCH_705 = {
+    # Do 18 G dornier_do_18g「其他友方单位部署时，使其移至前线。」
+    "dornier_do_18g": [
+        Effect(op="move_to_line", target="specified", params={"line": "front"},
+               trigger="friendly_deploy"),
+    ],
+}
+
+VANILLA_BATCH_705: set[str] = set()

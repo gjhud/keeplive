@@ -1,0 +1,17 @@
+--- shared_preferences.json ---
+not found in data/
+--- all data_v4.db / *.db ---
+
+FullName                                                                                                Length LastWriteTime      
+--------                                                                                                ------ -------------      
+C:\Users\Administrator\Documents\默认项目\data\knowledge_base\524744ac-764e-43ab-9ce3-9c2869c9d0bc\doc.db    40960 2026/12/14 16:04:05
+C:\Users\Administrator\Documents\默认项目\data\knowledge_base\kb.db                                          98304 2026/12/14 19:43:32
+C:\Users\Administrator\Documents\默认项目\data\logs\traces.db                                                61440 2026/11/26 14:49:03
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_playwright_tools\audit.db         647168 2026/12/14 8:46:47 
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\manual_decks.sqlite3                    20480 2026/12/9 18:16:38 
+C:\Users\Administrator\Documents\默认项目\data\data_v4.db                                                 14950400 2026/12/14 19:53:19
+
+
+
+--- persist errors in log ---
+

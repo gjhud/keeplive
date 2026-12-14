@@ -1,5 +1,0 @@
-  File "<string>", line 1
-    from pathlib import Path; p=Path(r'C:\Users\Administrator\Desktop\备份\astrbot_silence_continue_final_20261207_191226')/'pipeline_scheduler.py.modified'; s=p.read_text(encoding='utf-8'); s2=s.replace('from astrbot.core.utils.inbound_tracker import note_inbound_message\n','').replace('            # 记录入站消息序列，供
-                                                                                                                                                                                                                                                                                              ^
-SyntaxError: unterminated string literal (detected at line 1)
-BACKUP_DIR=C:\Users\Administrator\Desktop\备份\astrbot_silence_continue_final_20261207_191226

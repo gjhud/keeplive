@@ -1,0 +1,16 @@
+@router.get("/config-profiles/schema")  ->  async def get_config_profile_schema(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigProfileService = Depends(get_service),
+@router.get("/config-profiles")  ->  async def list_config_profiles(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigProfileService = Depends(get_service),
+@router.post(  ->      "/config-profiles",     openapi_extra={"x-astrbot-sensitive-scopes": [CONFIG_EDIT_ADMIN_SCOPE]}, )
+@router.get("/config-profiles/{config_id}")  ->  async def get_config_profile(     config_id: str,     _auth: AuthContext = Depends(require_config_scope),
+@router.put(  ->      "/config-profiles/{config_id}",     openapi_extra={"x-astrbot-sensitive-scopes": [CONFIG_EDIT_ADMIN_SCOPE]}, )
+@router.patch("/config-profiles/{config_id}")  ->  async def rename_config_profile(     config_id: str,     payload: RenameRequest,
+@router.delete("/config-profiles/{config_id}")  ->  async def delete_config_profile(     config_id: str,     _auth: AuthContext = Depends(require_config_scope),
+@router.get("/system-config/schema")  ->  async def get_system_config_schema(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigProfileService = Depends(get_service),
+@router.get("/system-config")  ->  async def get_system_config(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigProfileService = Depends(get_service),
+@router.get("/system-config/runtime")  ->  async def get_system_config_runtime(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigDisplayService = Depends(get_display_service),
+@router.put(  ->      "/system-config",     openapi_extra={"x-astrbot-sensitive-scopes": [CONFIG_EDIT_ADMIN_SCOPE]}, )
+@router.get("/config-routes")  ->  async def list_config_routes(     _auth: AuthContext = Depends(require_config_scope),     service: ConfigRoutingService = Depends(get_routing_service),
+@router.put("/config-routes")  ->  async def replace_config_routes(     payload: ConfigRoutesReplaceRequest,     _auth: AuthContext = Depends(require_config_scope),
+@router.put("/config-routes/{umo}")  ->  async def upsert_config_route(     umo: str,     payload: ConfigRouteUpsertRequest,
+@router.delete("/config-routes/{umo}")  ->  async def delete_config_route(     umo: str,     _auth: AuthContext = Depends(require_config_scope),
+

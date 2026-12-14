@@ -1,0 +1,13 @@
+[20:41:53.532] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: 男的一股味
+[20:41:53.574] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:41:57.186] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: [表情] [图片]
+[20:41:57.487] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:42:17.866] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: 我以疾苦
+[20:42:17.879] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:42:22.587] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: [表情:变形]
+[20:42:22.602] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:42:27.100] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: 咕咕嘎嘎！
+[20:42:27.117] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:42:32.173] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: 饿啊！
+[20:42:32.189] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+

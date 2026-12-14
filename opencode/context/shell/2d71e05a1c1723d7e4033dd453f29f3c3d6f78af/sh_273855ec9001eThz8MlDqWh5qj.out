@@ -1,0 +1,23 @@
+--- embedding port ---
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8788          7756
+
+
+
+--- health ---
+{"status":"ok","model":"BAAI/bge-small-zh-v1.5","dimensions":512,"loaded":true}
+--- keepalive log ---
+[2026-12-14 15:47:11] 本地向量服务保活启动，端�?��查间�?15s
+
+--- profile 111111 embedding ---
+--- memory ---
+FreePhysicalMB=494
+
+  Id  MB
+  --  --
+7756 194
+
+
+

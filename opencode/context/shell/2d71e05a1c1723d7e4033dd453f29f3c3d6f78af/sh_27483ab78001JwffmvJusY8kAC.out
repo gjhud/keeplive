@@ -1,0 +1,97 @@
+class SessionRuleRequest(OpenModel):
+    umo: str | None = None
+    rule_key: str | None = None
+    rule_value: Any = None
+
+
+class UmoListRequest(OpenModel):
+    umo: str | None = None
+    umos: list[str] | None = None
+    scope: Literal["all", "group", "private", "custom_group"] | None = None
+    group_id: str | None = None
+    rule_key: str | None = None
+
+
+class BatchSessionProviderRequest(UmoListRequest):
+class BatchSessionProviderRequest(UmoListRequest):
+    provider_id: str | None = None
+    provider_type: (
+        Literal[
+            "chat_completion",
+            "speech_to_text",
+            "text_to_speech",
+        ]
+        | None
+    ) = None
+
+
+class BatchSessionServiceRequest(UmoListRequest):
+    session_enabled: bool | None = None
+    llm_enabled: bool | None = None
+class BatchSessionServiceRequest(UmoListRequest):
+    session_enabled: bool | None = None
+    llm_enabled: bool | None = None
+    tts_enabled: bool | None = None
+
+
+class SessionGroupRequest(OpenModel):
+    id: str | None = None
+    name: str | None = None
+    umos: list[str] | None = None
+    add_umos: list[str] | None = None
+    remove_umos: list[str] | None = None
+
+--- service ---
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\session_management_service.py
+    async def batch_update_provider(self, data: object) -> dict:
+        payload = self._payload(data)
+        umos = payload.get("umos", [])
+        scope = payload.get("scope", "")
+        provider_type = payload.get("provider_type")
+        provider_id = payload.get("provider_id")
+
+        if not provider_type or not provider_id:
+            raise SessionManagementServiceError(
+                "缺少必要参数: provider_type, provider_id"
+            )
+
+        provider_type_map = {
+            "chat_completion": ProviderType.CHAT_COMPLETION,
+            "text_to_speech": ProviderType.TEXT_TO_SPEECH,
+            "speech_to_text": ProviderType.SPEECH_TO_TEXT,
+        }
+        if provider_type not in provider_type_map:
+            raise SessionManagementServiceError(
+                f"不支持的 provider_type: {provider_type}"
+            )
+
+        group_id = payload.get("group_id", "")
+        if scope and not umos:
+            umos = await self.get_umos_by_scope(scope, group_id)
+
+        if not umos:
+            raise SessionManagementServiceError("没有找到符合条件的会话")
+
+        success_count = 0
+        failed_umos = []
+        provider_manager = self.core_lifecycle.provider_manager
+
+        for umo in umos:
+            try:
+                await provider_manager.set_provider(
+                    provider_id=provider_id,
+                    provider_type=provider_type_map[provider_type],
+                    umo=umo,
+                )
+                success_count += 1
+            except Exception as exc:
+                logger.error(f"更新 {umo} Provider 失败: {exc!s}")
+                failed_umos.append(umo)
+
+        return {
+            "message": f"已更新 {success_count} 个会话的 {provider_type} 为 {provider_id}",
+            "success_count": success_count,
+            "failed_count": len(failed_umos),
+            "failed_umos": failed_umos,
+        }
+

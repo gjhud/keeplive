@@ -1,0 +1,111 @@
+
+
+TaskName : AstrBot-KeepAlive
+TaskPath : \
+State    : Running
+
+
+
+--- actions ---
+
+
+Id                    : 
+Arguments             : -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"
+Execute               : powershell.exe
+WorkingDirectory      : 
+PSComputerName        : 
+CimClass              : Root/Microsoft/Windows/TaskScheduler:MSFT_TaskExecAction
+CimInstanceProperties : {Id, Arguments, Execute, WorkingDirectory}
+CimSystemProperties   : Microsoft.Management.Infrastructure.CimSystemProperties
+
+
+
+
+--- triggers ---
+
+
+Enabled               : True
+EndBoundary           : 
+ExecutionTimeLimit    : 
+Id                    : 
+Repetition            : MSFT_TaskRepetitionPattern
+StartBoundary         : 
+Delay                 : 
+UserId                : IZ3Y7WJWBRVLROZ\Administrator
+PSComputerName        : 
+CimClass              : Root/Microsoft/Windows/TaskScheduler:MSFT_TaskLogonTrigger
+CimInstanceProperties : {Enabled, EndBoundary, ExecutionTimeLimit, Id...}
+CimSystemProperties   : Microsoft.Management.Infrastructure.CimSystemProperties
+
+
+
+
+--- principal ---
+
+
+RunLevel              : Limited
+LogonType             : Interactive
+ProcessTokenSidType   : Default
+DisplayName           : 
+GroupId               : 
+Id                    : Author
+UserId                : Administrator
+RequiredPrivilege     : 
+PSComputerName        : 
+CimClass              : Root/Microsoft/Windows/TaskScheduler:MSFT_TaskPrincipal2
+CimInstanceProperties : {DisplayName, GroupId, Id, LogonType...}
+CimSystemProperties   : Microsoft.Management.Infrastructure.CimSystemProperties
+
+
+
+
+--- settings ---
+
+
+Enabled                    : True
+ExecutionTimeLimit         : PT72H
+RestartCount               : 0
+RestartInterval            : 
+StartWhenAvailable         : False
+DisallowStartIfOnBatteries : True
+StopIfGoingOnBatteries     : True
+
+
+
+--- task xml action/trigger ---
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>AstrBot 进程保活（登录时自动启动）</Description>
+    <URI>\AstrBot-KeepAlive</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-21-1642207144-3171435116-1934176576-500</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+  </Settings>
+  <Triggers>
+    <LogonTrigger>
+      <UserId>IZ3Y7WJWBRVLROZ\Administrator</UserId>
+    </LogonTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <Command>powershell.exe</Command>
+      <Arguments>-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+

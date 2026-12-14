@@ -1,8 +1,0 @@
-agent/runners/base.py:48:    def done(self) -> bool:
-agent/runners/base.py:67:    def _transition_state(self, new_state: AgentState) -> None:
-agent/runners/tool_loop_agent_runner.py:206:    async def _complete_with_assistant_response(self, llm_resp: LLMResponse) -> None:
-agent/runners/tool_loop_agent_runner.py:988:            await self._complete_with_assistant_response(llm_resp)
-agent/runners/tool_loop_agent_runner.py:1049:                    await self._complete_with_assistant_response(llm_resp)
-agent/runners/tool_loop_agent_runner.py:1547:    def _is_explicit_task_end(text: str | None) -> bool:
-agent/runners/tool_loop_agent_runner.py:1580:        if self._is_explicit_task_end(text):
-agent/runners/tool_loop_agent_runner.py:1669:    def done(self) -> bool:

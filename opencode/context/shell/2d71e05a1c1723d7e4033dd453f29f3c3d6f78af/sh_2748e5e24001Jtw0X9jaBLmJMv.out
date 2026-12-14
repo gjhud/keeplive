@@ -1,0 +1,97 @@
+9
+    BatchSessionProviderRequest,
+    BatchSessionServiceRequest,
+    SessionGroupRequest,
+    SessionRuleRequest,
+    UmoListRequest,
+)
+from astrbot.dashboard.services.session_management_service import (
+    SessionManagementService,
+    SessionManagementServiceError,
+)
+
+from .auth import AuthContext, ScopeDependency, require_dashboard_user
+
+router = APIRouter(tags=["Sessions"])
+legacy_router = APIRouter(
+196
+@router.patch("/sessions/provider")
+async def update_session_provider(
+    payload: BatchSessionProviderRequest,
+    _auth: AuthContext = Depends(require_data_scope),
+    service: SessionManagementService = Depends(get_service),
+):
+    try:
+        return ok(
+            await service.batch_update_provider(payload.model_dump(exclude_none=True))
+        )
+    except SessionManagementServiceError as exc:
+        return _service_error(exc)
+    except Exception as exc:
+        return _unexpected_error("批量更新 Provider 失败", exc)
+
+197
+async def update_session_provider(
+    payload: BatchSessionProviderRequest,
+    _auth: AuthContext = Depends(require_data_scope),
+    service: SessionManagementService = Depends(get_service),
+):
+    try:
+        return ok(
+            await service.batch_update_provider(payload.model_dump(exclude_none=True))
+        )
+    except SessionManagementServiceError as exc:
+        return _service_error(exc)
+    except Exception as exc:
+        return _unexpected_error("批量更新 Provider 失败", exc)
+
+
+198
+    payload: BatchSessionProviderRequest,
+    _auth: AuthContext = Depends(require_data_scope),
+    service: SessionManagementService = Depends(get_service),
+):
+    try:
+        return ok(
+            await service.batch_update_provider(payload.model_dump(exclude_none=True))
+        )
+    except SessionManagementServiceError as exc:
+        return _service_error(exc)
+    except Exception as exc:
+        return _unexpected_error("批量更新 Provider 失败", exc)
+
+
+@router.patch("/sessions/service")
+204
+            await service.batch_update_provider(payload.model_dump(exclude_none=True))
+        )
+    except SessionManagementServiceError as exc:
+        return _service_error(exc)
+    except Exception as exc:
+        return _unexpected_error("批量更新 Provider 失败", exc)
+
+
+@router.patch("/sessions/service")
+async def update_session_service(
+    payload: BatchSessionServiceRequest,
+    _auth: AuthContext = Depends(require_data_scope),
+    service: SessionManagementService = Depends(get_service),
+):
+    try:
+209
+        return _unexpected_error("批量更新 Provider 失败", exc)
+
+
+@router.patch("/sessions/service")
+async def update_session_service(
+    payload: BatchSessionServiceRequest,
+    _auth: AuthContext = Depends(require_data_scope),
+    service: SessionManagementService = Depends(get_service),
+):
+    try:
+        return ok(
+            await service.batch_update_service(payload.model_dump(exclude_none=True))
+        )
+    except SessionManagementServiceError as exc:
+        return _service_error(exc)
+

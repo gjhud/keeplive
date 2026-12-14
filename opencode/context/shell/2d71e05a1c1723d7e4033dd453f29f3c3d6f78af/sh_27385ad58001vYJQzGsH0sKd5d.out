@@ -1,0 +1,2 @@
+data/cmd_config.json providers: ['openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/glm-5.3', 'openai_embedding']
+data/config/abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json providers: []

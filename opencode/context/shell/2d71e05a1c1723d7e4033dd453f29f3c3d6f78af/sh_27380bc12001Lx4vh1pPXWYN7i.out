@@ -1,0 +1,8 @@
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8788          4688
+
+
+
+{"status":"ok","model":"BAAI/bge-small-zh-v1.5","dimensions":512,"loaded":true}

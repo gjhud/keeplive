@@ -1,0 +1,42 @@
+--- log tail ---
+[20:33:14.855] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: [表情] [图片]
+[20:33:15.121] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:33:21.032] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: [表情:让我细品]
+[20:33:21.032] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:33:55.290] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: [表情] [图片]
+[20:33:55.545] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:35:53.231] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: [引用消息(: 然后帮我买)] <@BD4F95EF9552E3923B97E6B150889D7F> 月嘛
+[20:35:53.263] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:36:32.498] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 白洲 アズサ/BD4F95EF9552E3923B97E6B150889D7F: [表情] [图片]
+[20:36:32.800] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:36:39.376] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: 饿了
+[20:36:39.376] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:36:42.321] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: [表情] [图片]
+[20:36:42.532] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:36:48.427] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: [表情] [图片]
+[20:36:49.282] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:36:56.885] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: [引用消息(: [表情])] <@FBF0B9B440A41663D6F363DFE51C0B9C> 月嘛
+[20:37:00.526] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: 哦不对
+[20:37:00.605] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:00.991] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:03.515] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: 杂口杂口
+[20:37:03.530] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:04.540] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: [表情] [图片]
+[20:37:04.839] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:05.689] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永存/2FCE820D74BC246886D42CDD151C7443: [引用消息(: [表情])] 捉<@FBF0B9B440A41663D6F363DFE51C0B9C>
+[20:37:06.116] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:08.900] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: 标志
+[20:37:08.917] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:18.667] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: 请你吃雪球
+[20:37:19.077] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:21.268] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: [表情] [图片]
+[20:37:21.650] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:32.971] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: 还没我肛管大
+[20:37:32.987] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:34.615] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰块/BEF6DFD99478233DD6F37E9B6B08B2D0: [表情] [图片]
+[20:37:34.883] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:42.671] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: 一股味。
+[20:37:42.686] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+[20:37:47.419] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] Quinn Wu/FBF0B9B440A41663D6F363DFE51C0B9C: 讨厌你。
+[20:37:47.550] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+

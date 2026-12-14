@@ -1,4 +1,0 @@
-platform/astr_message_event.py:495:    def request_llm(
-platform/astr_message_event.py:511:        yield event.request_llm(prompt="hi")
-star/star_handler.py:111:        event_type: Literal[EventType.OnAfterMessageSentEvent],
-star/star_handler.py:238:    OnAfterMessageSentEvent = enum.auto()  # 发送消息后

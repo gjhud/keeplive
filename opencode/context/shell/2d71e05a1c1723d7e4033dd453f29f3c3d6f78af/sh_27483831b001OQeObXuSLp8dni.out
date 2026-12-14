@@ -1,0 +1,9 @@
+
+Path                                                                                                        LineNumber Line                                              
+----                                                                                                        ---------- ----                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\sessions.py        196 @router.patch("/sessions/provider")               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\sessions.py        197 async def update_session_provider(                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\sessions.py        386 async def batch_update_dashboard_session_provider(
+
+
+

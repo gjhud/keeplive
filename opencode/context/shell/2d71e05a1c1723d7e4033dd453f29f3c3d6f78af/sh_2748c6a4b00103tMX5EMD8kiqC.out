@@ -1,0 +1,19 @@
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "bots": [
+      {
+        "id": "default_1905724871",
+        "type": "qq_official",
+        "enable": true,
+        "appid": "1905724871",
+        "secret": "qHiAc5Y2W1W2Y5c9hFoNxX8jLxaDrVAp",
+        "enable_group_c2c": true,
+        "enable_guild_direct_message": true,
+        "use_markdown": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+===== openai-responses/Agents-A1 =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses/Agents-A1",
+    "model": "Agents-A1",
+    "type": "chat_completion",
+    "name": "openai-responses/Agents-A1",
+    "status": "available",
+    "error": null
+  }
+}
+===== openai-responses/Sage-S2.1-Flash =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses/Sage-S2.1-Flash",
+    "model": "Sage-S2.1-Flash",
+    "type": "chat_completion",
+    "name": "openai-responses/Sage-S2.1-Flash",
+    "status": "available",
+    "error": null
+  }
+}
+===== openai-responses/deepseek-v4.1-flash-1017 =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses/deepseek-v4.1-flash-1017",
+    "model": "deepseek-v4.1-flash-1017",
+    "type": "chat_completion",
+    "name": "openai-responses/deepseek-v4.1-flash-1017",
+    "status": "unavailable",
+    "error": "Error code: 429 - Channel rate limit reached for model"
+  }
+}
+===== openai-responses_1/glm-5.3 =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses_1/glm-5.3",
+    "model": "glm-5.3",
+    "type": "chat_completion",
+    "name": "openai-responses_1/glm-5.3",
+    "status": "unavailable",
+    "error": "Error code: 429 - resource pool rpm exhausted"
+  }
+}
+===== openai-responses_1/sensenova-6.8-flash =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses_1/sensenova-6.8-flash",
+    "model": "sensenova-6.8-flash",
+    "type": "chat_completion",
+    "name": "openai-responses_1/sensenova-6.8-flash",
+    "status": "unavailable",
+    "error": "Error code: 429 - resource pool tpm exhausted"
+  }
+}
+===== openai-responses_1/sensenova-6.8-flash-lite =====
+HTTP 200
+{
+  "status": "ok",
+  "message": null,
+  "data": {
+    "id": "openai-responses_1/sensenova-6.8-flash-lite",
+    "model": "sensenova-6.8-flash-lite",
+    "type": "chat_completion",
+    "name": "openai-responses_1/sensenova-6.8-flash-lite",
+    "status": "unavailable",
+    "error": "TimeoutError"
+  }
+}

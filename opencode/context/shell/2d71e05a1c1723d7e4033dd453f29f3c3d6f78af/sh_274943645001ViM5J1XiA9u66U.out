@@ -1,0 +1,3 @@
+provider_perf_chat_completion -> 422 {"detail": [{"type": "literal_error", "loc": ["body", "scope"], "msg": "Input should be 'all', 'group', 'private' or 'custom_group'", "input": "umo", "ctx": {"expected": "'all', 'group', 'private' or 
+session_service_config -> 422 {"detail": [{"type": "literal_error", "loc": ["body", "scope"], "msg": "Input should be 'all', 'group', 'private' or 'custom_group'", "input": "umo", "ctx": {"expected": "'all', 'group', 'private' or 
+friend now: has_rules= True chat_provider= openai-responses/Agents-A1

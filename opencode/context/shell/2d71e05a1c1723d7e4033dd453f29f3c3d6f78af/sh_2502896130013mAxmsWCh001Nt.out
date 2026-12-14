@@ -1,8 +1,0 @@
-.\star\star_handler.py:111:        event_type: Literal[EventType.OnAfterMessageSentEvent],
-.\star\star_handler.py:238:    OnAfterMessageSentEvent = enum.auto()  # 发送消息后
-.\star\register\__init__.py:3:    register_after_message_sent,
-.\star\register\__init__.py:30:    "register_after_message_sent",
-.\star\register\star_handler.py:768:def register_after_message_sent(**kwargs):
-.\star\register\star_handler.py:774:            EventType.OnAfterMessageSentEvent,
-.\pipeline\respond\stage.py:211:            # 空消息链没有任何可发内容，直接返回，不打日志、也不触�?after_message_sent
-.\pipeline\respond\stage.py:406:        if await call_event_hook(event, EventType.OnAfterMessageSentEvent):

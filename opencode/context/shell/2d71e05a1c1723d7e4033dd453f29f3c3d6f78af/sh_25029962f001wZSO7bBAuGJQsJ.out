@@ -1,9 +1,0 @@
-158:    def unified_msg_origin(self) -> str:
-163:    def unified_msg_origin(self, value: str) -> None:
-185:    def get_platform_id(self):
-192:    def get_message_str(self) -> str:
-273:    def get_sender_id(self) -> str:
-292:    def set_extra(self, key, value) -> None:
-296:    def get_extra(self, key: str | None = None, default=None) -> Any:
-434:    def is_stopped(self) -> bool:
-449:    def get_result(self) -> MessageEventResult | None:

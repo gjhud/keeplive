@@ -1,0 +1,6 @@
+--- preference timestamps ---
+('global', 'global', 'umop_config_routing', '2026-11-26 06:49:03.337973', '2026-12-14 06:19:53.976810')
+('global', 'global', 'abconf_mapping', '2026-12-07 06:40:37.969693', '2026-12-07 06:40:37.969693')
+--- platforms in cmd_config ---
+{'id': 'default_1905724871', 'type': 'qq_official', 'enable': True, 'appid': '1905724871'}
+--- dashboard routing-ish keys ---

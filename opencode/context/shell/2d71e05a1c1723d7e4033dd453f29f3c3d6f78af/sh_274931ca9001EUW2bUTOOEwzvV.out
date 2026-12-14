@@ -1,0 +1,10 @@
+before: openai-responses_1/glm-5.3 | ['openai-responses_1/sensenova-6.8-flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/sensenova-6.8-flash-lite']
+before comp: openai-responses/deepseek-v4.1-flash-1017
+PUT status: 400
+PUT resp: {"status": "error", "message": "agent_runner must be an object"}
+GET status: 200
+model.provider_id      = openai-responses_1/glm-5.3
+model.fallback         = ['openai-responses_1/sensenova-6.8-flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/sensenova-6.8-flash-lite']
+compression.provider   = openai-responses/deepseek-v4.1-flash-1017
+compression.strategy   = llm_compress
+persona.persona_id     = 11111

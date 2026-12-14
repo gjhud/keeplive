@@ -1,0 +1,4 @@
+persona: []
+provider_settings subset: {'show_tool_use_status': True, 'show_tool_call_result': True, 'identifier': False, 'provider_pool': ['*']}
+provider list len: 0 ids: []
+agent_runner: {"runner_type": "local", "config": {"model": {"provider_id": "openai-responses_1/glm-5.3", "fallback_provider_ids": ["openai-responses_1/sensenova-6.8-flash", "openai-responses/deepseek-v4.1-flash-1017", "openai-responses_1/sensenova-6.8-flash-lite"], "request_max_retries": 5}, "persona": {"persona_id": "11111", "safety_mode": true, "safety_mode_strategy": "system_prompt"}, "compression": {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "openai-responses/deepseek-v4.1-flash-1017", "fallback_max_tokens": 128000}

@@ -1,0 +1,91 @@
+601:         cid=None,
+602:         created_at=None,
+603:         updated_at=None,
+604:     ):
+605:         kwargs = {}
+606:         if cid:
+607:             kwargs["conversation_id"] = cid
+608:         if created_at:
+609:             kwargs["created_at"] = created_at
+610:         if updated_at:
+611:             kwargs["updated_at"] = updated_at
+612:         async with self.get_db() as session:
+613:             session: AsyncSession
+614:             async with session.begin():
+615:                 new_conversation = ConversationV2(
+616:                     user_id=user_id,
+617:                     content=content or [],
+618:                     platform_id=platform_id,
+619:                     title=title,
+620:                     persona_id=persona_id,
+621:                     **kwargs,
+622:                 )
+623:                 session.add(new_conversation)
+624:                 return new_conversation
+625: 
+626:     async def update_conversation(
+627:         self, cid, title=None, persona_id=None, content=None, token_usage=None
+628:     ):
+629:         async with self.get_db() as session:
+630:             session: AsyncSession
+631:             async with session.begin():
+632:                 query = update(ConversationV2).where(
+633:                     col(ConversationV2.conversation_id) == cid,
+634:                 )
+635:                 values = {}
+636:                 if title is not None:
+637:                     values["title"] = title
+638:                 if persona_id is not None:
+639:                     values["persona_id"] = persona_id
+640:                 if content is not None:
+641:                     values["content"] = content
+642:                 if token_usage is not None:
+643:                     values["token_usage"] = token_usage
+644:                 if not values:
+645:                     return None
+646:                 query = query.values(**values)
+647:                 await session.execute(query)
+648:         return await self.get_conversation_by_id(cid)
+649: 
+650:     async def delete_conversation(self, cid) -> None:
+651:         async with self.get_db() as session:
+652:             session: AsyncSession
+653:             async with session.begin():
+654:                 await session.execute(
+655:                     delete(ConversationV2).where(
+656:                         col(ConversationV2.conversation_id) == cid,
+657:                     ),
+658:                 )
+659: 
+660:     async def delete_conversations_by_user_id(self, user_id: str) -> None:
+661:         async with self.get_db() as session:
+662:             session: AsyncSession
+663:             async with session.begin():
+664:                 await session.execute(
+665:                     delete(ConversationV2).where(
+666:                         col(ConversationV2.user_id) == user_id
+667:                     ),
+668:                 )
+669: 
+670:     async def get_session_conversations(
+671:         self,
+672:         page=1,
+673:         page_size=20,
+674:         search_query=None,
+675:         platform=None,
+676:     ) -> tuple[list[dict], int]:
+677:         """Get paginated session conversations with joined conversation and persona details."""
+678:         async with self.get_db() as session:
+679:             session: AsyncSession
+680:             offset = (page - 1) * page_size
+681:             conversation_id = col(Preference.value)["val"].as_string()
+682: 
+683:             base_query = (
+684:                 select(
+685:                     col(Preference.scope_id).label("session_id"),
+686:                     conversation_id.label("conversation_id"),
+687:                     col(ConversationV2.persona_id).label("persona_id"),
+688:                     col(ConversationV2.title).label("title"),
+689:                     col(Persona.persona_id).label("persona_name"),
+690:                 )
+

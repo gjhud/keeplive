@@ -1,0 +1,31 @@
+
+Path                                                                                                                       LineNumber Line                                                              
+----                                                                                                                       ---------- ----                                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\api\logs.py                           107         filename=f"astrbot-diagnostics-{'raw-' if not redact else 
+                                                                                                                                      ''}{time.strftime('%Y%m%d-%H%M%S')}.zip",                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py          1 """Collect diagnostic metadata and redact credentials before seria
+                                                                                                                                      lization."""                                                      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py         61 class DiagnosticRedactor:                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py         96             value: JSON-compatible diagnostic content.            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py        100             Data with credentials replaced and diagnostic values p
+                                                                                                                                      reserved.                                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py        328 def collect_diagnostics(                                          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py        334 ) -> tuple[dict, DiagnosticRedactor]:                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py        346     redactor = DiagnosticRedactor(enabled=redact)                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py                23 from astrbot.dashboard.services.diagnostic_service import collect_
+                                                                                                                                      diagnostics                                                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               105         """Build one diagnostic ZIP in a worker thread.           
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               124             sections, redactor = collect_diagnostics(             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               154                 raise LogServiceError("Unsafe diagnostic export di
+                                                                                                                                      rectory")                                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               156             archive_path = export_dir / f"astrbot-diagnostics-{uui
+                                                                                                                                      d.uuid4().hex}.zip"                                               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               251                     "Not enough free disk space to export diagnost
+                                                                                                                                      ics"                                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               391             logger.error("Diagnostic export failed: %s", type(exc)
+                                                                                                                                      .__name__)                                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\log_service.py               394             raise LogServiceError("Unable to create a diagnostic b
+                                                                                                                                      undle") from exc                                                  
+
+
+

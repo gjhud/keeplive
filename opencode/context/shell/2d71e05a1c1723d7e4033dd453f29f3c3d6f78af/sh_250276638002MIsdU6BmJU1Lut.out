@@ -1,1 +1,0 @@
-553:    async def send(self, message: MessageChain) -> None:

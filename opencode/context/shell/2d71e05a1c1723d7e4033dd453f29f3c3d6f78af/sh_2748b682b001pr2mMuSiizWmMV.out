@@ -1,0 +1,114 @@
+42
+from astrbot.core.umop_config_router import UmopConfigRouter
+from astrbot.core.star.star_manager import PluginManager
+from astrbot.core.subagent_orchestrator import SubAgentOrchestrator
+from astrbot.core.updater import AstrBotUpdater
+from astrbot.core.utils.event_loop_diagnostics import (
+48
+from astrbot.core.utils.migra_helper import migra
+)
+from astrbot.core.utils.llm_metadata import update_llm_metadata
+from astrbot.core.utils.temp_dir_cleaner import TempDirCleaner
+
+175
+        await self.db.initialize()
+            LogManager.configure_logger(logger, self.astrbot_config)
+
+        button_callback_db_path = getattr(self.db, "db_path", None)
+        if isinstance(button_callback_db_path, (str, Path)):
+180
+            await sp.initialize()
+            configure_button_callback_registry(button_callback_db_path)
+        if sp.db_helper is self.db:
+
+        await html_renderer.initialize()
+182
+        await html_renderer.initialize()
+            await sp.initialize()
+
+
+        # 初始化 UMOP 配置路由器
+185
+        self.umop_config_router = UmopConfigRouter(sp=sp)
+
+        # 初始化 UMOP 配置路由器
+        await self.umop_config_router.initialize()
+
+186
+        await self.umop_config_router.initialize()
+        # 初始化 UMOP 配置路由器
+        self.umop_config_router = UmopConfigRouter(sp=sp)
+
+        # 初始化 AstrBot 配置管理器
+191
+            ucr=self.umop_config_router,
+        self.astrbot_config_mgr = AstrBotConfigManager(
+            default_config=self.astrbot_config,
+            sp=sp,
+        )
+194
+        await self.astrbot_config_mgr.initialize()
+            sp=sp,
+        )
+        self.temp_dir_cleaner = TempDirCleaner(
+            max_size_getter=lambda: self.astrbot_config_mgr.default_conf.get(
+202
+        # apply migration
+        )
+
+        try:
+            await migra(
+204
+            await migra(
+        # apply migration
+        try:
+                self.db,
+                self.astrbot_config_mgr,
+207
+                self.umop_config_router,
+                self.db,
+                self.astrbot_config_mgr,
+                self.astrbot_config_mgr,
+            )
+211
+            logger.error(f"AstrBot migration failed: {e!s}")
+            )
+        except Exception as e:
+            logger.error(traceback.format_exc())
+
+219
+        await self.persona_mgr.initialize()
+        # 初始化人格管理器
+        self.persona_mgr = PersonaManager(self.db, self.astrbot_config_mgr)
+
+        # 初始化供应商管理器
+271
+        await self.provider_manager.initialize()
+        # 根据配置实例化各个 Provider
+        self._default_chat_provider_warning_emitted = False
+        self._warn_about_unset_default_chat_provider()
+
+274
+        await self.kb_manager.initialize()
+        self._warn_about_unset_default_chat_provider()
+
+
+        # 初始化消息事件流水线调度器
+296
+        await self.platform_manager.initialize()
+
+        # 根据配置实例化各个平台适配器
+
+        # 初始化关闭控制面板的事件
+479
+            await scheduler.initialize()
+                PipelineContext(ab_config, self.plugin_manager, conf_id, self.db),
+            )
+            mapping[conf_id] = scheduler
+        return mapping
+496
+        await scheduler.initialize()
+            PipelineContext(ab_config, self.plugin_manager, conf_id, self.db),
+        )
+        self.pipeline_scheduler_mapping[conf_id] = scheduler
+

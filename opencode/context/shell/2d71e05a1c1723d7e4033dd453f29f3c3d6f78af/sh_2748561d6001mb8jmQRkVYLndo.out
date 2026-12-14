@@ -1,0 +1,11 @@
+--- sync pref warnings in log ---
+
+--- get_preference_sync implementations ---
+
+Path                                                                                                LineNumber Line                         
+----                                                                                                ---------- ----                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\db\sqlite.py       1561     def get_preference_sync( 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\db\sqlite.py       1601     def get_preferences_sync(
+
+
+

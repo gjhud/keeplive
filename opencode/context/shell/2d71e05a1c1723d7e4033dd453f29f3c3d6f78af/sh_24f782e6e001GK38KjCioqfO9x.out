@@ -1,3 +1,0 @@
-KEY websearch:provider
-VALUE_JSON "random"
-WEBSEARCH_KEYS ['websearch:provider']

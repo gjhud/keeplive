@@ -1,0 +1,46 @@
+--- bridge commands / settings ---
+
+LineNumber Line                                                                                                                                                                                     
+---------- ----                                                                                                                                                                                     
+        16 from astrbot.core.star.filter.command import GreedyStr                                                                                                                                   
+        58     epoch: int                                                                                                                                                                           
+       134         self._generation = int(self.state.get("session_epoch") or 0)                                                                                                                     
+       218     def _normalize_model_name(self, model_name: str) -> str:                                                                                                                             
+       220         if not model_name:                                                                                                                                                               
+       221             return model_name                                                                                                                                                            
+       224         model_name = model_name.lower().strip()                                                                                                                                          
+       225         model_name = model_name.replace(" ", "_")                                                                                                                                        
+       226         model_name = model_name.replace("-", "_")                                                                                                                                        
+       227         model_name = model_name.replace(".", "_")                                                                                                                                        
+       228         model_name = model_name.replace(" ", "_")                                                                                                                                        
+       231         if "/" in model_name:                                                                                                                                                            
+       232             parts = model_name.split("/", 1)                                                                                                                                             
+       234             model = parts[1].strip() if len(parts) > 1 else ""                                                                                                                           
+       256             return f"{provider}/{model}" if model else provider                                                                                                                          
+       258         return model_name                                                                                                                                                                
+       260     async def _oc_request(self, method: str, path: str, payload=None, timeout: int = 60, force_model=None, use_fallback=True, check_per_sentence=False):                                 
+       274                         if use_fallback and force_model != "fallback":                                                                                                                   
+       277                             fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")                                                                                      
+       278                             fallback_payload["model"] = fallback_model                                                                                                                   
+       280                                 return await self._oc_request(method, path, fallback_payload, timeout, force_model="fallback", use_fallback=False, check_per_sentence=check_per_sentence)
+       523             "输出图片配色约定：回复经 watchmode 拦截渲染成图片发送。"                                                                                                                                          
+       712         """只取 text 片段，不把 reasoning（思考过程）推给用户。"""                                                                                                                                         
+       799             if job.epoch != self._generation:                                                                                                                                            
+       854         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"                                                                                                            
+       858             raise RuntimeError("cmd_config.json 缺少 dashboard.jwt_secret")                                                                                                                
+       944             "epoch": job.epoch,                                                                                                                                                          
+       962             epoch=int(data.get("epoch") or 0),                                                                                                                                           
+      1041                 if job.epoch != self._generation:                                                                                                                                        
+      1045                 if job.epoch != self._generation or self._interrupt_requested:                                                                                                           
+      1060     # ---------- commands ----------                                                                                                                                                     
+      1069             epoch=self._generation,                                                                                                                                                      
+      1114                 epoch=self._generation,                                                                                                                                                  
+      1161     @filter.command("oc")                                                                                                                                                                
+      1265         if sub in {"new", "新建", "reset"}:                                                                                                                                                
+      1268             self.state["session_epoch"] = self._generation                                                                                                                               
+      1332                         fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")                                                                                          
+      1333                         fallback_payload["model"] = fallback_model                                                                                                                       
+      1336                             yield event.plain_result(f"? 备用模型（{fallback_model}）可用。")                                                                                                     
+
+
+

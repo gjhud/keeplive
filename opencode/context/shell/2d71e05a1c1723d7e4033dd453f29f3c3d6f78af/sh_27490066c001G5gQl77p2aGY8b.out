@@ -1,0 +1,17 @@
+    def _normalize_history(history):
+        try:
+            if isinstance(history, list):
+                history = json.dumps(history)
+            else:
+                json.loads(history)
+        except json.JSONDecodeError as exc:
+            raise ConversationServiceError(
+                "history 必须是有效的 JSON 字符串或数组"
+            ) from exc
+
+        return json.loads(history) if isinstance(history, str) else history
+
+    @staticmethod
+    def _payload(data: object) -> dict:
+        return data if isinstance(data, dict) else {}
+

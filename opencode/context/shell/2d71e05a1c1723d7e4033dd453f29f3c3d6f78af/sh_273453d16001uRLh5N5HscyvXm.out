@@ -1,0 +1,28 @@
+TotalVirtualMB = 10848
+
+Name            AllocatedBaseSize CurrentUsage
+----            ----------------- ------------
+C:\pagefile.sys              6898          105
+
+
+
+--- astrbot processes ---
+
+  Id ProcessName StartTime            MB
+  -- ----------- ---------            --
+ 952 astrbot     2026/12/14 14:36:59   4
+1104 python      2026/12/14 14:36:59 219
+1152 python      2026/12/14 14:36:59   3
+
+
+
+--- port 6185 ---
+
+--- astrbot command ---
+
+
+Name   : astrbot.exe
+Source : C:\Users\Administrator\.local\bin\astrbot.exe
+
+
+

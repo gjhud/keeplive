@@ -1,0 +1,28 @@
+
+Path                                                                                                                        LineNumber Line                                                                                
+----                                                                                                                        ---------- ----                                                                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astrbot_config_mgr.py                       103     def _load_conf_mapping(self, umo: str | MessageSession) -> ConfInfo:            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astrbot_config_mgr.py                       121         conf_id = self.ucr.get_conf_id_for_umop(umo)                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astrbot_config_mgr.py                       159         uuid_ = self._load_conf_mapping(umo)["id"]                                  
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astrbot_config_mgr.py                       177         return self._load_conf_mapping(umo)                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        10         self.umop_to_conf_id: dict[str, str] = {}                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        19         # ´Ó SharedPreferences ÖÐ¼ÓÔØ umop_to_conf_id Ó³Éä                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        26         self.umop_to_conf_id = sp_data                                              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        48     def get_conf_id_for_umop(self, umo: str) -> str | None:                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        58         for pattern, conf_id in self.umop_to_conf_id.items():                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        80         self.umop_to_conf_id = new_routing                                          
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        81         await self.sp.global_put("umop_config_routing", self.umop_to_conf_id)       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                        99         self.umop_to_conf_id[umo] = conf_id                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                       100         await self.sp.global_put("umop_config_routing", self.umop_to_conf_id)       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                       117         if umo in self.umop_to_conf_id:                                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                       118             del self.umop_to_conf_id[umo]                                           
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\umop_config_router.py                       119             await self.sp.global_put("umop_config_routing", self.umop_to_conf_id)   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\bot_cleanup_service.py        116                 for pattern, config_id in router.umop_to_conf_id.items()            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\config_service.py             844         return {"routing": self.ucr.umop_to_conf_id}                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\config_service.py             890         if umo in self.ucr.umop_to_conf_id:                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\config_service.py             891             del self.ucr.umop_to_conf_id[umo]                                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\config_service.py             892             await self.ucr.update_routing_data(self.ucr.umop_to_conf_id)            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\services\diagnostic_service.py         359                     getattr(core, "umop_config_router", None), "umop_to_conf_id", {}
+
+
+

@@ -1,0 +1,5 @@
+vcruntime140.dll : True
+vcruntime140_1.dll : True
+msvcp140.dll : True
+concrt140.dll : True
+ort 1.32.0 ['AzureExecutionProvider', 'CPUExecutionProvider']

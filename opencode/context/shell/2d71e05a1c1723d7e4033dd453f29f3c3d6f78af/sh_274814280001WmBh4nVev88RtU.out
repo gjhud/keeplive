@@ -1,0 +1,32 @@
+==== data/cmd_config.json
+  provider_settings keys= ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+  provider_stt_settings keys= ['enable', 'provider_id']
+  provider_tts_settings keys= ['enable', 'provider_id', 'dual_output', 'use_file_service', 'trigger_probability']
+  provider_ltm_settings keys= ['group_icl_enable', 'group_message_max_cnt', 'image_caption', 'image_caption_provider_id', 'group_message_history_enable', 'group_message_history_max_cnt', 'active_reply']
+   ps. default_image_caption_provider_id = openai-responses/deepseek-v4.1-flash-1017
+   ps. provider_pool = ['*']
+   ps. websearch_provider = tavily
+   ps. max_quoted_fallback_images = 20
+==== data/config/abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+  provider_sources = []
+  provider = []
+  provider_settings keys= ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+  provider_stt_settings keys= ['enable', 'provider_id']
+  provider_tts_settings keys= ['enable', 'provider_id', 'dual_output', 'use_file_service', 'trigger_probability']
+  provider_ltm_settings keys= ['group_icl_enable', 'group_message_max_cnt', 'image_caption', 'image_caption_provider_id', 'group_message_history_enable', 'group_message_history_max_cnt', 'active_reply']
+   ps. default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash
+   ps. provider_pool = ['*']
+   ps. websearch_provider = tavily
+   ps. max_quoted_fallback_images = 20
+--- data db files ---
+
+Name              Length LastWriteTime      
+----              ------ -------------      
+cmd_config.json    11768 2026/12/14 16:21:47
+data_v4.db      14950400 2026/12/14 19:53:19
+mcp_server.json       26 2026/11/26 10:03:42
+plugins.json     4481852 2026/12/11 18:09:26
+skills.json          419 2026/12/10 15:55:24
+
+
+
