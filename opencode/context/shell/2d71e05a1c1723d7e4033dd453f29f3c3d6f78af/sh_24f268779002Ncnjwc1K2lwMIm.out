@@ -1,7 +1,0 @@
-Get-Content : 找不到与参数名称“Offset”匹配的参数。
-所在位置 行:1 字符: 55
-+ Get-Content -Path .\data\plugins\bilikards\web_api.py -Offset 418 -To ...
-+                                                       ~~~~~~~
-    + CategoryInfo          : InvalidArgument: (:) [Get-Content]，ParameterBindingException
-    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetContentCommand
- 

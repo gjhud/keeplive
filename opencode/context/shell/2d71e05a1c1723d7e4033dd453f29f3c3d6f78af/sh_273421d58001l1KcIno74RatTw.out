@@ -1,0 +1,16 @@
+AutomaticManagedPagefile -> False
+updated existing setting
+--- after ---
+
+
+AutomaticManagedPagefile : False
+
+
+
+
+Name            InitialSize MaximumSize
+----            ----------- -----------
+C:\pagefile.sys        6898        6898
+
+
+

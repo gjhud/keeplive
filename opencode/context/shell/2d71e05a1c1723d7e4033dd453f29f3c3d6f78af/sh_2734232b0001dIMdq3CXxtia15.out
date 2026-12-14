@@ -1,0 +1,20 @@
+PagingFiles = C:\pagefile.sys 6898 6898
+--- all pagefile settings ---
+
+Name            InitialSize MaximumSize
+----            ----------- -----------
+C:\pagefile.sys        6898        6898
+
+
+
+--- current runtime (still old until reboot) ---
+TotalVirtualMB = 8801
+
+Name            AllocatedBaseSize
+----            -----------------
+C:\pagefile.sys              4850
+
+
+
+--- disk free ---
+8.80985641479492
