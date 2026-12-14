@@ -4307,9 +4307,10 @@ def card_from_bilikards(key: str, raw: Any) -> Card:
         card_type = str(at(4, "order") or "order")
         rarity = at(5) or None
         kredits = int(at(6, 0) or 0)
-        operation_cost = at(7)
-        attack = int(at(8, 0) or 0)
-        defense = int(at(9, 0) or 0)
+        # bilikards raw 顺序: [7]=attack [8]=defense [9]=max_defense，无独立行动费字段
+        attack = int(at(7, 0) or 0)
+        defense = int(at(8, 0) or 0)
+        operation_cost = 1
         description = str(at(10, "") or "")
         keywords = list(at(11, []) or [])
         tags = list(at(12, []) or [])

@@ -1080,6 +1080,24 @@ class BiliKards(Star):
         yield event.plain_result(text)
         yield event.chain_result([Image.fromFileSystem(str(path))])
 
+    @staticmethod
+    def _collect_tool_text(results) -> str:
+        """把 yield 出来的消息链转成文字，供 llm_tool return 给大模型。"""
+        texts = []
+        for result in results:
+            chain = getattr(result, "chain", None) or []
+            parts = []
+            for comp in chain:
+                text = getattr(comp, "text", None)
+                if text:
+                    parts.append(str(text))
+                elif getattr(comp, "type", "") == "image" or hasattr(comp, "file"):
+                    parts.append("（图片）")
+            block = "\n".join(p for p in parts if p)
+            if block:
+                texts.append(block)
+        return "\n".join(texts).strip()
+
     async def _manual_search(self, event: AstrMessageEvent, kw):
         name = (kw or "").strip()
         if not name:
@@ -2730,7 +2748,7 @@ class BiliKards(Star):
     @llm_tool(name="kards_help")
     async def tool_help(self, event: AstrMessageEvent):
         """查看 KARDS 助手支持的全部命令和用法。"""
-        yield event.plain_result(HELP_TEXT)
+        return HELP_TEXT
 
     @llm_tool(name="kards_deck_parse")
     async def tool_deck_parse(self, event: AstrMessageEvent, code: str):
@@ -2739,8 +2757,10 @@ class BiliKards(Star):
         Args:
             code(string): 卡组码，通常以 %% 开头。
         """
+        results = []
         async for result in self._tool_kards(event, "deck", code):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_news")
     async def tool_news(self, event: AstrMessageEvent, index: str):
@@ -2765,8 +2785,10 @@ class BiliKards(Star):
     @llm_tool(name="kards_news_refresh")
     async def tool_news_refresh(self, event: AstrMessageEvent):
         """跳过缓存，重新拉取 KARDS 官方 B 站动态。"""
+        results = []
         async for result in self._tool_kards(event, "刷新动态"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_video_search")
     async def tool_video_search(self, event: AstrMessageEvent, keyword: str):
@@ -2775,8 +2797,10 @@ class BiliKards(Star):
         Args:
             keyword(string): 视频搜索关键词。
         """
+        results = []
         async for result in self._tool_kards(event, "now", keyword):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_card_search")
     async def tool_card_search(self, event: AstrMessageEvent, query: str):
@@ -2785,8 +2809,10 @@ class BiliKards(Star):
         Args:
             query(string): 搜索词，如“德国 坦克 6K2/5/4 闪击”。
         """
+        results = []
         async for result in self._manual_search(event, query):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_alias_add")
     async def tool_alias_add(self, event: AstrMessageEvent, card: str, alias: str):
@@ -2796,8 +2822,10 @@ class BiliKards(Star):
             card(string): 卡牌名称或导入 ID。
             alias(string): 要添加的别名。
         """
+        results = []
         async for result in self._manual_alias(event, f"{card} ～ {alias}"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_diy")
     async def tool_diy(self, event: AstrMessageEvent, spec: str):
@@ -2806,14 +2834,18 @@ class BiliKards(Star):
         Args:
             spec(string): 如“名=测试卡 阵营=美国 费=3”；list 列出已保存；show <ID> 渲染；save 字段=值 保存并渲染。
         """
+        results = []
         async for result in self._manual_diy(event, spec):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_alias_list")
     async def tool_alias_list(self, event: AstrMessageEvent):
         """查看当前已保存的全部卡牌别名。"""
+        results = []
         async for result in self._manual_alias(event, "list"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_alias_delete")
     async def tool_alias_delete(self, event: AstrMessageEvent, alias: str):
@@ -2822,8 +2854,10 @@ class BiliKards(Star):
         Args:
             alias(string): 要删除的别名。
         """
+        results = []
         async for result in self._manual_alias(event, f"del {alias}"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_import")
     async def tool_import(self, event: AstrMessageEvent, payload: str):
@@ -2832,8 +2866,10 @@ class BiliKards(Star):
         Args:
             payload(string): 卡牌 ID、JSON 数组或数据文件名；留空则生成两位 base62 临时 ID。
         """
+        results = []
         async for result in self._manual_import(event, payload):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_update")
     async def tool_update(self, event: AstrMessageEvent, payload: str = ""):
@@ -2842,8 +2878,10 @@ class BiliKards(Star):
         Args:
             payload(string): 模式外与 kards import 相同，可填卡牌 ID、JSON、文件名；留空生成临时短码。
         """
+        results = []
         async for result in self._tool_kards(event, "update", payload):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_setid")
     async def tool_setid(self, event: AstrMessageEvent, target: str, permanent_id: str):
@@ -2853,8 +2891,10 @@ class BiliKards(Star):
             target(string): 临时 ID 或卡牌名称。
             permanent_id(string): 新的 2 位正式 ID。
         """
+        results = []
         async for result in self._manual_set_id(event, f"{target} {permanent_id}"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_fix")
     async def tool_fix(self, event: AstrMessageEvent, args: str):
@@ -2863,8 +2903,10 @@ class BiliKards(Star):
         Args:
             args(string): 如“阵营 德国”或“卡牌名 费用 3”。
         """
+        results = []
         async for result in self._manual_fix(event, args):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_deck_add")
     async def tool_deck_add(self, event: AstrMessageEvent, card: str, count: float = 1):
@@ -2875,8 +2917,10 @@ class BiliKards(Star):
             count(number): 添加张数，默认 1。
         """
         amount = max(1, int(count or 1))
+        results = []
         async for result in self._manual_add(event, f"{card} x{amount}"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_deck_remove")
     async def tool_deck_remove(self, event: AstrMessageEvent, card: str, count: float = 1):
@@ -2887,26 +2931,34 @@ class BiliKards(Star):
             count(number): 移除张数，默认 1。
         """
         amount = max(1, int(count or 1))
+        results = []
         async for result in self._manual_remove(event, f"{card} x{amount}"):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_deck_list")
     async def tool_deck_list(self, event: AstrMessageEvent):
         """以文字列出当前用户的手动卡组。"""
+        results = []
         async for result in self._manual_list(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_deck_show")
     async def tool_deck_show(self, event: AstrMessageEvent):
         """生成当前用户手动卡组的卡图。"""
+        results = []
         async for result in self._manual_show(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_deck_clear")
     async def tool_deck_clear(self, event: AstrMessageEvent):
         """清空当前用户的手动卡组。"""
+        results = []
         async for result in self._manual_clear(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_main_faction")
     async def tool_main_faction(self, event: AstrMessageEvent, faction: str):
@@ -2915,8 +2967,10 @@ class BiliKards(Star):
         Args:
             faction(string): 国家名称，如“德国”。
         """
+        results = []
         async for result in self._manual_set_faction(event, faction, ally=False):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_ally_faction")
     async def tool_ally_faction(self, event: AstrMessageEvent, faction: str):
@@ -2925,20 +2979,26 @@ class BiliKards(Star):
         Args:
             faction(string): 国家名称，如“苏联”。
         """
+        results = []
         async for result in self._manual_set_faction(event, faction, ally=True):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_confirm")
     async def tool_confirm(self, event: AstrMessageEvent):
         """同意并写入上次识别后待确认的卡牌到正式卡表。"""
+        results = []
         async for result in self._confirm_draft(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_cancel")
     async def tool_cancel(self, event: AstrMessageEvent):
         """取消上次识别后待确认的卡牌草稿。"""
+        results = []
         async for result in self._cancel_draft(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="question")
     async def tool_question(self, event: AstrMessageEvent, question: str, options: str = ""):
@@ -2959,8 +3019,10 @@ class BiliKards(Star):
     @llm_tool(name="kards_review")
     async def tool_review(self, event: AstrMessageEvent):
         """管理员查看待审核的卡牌操作请求。"""
+        results = []
         async for result in self._manual_review_list(event):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_approve")
     async def tool_approve(self, event: AstrMessageEvent, review_id: str):
@@ -2969,8 +3031,10 @@ class BiliKards(Star):
         Args:
             review_id(string): 审核编号，如 RV-a1b2c3。
         """
+        results = []
         async for result in self._manual_review_approve(event, review_id):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     @llm_tool(name="kards_reject")
     async def tool_reject(self, event: AstrMessageEvent, review_id: str):
@@ -2979,8 +3043,10 @@ class BiliKards(Star):
         Args:
             review_id(string): 审核编号，如 RV-a1b2c3。
         """
+        results = []
         async for result in self._manual_review_reject(event, review_id):
-            yield result
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
 
     async def terminate(self):
         if self.sess and not self.sess.closed:

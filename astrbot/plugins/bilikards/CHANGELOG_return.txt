@@ -1,0 +1,10 @@
+2026-12-14 09:2x bilikards llm_tool 返回值修复（二次修订）
+问题：27 个 llm_tool 全部 yield 消息，AstrBot 取最后 yield 的消息对象给大模型，大模型看不到文字结果；且工具消息与给用户的消息混在一起
+修复：main.py
+1 新增 _collect_tool_text 静态方法：消息链转纯文字
+2 24 个工具改为普通 async 函数：内部 helper 的 yield 只收集不转发（工具不 yield 就不会给用户发消息），return 文字给大模型
+3 tool_help / tool_question 去掉 event.send，纯 return
+4 备份1：桌面/备份/bilikards_main.py.bak_return_20261214_091510
+5 备份2：桌面/备份/bilikards_main.py.bak_nosend_20261214_0923xx
+验证：语法 OK、27 工具全部无 yield/send 有 return、重载 OK
+注：工具结果只回给大模型，由大模型组织语言回复用户；卡图类工具（deck_show/diy/deck_parse）同样只回文字，图不再直发
