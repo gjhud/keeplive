@@ -1415,7 +1415,8 @@ class OpenCodeBridge(Star):
         Args:
             message(string): 要插话的内容。
         """
-        yield event.plain_result(await self._interject(event, message))
+        # 插话结果只返回给模型，不再直接发到聊天
+        return await self._interject(event, message)
 
     @filter.event_message_type(filter.EventMessageType.PRIVATE_MESSAGE)
     async def on_private_message(self, event: AstrMessageEvent):

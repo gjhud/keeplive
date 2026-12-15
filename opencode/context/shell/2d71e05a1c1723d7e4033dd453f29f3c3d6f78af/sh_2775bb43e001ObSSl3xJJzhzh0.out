@@ -1,0 +1,11 @@
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                                             
+--------- --------------- ----           ------------        ---                                                                                                                                                             
+     4476            2676 powershell.exe 2026/12/14 15:43:17 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "$p=(Get-NetTCPConnection -State Listen -LocalPort 8788 
+     7440            7152 python.exe     2026/12/14 15:43:25 "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" server.py --host 127.0.0.1 --port 8788 --warmup                                
+     7756            7440 python.exe     2026/12/14 15:43:25 "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe"  server.py --host 127.0.0.1 --port 8788 --warmup                 
+     7100            1472 powershell.exe 2026/12/14 15:47:09 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\local_embedding\keepalive_embedding.ps1"   
+     5632            2676 powershell.exe 2026/12/15 9:40:28  "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name 
+
+
+

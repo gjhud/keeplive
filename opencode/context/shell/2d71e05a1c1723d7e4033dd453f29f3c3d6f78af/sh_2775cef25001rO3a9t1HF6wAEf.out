@@ -1,0 +1,39 @@
+--- lock-like files under project ---
+
+LastWriteTime       Length FullName                                                                                                                                        
+-------------       ------ --------                                                                                                                                        
+2026/11/26 10:02:26      0 C:\Users\Administrator\Documents\默认项目\astrbot.lock                                                                                              
+2026/11/26 15:51:08      6 C:\Users\Administrator\Documents\默认项目\keepalive.pid                                                                                             
+2026/11/26 23:25:30      0 C:\Users\Administrator\Documents\默认项目\.venv\.lock                                                                                               
+2026/12/9 14:52:19   45682 C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_card_cache\blockade.webp                                                  
+2026/12/8 19:01:47  292194 C:\Users\Administrator\Documents\默认项目\data\plugin_data\kards_match\hq_block_green.png                                                           
+2026/12/8 19:40:21  290469 C:\Users\Administrator\Documents\默认项目\data\plugin_data\kards_match\unit_block_new.png                                                           
+2026/12/14 14:39:24      0 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\.lock                                                                               
+2026/12/14 15:35:36  17804 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_async_lock\_lock.py                                     
+2026/12/14 15:35:36  15789 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_core\_lock.py                                           
+2026/12/14 15:35:56  19142 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_core\__pycache__\_lock.cpython-312.pyc                  
+2026/12/14 15:35:37   9317 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_filesystem\_windows\_oplocks.py                         
+2026/12/14 15:35:56  11833 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_filesystem\_windows\__pycache__\_oplocks.cpython-312.pyc
+2026/12/14 15:35:37   3767 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_soft\_exclusive\_lock.py                                
+2026/12/14 15:35:56   5074 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_soft\_exclusive\__pycache__\_lock.cpython-312.pyc       
+2026/12/14 15:35:37  19817 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_soft\_read_write\_lock.py                               
+2026/12/14 15:35:37  20747 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_soft\_strict\_lock.py                                   
+2026/12/14 15:35:37  21527 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock\_sqlite\_lock.py                                         
+2026/12/14 15:35:37 494961 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\filelock-4.5.3.dist-info\sboms\filelock.cdx.json                  
+2026/12/14 15:35:36   1307 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\loguru\_locks_machinery.py                                        
+2026/12/14 15:35:57   1855 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\loguru\__pycache__\_locks_machinery.cpython-312.pyc               
+2026/12/14 15:35:36    455 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\numpy\f2py\tests\test_block_docstring.py                          
+2026/12/14 15:35:36    235 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\numpy\f2py\tests\src\common\block.f                               
+2026/12/14 15:35:37  32344 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Lib\site-packages\packaging\pylock.py                                               
+
+
+
+--- user profile / astrbot dirs ---
+
+
+Name             Length LastWriteTime      
+----             ------ -------------      
+.installation_id     36 2026/11/26 14:51:06
+
+
+

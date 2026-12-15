@@ -1,0 +1,8 @@
+
+Path                                                                                                       LineNumber Line                                                                               
+----                                                                                                       ---------- ----                                                                               
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\cli\commands\cmd_init.py         75             "Cannot acquire lock file. Please check if another instance is running"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\cli\commands\cmd_run.py          71             "Cannot acquire lock file. Please check if another instance is running"
+
+
+

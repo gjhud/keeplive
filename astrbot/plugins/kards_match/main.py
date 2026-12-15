@@ -1208,4 +1208,5 @@ class KardsMatch(Star):
         Args:
             query(string): search query, keyword, ordinary case-insensitive text, or :ID: case-sensitive card id filter.
         """
-        yield event.plain_result(_cards_search(query))
+        # 搜索结果只返回给模型，不再直接发到聊天
+        return _cards_search(query)

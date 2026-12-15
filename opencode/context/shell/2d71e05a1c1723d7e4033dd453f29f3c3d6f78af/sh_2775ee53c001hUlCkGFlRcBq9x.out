@@ -1,0 +1,15 @@
+exe ok: C:\Users\Administrator\.local\bin\astrbot.exe
+started PID=6352
+--- procs ---
+
+ProcessId ParentProcessId Name       
+--------- --------------- ----       
+     6352            4196 astrbot.exe
+     5364            6352 python.exe 
+     4100            5364 python.exe 
+
+
+
+--- port 6185 ---
+
+--- err.log ---
