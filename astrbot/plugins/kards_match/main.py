@@ -240,6 +240,24 @@ async def _capture_message_locked(self, event, sender, session_id):
             async for r in _kardsengine_reply(event, reply):
                 yield r
             return
+        # 动员开发交互：引擎有待动员状态时，玩家回复 1/2/3/取消直接走动员流程
+        try:
+            _eng_mb = load_engine(PROJECT_ROOT)
+            _pm = getattr(_eng_mb, "pending_mobilize", None)
+        except Exception:
+            _eng_mb = None
+            _pm = None
+        if _pm and str(_pm.get("player") or "") == sender:
+            arg = str(raw_text).strip()
+            # 动员挂起时放行 1/2/3 和 end（开发无法取消）
+            if arg in {"1", "2", "3", "end", "结束回合", "end_turn", "end-turn"}:
+                reply = handle_kardsengine(PROJECT_ROOT, "mobilize " + arg, sender, session_id)
+                async for r in _kardsengine_reply(event, reply):
+                    yield r
+                return
+            # 其他消息提示动员待选择
+            yield event.plain_result("动员开发待选择：回 1/2/3 选择一张卡（开发无法取消），回 end 直接过")
+            return
         # 指向性牌待目标：上一条 p 指令要求指定目标，本条消息就是目标
         pending = match.get("pending_target")
         if pending and raw_text.lower() not in {"c", "cancel", "取消"}:

@@ -1,0 +1,18 @@
+total: 52353 last: [21:53:24.746] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable erro
+50796 [21:50:06.333] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+50797 [21:50:06.333] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+50819 [21:52:07.084] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+51046 [21:52:07.119] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/glm-5.3
+51054 [21:52:25.974] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+51281 [21:52:26.006] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+51294 [21:52:40.317] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): APIConnectionError: Connection error.
+51304 [21:52:40.423] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): APIConnectionError: Connection error.
+51309 [21:52:41.784] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Cannot send a request, as the client has been closed.
+51567 [21:52:41.816] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+51568 [21:52:42.233] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Cannot send a request, as the client has been closed.
+51826 [21:52:42.270] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+51827 [21:52:42.671] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Cannot send a request, as the client has been closed.
+52085 [21:52:42.708] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+52086 [21:52:43.092] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Cannot send a request, as the client has been closed.
+52344 [21:52:43.137] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM ��Ӧ����: All chat models failed: RuntimeError: Cannot send a request, as the client has been closed. [ͼƬ]
+52349 [21:53:21.173] [Core] [INFO] [context.manager:111]: Compress completed. 179322 -> 3748 tokens, compression rate: 2.93%.

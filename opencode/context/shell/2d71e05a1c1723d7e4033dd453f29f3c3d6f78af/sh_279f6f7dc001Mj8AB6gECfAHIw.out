@@ -1,0 +1,124 @@
+==================== 1335 1395
+1335:         return
+1336: 
+1337:     req.system_prompt = f"{system_prompt}\n{WEB_SEARCH_CITATION_PROMPT}\n"
+1338: 
+1339: 
+1340: async def _get_compress_provider(
+1341:     config: MainAgentBuildConfig,
+1342:     plugin_context: Context,
+1343:     event: AstrMessageEvent | None = None,
+1344: ) -> Provider | None:
+1345:     """Resolve the provider used for context compression.
+1346: 
+1347:     Args:
+1348:         config: Main agent build configuration.
+1349:         plugin_context: Plugin context used to resolve providers.
+1350:         event: Optional event used for session-specific fallback selection.
+1351: 
+1352:     Returns:
+1353:         Compression provider, or None if compression is disabled or unavailable.
+1354:     """
+1355:     if config.context_limit_reached_strategy != "llm_compress":
+1356:         return None
+1357:     if config.llm_compress_provider_id:
+1358:         provider = plugin_context.get_provider_by_id(config.llm_compress_provider_id)
+1359:         if provider and isinstance(provider, Provider):
+1360:             return provider
+1361:         logger.warning(
+1362:             "指定的上下文压缩模型 %s 不可用",
+1363:             config.llm_compress_provider_id,
+1364:         )
+1365:     # fallback: use current chat provider for this session
+1366:     if event:
+1367:         try:
+1368:             return await plugin_context.get_using_provider_async(
+1369:                 umo=event.unified_msg_origin
+1370:             )
+1371:         except ValueError:
+1372:             pass
+1373:     return None
+1374: 
+1375: 
+1376: def _get_fallback_chat_providers(
+1377:     provider: Provider, plugin_context: Context, fallback_ids: list[str]
+1378: ) -> list[Provider]:
+1379:     if not isinstance(fallback_ids, list):
+1380:         logger.warning(
+1381:             "Agent Runner fallback_provider_ids is not a list, skip fallback providers."
+1382:         )
+1383:         return []
+1384: 
+1385:     provider_id = str(provider.provider_config.get("id", ""))
+1386:     seen_provider_ids: set[str] = {provider_id} if provider_id else set()
+1387:     fallbacks: list[Provider] = []
+1388: 
+1389:     for fallback_id in fallback_ids:
+1390:         if not isinstance(fallback_id, str) or not fallback_id:
+1391:             continue
+1392:         if fallback_id in seen_provider_ids:
+1393:             continue
+1394:         fallback_provider = plugin_context.get_provider_by_id(fallback_id)
+1395:         if fallback_provider is None:
+==================== 1975 2035
+1975:             tool_prompt += (
+1976:                 f"\nCurrent workspace: `{workspace_root}`. "
+1977:                 "`astrbot_execute_shell` and `astrbot_execute_python` use it as "
+1978:                 "their working directory. `astrbot_file_read_tool`, "
+1979:                 "`astrbot_file_write_tool`, `astrbot_file_edit_tool`, and "
+1980:                 "`astrbot_grep_tool` resolve relative paths from it. Prefer relative "
+1981:                 "paths within the workspace; do not assume this behavior for other "
+1982:                 "tools.\n"
+1983:             )
+1984: 
+1985:         req.system_prompt += f"\n{tool_prompt}\n"
+1986: 
+1987:     action_type = event.get_extra("action_type")
+1988:     if action_type == "live":
+1989:         req.system_prompt += f"\n{LIVE_MODE_SYSTEM_PROMPT}\n"
+1990: 
+1991:     _apply_web_search_citation_prompt(event, req)
+1992: 
+1993:     await prepare_request_images(
+1994:         req,
+1995:         event,
+1996:         max_size=max_size,
+1997:         prepared=prepared_images,
+1998:         captioned_refs=captioned_refs,
+1999:         supports_image=_provider_supports_modality(provider, "image"),
+2000:     )
+2001: 
+2002:     reset_coro = agent_runner.reset(
+2003:         provider=provider,
+2004:         request=req,
+2005:         run_context=AgentContextWrapper(
+2006:             context=astr_agent_ctx,
+2007:             tool_call_timeout=config.tool_call_timeout,
+2008:         ),
+2009:         tool_executor=FunctionToolExecutor(),
+2010:         agent_hooks=MAIN_AGENT_HOOKS,
+2011:         streaming=config.streaming_response,
+2012:         llm_compress_instruction=config.llm_compress_instruction,
+2013:         llm_compress_keep_recent_ratio=config.llm_compress_keep_recent_ratio,
+2014:         llm_compress_provider=await _get_compress_provider(
+2015:             config,
+2016:             plugin_context,
+2017:             event,
+2018:         ),
+2019:         truncate_turns=config.dequeue_context_length,
+2020:         enforce_max_turns=config.max_context_length,
+2021:         tool_schema_mode=config.tool_schema_mode,
+2022:         fallback_providers=fallback_providers,
+2023:         request_max_retries=config.request_max_retries,
+2024:         tool_result_overflow_dir=(
+2025:             get_astrbot_system_tmp_path()
+2026:             if req.func_tool and req.func_tool.get_tool("astrbot_file_read_tool")
+2027:             else None
+2028:         ),
+2029:         read_tool=(
+2030:             req.func_tool.get_tool("astrbot_file_read_tool") if req.func_tool else None
+2031:         ),
+2032:     )
+2033: 
+2034:     if apply_reset:
+2035:         await reset_coro

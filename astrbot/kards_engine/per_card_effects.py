@@ -6811,6 +6811,57 @@ def register_per_card_effects(engine: KardsEngine) -> None:
     engine.register_condition("turns_in_deck_lt", _make_turns_in_deck(lambda a, b: a < b))
     # ---- 补注册结束 ----
 
+    # deployed_* 条件（batch801 友方部署响应用；ctx 由 friendly_deploy 广播传入）
+    def _cond_deployed_nation(source, source_owner, target, event, ctx, expected=""):
+        card = (ctx or {}).get("deployed_card")
+        return card is not None and str(getattr(card, "nation", "")).lower() == str(expected).lower()
+    engine.register_condition("deployed_nation", _cond_deployed_nation)
+
+    def _cond_deployed_subtype(source, source_owner, target, event, ctx, expected=""):
+        unit = (ctx or {}).get("deployed_unit")
+        if unit is None:
+            return False
+        want = str(expected).lower()
+        subs = [str(s).lower() for s in (getattr(unit, "subtypes", []) or [])]
+        return want in subs
+    engine.register_condition("deployed_subtype", _cond_deployed_subtype)
+
+    def _cond_deployed_cost_ge(source, source_owner, target, event, ctx, expected=0):
+        card = (ctx or {}).get("deployed_card")
+        return card is not None and int(getattr(card, "cost", 0) or 0) >= int(expected)
+    engine.register_condition("deployed_cost_ge", _cond_deployed_cost_ge)
+
+    def _cond_deployed_operation_cost_ge(source, source_owner, target, event, ctx, expected=0):
+        unit = (ctx or {}).get("deployed_unit")
+        return unit is not None and int(getattr(unit, "operation_cost", 0) or 0) >= int(expected)
+    engine.register_condition("deployed_operation_cost_ge", _cond_deployed_operation_cost_ge)
+
+    def _cond_deployed_is_exile(source, source_owner, target, event, ctx, expected=True):
+        card = (ctx or {}).get("deployed_card")
+        return card is not None and bool(getattr(card, "exile_nation", None)) == bool(expected)
+    engine.register_condition("deployed_is_exile", _cond_deployed_is_exile)
+
+    def _cond_deployed_is_air(source, source_owner, target, event, ctx, expected=True):
+        card = (ctx or {}).get("deployed_card")
+        return card is not None and (str(getattr(card, "type", "")).lower() in ("fighter", "bomber")) == bool(expected)
+    engine.register_condition("deployed_is_air", _cond_deployed_is_air)
+
+    def _cond_deployed_from_left(source, source_owner, target, event, ctx, expected=True):
+        # 部署位置是否为手中最左侧（hand_index==0）
+        return bool((ctx or {}).get("deployed_from_left", False)) == bool(expected)
+    engine.register_condition("deployed_from_left", _cond_deployed_from_left)
+
+    def _cond_deployed_from_right(source, source_owner, target, event, ctx, expected=True):
+        return bool((ctx or {}).get("deployed_from_right", False)) == bool(expected)
+    engine.register_condition("deployed_from_right", _cond_deployed_from_right)
+
+    # Batch 800（2026-12-15）：缺失卡补注册
+    for cid, effs in BATCH_800.items():
+        engine.register_card_effects(cid, effs)
+    # Batch 801（2026-12-15）：友方部署响应类
+    for cid, effs in BATCH_801.items():
+        engine.register_card_effects(cid, effs)
+
 
 # Batch 600: raw CARD_INDEX 501-600 补注册（plan/production/balloon_bombs/long_lance/engage_up_close/blast/torrential_rain/fifth_ohio/ruffians/tank_wedge/ferocious_assault/116th_infantry_regiment 已在早期批次注册）.
 BATCH_600 = {
@@ -7296,3 +7347,131 @@ BATCH_705 = {
 }
 
 VANILLA_BATCH_705: set[str] = set()
+
+
+# Batch 800: 缺失卡补注册（2026-12-15），模式1 HQ受伤响应 + 模式4 简单亡计
+BATCH_800 = {
+    # 友方总部受到伤害时响应（hq_damaged 已有全局广播）
+    "173rd_guard_rifles": [
+        Effect(op="buff", target="source", params={"attack": 1}, trigger="hq_damaged"),
+    ],
+    "252nd_rifles": [
+        Effect(op="buff", target="source", params={"attack": 1}, trigger="hq_damaged"),
+        Effect(op="veteran", target="source", trigger="hq_damaged", condition={"attack_at_least": 6}),
+    ],
+    "456th_rifle_regiment": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1}, trigger="hq_damaged"),
+        Effect(op="grant", target="source", params={"ability": "guard"}, trigger="hq_damaged"),
+    ],
+    # 亡计简单效果（death 触发自身）
+    "152mm_howitzer_gun": [
+        Effect(op="damage", target="all_units", params={"amount": 1}, trigger="death"),
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 1}, trigger="death"),
+        Effect(op="damage_hq", target="own_hq", params={"amount": 1, "self": True}, trigger="death"),
+    ],
+    "164th_infantry_regiment": [
+        Effect(op="buff", target="random_friendly", params={"attack": 1, "defense": 1}, trigger="death"),
+    ],
+    "178th_guard_rifles": [
+        Effect(op="add_token", target="owner", params={"card": {"id": "89th_rifle_regiment", "name": "步兵第 89 团", "type": "infantry", "cost": 2, "attack": 2, "defense": 2}, "add_to_board": True, "line": "friendly_support", "slot_auto": True}, trigger="death"),
+    ],
+    "272nd_guards": [
+        Effect(op="add_token", target="owner", params={"card": {"id": "is_2", "name": "IS-2", "type": "tank", "cost": 5, "attack": 5, "defense": 5}, "add_to_board": True, "line": "friendly_support", "slot_auto": True}, trigger="death"),
+    ],
+    "289th_gatchina": [
+        Effect(op="draw", target="owner", params={"amount": 1}, trigger="death"),
+    ],
+    "9th_guards_regiment": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 2}, trigger="death"),
+        Effect(op="heal_hq", target="own_hq", params={"amount": 2}, trigger="death"),
+    ],
+    "573rd_rifles": [
+        Effect(op="add_token", target="owner", params={"card": {"id": "16th_infantry_regiment", "name": "第 16 步兵团", "type": "infantry", "cost": 2, "attack": 2, "defense": 2}, "add_to_board": True, "line": "friendly_support", "slot_auto": True, "count": 2}, trigger="death"),
+    ],
+    "aichi_d3a1": [
+        Effect(op="add_token", target="owner", params={"card": {"id": "d3a2", "name": "D3A2 九九舰爆", "type": "bomber", "cost": 3, "attack": 3, "defense": 2}, "add_to_board": True, "line": "friendly_support", "slot_auto": True}, trigger="death", condition={"enemy_turn": True}),
+    ],
+    "takasaki_regiment": [
+        Effect(op="random_discard", target="enemy_hand", params={"amount": 1}, trigger="death"),
+    ],
+    "144th_infantry_regiment": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount_from": "lost_command_slots"}, trigger="death"),
+    ],
+    "1st_signal_regiment": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 1}, trigger="friendly_death"),
+    ],
+    "shibata_regiment": [
+        Effect(op="damage_hq", target="enemy_hq", params={"amount": 1}, trigger="enemy_order"),
+    ],
+}
+
+
+def register_batch800(engine) -> None:
+    """注册批次800。"""
+    for cid, effs in BATCH_800.items():
+        engine.register_card_effects(cid, effs)
+
+
+# Batch 801（2026-12-15）：友方部署响应类（需 friendly_deploy 广播）
+BATCH_801 = {
+    # 13_gebirgsjger「友方山地单位部署或召集时，获得 +1+1。」
+    "13_gebirgsjger": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1}, trigger="friendly_deploy",
+               condition={"deployed_subtype": "山地"}),
+    ],
+    # 13th_engineers_battalion「行动花费不小于 3 的友方单位部署时，额外获得 1 个指挥点槽。」
+    "13th_engineers_battalion": [
+        Effect(op="add_extra_slots", target="owner", params={"amount": 1}, trigger="friendly_deploy",
+               condition={"deployed_operation_cost_ge": 3}),
+    ],
+    # 199th_rifle_regiment「友方英国或美国单位部署或召集时，本单位获得 +1+1。」
+    "199th_rifle_regiment": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1}, trigger="friendly_deploy",
+               condition={"deployed_nation": "Britain"}),
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1}, trigger="friendly_deploy",
+               condition={"deployed_nation": "USA"}),
+    ],
+    # 1st_cavalry_troop「其他友方单位部署时，本单位获得等同于其行动花费的攻击力。」
+    "1st_cavalry_troop": [
+        Effect(op="buff", target="source", params={"attack_from": "deployed_operation_cost"}, trigger="friendly_deploy"),
+    ],
+    # 27th_mg_battalion「友方单位从手中最左侧部署时，使其获得闪击，从最右侧时，获得冲击。」
+    "27th_mg_battalion": [
+        Effect(op="grant", target="source", params={"ability": "blitz"}, trigger="friendly_deploy",
+               condition={"deployed_from_left": True}),
+        Effect(op="grant", target="source", params={"ability": "shock"}, trigger="friendly_deploy",
+               condition={"deployed_from_right": True}),
+    ],
+    # 77th_guards「其他友方单位部署或召集时，使其获得 1 个随机对战词条。」
+    "77th_guards": [
+        Effect(op="grant_random_keyword", target="source", trigger="friendly_deploy"),
+    ],
+    # 8e_marocains「其他友方单位部署时，使友方总部获得等同于其行动花费的防御力。」
+    "8e_marocains": [
+        Effect(op="heal_hq", target="own_hq", params={"amount_from": "deployed_operation_cost"}, trigger="friendly_deploy"),
+    ],
+    # battle_mk_i_pl「其他友方流亡单位部署时，使其获得 +1+1。」
+    "battle_mk_i_pl": [
+        Effect(op="buff", target="source", params={"attack": 1, "defense": 1}, trigger="friendly_deploy",
+               condition={"deployed_is_exile": True}),
+    ],
+    # beaufighter_vi_f「其他友方英国空军部署时，使其获得 +2+2。」
+    "beaufighter_vi_f": [
+        Effect(op="buff", target="source", params={"attack": 2, "defense": 2}, trigger="friendly_deploy",
+               condition={"deployed_nation": "Britain", "deployed_is_air": True}),
+    ],
+    # caproni_ca_133「友方单位部署或召集时，使友方总部获得 +2 防御力。」
+    "caproni_ca_133": [
+        Effect(op="heal_hq", target="own_hq", params={"amount": 2}, trigger="friendly_deploy"),
+    ],
+    # coastal_battalion_7「友方单位部署时，其每具有 1 个对战词条，使其获得一次 +1+1。」
+    "coastal_battalion_7": [
+        Effect(op="buff", target="source", params={"attack_from": "deployed_keywords", "defense_from": "deployed_keywords"}, trigger="friendly_deploy"),
+    ],
+}
+
+
+def register_batch801(engine) -> None:
+    """注册批次801。"""
+    for cid, effs in BATCH_801.items():
+        engine.register_card_effects(cid, effs)

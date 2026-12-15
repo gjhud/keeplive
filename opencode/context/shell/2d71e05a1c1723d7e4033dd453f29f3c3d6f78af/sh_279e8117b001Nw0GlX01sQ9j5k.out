@@ -1,0 +1,99 @@
+=== astrbot.err.log ===
+[2026-12-15 09:44:50 +0800] [4100] [INFO] Running on http://0.0.0.0:6185 (CTRL + C to quit)
+[botpy] �ӿ������쳣����������: https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages, �������: 400, ��������: {'message': '��Ϣ����ʧ�ܣ�Ⱥ��������Ϣ��ҪȺ����Ⱥ���������Ͽ��д�"������������Ⱥ���ڷ���"����', 'code': 40034105, 'err_code': 40034105, 'trace_id': '782133f3c916f83f2c1051c7bc1ad5db'}, trace_id:782133f3c916f83f2c1051c7bc1ad5db
+[botpy] �ӿ������쳣����������: https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages, �������: 400, ��������: {'message': '��Ϣ����ʧ�ܣ�Ⱥ��������Ϣ��ҪȺ����Ⱥ���������Ͽ��д�"������������Ⱥ���ڷ���"����', 'code': 40034105, 'err_code': 40034105, 'trace_id': '2e23438831d5b90e9a1b2cbeeeb8cfd1'}, trace_id:2e23438831d5b90e9a1b2cbeeeb8cfd1
+
+=== 21:00+ non-STT WARN/ERROR summary ===
+21:00:10 [21:00:10.074] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.service:331]: [congling] �����ٻ�ʧ��: ProgrammingError: Incorrect number of bindings supplied. The current statement uses 13, and there are 15 supplied.
+21:02:23 [21:02:23.103] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:02:24 [21:02:24.167] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:02:26 [21:02:26.245] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:15:38 [21:15:38.907] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.service:331]: [congling] �����ٻ�ʧ��: ProgrammingError: Incorrect number of bindings supplied. The current statement uses 13, and there are 15 supplied.
+21:15:58 [21:15:58.551] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:15:59 [21:15:59.817] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:16:24 [21:16:24.520] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:16:25 [21:16:25.820] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:16:28 [21:16:28.120] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+21:17:10 [21:17:10.499] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.service:331]: [congling] �����ٻ�ʧ��: ProgrammingError: Incorrect number of bindings supplied. The current statement uses 13, and there are 15 supplied.
+21:17:12 [21:17:12.264] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - resource pool instance tpm exhausted
+21:17:45 [21:17:45.253] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - resource pool rpm exhausted
+21:17:47 [21:17:47.787] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - resource pool rpm exhausted
+21:17:51 [21:17:51.344] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - resource pool rpm exhausted
+21:17:57 [21:17:57.441] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - resource pool rpm exhausted
+21:18:35 [21:18:35.190] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:18:44 [21:18:44.170] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:18:46 [21:18:46.866] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:02 [21:19:02.411] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+21:19:05 [21:19:05.032] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:09 [21:19:09.195] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:15 [21:19:15.163] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - resource pool instance tpm exhausted
+21:19:34 [21:19:34.424] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:44 [21:19:44.232] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:46 [21:19:46.842] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:57 [21:19:57.468] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:19:59 [21:19:59.997] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:20:16 [21:20:16.239] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - resource pool instance tpm exhausted
+21:20:19 [21:20:19.004] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:20:22 [21:20:22.873] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - rpm exhausted
+21:20:28 [21:20:28.700] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+21:20:45 [21:20:45.801] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:20:55 [21:20:55.965] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - rpm exhausted
+21:20:58 [21:20:58.550] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - rpm exhausted
+21:21:02 [21:21:02.091] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - resource pool instance tpm exhausted
+21:21:07 [21:21:07.996] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - rpm exhausted
+21:21:17 [21:21:17.769] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+21:21:18 [21:21:18.765] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool instance tpm exhausted
+21:21:18 [21:21:18.845] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/glm-5.3
+21:21:20 [21:21:20.772] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+21:21:23 [21:21:23.253] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+21:21:26 [21:21:26.619] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+21:21:32 [21:21:32.184] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+21:21:41 [21:21:41.801] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+21:21:42 [21:21:42.801] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+21:21:42 [21:21:42.880] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+21:21:44 [21:21:44.361] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 400 - estimated input tokens exceed the model's context limit
+21:21:44 [21:21:44.429] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+21:25:09 [21:25:09.024] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.service:331]: [congling] �����ٻ�ʧ��: ProgrammingError: Incorrect number of bindings supplied. The current statement uses 13, and there are 15 supplied.
+21:25:36 [21:25:36.676] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:25:39 [21:25:39.365] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:25:42 [21:25:42.944] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:25:48 [21:25:48.911] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:25:59 [21:25:59.003] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+21:26:00 [21:26:00.020] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+21:26:00 [21:26:00.107] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/glm-5.3
+21:26:01 [21:26:01.825] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+21:26:04 [21:26:04.209] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+21:26:07 [21:26:07.578] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+21:26:13 [21:26:13.166] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+21:26:22 [21:26:22.624] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+21:26:23 [21:26:23.623] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+21:26:23 [21:26:23.687] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+21:26:25 [21:26:25.215] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 400 - estimated input tokens exceed the model's context limit
+21:26:25 [21:26:25.296] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+21:26:30 [21:26:30.417] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.service:331]: [congling] �����ٻ�ʧ��: ProgrammingError: Incorrect number of bindings supplied. The current statement uses 13, and there are 15 supplied.
+21:26:53 [21:26:53.509] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 400 - estimated input tokens exceed the model's context limit
+21:26:53 [21:26:53.589] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses/glm-5.3
+21:26:55 [21:26:55.170] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+21:26:57 [21:26:57.617] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+21:27:01 [21:27:01.049] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+21:27:06 [21:27:06.548] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+21:27:16 [21:27:16.079] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+21:27:17 [21:27:17.084] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+21:27:17 [21:27:17.164] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+21:27:18 [21:27:18.917] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 400 - estimated input tokens exceed the model's context limit
+21:27:19 [21:27:19.014] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+21:27:20 [21:27:20.655] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 400 - estimated input tokens exceed the model's context limit
+21:27:20 [21:27:20.737] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+21:27:22 [21:27:22.736] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:27:25 [21:27:25.538] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:27:29 [21:27:29.196] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:27:35 [21:27:35.096] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+21:27:44 [21:27:44.910] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+21:27:45 [21:27:45.908] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Error code: 429 - token plan entitlement exhausted
+21:27:45 [21:27:45.980] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+21:27:53 [21:27:53.422] [Core] [WARN] [v4.29.4] [sources.openai_source:1113]: �����ĳ��ȳ������ơ����Ե�������ļ�¼Ȼ�����ԡ���ǰ��¼����: 1321
+21:27:59 [21:27:59.127] [Core] [WARN] [v4.29.4] [sources.openai_source:1113]: �����ĳ��ȳ������ơ����Ե�������ļ�¼Ȼ�����ԡ���ǰ��¼����: 1319
+21:28:00 [21:28:00.375] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 400 - call_id does not match a previous function_call
+21:29:08 [21:29:08.166] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): APITimeoutError: Request timed out.
+21:30:06 [21:30:06.593] [astrbot_plugin_vote] [WARN] [v4.29.4] [astrbot_plugin_vote.main:146]: [vote] �㲥�� default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A ʧ��: ��Ϣ����ʧ�ܣ�Ⱥ��������Ϣ��ҪȺ����Ⱥ���������Ͽ��д�"������������Ⱥ���ڷ���"����
+21:31:09 [21:31:09.223] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): APITimeoutError: Request timed out.

@@ -1,0 +1,98 @@
+1941:         fallback_providers = [p for p in fallback_providers if p is not provider]
+1942: 
+1943:     if provider.provider_config.get("max_context_tokens", 0) <= 0:
+1944:         model = provider.get_model()
+1945:         if model_info := LLM_METADATAS.get(model):
+1946:             provider.provider_config["max_context_tokens"] = model_info["limit"][
+1947:                 "context"
+1948:             ]
+1949:         else:
+1950:             # fallback: default to configured fallback value
+1951:             provider.provider_config["max_context_tokens"] = (
+1952:                 config.fallback_max_context_tokens
+1953:             )
+1954: 
+1955:     if event.get_platform_name() == "webchat":
+1956:         asyncio.create_task(_handle_webchat(event, req, provider))
+1957: 
+1958:     if req.func_tool and req.func_tool.tools:
+1959:         tool_prompt = (
+1960:             TOOL_CALL_PROMPT
+1961:             if config.tool_schema_mode == "full"
+1962:             else TOOL_CALL_PROMPT_SKILLS_LIKE_MODE
+1963:         )
+1964: 
+1965:         if config.computer_use_runtime == "local":
+1966:             workspace_root = await _get_workspace_path_for_umo(
+1967:                 event.unified_msg_origin,
+1968:                 plugin_context,
+1969:             )
+1970:             tool_prompt += (
+1971:                 f"\nCurrent workspace: `{workspace_root}`. "
+1972:                 "`astrbot_execute_shell` and `astrbot_execute_python` use it as "
+1973:                 "their working directory. `astrbot_file_read_tool`, "
+1974:                 "`astrbot_file_write_tool`, `astrbot_file_edit_tool`, and "
+1975:                 "`astrbot_grep_tool` resolve relative paths from it. Prefer relative "
+1976:                 "paths within the workspace; do not assume this behavior for other "
+1977:                 "tools.\n"
+1978:             )
+1979: 
+1980:         req.system_prompt += f"\n{tool_prompt}\n"
+1981: 
+1982:     action_type = event.get_extra("action_type")
+1983:     if action_type == "live":
+1984:         req.system_prompt += f"\n{LIVE_MODE_SYSTEM_PROMPT}\n"
+1985: 
+1986:     _apply_web_search_citation_prompt(event, req)
+1987: 
+1988:     await prepare_request_images(
+1989:         req,
+1990:         event,
+1991:         max_size=max_size,
+1992:         prepared=prepared_images,
+1993:         captioned_refs=captioned_refs,
+1994:         supports_image=_provider_supports_modality(provider, "image"),
+1995:     )
+1996: 
+1997:     reset_coro = agent_runner.reset(
+1998:         provider=provider,
+1999:         request=req,
+2000:         run_context=AgentContextWrapper(
+2001:             context=astr_agent_ctx,
+2002:             tool_call_timeout=config.tool_call_timeout,
+2003:         ),
+2004:         tool_executor=FunctionToolExecutor(),
+2005:         agent_hooks=MAIN_AGENT_HOOKS,
+2006:         streaming=config.streaming_response,
+2007:         llm_compress_instruction=config.llm_compress_instruction,
+2008:         llm_compress_keep_recent_ratio=config.llm_compress_keep_recent_ratio,
+2009:         llm_compress_provider=await _get_compress_provider(
+2010:             config,
+2011:             plugin_context,
+2012:             event,
+2013:         ),
+2014:         truncate_turns=config.dequeue_context_length,
+2015:         enforce_max_turns=config.max_context_length,
+2016:         tool_schema_mode=config.tool_schema_mode,
+2017:         fallback_providers=fallback_providers,
+2018:         request_max_retries=config.request_max_retries,
+2019:         tool_result_overflow_dir=(
+2020:             get_astrbot_system_tmp_path()
+2021:             if req.func_tool and req.func_tool.get_tool("astrbot_file_read_tool")
+2022:             else None
+2023:         ),
+2024:         read_tool=(
+2025:             req.func_tool.get_tool("astrbot_file_read_tool") if req.func_tool else None
+2026:         ),
+2027:     )
+2028: 
+2029:     if apply_reset:
+2030:         await reset_coro
+2031: 
+2032:     return MainAgentBuildResult(
+2033:         agent_runner=agent_runner,
+2034:         provider_request=req,
+2035:         provider=provider,
+2036:         reset_coro=reset_coro if not apply_reset else None,
+2037:     )
+

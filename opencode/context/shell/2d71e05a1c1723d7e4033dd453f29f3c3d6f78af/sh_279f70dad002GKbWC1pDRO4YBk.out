@@ -1,0 +1,18 @@
+
+Path                                                                                                                           LineNumber Line                                                                                 
+----                                                                                                                           ---------- ----                                                                                 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_main_agent.py                             230     fallback_max_context_tokens: int = 128000                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_main_agent.py                            1948     if provider.provider_config.get("max_context_tokens", 0) <= 0:                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_main_agent.py                            1951             provider.provider_config["max_context_tokens"] = model_info["limit"][    
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_main_agent.py                            1956             provider.provider_config["max_context_tokens"] = (                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_main_agent.py                            1957                 config.fallback_max_context_tokens                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\context\config.py                         15     max_context_tokens: int = 0                                                      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py        273         self.request_context_manager_config = ContextConfig(                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py        275             max_context_tokens=provider.provider_config.get("max_context_tokens", 0),
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py        286             self.request_context_manager_config                                      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\agent_runner.py                         131         "fallback_max_context_tokens": compression_config.get(                       
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\migra_helper.py                           49     "fallback_max_context_tokens",                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\migra_helper.py                          232                     "fallback_max_context_tokens", 128000                            
+
+
+

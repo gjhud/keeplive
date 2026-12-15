@@ -1,0 +1,46 @@
+=== 21:51+ non-STT WARN/ERROR ===
+[21:51:48.318] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+[21:51:49.995] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+[21:51:52.649] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+[21:51:57.227] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+[21:52:06.067] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+[21:52:07.084] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+[21:52:07.119] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/glm-5.3
+[21:52:07.728] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[21:52:09.289] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[21:52:11.793] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[21:52:16.314] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[21:52:24.971] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[21:52:25.974] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+[21:52:26.006] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+[21:52:40.317] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): APIConnectionError: Connection error.
+[21:52:40.423] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): APIConnectionError: Connection error.
+[21:52:41.784] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Cannot send a request, as the client has been closed.
+[21:52:41.816] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[21:52:42.233] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Cannot send a request, as the client has been closed.
+[21:52:42.270] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+[21:52:42.671] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Cannot send a request, as the client has been closed.
+[21:52:42.708] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[21:52:43.092] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Cannot send a request, as the client has been closed.
+[21:52:59.570] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+=== compress lines 21:30+ ===
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\__init__.py", line 177, in search
+    return _compile(pattern, flags).search(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\__init__.py", line 307, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\_compiler.py", line 750, in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\_parser.py", line 979, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\re\_parser.py", line 687, in _parse
+    raise source.error("nothing to repeat",
+re.error: nothing to repeat at position 18

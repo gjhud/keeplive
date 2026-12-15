@@ -1,0 +1,30 @@
+total: 1783
+51: from ..context.compressor import ContextCompressor
+52: from ..context.config import ContextConfig
+241:         # enforce max turns, will discard older turns when exceeded BEFORE compression
+243:         enforce_max_turns: int = -1,
+244:         # llm compressor
+245:         llm_compress_instruction: str | None = None,
+246:         llm_compress_keep_recent_ratio: float = 0.15,
+247:         llm_compress_provider: Provider | None = None,
+248:         # truncate by turns compressor
+252:         custom_compressor: ContextCompressor | None = None,
+262:         self.enforce_max_turns = enforce_max_turns
+263:         self.llm_compress_instruction = llm_compress_instruction
+264:         self.llm_compress_keep_recent_ratio = llm_compress_keep_recent_ratio
+265:         self.llm_compress_provider = llm_compress_provider
+268:         self.custom_compressor = custom_compressor
+273:         self.request_context_manager_config = ContextConfig(
+277:             enforce_max_turns=self.enforce_max_turns,
+279:             llm_compress_instruction=self.llm_compress_instruction,
+280:             llm_compress_keep_recent_ratio=self.llm_compress_keep_recent_ratio,
+281:             llm_compress_provider=self.llm_compress_provider,
+283:             custom_compressor=self.custom_compressor,
+285:         self.request_context_manager = ContextManager(
+286:             self.request_context_manager_config
+857:         token_usage = self.req.conversation.token_usage if self.req.conversation else 0
+860:             self.request_context_manager.process(
+862:                 trusted_token_usage=token_usage,
+908:                 self.stats.token_usage += llm_response.usage
+911:                     self.req.conversation.token_usage = llm_response.usage.total
+1107:             # Keep budget state outside messages so compression cannot reset it.

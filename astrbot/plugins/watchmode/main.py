@@ -74,6 +74,52 @@ class WatchModePlugin(Star):
     def _is_on(self) -> bool:
         return self._on
 
+    def _session_key(self, event: AstrMessageEvent) -> str:
+        """会话标识：优先 unified_msg_origin，取不到则退平台+会话id。"""
+        try:
+            umo = str(getattr(event, "unified_msg_origin", "") or "")
+            if umo:
+                return umo
+        except Exception:
+            pass
+        try:
+            plat = str(event.get_platform_name() or "")
+            sid = str(event.get_session_id() or "")
+            if plat and sid:
+                return f"{plat}:{sid}"
+        except Exception:
+            pass
+        return ""
+
+    def _sessions_enabled(self) -> set:
+        data = self.state.get("enabled_sessions")
+        return {str(x) for x in data} if isinstance(data, list) else set()
+
+    def _set_session_enabled(self, key: str, value: bool) -> None:
+        sessions = self._sessions_enabled()
+        if value:
+            sessions.add(key)
+        else:
+            sessions.discard(key)
+        self.state["enabled_sessions"] = sorted(sessions)
+        self._save_state()
+
+    def _is_session_on(self, event: AstrMessageEvent) -> bool:
+        """拦截只对发过 #watch on 的会话生效：全局开关 + 会话开关双闸。"""
+        if not self._on:
+            return False
+        key = self._session_key(event)
+        if not key:
+            return False
+        return key in self._sessions_enabled()
+
+    def _is_send_on(self, session) -> bool:
+        """直接发送路径（platform send_by_session）：按会话 key 查会话开关。"""
+        if not self._on:
+            return False
+        key = str(session)
+        return key in self._sessions_enabled()
+
     def _question_prefixes(self) -> tuple:
         values = self.config.get("question_prefixes")
         if not isinstance(values, list) or not values:
@@ -231,7 +277,7 @@ class WatchModePlugin(Star):
 
     @filter.on_decorating_result(priority=sys.maxsize)
     async def intercept_result(self, event: AstrMessageEvent) -> None:
-        if not self._is_on():
+        if not self._is_session_on(event):
             return
         result = event.get_result()
         if result is None or not self._components(result):
@@ -280,7 +326,7 @@ class WatchModePlugin(Star):
                     self.logger.debug("保存事件发送方法失败: %s", exc)
 
             async def wrapped(self_event, message, _orig=original):
-                if self._is_on() and message is not None:
+                if message is not None and self._is_session_on(self_event):
                     converted = self._to_image_chain(message)
                     if converted is not None:
                         message = converted
@@ -319,7 +365,7 @@ class WatchModePlugin(Star):
                 self.logger.debug("包装平台发送方法失败: %s", exc)
 
     async def _wrapped_send(self, session, message_chain, original) -> None:
-        if not self._is_on() or message_chain is None:
+        if not self._is_send_on(session) or message_chain is None:
             return await original(session, message_chain)
 
         comps = self._components(message_chain)
@@ -401,24 +447,38 @@ class WatchModePlugin(Star):
             yield event.plain_result(HELP)
             return
         if sub in {"status", "状态"}:
+            key = self._session_key(event)
+            session_on = key in self._sessions_enabled()
             yield event.plain_result(
-                f"手表模式：{'开启' if self._on else '关闭'}\n{HELP}"
+                f"手表模式：全局{'开启' if self._on else '关闭'}，本会话{'开启' if session_on else '关闭'}（仅对本会话生效）\n{HELP}"
             )
             return
         if sub in {"on", "开", "开启", "1", "true"}:
             self._set_on(True)
-            yield event.plain_result("手表模式已开启：纯文本回复将合并为横向 1:5 白底图片。")
+            key = self._session_key(event)
+            if key:
+                self._set_session_enabled(key, True)
+            yield event.plain_result("手表模式已在本会话开启：纯文本回复将合并为横向 1:5 白底图片（其他会话不受影响）。")
             return
         if sub in {"off", "关", "关闭", "0", "false"}:
-            self._set_on(False)
-            yield event.plain_result("手表模式已关闭：回复恢复为纯文本。")
+            key = self._session_key(event)
+            if key:
+                self._set_session_enabled(key, False)
+            yield event.plain_result("手表模式已在本会话关闭：回复恢复为纯文本。")
             return
         if raw and sub not in {"toggle", "切换"}:
             yield event.plain_result(f"未知参数：{raw}\n{HELP}")
             return
 
-        self._set_on(not self._on)
-        yield event.plain_result(f"手表模式已{'开启' if self._on else '关闭'}。")
+        # toggle：翻转当前会话的开关（全局保持开启）
+        self._set_on(True)
+        key = self._session_key(event)
+        if not key:
+            yield event.plain_result("无法识别当前会话，请明确使用 #watch on 或 #watch off。")
+            return
+        new_value = key not in self._sessions_enabled()
+        self._set_session_enabled(key, new_value)
+        yield event.plain_result(f"手表模式已在本会话{'开启' if new_value else '关闭'}。")
 
     # ---------- LLM tools ----------
 

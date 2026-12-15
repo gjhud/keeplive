@@ -1051,11 +1051,14 @@ def _cleanup(directory: Path, keep: int) -> None:
 
 async def render_deck_images(
     deck: deck_code.DecodedDeck,
+    session_id: str | None = None,
 ) -> tuple[Path, Path]:
     """Render a decoded deck as a cards montage plus an info poster.
 
     Args:
         deck: Decoded deck returned by :func:`deck_code.decode_deck_code`.
+        session_id: Session ID for workspace storage. If provided, images are saved
+            to the user's workspace and auto-deleted after 60 seconds.
 
     Returns:
         A tuple ``(cards_path, info_path)``.  The first image tiles the 40
@@ -1063,8 +1066,17 @@ async def render_deck_images(
         stats, warnings, and the deck code (no decklist).
     """
     digest = hashlib.sha1(deck.raw.encode("utf-8")).hexdigest()[:16]
-    cards_path = IMAGE_CACHE_DIR / f"deck_{digest}_cards.jpg"
-    info_path = IMAGE_CACHE_DIR / f"deck_{digest}_info.jpg"
+    workspace_dir = None
+    if session_id:
+        # 保存到用户工作区
+        workspace_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces") / session_id
+        workspace_dir.mkdir(parents=True, exist_ok=True)
+        cards_path = workspace_dir / f"deck_{digest}_cards.jpg"
+        info_path = workspace_dir / f"deck_{digest}_info.jpg"
+    else:
+        cards_path = IMAGE_CACHE_DIR / f"deck_{digest}_cards.jpg"
+        info_path = IMAGE_CACHE_DIR / f"deck_{digest}_info.jpg"
+    
     if (
         cards_path.exists()
         and cards_path.stat().st_size > 0
@@ -1076,7 +1088,18 @@ async def render_deck_images(
     images = await _load_card_images(deck.cards)
     await asyncio.to_thread(_render_cards, deck, images, cards_path)
     await asyncio.to_thread(_render_info, deck, info_path)
-    _cleanup(IMAGE_CACHE_DIR, 60)
+    
+    # 非工作区缓存不 cleanup，工作区需要清理
+    if session_id:
+        async def cleanup():
+            await asyncio.sleep(60)
+            if cards_path.exists():
+                cards_path.unlink()
+            if info_path.exists():
+                info_path.unlink()
+        asyncio.create_task(cleanup())
+    else:
+        _cleanup(IMAGE_CACHE_DIR, 60)
     # 卡图缓存持久保留，渲染卡组时不再裁剪
     return cards_path, info_path
 

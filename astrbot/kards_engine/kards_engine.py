@@ -641,6 +641,9 @@ class KardsEngine:
         # 抉择交互状态：{"player": pid, "hand_index": int, "card_id": str, "choices": [str, str]}
         # 打出「抉择：A 或 B」的牌时置位，玩家回 1/2 后用 choice 重放
         self.pending_choice: dict | None = None
+        # 动员开发交互状态：{"player": pid, "stage": "pick", "options": [Card...]}
+        # 回合开始时有动员单位时置位，玩家回 1/2/3 选一张中立token加入手牌，然后移除动员
+        self.pending_mobilize: dict | None = None
         # Per-card effects are explicit; semantic text is never auto-inferred.
         self.card_effects: dict[str, list[Effect]] = {}
         # Explicit skipped-card metadata; unknown effects are not inferred from raw text.
@@ -830,7 +833,7 @@ class KardsEngine:
                     t.aura_atk = getattr(t, "aura_atk", 0) + a
                     t.aura_def = getattr(t, "aura_def", 0) + d
 
-    def start_turn(self, player_id: str, first_turn: bool = False) -> None:
+    def start_turn(self, player_id: str, first_turn: bool = False) -> dict | None:
         p = self.players[player_id]
         self.current_player = player_id
         p.turns_started += 1
@@ -854,6 +857,35 @@ class KardsEngine:
             self.draw(player_id, trigger_morale=True)
         # 预报：下个友方回合，正常抽牌后加入手牌
         self.process_pending_weather(player_id)
+        # 动员效果：具有动员的单位其所有者回合开始时，从"中立卫兵""中立部队""中立营"中开发一张加入手牌
+        # 不阻塞回合：只挂起 pending_mobilize 状态，玩家在之后任意时刻回复 1/2/3 选择
+        mobilize_units = [u for u in self.units if u.owner == player_id and (u.has("mobilize") or u.has("动员"))]
+        if mobilize_units:
+            try:
+                candidates = self._mobilize_pool_cards()
+                if candidates:
+                    self.pending_mobilize = {
+                        "player": player_id,
+                        "stage": "pick",
+                        "options": candidates,
+                        "unit_ids": [u.id for u in mobilize_units],  # 存 id 而非对象，便于序列化
+                    }
+                else:
+                    # 没有候选卡牌，直接移除动员
+                    for u in mobilize_units:
+                        if "mobilize" in u.abilities:
+                            u.abilities.remove("mobilize")
+                        if "动员" in u.abilities:
+                            u.abilities.remove("动员")
+            except Exception as e:
+                self.unapplied.append({
+                    "card_id": "mobilize_effect",
+                    "trigger": "turn_start",
+                    "source_owner": player_id,
+                    "error": "mobilize_token_load_error",
+                    "reason": f"读取动员token卡失败: {e}",
+                    "raw_effect": "动员开发中立token",
+                })
         # Global trigger retained for existing hooks; per-unit triggers carry card_id.
         # 全局广播已按 card_id 应用场上单位的 turn_start 效果；按单位循环会重发导致同一效果结算两次，已移除。
         event = Event(kind="turn_start", source_owner=player_id)
@@ -861,11 +893,34 @@ class KardsEngine:
         self.recalc_passive_auras()
         self.check_victory()
 
-    def end_turn(self) -> None:
+    def end_turn(self) -> dict | None:
         if self.game_over:
-            return
+            return None
         ids = list(self.players)
         cur = self.current_player
+        # 自动处理动员：如果当前玩家有待选择的动员，回合结束时自动选第1个
+        pm = self.pending_mobilize
+        if pm and pm.get("player") == cur and pm.get("stage") == "pick":
+            try:
+                # 自动选第1个（中立卫兵）
+                options = pm.get("options", [])
+                if options:
+                    chosen = self.process_pending_mobilize(cur, 0)  # 0 对应第1个
+                    # 返回提示
+                    return {
+                        "type": "mobilize_auto",
+                        "card": chosen,
+                        "player": cur,
+                    }
+            except Exception as e:
+                self.unapplied.append({
+                    "card_id": "mobilize_auto",
+                    "trigger": "turn_end",
+                    "source_owner": cur,
+                    "error": "mobilize_auto_error",
+                    "reason": f"自动选择动员失败: {e}",
+                    "raw_effect": "动员开发中立token",
+                })
         # 反制未触发不保留到下回合；下个友方回合需再次花费激活
         for c in self.players[cur].activated_counterorders:
             c.activated = False
@@ -908,7 +963,11 @@ class KardsEngine:
         if nxt == self.first_player:
             self.turn += 1
         self.current_player = nxt
-        self.start_turn(nxt)
+        # 调用 start_turn，如果返回 pending_mobilize 则暂停回合
+        pending = self.start_turn(nxt)
+        if pending is not None:
+            return pending  # 返回 pending_mobilize 状态，暂停回合
+        return None
 
     def clear_temporary_buffs(self) -> None:
         for u in self.units:
@@ -1924,14 +1983,22 @@ class KardsEngine:
                     unit.max_defense += 1
             # 部署特殊效果统一走 emit_trigger("deploy")（此前这里直接 apply 一遍导致双重复结算）
             applied.extend(self.emit_trigger("deploy", source=unit, source_owner=player_id, target=target if (target is not None and not isinstance(target, str)) else None, event=event, card_id=unit.card_id, context={"line": line, "slot": slot, "choice": choice, "deployed": unit.id}))
+            # friendly_deploy 广播：其他友方单位响应"有单位部署了"（13_gebirgsjger 等）。
+            # source=新部署的单位；响应者（场上的其他单位）以 (eff, responder) 绑定，
+            # 让 target="source" 的效果拿到响应者自身而不是新部署者。
+            _hand_size_after = len(self.players[player_id].hand)
+            _from_left = (hand_index == 0)
+            _from_right = (hand_index == _hand_size_after)  # 弹出后 hand_index==len(hand) 即原最右
             # 反制触发：敌方部署单位时（radar_alert 等）
             applied.extend(self.trigger_counterorders("deploy", player_id, event, source_name=card.name, context={"line": line, "slot": slot, "deployed": unit.id, "deployed_card": card, "deployed_cost": int(getattr(card, "cost", 0) or 0)}))
             # 友方部署广播：场上其他友方单位作为光环来源（source=光环单位, target=新部署单位）
             # 例：P-40B 战斧「友方步兵部署或加入时，使其获得 +1+1」
+            _fd_ctx = {"deployed": unit.id, "deployed_card": card, "deployed_unit": unit, "line": line, "slot": slot,
+                       "deployed_from_left": _from_left, "deployed_from_right": _from_right}
             for other in [x for x in self.units if x.owner == player_id and x.id != unit.id]:
-                self.emit_trigger("friendly_deploy", source=other, source_owner=player_id, target=unit, event=event, context={"deployed": unit.id, "deployed_unit": unit, "line": line, "slot": slot})
+                self.emit_trigger("friendly_deploy", source=other, source_owner=player_id, target=unit, event=event, context=_fd_ctx)
             # 部署者自己也响应友方部署（119 掷弹兵：自己部署时场上已有 35，应立即升级）
-            self.emit_trigger("friendly_deploy", source=unit, source_owner=player_id, target=unit, event=event, context={"deployed": unit.id, "deployed_unit": unit, "line": line, "slot": slot})
+            self.emit_trigger("friendly_deploy", source=unit, source_owner=player_id, target=unit, event=event, context=_fd_ctx)
             # 敌方部署广播：敌方场上单位作为来源（pak_36：敌方坦克部署时对其造成 1 点伤害）
             enemy_pid = self.other_player(player_id)
             for other in [x for x in self.units if x.owner == enemy_pid]:
@@ -2328,6 +2395,71 @@ class KardsEngine:
         p.pending_weather = []
         for c in ready:
             self.add_to_hand(player_id, c)
+
+    def _mobilize_pool_cards(self) -> list[dict]:
+        """获取动员开发池中的候选卡牌列表。"""
+        token_card_ids = ["neutral_guard", "neutral_force", "neutral_battalion"]
+        try:
+            _local_card_pool = r"C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_cards.json"
+            with open(_local_card_pool, 'r', encoding='utf-8') as f:
+                deck_data = json.load(f)
+            cards_dict = deck_data.get('cards', {})
+            card_id_to_data = {}
+            for card_list in cards_dict.values():
+                if isinstance(card_list, list) and len(card_list) >= 4:
+                    cid = card_list[0]
+                    card_id_to_data[cid] = card_list
+            candidates = []
+            for cid in token_card_ids:
+                if cid in card_id_to_data:
+                    card_list = card_id_to_data[cid]
+                    if len(card_list) >= 10:
+                        candidates.append({
+                            "id": card_list[0],
+                            "name": card_list[1],
+                            "type": card_list[4],
+                            "nation": card_list[3],
+                            "rarity": card_list[5],
+                            "cost": card_list[6],
+                            "attack": card_list[8],
+                            "defense": card_list[9],
+                            "abilities": card_list[11],
+                        })
+            return candidates
+        except Exception as e:
+            self.unapplied.append({
+                "card_id": "mobilize_pool",
+                "trigger": "turn_start",
+                "source_owner": self.current_player,
+                "error": "mobilize_pool_load_error",
+                "reason": f"读取动员开发池失败: {e}",
+                "raw_effect": "动员开发中立token",
+            })
+            return []
+
+    def process_pending_mobilize(self, player_id: str, choice: int) -> Card:
+        """玩家选择动员开发的中立token。"""
+        pm = self.pending_mobilize
+        if not pm or pm.get("player") != player_id or pm.get("stage") != "pick":
+            raise ValueError("no_pending_mobilize")
+        options = pm.get("options", [])
+        if not options:
+            raise ValueError("mobilize_no_options")
+        idx = int(choice) % len(options)
+        chosen = options[idx]
+        # 创建新卡对象加入手牌
+        new_card = Card(**chosen)
+        self.players[player_id].hand.append(new_card)
+        # 移除动员：根据 unit_ids 查找单位并移除动员
+        for unit_id in pm.get("unit_ids", []):
+            u = self.get_unit(unit_id)
+            if u:
+                if "mobilize" in u.abilities:
+                    u.abilities.remove("mobilize")
+                if "动员" in u.abilities:
+                    u.abilities.remove("动员")
+        self.pending_mobilize = None
+        return new_card
 
     # ---------- effects ----------
 
@@ -2871,6 +3003,10 @@ class KardsEngine:
                     self.emit_trigger("hq_damaged", source_owner=pid, event=Event(kind="hq_damaged", source_owner=pid), context={"amount": amount_capped, "player": pid, "by_friendly": str(source_owner or "") == str(pid)})
                 self.check_victory()
             elif op in (EffectOp.HEAL_HQ.value, "heal_hq", "总部治疗"):
+                if params.get("amount_from") == "deployed_operation_cost":
+                    _du = (context or {}).get("deployed_unit")
+                    params = dict(params or {})
+                    params["amount"] = int(getattr(_du, "operation_cost", 0) or 0) if _du is not None else 0
                 pid = params.get("player", source_owner if params.get("self", True) else self.other_player(source_owner))
                 # 双方总部无法获得防御力（kagoshima_regiment）：场上存在该单位时治疗无效
                 _blocker = next((u for u in self.units if u.card_id == "kagoshima_regiment"), None)
@@ -2958,7 +3094,16 @@ class KardsEngine:
                         t.defense = t.max_defense
                         applied.append({"op": op, "target": t.id, "defense": t.defense})
             elif op in (EffectOp.BUFF.value, "buff", "加1加1", "+1/+1"):
-                if params.get("attack_from") == "friendly_zero_op_count":
+                if params.get("attack_from") == "deployed_operation_cost":
+                    _du = (context or {}).get("deployed_unit")
+                    a = int(getattr(_du, "operation_cost", 0) or 0) if _du is not None else 0
+                elif params.get("attack_from") == "deployed_keywords":
+                    _du = (context or {}).get("deployed_unit")
+                    a = len([k for k in (getattr(_du, "abilities", []) or []) if k not in ("NONE",)]) if _du is not None else 0
+                elif params.get("defense_from") == "deployed_keywords":
+                    _du = (context or {}).get("deployed_unit")
+                    d = len([k for k in (getattr(_du, "abilities", []) or []) if k not in ("NONE",)]) if _du is not None else 0
+                elif params.get("attack_from") == "friendly_zero_op_count":
                     a = sum(1 for u in self.own_units(source_owner or self.current_player) if u.operation_cost == 0)
                 elif params.get("attack_from") == "friendly_infantry_excl_source":
                     a = sum(1 for u in self.own_units(source_owner or self.current_player) if u.type == "infantry" and (source is None or u.id != source.id))
@@ -3360,6 +3505,14 @@ class KardsEngine:
                             self.players[pid].hq_extra[str(_rk)] = uid
                         # 召集广播（211th_basargino：友方单位召集时 +1 攻击和冲击）
                         self.emit_trigger("summon", source=None, source_owner=pid, target=u, event=Event(kind="summon", source_owner=pid), context={"summoned_unit": u, "card": card})
+                        # friendly_deploy：召集也响应"部署或召集时"的场上单位效果
+                        _fd_ctx2 = {"deployed": uid, "deployed_card": card, "deployed_unit": u}
+                        for responder in [x for x in self.units if x.owner == pid and x.id != uid]:
+                            for _eff in self.card_effects.get(str(responder.card_id), []):
+                                if _eff.trigger == "friendly_deploy":
+                                    if not self.condition_matches(_eff.condition, responder, pid, None, event, _fd_ctx2):
+                                        continue
+                                    applied.extend(self.apply_effect(_eff, source=responder, source_owner=pid, target=None, event=event, context=_fd_ctx2))
                         applied.append({"op": op, "unit": uid, "card": card.id, "index": ci})
                         # whispering_death：若本牌不是最右侧手牌，结束回合
                         if params.get("end_turn_if_not_rightmost", False):
@@ -4008,6 +4161,267 @@ class KardsEngine:
                     if not ok:
                         p.discard.append(card)
                 applied.append({"op": op, "player": pid, "cards": drawn, "granted": keywords})
+            elif op in ("hq_defense_gain_from_damage", "造成伤害回防"):
+                # 菲亚特 G.50：本单位造成伤害时，使友方总部获得同等防御力
+                pid = source_owner or self.current_player
+                if pid in self.players:
+                    amount = int((context or {}).get("damage_amount", 0) or 0)
+                    if amount > 0:
+                        p = self.players[pid]
+                        p.hq_defense = min(p.max_hq_defense, p.hq_defense + amount)
+                        applied.append({"op": op, "player": pid, "gain": amount, "hq_defense": p.hq_defense})
+                    else:
+                        applied.append({"op": op, "skipped": "no_amount"})
+            elif op in ("hq_defense_gain_from_damage_taken", "受到伤害回防"):
+                # 步兵第 461 团：本单位受到伤害时，使友方总部获得等量防御力
+                pid = source_owner or self.current_player
+                if pid in self.players:
+                    amount = int((context or {}).get("damage_amount", 0) or 0)
+                    if amount > 0:
+                        p = self.players[pid]
+                        p.hq_defense = min(p.max_hq_defense, p.hq_defense + amount)
+                        applied.append({"op": op, "player": pid, "gain": amount, "hq_defense": p.hq_defense})
+                    else:
+                        applied.append({"op": op, "skipped": "no_amount"})
+            elif op in ("draw_top_choice", "卡组顶选抽"):
+                # 战利品/三号坦克H：看卡组顶 N 张，选 1 张抽走，其余置底
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                count = int(params.get("count", 3))
+                pick = int(params.get("pick", 1))
+                top = p.deck[:count]
+                if not top:
+                    applied.append({"op": op, "skipped": "deck_empty"})
+                else:
+                    # 无 UI 挂起：默认选第 1 张（可由外部 context 指定 pick_index）
+                    idx = int((context or {}).get("pick_index", 0)) % len(top)
+                    chosen = top[idx]
+                    rest = [c for i, c in enumerate(top) if i != idx]
+                    p.deck = rest + p.deck[count:]
+                    ok = self.add_to_hand(pid, chosen)
+                    applied.append({"op": op, "picked": chosen.id, "added": ok, "bottom": [c.id for c in rest]})
+            elif op in ("enemy_turn_lock", "敌方回合锁"):
+                # 希佩尔/U-48：下个敌方回合敌方无法抽牌/加槽/部署
+                pid = source_owner or self.current_player
+                enemy = self.other_player(pid)
+                lock = self.global_state.setdefault("enemy_turn_lock", {})
+                lock[enemy] = {
+                    "no_draw": bool(params.get("no_draw")),
+                    "no_k_slot": bool(params.get("no_k_slot")),
+                    "no_deploy": bool(params.get("no_deploy")),
+                    "turn": int(self.players[enemy].turns_started) + 1,
+                }
+                applied.append({"op": op, "victim": enemy, **lock[enemy]})
+            elif op in ("discard_choice", "选择弃牌"):
+                # 权衡/骤雨：抽完后选 1 张手牌弃掉（无 UI 时弃最后 1 张，可由 context 指定）
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                amount = int(params.get("amount", 1))
+                for _ in range(amount):
+                    if not p.hand:
+                        break
+                    idx = int((context or {}).get("discard_index", len(p.hand) - 1)) % len(p.hand)
+                    card = p.hand.pop(idx)
+                    p.discard.append(card)
+                    applied.append({"op": op, "discarded": card.id})
+            elif op in ("operation_cost_gain", "行动花费获得"):
+                # Bf 110/四号J：攻击后获得 +1 行动花费（临时，回合结束清）
+                if isinstance(source, Unit):
+                    amount = int(params.get("amount", 1))
+                    source.operation_cost += amount
+                    buffs = source.extra.setdefault("_temp_buffs", [])
+                    buffs.append({"operation_cost": amount})
+                    applied.append({"op": op, "unit": source.id, "operation_cost": source.operation_cost})
+            elif op in ("copy_friendly_front", "复制友方前线"):
+                # 包围：召集前线 1 个花费≤3 的友方单位的复制，获得闪击
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                max_cost = int(params.get("max_cost", 99))
+                cands = [u for u in self.own_units(pid) if u.line == FRONT and int((self.card_for_unit(u)).cost or 0) <= max_cost]
+                if not cands:
+                    applied.append({"op": op, "skipped": "no_candidate"})
+                else:
+                    src_u = cands[int((context or {}).get("copy_index", 0)) % len(cands)]
+                    base = self.card_for_unit(src_u)
+                    new_card = Card(id=base.id, name=base.name, type=base.type, nation=base.nation,
+                                    rarity=None, token=True, cost=base.cost, attack=base.attack, defense=max(1, base.defense),
+                                    abilities=list(base.abilities), out_of_deck=True)
+                    for ab in (params.get("grant_abilities") or []):
+                        if ab not in new_card.abilities:
+                            new_card.abilities.append(ab)
+                    uid = f"u{self.next_unit_seq}"
+                    self.next_unit_seq += 1
+                    slot = self._resolve_deploy_slot(pid, FRIENDLY_SUPPORT, None, 0)
+                    unit = Unit(id=uid, card_id=new_card.id, name=new_card.name, owner=pid, nation=new_card.nation, type=new_card.type,
+                                line=FRIENDLY_SUPPORT, slot=slot,
+                                attack=new_card.attack, defense=max(1, new_card.defense), max_attack=new_card.attack, max_defense=new_card.defense,
+                                abilities=list(new_card.abilities), effects=[], extra={"cost": new_card.cost})
+                    self.units.append(unit)
+                    self._refresh_front_controller()
+                    applied.append({"op": op, "unit": uid, "card": new_card.id})
+            elif op in ("draw_until_hand_equal", "抽到手牌相同"):
+                # 恩尼格玛：抽到友方手牌数与敌方相同
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                enemy = self.other_player(pid)
+                drawn = []
+                while len(p.hand) < len(self.players[enemy].hand) and p.deck:
+                    card = p.deck.pop(0)
+                    if self.add_to_hand(pid, card):
+                        drawn.append(card.id)
+                    else:
+                        p.discard.append(card)
+                applied.append({"op": op, "player": pid, "drawn": drawn})
+            elif op in ("deploy_deck_top", "部署卡组顶"):
+                # 西方盟友：将卡组顶的 1 张符合条件的单位加入支援阵线
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                exclude = str(params.get("nation_exclude", "") or "")
+                picked = None
+                while p.deck:
+                    cand = p.deck.pop(0)
+                    if exclude and str(cand.nation).lower() == exclude.lower():
+                        p.discard.append(cand)
+                        continue
+                    picked = cand
+                    break
+                if picked is None:
+                    applied.append({"op": op, "skipped": "deck_empty"})
+                else:
+                    uid = f"u{self.next_unit_seq}"
+                    self.next_unit_seq += 1
+                    line = str(params.get("line", FRIENDLY_SUPPORT))
+                    slot = self._resolve_deploy_slot(pid, line, None, 0)
+                    unit = Unit(id=uid, card_id=picked.id, name=picked.name, owner=pid, nation=picked.nation, type=picked.type,
+                                line=line, slot=slot,
+                                attack=picked.attack, defense=max(1, picked.defense), max_attack=picked.attack, max_defense=picked.defense,
+                                abilities=list(picked.abilities), effects=[], extra={"cost": picked.cost})
+                    self.units.append(unit)
+                    self._refresh_front_controller()
+                    applied.append({"op": op, "unit": uid, "card": picked.id})
+            elif op in ("next_turn_bonus", "下回合奖励"):
+                # 帝国银行：下个友方回合获得 5 指挥点，且无法使用指令
+                pid = source_owner or self.current_player
+                bonus = self.global_state.setdefault("next_turn_bonus", {})
+                bonus[pid] = {"k": int(params.get("k", 0)), "no_orders": bool(params.get("no_orders"))}
+                applied.append({"op": op, "player": pid, **bonus[pid]})
+            elif op in ("ignore_heavy_armor", "无视重甲"):
+                # 三号突击炮G：本单位的伤害无视重甲
+                if isinstance(source, Unit):
+                    if "ignore_heavy_armor" not in source.abilities:
+                        source.abilities.append("ignore_heavy_armor")
+                    applied.append({"op": op, "unit": source.id})
+            elif op in ("discard_filtered", "按条件弃牌"):
+                # 武士道：选择并弃 1 张空军（无 UI 时弃第 1 张满足条件的）
+                pid = source_owner or self.current_player
+                p = self.players[pid]
+                want = {str(t).lower() for t in (params.get("type_in") or [])}
+                amount = int(params.get("amount", 1))
+                for _ in range(amount):
+                    idx = next((i for i, c in enumerate(p.hand) if str(c.type).lower() in want), None)
+                    if idx is None:
+                        break
+                    card = p.hand.pop(idx)
+                    p.discard.append(card)
+                    applied.append({"op": op, "discarded": card.id})
+            elif op in ("next_damage_bonus", "下次伤害加成"):
+                # 诏令：本回合下个友方伤害指令 +1
+                pid = source_owner or self.current_player
+                self.global_state["next_damage_bonus"] = {
+                    "player": pid, "amount": int(params.get("amount", 1)),
+                    "orders_only": bool(params.get("orders_only", True)),
+                }
+                applied.append({"op": op, **self.global_state["next_damage_bonus"]})
+            elif op in ("trigger_deploy", "触发部署"):
+                # SM.79：触发 1 个友方单位的非指向部署效果
+                if isinstance(target, Unit):
+                    for eff in self.card_effects.get(str(target.card_id), []):
+                        if eff.trigger in ("deploy", "on_deploy"):
+                            cond = eff.condition or {}
+                            if str(cond.get("target", "")) == "specified" or cond.get("targeted"):
+                                continue  # 指向性跳过
+                            applied.extend(self.apply_effect(eff, source=target, source_owner=target.owner, target=None, context=context))
+                    applied.append({"op": op, "unit": target.id})
+            elif op in ("discard_to_board", "弃置上场"):
+                # G4M1：被弃掉时改为加入支援阵线
+                pid = source_owner or self.current_player
+                card = None
+                if isinstance(source, Unit):
+                    card = self.card_for_unit(source)
+                else:
+                    card = (context or {}).get("card")
+                if card is None:
+                    applied.append({"op": op, "skipped": "no_card"})
+                else:
+                    uid = f"u{self.next_unit_seq}"
+                    self.next_unit_seq += 1
+                    line = str(params.get("line", FRIENDLY_SUPPORT))
+                    slot = self._resolve_deploy_slot(pid, line, None, 0)
+                    unit = Unit(id=uid, card_id=card.id, name=card.name, owner=pid, nation=card.nation, type=card.type,
+                                line=line, slot=slot,
+                                attack=card.attack, defense=max(1, card.defense), max_attack=card.attack, max_defense=card.defense,
+                                abilities=list(card.abilities), effects=[], extra={"cost": card.cost})
+                    self.units.append(unit)
+                    self._refresh_front_controller()
+                    applied.append({"op": op, "unit": uid, "card": card.id})
+            elif op in ("no_hq_gain", "禁疗"):
+                # 布干维尔守备队：双方总部无法获得防御力
+                self.global_state["no_hq_gain"] = True
+                applied.append({"op": op})
+            elif op in ("cannot_be_attacked_by_ground_in_support", "支援线免陆军攻击"):
+                # F1M2：在支援阵线时无法被陆军攻击
+                if isinstance(source, Unit):
+                    if "support_immune_ground" not in source.abilities:
+                        source.abilities.append("support_immune_ground")
+                    applied.append({"op": op, "unit": source.id})
+            elif op in ("copy_last_drawn_to_hand", "复制上次抽的牌"):
+                # 阅兵：将 1 张复制加入手牌
+                pid = source_owner or self.current_player
+                last = (context or {}).get("last_drawn")
+                if last is None:
+                    applied.append({"op": op, "skipped": "no_last_drawn"})
+                else:
+                    dup = Card(id=last.id, name=last.name, type=last.type, nation=last.nation,
+                               rarity=None, token=True, cost=last.cost, attack=last.attack, defense=last.defense,
+                               abilities=list(last.abilities), out_of_deck=True)
+                    ok = self.add_to_hand(pid, dup)
+                    applied.append({"op": op, "card": dup.id, "added": ok})
+            elif op in ("discard_enemy_choice_copy", "选敌弃牌并复制"):
+                # 毁坏：从敌方 3 张手牌中选 1 张弃掉，将 1 张复制加入友方手牌
+                pid = source_owner or self.current_player
+                enemy = self.other_player(pid)
+                ep = self.players[enemy]
+                count = int(params.get("count", 3))
+                pool = ep.hand[:count]
+                if not pool:
+                    applied.append({"op": op, "skipped": "enemy_hand_empty"})
+                else:
+                    idx = int((context or {}).get("pick_index", 0)) % len(pool)
+                    victim = pool[idx]
+                    ep.hand.remove(victim)
+                    ep.discard.append(victim)
+                    dup = Card(id=victim.id, name=victim.name, type=victim.type, nation=victim.nation,
+                               rarity=None, token=True, cost=victim.cost, attack=victim.attack, defense=victim.defense,
+                               abilities=list(victim.abilities), out_of_deck=True)
+                    ok = self.add_to_hand(pid, dup)
+                    applied.append({"op": op, "discarded": victim.id, "copied": dup.id, "added": ok})
+            elif op in ("grant_random_keyword", "随机对战词条"):
+                # 77th_guards：获得 1 个随机对战词条
+                if isinstance(source, Unit):
+                    import random as _rnd
+                    keywords = ["blitz", "guard", "smokescreen", "concealed", "fury", "shock"]
+                    kw = _rnd.choice(keywords)
+                    if kw not in source.abilities:
+                        source.abilities.append(kw)
+                    applied.append({"op": op, "unit": source.id, "keyword": kw})
+                else:
+                    applied.append({"op": op, "skipped": "no_unit"})
+            elif op in ("no_hq_attack", "禁攻总部"):
+                # B7A2：无法攻击敌方总部
+                if isinstance(source, Unit):
+                    if "cannot_attack_hq" not in source.abilities:
+                        source.abilities.append("cannot_attack_hq")
+                    applied.append({"op": op, "unit": source.id})
             elif op in (EffectOp.UNKNOWN.value, "unknown"):
                 raise ValueError("unknown_effect_op")
             else:
@@ -4155,6 +4569,12 @@ class KardsEngine:
             if enemies:
                 return [self.rng.choice(enemies)]
             return [self.other_player(source_owner or self.current_player)]
+        if t in ("random_friendly", "random_friendly_unit"):
+            # 随机 1 个友方单位（164th_infantry_regiment：亡计随机使 1 个友方单位 +1+1）
+            friends = self.own_units(source_owner or self.current_player)
+            if friends:
+                return [self.rng.choice(friends)]
+            return []
         if t == "specified":
             uid = params.get("unit_id") or params.get("target_id")
             if uid:
@@ -4374,7 +4794,7 @@ class KardsEngine:
             "game_over": self.game_over, "winner": self.winner, "loss_reason": self.loss_reason,
             "next_unit_seq": self.next_unit_seq, "activation_seq": self.activation_seq, "event_seq": self.event_seq,
             "line_capacity": self.line_capacity, "front_controller": self.front_controller, "unapplied": self.unapplied, "pending_forecast": self.pending_forecast,
-            "pending_choice": self.pending_choice,
+            "pending_choice": self.pending_choice, "pending_mobilize": self.pending_mobilize,
             "players": players, "units": [asdict(u) for u in self.units],
         }
 
@@ -4395,6 +4815,7 @@ class KardsEngine:
         eng.unapplied = list(data.get("unapplied", []))
         eng.pending_forecast = data.get("pending_forecast") or None
         eng.pending_choice = data.get("pending_choice") or None
+        eng.pending_mobilize = data.get("pending_mobilize") or None
         for pd in data.get("players", []):
             p = Player(id=pd["id"], nation=pd.get("nation", "neutral"), hq_defense=pd.get("hq_defense", HQ_INITIAL_DEFENSE), max_hq_defense=pd.get("max_hq_defense", HQ_MAX_DEFENSE))
             p.k = int(pd.get("k", 0)); p.natural_slots = int(pd.get("natural_slots", 0)); p.extra_slots = int(pd.get("extra_slots", 0))

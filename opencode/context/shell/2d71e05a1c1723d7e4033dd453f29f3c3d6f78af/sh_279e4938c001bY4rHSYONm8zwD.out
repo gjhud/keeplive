@@ -1,0 +1,5 @@
+total lines: 48260
+matched: 673
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\u02b9' in position 68: illegal multibyte sequence

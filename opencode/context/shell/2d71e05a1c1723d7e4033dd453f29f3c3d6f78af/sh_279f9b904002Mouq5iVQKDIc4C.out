@@ -1,0 +1,6 @@
+openai-responses_1/glm-5.3 GET 200 max_context_tokens= 1048576 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']
+openai-responses/glm-5.3 GET 200 max_context_tokens= 1048576 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']
+openai-responses/Agents-A1 GET 200 max_context_tokens= 262000 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']
+openai-responses_1/sensenova-6.8-flash-lite GET 200 max_context_tokens= 262144 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']
+openai-responses/Sage-S2.1-Flash GET 200 max_context_tokens= 0 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']
+openai-responses_1/sensenova-6.8-flash GET 200 max_context_tokens= 0 keys= ['id', 'enable', 'provider_source_id', 'model', 'modalities', 'custom_extra_body', 'max_context_tokens']

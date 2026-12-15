@@ -1,0 +1,10 @@
+GET status: 200
+model.provider_id      = openai-responses_1/glm-5.3
+model.fallback         = ['openai-responses/glm-5.3', 'openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/sensenova-6.8-flash-lite']
+compression.provider   = openai-responses/Agents-A1
+compression.strategy   = llm_compress
+persona.persona_id     = 11111
+profile mtime: 2026-12-15 15:51:02 size: 8526
+file model.provider_id = openai-responses_1/glm-5.3
+file fallback = ['openai-responses/glm-5.3', 'openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/sensenova-6.8-flash-lite']
+file request_max_retries = 5

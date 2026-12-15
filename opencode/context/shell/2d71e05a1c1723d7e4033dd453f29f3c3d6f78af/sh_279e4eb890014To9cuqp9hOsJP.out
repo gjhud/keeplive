@@ -1,0 +1,42 @@
+last line: [21:29:28.415] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 has no speech-to-t
+=== unique warning/error patterns ===
+  213  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - Channel rate limit reached for model
+  113  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - resource pool tpm exhausted
+  112  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - quota exceeded
+   52  API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+   48  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - resource pool instance tpm exhausted
+   46  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - token plan entitlement exhausted
+   42  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - rpm exhausted
+   40  Request failed with retryable error; retrying (n/5): RateLimitError: Error code: 429 - resource pool rpm exhausted
+   31  API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+   11  Request failed with retryable error; retrying (n/5): APITimeoutError: Request timed out.
+    3  Request failed with retryable error; retrying (n/5): InternalServerError: Error code: 500 - Service is not configured correctly.
+    1  [09:49:58.866] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool rpm exhausted
+    1  [09:54:00.322] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool rpm exhausted
+    1  [09:55:18.520] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+    1  [10:00:13.833] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+    1  [10:02:19.216] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+    1  [10:03:42.609] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+    1  [10:05:34.598] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+    1  [10:06:52.949] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool rpm exhausted
+    1  [10:36:58.762] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - rpm exhausted
+    1  [14:04:09.262] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [14:06:32.948] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [14:09:13.381] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [14:12:39.703] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - rpm exhausted
+    1  [14:16:31.989] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [14:32:07.133] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool instance tpm exhausted
+    1  [14:35:48.621] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [14:39:48.266] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool rpm exhausted
+    1  [14:55:20.098] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:02:29.761] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:15:49.918] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:16:59.313] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:19:16.130] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:30:45.420] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool rpm exhausted
+    1  [15:33:08.523] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:57:04.816] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool tpm exhausted
+    1  [15:57:59.167] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - Channel rate limit reached for model
+    1  [15:59:07.471] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - Channel rate limit reached for model
+    1  [15:59:27.351] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - Channel rate limit reached for model
+    1  [16:13:08.108] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - resource pool instance tpm exhausted

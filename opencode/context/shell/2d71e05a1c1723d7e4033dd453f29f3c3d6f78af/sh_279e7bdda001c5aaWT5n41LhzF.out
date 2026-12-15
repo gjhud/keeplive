@@ -1,0 +1,33 @@
+2026-12-15 21:32:40
+
+Name                          Length LastWriteTime      
+----                          ------ -------------      
+astrbot_last100.log            41579 2026/11/26 17:37:16
+astrbot-20261209-083931.log  9763915 2026/12/9 8:38:45  
+astrbot-20261210-145325.log 13771356 2026/12/10 14:49:38
+astrbot-20261214-102509.log  5986431 2026/12/14 10:25:04
+restart_marker.log               125 2026/12/14 16:29:35
+keepalive.log                  11956 2026/12/15 9:47:10 
+astrbot.err.log                  829 2026/12/15 21:30:06
+astrbot.log                  4667356 2026/12/15 21:31:54
+
+
+
+--- procs ---
+
+ProcessId Name        CreationDate      
+--------- ----        ------------      
+     6352 astrbot.exe 2026/12/15 9:44:01
+     5364 python.exe  2026/12/15 9:44:02
+     4100 python.exe  2026/12/15 9:44:03
+
+
+
+--- port 6185 ---
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+0.0.0.0           6185          4100
+
+
+

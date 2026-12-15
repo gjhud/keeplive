@@ -1,0 +1,45 @@
+==== restart_marker.log
+[2026-12-14 16:17:28] 重启：杀掉 AstrBot PID=1152,1104
+[2026-12-14 16:29:35] 重启：杀掉 AstrBot PID=2332,2708
+
+=== last 40 lines ===
+=== ��Ϣ 3 ===
+[��Ϣ����] Ҫ�ⲻ������ˮ����
+[������] ���� ������
+
+=== ��Ϣ 4 ===
+[��Ϣ����] Ҫ�������ֿ�
+[������] ���� ������
+
+=== ��Ϣ 5 ===
+[��Ϣ����] �������ֶ��г����������ˣ��һ������һ�Ѫ��
+[������] ���� ������
+
+=== ��Ϣ 6 ===
+[��Ϣ����] [����]
+[������] ���� ������
+[����1] ����:ͼƬ �ļ���:4EF220F8B868280DE10565D386E91E28.jpg �ߴ�:240x240 ��С:12.2KB URL:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhT2Zc55qxOXTB_XWdJBoK2XWCDyNxipYSD_Cij6trnzwtWYAzIEcHJvZFCAvaMBWhBB0yJhOZb
+
+=== ��Ϣ 7 ===
+[��Ϣ����] [����]
+[������] ���� ������
+[����1] ����:ͼƬ �ļ���:48EEEDFE9518D6E113DDFB6A0B836D1B.jpg �ߴ�:994x982 ��С:81.7KB URL:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhQRss9tzplEM3LlS_qrGgEup-B09Bi_jQUg_woojcKb88LVmAMyBHByb2RQgL2jAVoQCEPfZe4
+
+=== ��Ϣ 8 ===
+[��Ϣ����] [����]
+[������] ���� ������
+[����1] ����:ͼƬ �ļ���:D9B3D2D62604ACDBB4845F3DE635B497.jpg �ߴ�:1064x1070 ��С:180.1KB URL:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhR1F-_VBuL7uHe-EhsBBAQx_6M78RiEoQsg_woowey888LVmAMyBHByb2RQgL2jAVoQM5Qi
+
+=== ��Ϣ 9 ===
+[��Ϣ����] [����]
+[������] ���� ������
+[����1] ����:ͼƬ �ļ���:1E663AB70AAA53F606F636FEF82C16D5.jpg �ߴ�:656x668 ��С:94.3KB URL:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhTgZrpfaTbkZcO4zH4_mmOCiTI5GBiq8gUg_woo1_2d88LVmAMyBHByb2RQgL2jAVoQ4n2Wmmg
+
+=== ��Ϣ 10 ===
+[��Ϣ����] ������
+[������] ���� ������
+
+=== ��Ϣ 11 ===
+[��Ϣ����] ���治������
+[������] ���� ������
+[21:31:54.691] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.

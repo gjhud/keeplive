@@ -985,7 +985,8 @@ class BiliKards(Star):
             yield event.plain_result(str(exc))
             return
         try:
-            cards_path, info_path = await deck_image.render_deck_images(decoded)
+            session_id = str(event.get_session_id() or "")
+            cards_path, info_path = await deck_image.render_deck_images(decoded, session_id)
         except Exception as exc:
             self.logger.warning("Manual deck image render failed: %s", exc)
             yield event.plain_result(deck_code.format_deck(decoded))
@@ -2076,7 +2077,8 @@ class BiliKards(Star):
             return
 
         try:
-            cards_path, info_path = await deck_image.render_deck_images(deck)
+            session_id = str(event.get_session_id() or "")
+            cards_path, info_path = await deck_image.render_deck_images(deck, session_id)
         except Exception as exc:
             self.logger.warning("Deck image render failed: %s", exc)
             yield event.plain_result(deck_code.format_deck(deck))

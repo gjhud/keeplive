@@ -1,0 +1,24 @@
+All-failed count: 1
+48186   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_source.py", line 1254, in text_chat
+48190   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_responses_source.py", line 704, in _handle_api_error
+48192   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_source.py", line 1190, in _handle_api_error
+48194           �� BadRequestError('Error code: 400 - call_id does not match a previous function_call')
+48195   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_source.py", line 1237, in text_chat
+48199   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_responses_source.py", line 399, in _query
+48202   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 124, in retry_provider_request
+48206   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\tenacity\asyncio\__init__.py", line 170, in __anext__
+48208                ��    ��                ��    �� <RetryCallState 1674525830288: attempt #1; slept for 0.0; last result: failed (BadRequestError Error code: 400 - call_id does...
+48212   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+48214                    ��      �� <RetryCallState 1674525830288: attempt #1; slept for 0.0; last result: failed (BadRequestError Error code: 400 - call_id does...
+48216   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+48219            ��     �� (<RetryCallState 1674525830288: attempt #1; slept for 0.0; last result: failed (BadRequestError Error code: 400 - call_id doe...
+48221   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\tenacity\__init__.py", line 393, in <lambda>
+48225                                  ��   �� <RetryCallState 1674525830288: attempt #1; slept for 0.0; last result: failed (BadRequestError Error code: 400 - call_id does...
+48226                                  �� <RetryCallState 1674525830288: attempt #1; slept for 0.0; last result: failed (BadRequestError Error code: 400 - call_id does...
+48233   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 126, in retry_provider_request
+48236   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\resources\responses\responses.py", line 3390, in create
+48240   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 2085, in post
+48248   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1870, in request
+48253 openai.BadRequestError: Error code: 400 - call_id does not match a previous function_call
+48254 [21:28:00.455] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM ��Ӧ����: All chat models failed: BadRequestError: Error code: 400 - call_id does not match a previous function_call [ͼƬ]
+48257 [21:29:08.166] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): APITimeoutError: Request timed out.

@@ -1,0 +1,8 @@
+name: astrbot_plugin_life
+display_name: "自有日常 · 生活（测试版）"
+author: Codex
+version: 0.4.0
+desc: "【测试版】独处唤醒、可恢复的牵挂、日程与生活记忆。默认暂停。（含完整图册 96 张）"
+entry: main.py
+support_platforms: []
+astrbot_version: ">=4.13,<5"

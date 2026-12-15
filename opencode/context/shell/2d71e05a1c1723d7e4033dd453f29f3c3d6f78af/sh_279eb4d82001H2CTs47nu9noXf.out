@@ -1,0 +1,8 @@
+before: msgs=1307 tokens=444421 bytes=3234585 users=47
+start_index=883 keep_turns=5 kept_msgs=424 kept_bytes=580806
+first role=user last role=assistant
+orphan_tool_results=0
+PUT history status: 200 resp: {"status": "ok", "message": null, "data": {"message": "对话历史更新成功"}}
+token_usage reset rowcount: 1
+after: msgs=424 tokens=0 bytes=617843 updated=2026-12-15 13:36:34.483615
+after first=user last=assistant

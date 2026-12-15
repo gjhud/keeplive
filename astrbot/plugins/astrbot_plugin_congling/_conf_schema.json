@@ -1,0 +1,1945 @@
+{
+  "basic": {
+    "description": "基础设置",
+    "hint": "启用范围与管理员。改动后需重载插件才完全生效。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用插件",
+        "type": "bool",
+        "default": true
+      },
+      "enable_private": {
+        "description": "私聊生效",
+        "type": "bool",
+        "default": true
+      },
+      "enable_group": {
+        "description": "群聊生效",
+        "type": "bool",
+        "default": true
+      },
+      "platforms": {
+        "description": "生效平台",
+        "hint": "aiocqhttp = QQ（OneBot v11）；webchat = 内置对话页。两个都默认生效，只留一个就只对那个平台起作用",
+        "type": "list",
+        "default": [
+          "aiocqhttp",
+          "webchat"
+        ]
+      },
+      "extra_admins": {
+        "description": "额外管理员",
+        "hint": "一行一个 QQ 号。AstrBot 全局管理员自动算在内，这里只补额外的人",
+        "type": "list",
+        "default": []
+      },
+      "include_group_role": {
+        "description": "群主/群管也算管理员",
+        "hint": "默认不算。开了之后群里任何管理员都能发说说、看到管理信息",
+        "type": "bool",
+        "default": false
+      }
+    }
+  },
+  "persona": {
+    "description": "当前人格",
+    "hint": "只有一个人格，跟随 AstrBot 当前使用的人格；旧标识和设定保留以兼容已有数据。",
+    "type": "object",
+    "items": {
+      "mode": {
+        "description": "人设来源",
+        "hint": "固定跟随 AstrBot 当前人格，不提供切换或内置人设。",
+        "type": "string",
+        "options": [
+          "astrbot"
+        ],
+        "default": "astrbot"
+      },
+      "astrbot_persona_id": {
+        "description": "历史选择（兼容保留）",
+        "hint": "已停用，不影响当前人格。",
+        "type": "string",
+        "default": ""
+      },
+      "persona_id": {
+        "description": "内部兼容标识（勿改）",
+        "hint": "保留历史引用，不再作为切换或分区入口。",
+        "type": "string",
+        "default": "ling"
+      },
+      "name": {
+        "description": "名字",
+        "type": "string",
+        "default": "AstrBot 当前人格"
+      },
+      "identity": {
+        "description": "身份设定",
+        "hint": "历史设定保留；实际人设由 AstrBot 提供，本插件没有内置默认人设。",
+        "type": "text",
+        "default": ""
+      },
+      "active_hours": {
+        "description": "活跃时段",
+        "hint": "格式 start-end，如 09:00-03:30。用于静默判断，不做强制拦截。",
+        "type": "string",
+        "default": "09:00-03:30"
+      },
+      "version_history_limit": {
+        "description": "人格历史版本保留数",
+        "type": "int",
+        "default": 20
+      }
+    }
+  },
+  "humanize": {
+    "description": "拟人化表达",
+    "hint": "决定它回不回、分几句、隔多久。这些参数直接决定「像不像人」。",
+    "type": "object",
+    "items": {
+      "enable_persona_inject": {
+        "description": "注入人格提示词",
+        "hint": "若同时运行 private_companion，建议关闭本项由对方负责人格，本插件只做表达层",
+        "type": "bool",
+        "default": true
+      },
+      "reply_threshold": {
+        "description": "回复阈值",
+        "hint": "判断得分 ≥ 该值才回复；低于阈值按概率抽签。默认 35",
+        "type": "int",
+        "default": 35
+      },
+      "reply_window_seconds": {
+        "description": "连续对话窗口（秒）",
+        "hint": "刚回过一次后，窗口内阈值降低，形成「聊起来」的连贯感",
+        "type": "int",
+        "default": 300
+      },
+      "max_bubbles_private": {
+        "description": "私聊最多分几条",
+        "type": "int",
+        "default": 3
+      },
+      "max_bubbles_group": {
+        "description": "群聊最多分几条",
+        "type": "int",
+        "default": 2
+      },
+      "think_delay_base": {
+        "description": "首条思考延迟基准（秒）",
+        "hint": "实际延迟 = 基准 + 0.02 * 输入字数，随机扰动 ±30%",
+        "type": "float",
+        "default": 1.2
+      },
+      "reply_delay": {
+        "description": "延时回复（额外犹豫）",
+        "hint": "在原本的思考延时之上再随机等一会儿，像人在打字。关掉不影响正常节奏",
+        "type": "object",
+        "items": {
+          "enabled": {
+            "description": "启用延时回复",
+            "hint": "默认关闭。开启后首条回复会多等 min~max 秒（与节奏控制合并，不会重复发送）",
+            "type": "bool",
+            "default": false
+          },
+          "min_seconds": {
+            "description": "最短额外等待（秒）",
+            "type": "float",
+            "default": 2.0
+          },
+          "max_seconds": {
+            "description": "最长额外等待（秒）",
+            "hint": "与思考延时相加后上限 25 秒，超了会自动收",
+            "type": "float",
+            "default": 8.0
+          },
+          "probability": {
+            "description": "触发概率",
+            "hint": "0~1，1 表示每次回复都犹豫",
+            "type": "float",
+            "default": 1.0
+          },
+          "apply_private": {
+            "description": "私聊生效",
+            "type": "bool",
+            "default": true
+          },
+          "apply_group": {
+            "description": "群聊生效",
+            "hint": "群里慢吞吞容易被当成掉线，默认关",
+            "type": "bool",
+            "default": false
+          },
+          "night_scale": {
+            "description": "深夜倍率",
+            "hint": "凌晨 1~5 点把等待时间乘以这个系数，困了慢但别慢到像掉线",
+            "type": "float",
+            "default": 0.7
+          }
+        }
+      },
+      "bubble_delay_factor": {
+        "description": "逐条延迟系数（秒/字）",
+        "hint": "实际延迟 = 0.6 + 系数 * 本条字数",
+        "type": "float",
+        "default": 0.09
+      },
+      "quote_probability": {
+        "description": "引用概率基准",
+        "hint": "被回复/话题切换/长消息会动态上调，上限由下一项决定",
+        "type": "float",
+        "default": 0.08
+      },
+      "quote_probability_max": {
+        "description": "引用概率上限",
+        "hint": "动态加成后能到的最高值。设 1 就是该引就引，不再压到 0.35",
+        "type": "float",
+        "default": 0.35
+      },
+      "quote_cooldown_seconds": {
+        "description": "同一会话引用冷却（秒）",
+        "hint": "刚引用过就别再引用，0 表示不冷却",
+        "type": "int",
+        "default": 30
+      },
+      "quote_max_age_seconds": {
+        "description": "引用时效（秒）",
+        "hint": "只引用这个时间以内的消息；主动消息、延时回复不会去引几小时前那句。0 表示不限",
+        "type": "int",
+        "default": 180
+      },
+      "typo_probability": {
+        "description": "打错再改概率",
+        "hint": "0.03~0.08 比较自然，别调高，高了就假",
+        "type": "float",
+        "default": 0.04
+      },
+      "sticker_enabled": {
+        "description": "发送表情包",
+        "hint": "需安装「表情包小偷」插件，按其情绪标签检索，未命中则不发",
+        "type": "bool",
+        "default": true
+      },
+      "voice_enabled": {
+        "description": "允许语音条",
+        "type": "bool",
+        "default": true
+      },
+      "voice_id": {
+        "description": "语音音色",
+        "type": "string",
+        "default": "zhangzixin"
+      }
+    }
+  },
+  "guard": {
+    "description": "输出守卫",
+    "hint": "发送前的硬性清理规则。与 no_newline / quote_probability 同时存在时，本插件会自动关闭同名规则避免互相覆盖。",
+    "type": "object",
+    "items": {
+      "strip_emoji": {
+        "description": "移除 emoji",
+        "type": "bool",
+        "default": true
+      },
+      "strip_trailing_period": {
+        "description": "去掉句末句号",
+        "hint": "只去「。」，保留问号、感叹号、省略号",
+        "type": "bool",
+        "default": true
+      },
+      "flatten_newline": {
+        "description": "压平换行",
+        "type": "bool",
+        "default": true
+      },
+      "max_chars_per_bubble": {
+        "description": "单条最大字数",
+        "type": "int",
+        "default": 60
+      },
+      "forbid_phrases": {
+        "description": "禁用短语",
+        "type": "list",
+        "default": [
+          "作为AI",
+          "作为一个AI",
+          "希望对你有帮助",
+          "总结一下",
+          "有什么可以帮你"
+        ]
+      },
+      "self_repeat_guard": {
+        "description": "重复自检",
+        "hint": "与最近 5 条相似度过高时重写或丢弃",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "perception": {
+    "description": "特殊消息感知",
+    "hint": "合并转发、引用、卡片、图片、语音的解析。这是它「真的看懂了」的基础。",
+    "type": "object",
+    "items": {
+      "expand_forward": {
+        "description": "展开合并转发",
+        "type": "bool",
+        "default": true
+      },
+      "forward_max_nodes": {
+        "description": "转发最多展开条数",
+        "type": "int",
+        "default": 60
+      },
+      "forward_max_depth": {
+        "description": "转发最大递归层数",
+        "type": "int",
+        "default": 2
+      },
+      "forward_summary_threshold": {
+        "description": "转发摘要阈值（字）",
+        "hint": "超过此长度先摘要再注入，原文仍入库可查",
+        "type": "int",
+        "default": 1200
+      },
+      "quote_depth": {
+        "description": "引用链展开层数",
+        "type": "int",
+        "default": 3
+      },
+      "image_describe": {
+        "description": "图片理解",
+        "hint": "需配置视觉模型（如 MiniMax）；未配置时只标注「一张图片」",
+        "type": "bool",
+        "default": true
+      },
+      "voice_transcribe": {
+        "description": "语音转文字",
+        "type": "bool",
+        "default": true
+      },
+      "card_parse": {
+        "description": "解析卡片与小程序",
+        "type": "bool",
+        "default": true
+      },
+      "recent_context_count": {
+        "description": "补几条最近的会话上下文",
+        "hint": "群聊里没被叫到的时候消息不进对话历史，这里把最近几条（含已展开的转发）补进 prompt。0 关闭",
+        "type": "int",
+        "default": 6
+      },
+      "recent_context_chars": {
+        "description": "上下文注入字数上限",
+        "hint": "超了就只保留最近的几条，防止把上下文吃满",
+        "type": "int",
+        "default": 1500
+      }
+    }
+  },
+  "memory": {
+    "description": "长期记忆",
+    "hint": "档位 auto 会自动探测：有 embedding 用全功能，没有就降级，不报错。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用记忆",
+        "type": "bool",
+        "default": true
+      },
+      "tier": {
+        "description": "检索档位",
+        "type": "string",
+        "options": [
+          "auto",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "default": "auto"
+      },
+      "embedding_provider_id": {
+        "description": "Embedding 模型 ID",
+        "hint": "留空则不走向量检索。AstrBot 面板里这个字段的下拉只列对话模型，向量模型请到「从绫开始」自己的面板里选",
+        "type": "string",
+        "default": ""
+      },
+      "llm_provider_id": {
+        "description": "记忆抽取模型 ID",
+        "hint": "用于抽取原子记忆与生成摘要，留空用默认模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": ""
+      },
+      "idle_extract_seconds": {
+        "description": "静默多久后抽取（秒）",
+        "type": "int",
+        "default": 90
+      },
+      "batch_extract_size": {
+        "description": "累计多少条触发抽取",
+        "type": "int",
+        "default": 30
+      },
+      "min_extract_turns": {
+        "description": "至少攒够几轮对话才抽取",
+        "hint": "和「累计多少条触发抽取」是两道门，谁先满足都算。太低会抽出半句话，太高会漏掉短对话。至少 2",
+        "type": "int",
+        "default": 4
+      },
+      "max_atoms_per_extract": {
+        "description": "一次最多抽几条记忆",
+        "hint": "单次抽取的封顶条数。调大能一次记更多，但容易把一句话拆成好几条碎片",
+        "type": "int",
+        "default": 10
+      },
+      "inject_top_k": {
+        "description": "注入记忆条数",
+        "type": "int",
+        "default": 5
+      },
+      "life_note_inject": {
+        "description": "生活记忆参与对话召回",
+        "hint": "开了才把「生活里的记忆」（从生活插件同步过来的手札）参与每轮召回并注入提示词。默认关，由望山自己在面板里决定。",
+        "type": "bool",
+        "default": false
+      },
+      "life_note_weight": {
+        "description": "生活记忆一路的权重",
+        "hint": "和其它几路一起做 RRF 融合时的权重。0 等于不带它。",
+        "type": "float",
+        "default": 0.6
+      },
+      "life_note_top_k": {
+        "description": "一次最多带几条生活记忆",
+        "type": "int",
+        "default": 3
+      },
+      "inject_budget_ratio": {
+        "description": "记忆占上下文预算比例",
+        "type": "float",
+        "default": 0.25
+      },
+      "decay_factor": {
+        "description": "每日衰减系数",
+        "type": "float",
+        "default": 0.985
+      },
+      "archive_after_days": {
+        "description": "多少天未命中转归档",
+        "type": "int",
+        "default": 30
+      },
+      "forget_after_days": {
+        "description": "多少天未命中转遗忘",
+        "type": "int",
+        "default": 90
+      },
+      "reflect_hour": {
+        "description": "每日反思时间（小时）",
+        "hint": "到点之后第一次维护时执行，每天只跑一次；不是精确定时",
+        "type": "int",
+        "default": 4
+      },
+      "reflect_enabled": {
+        "description": "每日反思",
+        "hint": "默认关闭：反思结果目前没有展示出口，开着只会消耗模型调用。面板预览上线后再打开",
+        "type": "bool",
+        "default": false
+      },
+      "reflect_subjects_max": {
+        "description": "每轮最多反思几个主体",
+        "hint": "默认 8。按记忆条目数取前 N 个，防止库变大后一轮反思调用过多",
+        "type": "int",
+        "default": 8
+      },
+      "star_map_dir": {
+        "description": "记忆星图目录",
+        "hint": "填 star-map 文件夹的绝对路径。填了之后每次启动会导出记忆并重新编译星图数据，打开星图就是最新",
+        "type": "string",
+        "default": ""
+      },
+      "levels": {
+        "description": "记忆等级",
+        "hint": "记忆分 1~5 级，另有 0 级不可忘。等级决定忘得多快、注入时排多前",
+        "type": "object",
+        "items": {
+          "enabled": {
+            "description": "启用记忆等级",
+            "type": "bool",
+            "default": true,
+            "hint": "关掉退回全局单因子衰减，等级字段保留但不参与计算"
+          },
+          "manual_edit": {
+            "description": "允许手动改等级",
+            "type": "bool",
+            "default": true,
+            "hint": "打开后可以在记忆库里直接改某条的等级，改完不会被模型覆盖"
+          },
+          "tag_weights": {
+            "description": "标签权重覆盖",
+            "hint": "标签 → 权重 的自由映射，用来压或抬某类标签对最终等级的影响。内置九项：identity=4 promise=1 user_stress=1 taboo=0 emotion_high=1 routine=2 transient=1 preference=4 milestone=5。留空＝沿用内置权重。写错键名不会报错，只会静默不生效，改完记得看等级有没有变",
+            "type": "dict",
+            "default": {
+              "identity": 4,
+              "promise": 1,
+              "user_stress": 1,
+              "taboo": 0,
+              "emotion_high": 1,
+              "routine": 2,
+              "transient": 1,
+              "preference": 4,
+              "milestone": 5
+            },
+            "invisible": true
+          }
+        }
+      },
+      "forgetting": {
+        "description": "遗忘曲线",
+        "hint": "off 不衰减；dream 照着长夜的梦境衰减来（忘得快）；balanced 取 dream 与 ebbinghaus 的中间；ebbinghaus 走经典遗忘曲线（最保守）",
+        "type": "object",
+        "items": {
+          "mode": {
+            "description": "衰减档位",
+            "type": "string",
+            "options": [
+              "off",
+              "dream",
+              "balanced",
+              "ebbinghaus"
+            ],
+            "default": "balanced",
+            "hint": "默认 balanced：随口的话一周左右散掉，认真说过的事能留几个月"
+          },
+          "archive_ratio": {
+            "description": "归档阈值",
+            "type": "float",
+            "default": 0.45,
+            "hint": "强度低于这个比例就进归档，不再主动注入但还能翻到"
+          },
+          "forget_ratio": {
+            "description": "遗忘阈值",
+            "type": "float",
+            "default": 0.12,
+            "hint": "再低就标记遗忘，仍可手动找回"
+          },
+          "hit_boost": {
+            "description": "命中后强度加成",
+            "type": "float",
+            "default": 1.5,
+            "hint": "被用到一次，强度上限和周期都会按这个系数延长，越用越牢"
+          }
+        }
+      },
+      "protect_all": {
+        "description": "记忆保护",
+        "type": "bool",
+        "default": false,
+        "hint": "打开后全库停止衰减：不归档、不遗忘，归档的记忆也会被全部捞回。面板「等级与遗忘」页上的按钮就是这一项，平时不用来这里改"
+      },
+      "affinity": {
+        "description": "好感度",
+        "hint": "按记忆等级、对话频率、冷淡天数综合结算，每天结算一次",
+        "type": "object",
+        "items": {
+          "enabled": {
+            "description": "启用好感度",
+            "type": "bool",
+            "default": true
+          },
+          "ui_editable": {
+            "description": "允许在面板上手动调",
+            "type": "bool",
+            "default": true,
+            "hint": "关掉后只能看不能改，自动结算照常"
+          },
+          "manual_override": {
+            "description": "手改后冻结自动结算",
+            "type": "bool",
+            "default": false,
+            "hint": "开启后手动改过的用户不再被自动加减，适合固定关系"
+          },
+          "stage_names": {
+            "description": "阶段名称（6 项）",
+            "type": "list",
+            "default": [
+              "陌生",
+              "眼熟",
+              "熟人",
+              "朋友",
+              "亲近",
+              "交心"
+            ]
+          },
+          "stage_names_overrides": {
+            "description": "按关系换一套阶段名",
+            "type": "list",
+            "default": [
+              "partner|陌生|心动|暧昧|恋人|热恋|命定"
+            ],
+            "hint": "格式：关系key|六个阶段名，竖线分隔，一行一个。没列的用上面那一套。只改显示，不改分数和门槛"
+          },
+          "stage_thresholds": {
+            "description": "阶段门槛分数（6 项）",
+            "type": "list",
+            "default": [
+              0,
+              100,
+              250,
+              450,
+              650,
+              850
+            ]
+          },
+          "max_daily_delta": {
+            "description": "单日最大变化",
+            "type": "float",
+            "default": 15.0,
+            "hint": "防止一天刷满，正负都受限"
+          },
+          "neglect_days": {
+            "description": "多少天不说话开始掉",
+            "type": "int",
+            "default": 3,
+            "hint": "掉分不会跨档，每档都有下限"
+          }
+        }
+      },
+      "user_profile": {
+        "description": "用户画像",
+        "hint": "把某个人的记忆压缩成一段认识，注入到提示词里",
+        "type": "object",
+        "items": {
+          "enabled": {
+            "description": "启用用户画像",
+            "type": "bool",
+            "default": true
+          },
+          "whitelist_enabled": {
+            "description": "只给白名单里的人画像",
+            "type": "bool",
+            "default": false,
+            "hint": "关着的时候所有用户都可能被画像（仍受好感度门槛限制）"
+          },
+          "whitelist": {
+            "description": "白名单用户 ID",
+            "type": "list",
+            "default": [],
+            "hint": "一行一个 QQ 号，只有开了上面的开关才生效"
+          },
+          "blocklist": {
+            "description": "不再画像名单",
+            "type": "list",
+            "default": [],
+            "hint": "删画像时自动加进来，移除后才会重新生成"
+          },
+          "min_stage": {
+            "description": "最低好感阶段",
+            "type": "int",
+            "default": 2,
+            "hint": "好感没到这一档，不会为对方生成画像。0 陌生 / 2 熟人 / 5 交心"
+          },
+          "max_keywords": {
+            "description": "关键词上限",
+            "type": "int",
+            "default": 32
+          },
+          "min_stage_ignore_relation": {
+            "description": "手动设了关系的人不受门槛限制",
+            "type": "bool",
+            "default": false,
+            "hint": "默认关。门槛可调、又能一键补生成，就不给关系开后门了；想让手标关系的人免门槛再打开"
+          },
+          "max_profiles": {
+            "description": "最多保留几份画像",
+            "type": "int",
+            "default": 30,
+            "hint": "超过上限时先淘汰好感最低、最久没更新的"
+          },
+          "update_interval_hours": {
+            "description": "自动更新画像的间隔（小时）",
+            "type": "int",
+            "default": 24,
+            "hint": "6-720 小时。手动生成不受间隔限制"
+          },
+          "update_max_per_round": {
+            "description": "每轮最多更新几份",
+            "type": "int",
+            "default": 5,
+            "hint": "串行调模型，一轮别太多，不然维护会跑很久"
+          },
+          "max_custom_sections": {
+            "description": "自定义板块数量上限",
+            "type": "int",
+            "default": 12
+          }
+        }
+      },
+      "relation": {
+        "description": "人物关系",
+        "hint": "人手动写的关系，和好感度分开：好感度是温度计会自己变，这里是户口本只有你能改",
+        "type": "object",
+        "items": {
+          "enabled": {
+            "description": "启用人物关系",
+            "type": "bool",
+            "default": true
+          },
+          "types": {
+            "description": "关系类型与人数上限",
+            "type": "list",
+            "default": [
+              "partner|恋人|1",
+              "family|家人|6",
+              "best_friend|挚友|3",
+              "friend|朋友|20",
+              "colleague|同事|20",
+              "mentor|师徒|4",
+              "rival|对手|5",
+              "acquaintance|点头之交|50",
+              "other|其他|0"
+            ],
+            "hint": "格式：key|显示名|人数上限（0 = 不限），一行一个。选「其他」时可以在面板上手填关系名"
+          },
+          "inject_prompt": {
+            "description": "把关系写进提示词",
+            "type": "bool",
+            "default": true,
+            "hint": "只注入当前对话那一个人的一条，不会把人脉表整个塞进去"
+          },
+          "max_prompt_chars": {
+            "description": "关系提示词字数上限",
+            "type": "int",
+            "default": 120,
+            "hint": "超了截断。关系这段每轮都要进上下文，字数要抠"
+          },
+          "auto_friend_score": {
+            "description": "好感到了就自动记为朋友",
+            "type": "float",
+            "default": 450.0,
+            "hint": "默认 450，正好是「朋友」那一档的门槛。只对还没标过关系的人生效，手标过的一律不碰。填 0 关闭自动"
+          },
+          "promote_to_permanent_core": {
+            "description": "关系标签参与永久记忆判定",
+            "type": "bool",
+            "default": false,
+            "hint": "默认关：永久记忆仍按好感度判定（≥600 或排行榜前三位）。打开才会把关系人并入核心名单"
+          }
+        }
+      },
+      "profile_inject_in_group": {
+        "description": "群里也注入用户画像",
+        "hint": "关掉只在私聊注入画像。群聊人多时打开，可能让模型把某个人的画像说给全群听",
+        "type": "bool",
+        "default": false
+      },
+      "cross_session_recall": {
+        "description": "允许跨会话检索",
+        "hint": "总开关。关掉之后完全不跨会话，变成「只查当前会话」，下面的档位设置不生效",
+        "type": "bool",
+        "default": true
+      },
+      "cross_session_scope": {
+        "description": "普通用户的跨会话检索范围",
+        "hint": "off＝只查当前会话；same_user＝查这个人在所有会话里说过的话，看不到别人（推荐）；whitelist＝只在与白名单里的会话之间互通；all＝查全库，包含所有用户的私聊，模型可能把别人的私密内容说出来",
+        "type": "string",
+        "options": [
+          "off",
+          "same_user",
+          "whitelist",
+          "all"
+        ],
+        "default": "same_user"
+      },
+      "cross_session_admin_mode": {
+        "description": "管理员的跨会话检索范围",
+        "hint": "off＝只查当前会话，和普通用户一样；self＝查管理员自己在所有会话里说过的话，看不到别人的私聊（推荐）；all＝查全库，包含所有用户的私聊，开启后模型可能把别人的私密内容说出来",
+        "type": "string",
+        "options": [
+          "off",
+          "self",
+          "all"
+        ],
+        "default": "self"
+      },
+      "cross_session_whitelist": {
+        "description": "跨会话白名单（whitelist 档生效）",
+        "hint": "填会话号，一行一个。只有这些会话之间的记忆可以互通。留空等于关闭这一档，不会退化成全库",
+        "type": "list",
+        "default": []
+      }
+    }
+  },
+  "capability": {
+    "description": "实用查询能力",
+    "hint": "每个能力都能在 UI「工具」页单独开关与试跑。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用工具集",
+        "type": "bool",
+        "default": true
+      },
+      "groups": {
+        "description": "启用的能力分组",
+        "type": "list",
+        "default": [
+          "life",
+          "entertain",
+          "knowledge",
+          "game",
+          "self",
+          "qzone"
+        ],
+        "hint": "可选 life / entertain / knowledge / game / self / qzone；qzone 里的发说说需要管理员"
+      },
+      "default_timeout": {
+        "description": "默认超时（秒）",
+        "type": "float",
+        "default": 8.0
+      },
+      "rate_limit_per_min": {
+        "description": "每会话每分钟调用上限",
+        "type": "int",
+        "default": 20
+      },
+      "web_search_enabled": {
+        "description": "允许联网搜索",
+        "hint": "默认关闭，开启后注意成本",
+        "type": "bool",
+        "default": false
+      }
+    }
+  },
+  "qq_extra": {
+    "description": "QQ 扩展",
+    "hint": "写操作（发说说/改签名）默认关闭，避免风控。",
+    "type": "object",
+    "items": {
+      "qzone_mode": {
+        "description": "空间模式",
+        "type": "string",
+        "options": [
+          "auto",
+          "builtin",
+          "off"
+        ],
+        "default": "auto",
+        "hint": "auto/builtin 都是本插件自己打空间接口（登录态从 OneBot 取）；off 完全不碰"
+      },
+      "qzone_owner_qq": {
+        "description": "空间操作的默认对象（QQ 号）",
+        "hint": "填你的 QQ 号。看空间、点赞、评论默认就对你操作，不再跟着说话人走——群里谁喊「看看空间」，看的也是你。留空则退回当前说话人。删说说不受这里影响，永远只删自己号上发的",
+        "type": "string",
+        "default": ""
+      },
+      "qzone_behavior_mode": {
+        "description": "空间主动行为",
+        "type": "string",
+        "options": [
+          "off",
+          "intent"
+        ],
+        "default": "off",
+        "hint": "off 只留通道：读动态/发说说/点赞/评论/回评都能用，但没有东西会自己动（不定时、不自动发、不自动评）。intent 才会按她自己的意愿去发。想让她有生活感再切过来"
+      },
+      "qzone_tool_enabled": {
+        "description": "把空间能力做成工具",
+        "hint": "开着的话她能自己读动态、发说说、点赞评论。关掉就只能用指令和面板，模型碰不到",
+        "type": "bool",
+        "default": true
+      },
+      "qzone_image_from_meme": {
+        "description": "说说配图用表情包库",
+        "hint": "从「表情包小偷」的库里按情绪挑一张。库没连上就不配图，不会硬凑",
+        "type": "bool",
+        "default": true
+      },
+      "qzone_allow_write": {
+        "description": "允许写入空间",
+        "hint": "发说说需要。0.5.0 起默认开启，配合每日配额与内容过滤，不会乱发",
+        "type": "bool",
+        "default": true
+      },
+      "qzone_cookie": {
+        "description": "手动填空间 Cookie",
+        "hint": "留空即可，会自动从 OneBot 取。只有在协议端拿不到 cookie 时才需要手填（uin、skey、p_skey）",
+        "type": "text",
+        "default": ""
+      },
+      "qzone_page_size": {
+        "description": "每次读几条动态",
+        "type": "int",
+        "default": 5
+      },
+      "qzone_read_others": {
+        "description": "允许看别人的空间",
+        "hint": "关掉后只能看说话人自己的空间。注意空间主页动态读的是公开可见部分",
+        "type": "bool",
+        "default": true
+      },
+      "qzone_auto_post": {
+        "description": "每日自动发说说",
+        "type": "bool",
+        "default": true,
+        "hint": "每天从当天的梦境、新记忆、情绪浓度高的对话里抽 1~3 条来发，7 天内不重复，涉及别人的内容不发"
+      },
+      "qzone_daily_min": {
+        "description": "每日最少几条",
+        "type": "int",
+        "default": 1,
+        "hint": "与上限一起决定当天配额：在上限和下限之间随机取一个数"
+      },
+      "qzone_daily_max": {
+        "description": "每日说说上限",
+        "type": "int",
+        "default": 3,
+        "hint": "当天发够就停。想安静点改成 1，想热闹点改到 3"
+      },
+      "qzone_write_confirm": {
+        "description": "自动说说只存草稿",
+        "type": "bool",
+        "default": false,
+        "hint": "打开后自动说说不会直接发出去，只记成草稿，等你在面板上确认（手动发不拦）"
+      },
+      "qzone_feed_browse": {
+        "description": "主动刷好友动态",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关。空间有访客记录，刷了谁对方「最近访客」里能看到；开了也受下面的每日次数限制"
+      },
+      "qzone_feed_browse_max": {
+        "description": "每天最多主动刷几次",
+        "type": "int",
+        "default": 1,
+        "hint": "1~5 次。只是上限，实际什么时候刷由她自己决定"
+      },
+      "qzone_feed_reply": {
+        "description": "随机评论别人的说说",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关。评论是公开的，挂在别人说说下面谁都能看见；开了也限制每天条数"
+      },
+      "qzone_feed_reply_max": {
+        "description": "每天最多评论几条",
+        "type": "int",
+        "default": 1,
+        "hint": "1~3 条。每条说说只评一次，评过的不会再评"
+      },
+      "qzone_feed_like": {
+        "description": "随机给别人的说说点赞",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关。点赞也是公开的，点完对方说说下面会显示她的赞"
+      },
+      "qzone_feed_like_max": {
+        "description": "每天最多点赞几条",
+        "type": "int",
+        "default": 2,
+        "hint": "1~5 条。点过的说说不会再点第二次"
+      },
+      "qzone_autoreply_own": {
+        "description": "自动回评自己说说下的评论",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关。开着时按下面的间隔查一次自己最近 5 条说说，有新评论就用模型回一句；模型 5 次调不通就不回。只在空间主动行为是 intent 时才跑"
+      },
+      "qzone_autoreply_dry_run": {
+        "description": "自动回评只试运行不真发",
+        "type": "bool",
+        "default": true,
+        "hint": "开着时只在日志里写会回哪条、回什么，不真发、不记已回。确认没问题后再关掉它"
+      },
+      "qzone_autoreply_max": {
+        "description": "每天最多自动回评几条",
+        "type": "int",
+        "default": 5,
+        "hint": "1~20 条。每条评论只回一次，超了当天就停"
+      },
+      "qzone_autoreply_interval_min": {
+        "description": "自动回评间隔（分钟）",
+        "type": "int",
+        "default": 15,
+        "hint": "5~60 分钟，默认 15。间隔越短越及时，但空间接口有频控：5 分钟一轮一天约 1700 次请求，容易被限流甚至掉 cookie"
+      },
+      "signature_auto_update": {
+        "description": "自动更新个性签名",
+        "type": "bool",
+        "default": true,
+        "hint": "让签名跟着当前心情/状态走，默认开启"
+      },
+      "avatar_auto_change": {
+        "description": "允许自己换头像",
+        "type": "bool",
+        "default": true,
+        "hint": "只会从头像库里被允许的图里挑，库里没有就不换，不会自己上网找图"
+      },
+      "avatar_daily_limit": {
+        "description": "每天最多换几次",
+        "type": "int",
+        "default": 1,
+        "hint": "主动更换的次数上限，用户明确要求换的不计入"
+      },
+      "avatar_pool_limit": {
+        "description": "头像库上限",
+        "type": "int",
+        "default": 30,
+        "hint": "超出后按最久没用过的淘汰，你主动存进去的优先保留"
+      },
+      "gallery_limit": {
+        "description": "图库上限（生活图 / 表情各算）",
+        "type": "int",
+        "default": 60,
+        "hint": "跟头像库分开算，图多了不会把头像挤掉。说说配图从这里挑"
+      },
+      "avatar_allow_bot_inject": {
+        "description": "允许她提交候选图",
+        "type": "bool",
+        "default": true,
+        "hint": "她可以把自己找到的图放到待审区，但必须你点头才会进可用库"
+      },
+      "avatar_allow_user_request": {
+        "description": "允许用户要求换头像",
+        "type": "bool",
+        "default": true,
+        "hint": "关掉后只有你自己能换，别人说换也不动"
+      },
+      "avatar_max_kb": {
+        "description": "头像图片大小上限（KB）",
+        "type": "int",
+        "default": 512,
+        "hint": "超过会先本地压缩，压不动就拒绝并说明原因"
+      },
+      "poke_enabled": {
+        "description": "戳一戳互动",
+        "hint": "关掉后既不监听别人戳，也不会主动戳人",
+        "type": "bool",
+        "default": true
+      },
+      "poke_antipoke": {
+        "description": "被戳时反戳回去",
+        "hint": "关掉就只可能说句话，不戳回去",
+        "type": "bool",
+        "default": true
+      },
+      "poke_talk_probability": {
+        "description": "反戳后补一句话的概率",
+        "hint": "0 就是只反戳不说话；0.45 大概一半不到；1 每次都接一句",
+        "type": "float",
+        "default": 0.45
+      },
+      "poke_talk_when_no_antipoke": {
+        "description": "不反戳时也尝试说话",
+        "hint": "反戳关掉后，这个概率就是被戳时说话的概率",
+        "type": "bool",
+        "default": true
+      },
+      "poke_follow_probability": {
+        "description": "别人被戳时跟戳的概率",
+        "hint": "群里图个乐用的，调 0 就完全不管别人的事",
+        "type": "float",
+        "default": 0.2
+      },
+      "poke_cooldown_seconds": {
+        "description": "同一个人戳我的冷却（秒）",
+        "hint": "0 表示不冷却，连戳就连回",
+        "type": "int",
+        "default": 15
+      },
+      "poke_notice_in_prompt": {
+        "description": "让模型知道这是戳一戳",
+        "hint": "关掉后模型只会收到一句泛泛的提示，不知道发生了什么",
+        "type": "bool",
+        "default": true
+      },
+      "profile_card_enabled": {
+        "description": "生成资料卡",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "compat": {
+    "description": "兼容性",
+    "hint": "默认 auto：检测到别的插件负责某块能力就让位，避免双人格/双延时/记忆双写。",
+    "type": "object",
+    "items": {
+      "mode": {
+        "description": "让位模式",
+        "type": "string",
+        "options": [
+          "auto",
+          "force_local",
+          "force_yield"
+        ],
+        "default": "auto"
+      },
+      "yield_humanize": {
+        "description": "拟人主链路让位",
+        "type": "bool",
+        "default": true
+      },
+      "yield_memory": {
+        "description": "记忆让位",
+        "type": "bool",
+        "default": true
+      },
+      "yield_rhythm": {
+        "description": "发送节奏让位",
+        "hint": "检测到 reply_delay 在跑时停止包装 event.send",
+        "type": "bool",
+        "default": true
+      },
+      "yield_emotion": {
+        "description": "情绪状态让位",
+        "hint": "检测到「鱼的心」在跑时，不再按钟点说「你有点困」这类时段状态，交给它的九维疲惫。只让出这一句，人格/关系/场景/工具全部照旧。",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "collab": {
+    "description": "跨插件协作",
+    "hint": "和本机其他拟人/情绪插件（如「鱼的心」）的分工。改动即时生效，刷新页面即可看到状态。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用协作",
+        "type": "bool",
+        "default": true
+      },
+      "life_diary": {"description":"允许日记选取生活插件中逐条授权的手札，并向独处提供非混合日记的心情标签", "type":"bool", "default":false},
+      "life_memory": {"description":"同步生活插件的手札为「生活记忆」", "hint":"扫到生活方式插件在运行就 30 秒拉一次（全量）。检索由本插件的记忆管线负责；这是同步总开关，关掉不收新数据。", "type":"bool", "default":true},
+      "accept_peer_send": {
+        "description": "接受外部代发请求",
+        "hint": "允许「鱼的心」把它的主动消息交给本插件发送，从而套用同一套守卫与分句（去 emoji、去句末句号、拆条）。关掉则它自己发，风格会和回复不一致。",
+        "type": "bool",
+        "default": true
+      },
+      "emotion_gate": {
+        "description": "让情绪影响工具",
+        "hint": "开启后，生气/回避时不会去发说说、换头像；太累时查天气、翻网页会降概率拒答。只影响少数几项，其余工具不受影响；读不到对方情绪时一律放行。",
+        "type": "bool",
+        "default": false
+      },
+      "authority_proactive": {
+        "description": "主动开口归属",
+        "hint": "仅记录意图供面板展示；实际以两边各自的 enabled 为准。",
+        "type": "string",
+        "options": [
+          "fish",
+          "congling",
+          "off"
+        ],
+        "default": "fish"
+      },
+      "authority_state_line": {
+        "description": "状态自述归属",
+        "hint": "仅记录意图供面板展示；实际是否让位看「兼容性 → 情绪状态让位」。",
+        "type": "string",
+        "options": [
+          "fish",
+          "congling",
+          "off"
+        ],
+        "default": "fish"
+      },
+      "authority_memory": {
+        "description": "长期记忆归属",
+        "hint": "鱼的心不提供独立记忆，所以没有 fish 这个选项。",
+        "type": "string",
+        "options": [
+          "congling",
+          "off"
+        ],
+        "default": "congling"
+      },
+      "authority_expression": {
+        "description": "表达分流归属",
+        "hint": "选从绫时，鱼的主动消息会走本插件的守卫与分句。",
+        "type": "string",
+        "options": [
+          "congling",
+          "fish"
+        ],
+        "default": "congling"
+      },
+      "authority_tools": {
+        "description": "工具能力归属",
+        "type": "string",
+        "options": [
+          "congling",
+          "off"
+        ],
+        "default": "congling"
+      },
+      "authority_sleep": {
+        "description": "作息归属",
+        "hint": "仅记录意图供面板展示；实际以两边各自的 enabled 为准。",
+        "type": "string",
+        "options": [
+          "fish",
+          "congling",
+          "off"
+        ],
+        "default": "fish"
+      }
+    }
+  },
+  "admin": {
+    "description": "群管理",
+    "hint": "禁言 / 撤回 / 进群欢迎。这三个原来都是独立插件，现在原生自带；每个群的欢迎语可以在面板「协作 → 群管」里单独改。",
+    "type": "object",
+    "items": {
+      "welcome_enabled": {
+        "description": "进群欢迎",
+        "type": "bool",
+        "default": true
+      },
+      "welcome_image": {
+        "description": "发欢迎卡片",
+        "hint": "用 PIL 画一张欢迎图，出图失败会自动退回纯文字。",
+        "type": "bool",
+        "default": true
+      },
+      "welcome_text": {
+        "description": "默认欢迎语",
+        "hint": "留空用内置那段。{nickname} 会替换成新成员的群昵称。单个群可以覆盖它。",
+        "type": "text",
+        "default": ""
+      }
+    }
+  },
+  "debug": {
+    "description": "调试",
+    "type": "object",
+    "items": {
+      "decision_log": {
+        "description": "记录决策日志",
+        "hint": "记录「为什么回/不回」「分了几句」「花了多少 token」，UI 可查",
+        "type": "bool",
+        "default": true
+      },
+      "log_retention_days": {
+        "description": "日志保留天数",
+        "type": "int",
+        "default": 7
+      },
+      "verbose": {
+        "description": "详细日志",
+        "type": "bool",
+        "default": false
+      }
+    }
+  },
+  "night": {
+    "description": "长夜如梦",
+    "hint": "作息、睡眠、唤醒、爬楼、做梦。开启后它会累会困会睡，睡着时叫不醒（或很难叫醒）。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用长夜如梦",
+        "hint": "总开关。关掉则完全不生效，行为跟以前一样",
+        "type": "bool",
+        "default": false
+      },
+      "allow_sleep": {
+        "type": "bool",
+        "description": "允许真正入睡",
+        "hint": "关掉之后照样算精力、照样累，但永远不会睡过去，也不会拦消息。想聊天的时候关掉它。",
+        "default": true
+      },
+      "close_sleep_only_in_window": {
+        "type": "bool",
+        "description": "收线词只在睡眠时段才按睡",
+        "hint": "开着：不在上面的夜间/午间疲劳期里时，一句「晚安」只安静一小会儿，不会一睡到明早。关掉就回到老行为（任何时候说晚安都睡）。只影响收线触发，精力耗尽那条不受影响。",
+        "default": true
+      },
+      "noon_fatigue": {
+        "description": "午间疲劳期",
+        "hint": "格式 HH:MM-HH:MM，留空表示没有午间疲劳",
+        "type": "string",
+        "default": "13:00-14:30"
+      },
+      "night_fatigue": {
+        "description": "夜间疲劳期",
+        "hint": "格式 HH:MM-HH:MM，支持跨午夜",
+        "type": "string",
+        "default": "23:30-07:00"
+      },
+      "energy_max": {
+        "description": "精力上限",
+        "type": "int",
+        "default": 100
+      },
+      "energy_per_message": {
+        "description": "每条消息消耗精力",
+        "type": "float",
+        "default": 4.0
+      },
+      "energy_per_minute": {
+        "description": "每分钟消耗精力",
+        "hint": "只在疲劳期内扣",
+        "type": "float",
+        "default": 0.8
+      },
+      "energy_recover_per_minute": {
+        "description": "非疲劳期每分钟恢复",
+        "type": "float",
+        "default": 1.5
+      },
+      "wake_recover_per_minute": {
+        "description": "醒来回满速率（每分钟）",
+        "hint": "默认 6.5。从睡醒那一刻的精力开始往上加，涨满为止；回满期间不会比刚醒时更低。填 0 则停在醒来那一刻",
+        "type": "float",
+        "default": 6.5
+      },
+      "fatigue_can_recover": {
+        "description": "疲劳期也能回升",
+        "hint": "关：进入夜间/午间疲劳时段后只降不增（默认）。开：疲劳时段里消耗和回升都算，净效果看谁大",
+        "type": "bool",
+        "default": false
+      },
+      "catchup_enabled": {
+        "description": "醒来后台补读",
+        "hint": "睡着期间的记忆会先记为未读，醒后在后台按进度自动放行，不需要先说话。关掉则醒来即可全部召回",
+        "type": "bool",
+        "default": true
+      },
+      "min_turns_before_sleep": {
+        "description": "疲劳期最少撑几轮",
+        "hint": "防止一进疲劳期就秒睡",
+        "type": "int",
+        "default": 8
+      },
+      "wake_time": {
+        "description": "固定起床时间",
+        "hint": "格式 HH:MM",
+        "type": "string",
+        "default": "08:00"
+      },
+      "wake_jitter_minutes": {
+        "description": "起床浮动分钟",
+        "hint": "在固定点上下随机浮动，上限 90，填 0 表示不浮动",
+        "type": "int",
+        "default": 90
+      },
+      "latest_sleep_time": {
+        "description": "最晚睡觉时间",
+        "hint": "到点无论如何都睡，格式 HH:MM",
+        "type": "string",
+        "default": "02:30"
+      },
+      "farewell_before_sleep": {
+        "description": "入睡前发道别",
+        "type": "bool",
+        "default": true
+      },
+      "farewell_same": {
+        "description": "多会话道别语统一",
+        "hint": "开启后所有会话发同一句",
+        "type": "bool",
+        "default": false
+      },
+      "farewell_random": {
+        "description": "道别语随机决定",
+        "hint": "开启后由它自己决定这次统一还是各说各的",
+        "type": "bool",
+        "default": true
+      },
+      "farewell_use_llm": {
+        "description": "道别语用模型生成",
+        "hint": "更自然，但每次入睡多一次调用",
+        "type": "bool",
+        "default": false
+      },
+      "wake_mode": {
+        "description": "唤醒档位",
+        "hint": "never 不可唤醒 / private_only 仅私聊 / both 私聊与群聊被@都能唤醒",
+        "type": "string",
+        "default": "private_only"
+      },
+      "wake_window_minutes": {
+        "description": "唤醒计数窗口（分钟）",
+        "type": "int",
+        "default": 10
+      },
+      "wake_start_count": {
+        "description": "开始掷骰的条数 y",
+        "hint": "窗口内攒到这么多条才开始按概率掷骰",
+        "type": "int",
+        "default": 2
+      },
+      "wake_step_count": {
+        "description": "概率递增档数 n",
+        "hint": "y 到 y+n 之间概率平分 100%，攒到 y+n 必醒",
+        "type": "int",
+        "default": 4
+      },
+      "crawl_enabled": {
+        "description": "爬楼机制",
+        "hint": "睡着期间的消息要「爬楼」后才能读取",
+        "type": "bool",
+        "default": true
+      },
+      "crawl_use_llm": {
+        "description": "爬楼语用模型生成",
+        "hint": "更活，但多一次调用",
+        "type": "bool",
+        "default": false
+      },
+      "dream_enabled": {
+        "description": "做梦",
+        "hint": "⚠️ 开启后 token 消耗会明显增加",
+        "type": "bool",
+        "default": false
+      },
+      "dream_start_after_minutes": {
+        "description": "入睡多久开始做梦（分钟）",
+        "type": "int",
+        "default": 60
+      },
+      "dream_mode": {
+        "description": "梦境生成模式",
+        "hint": "hybrid 入睡预生成前 3 段，其余 REM 在线实时生成；precomputed 预生成全部；live 仅在线生成。补发窗口固定为醒后 24 小时",
+        "type": "string",
+        "options": [
+          "hybrid",
+          "precomputed",
+          "live"
+        ],
+        "default": "hybrid"
+      },
+      "dream_mention_min_level": {
+        "description": "主动提梦最低等级",
+        "hint": "默认 4，可设 5；1~3 级始终不主动提。4 级概率 0.6，5 级概率 0.9",
+        "type": "int",
+        "default": 4
+      },
+      "dream_hint_scope": {
+        "description": "醒后梦提示次数作用域",
+        "hint": "session 各会话独立计数；global 所有会话共享次数。TTL 均从实际醒来计算",
+        "type": "string",
+        "options": [
+          "session",
+          "global"
+        ],
+        "default": "session"
+      },
+      "dream_recall_guard": {
+        "description": "梦境工具防误调用兜底",
+        "hint": "默认关闭，由模型按工具描述判断意图。开启后对原始消息检查黑名单、组合短语及第二人称主语；不会主动触发检索",
+        "type": "bool",
+        "default": false
+      },
+      "dream_recall_k": {
+        "description": "梦境工具最多返回段数",
+        "hint": "仅查已发放的梦，范围 1~20",
+        "type": "int",
+        "default": 5
+      },
+      "dream_interval_minutes": {
+        "description": "每隔多久做一段（分钟）",
+        "type": "int",
+        "default": 60
+      },
+      "dream_max_per_sleep": {
+        "description": "单次睡眠最多几段",
+        "type": "int",
+        "default": 8
+      },
+      "noon_dream_chance": {
+        "description": "午睡做梦概率",
+        "type": "float",
+        "default": 0.5
+      },
+      "noon_nap_minutes": {
+        "description": "午睡时长（分钟）",
+        "hint": "午睡按固定时长算，不跟夜间起床点走。默认 60，范围 10~180",
+        "type": "int",
+        "default": 60
+      },
+      "noon_nap_jitter_minutes": {
+        "description": "午睡浮动（分钟）",
+        "hint": "在午睡时长上上下浮动，默认 15，范围 0~60",
+        "type": "int",
+        "default": 15
+      },
+      "dream_tags": {
+        "description": "梦境标签池",
+        "type": "list",
+        "default": [
+          "美梦",
+          "噩梦",
+          "反映现实",
+          "天马行空"
+        ]
+      },
+      "dream_extra_tags": {
+        "description": "自定义梦境标签",
+        "hint": "比如 修仙、鬼怪",
+        "type": "list",
+        "default": []
+      },
+      "dream_remember_by_level": {
+        "description": "醒后提梦按等级给概率",
+        "hint": "兼容旧配置；P4 始终按分档：1~3 级不主动提，4 级 60%，5 级 90%",
+        "type": "bool",
+        "default": true
+      },
+      "stage_enabled": {
+        "description": "睡眠阶段",
+        "hint": "睡着时区分刚入睡 / 浅层 / 深度 / 快速眼动，会影响精力恢复和叫醒难度",
+        "type": "bool",
+        "default": true
+      },
+      "stage_cycle_minutes": {
+        "description": "睡眠周期长度（分钟）",
+        "hint": "一个周期内会走一遍浅睡→深睡→REM，一晚重复 4~6 次",
+        "type": "int",
+        "default": 90
+      },
+      "stage_n1_minutes": {
+        "description": "入睡期时长（分钟）",
+        "hint": "只有第一周期开头有",
+        "type": "int",
+        "default": 8
+      },
+      "stage_deep_max_minutes": {
+        "description": "第一周期深睡上限（分钟）",
+        "type": "int",
+        "default": 36
+      },
+      "stage_deep_decay": {
+        "description": "深睡每周期衰减比例",
+        "hint": "0.32 表示往后每个周期深睡少三成",
+        "type": "float",
+        "default": 0.28
+      },
+      "stage_rem_base_minutes": {
+        "description": "第一周期 REM 时长（分钟）",
+        "type": "int",
+        "default": 10
+      },
+      "stage_rem_grow_minutes": {
+        "description": "每周期 REM 增加（分钟）",
+        "type": "int",
+        "default": 6
+      },
+      "stage_rem_max_minutes": {
+        "description": "REM 时长上限（分钟）",
+        "type": "int",
+        "default": 28
+      },
+      "stage_noon_light_only": {
+        "description": "午睡只走浅睡",
+        "hint": "午睡不进入深睡，尾巴上给一小段轻 REM",
+        "type": "bool",
+        "default": true
+      },
+      "dream_in_rem_only": {
+        "description": "只在 REM 期做梦",
+        "hint": "关掉就退回「按固定间隔做梦」",
+        "type": "bool",
+        "default": true
+      },
+      "woke_hint_max_uses": {
+        "description": "同一场醒来每个会话最多带几次醒来语气",
+        "hint": "默认 1，按注入机会计数；0 关闭。只影响醒来语气，不催促提梦",
+        "type": "int",
+        "default": 1
+      },
+      "woke_hint_ttl_minutes": {
+        "description": "醒来语气有效多久（分钟）",
+        "hint": "默认 120，从醒来起算，过期不再注入；0 关闭。与梦提示分别判定",
+        "type": "int",
+        "default": 120
+      },
+      "dream_hint_max_uses": {
+        "description": "同一场醒来每个会话最多注入几次梦提示",
+        "hint": "默认 2。计的是注入机会，不是实际说梦次数；0 关闭。群聊和私聊独立计数",
+        "type": "int",
+        "default": 2
+      },
+      "dream_hint_ttl_minutes": {
+        "description": "醒后梦提示有效多久（分钟）",
+        "hint": "默认 120，从实际醒来时间起算，与醒来语气独立；0 关闭。重启不恢复提示",
+        "type": "int",
+        "default": 120
+      }
+    }
+  },
+  "diary": {
+    "description": "日记",
+    "hint": "她自己的日记：晚上把这一天记下来。素材只来自真实记忆、梦境和作息，写不出来就不写。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用日记",
+        "hint": "默认关闭。开启后每天到点写一篇，可以手动让她现在就写",
+        "type": "bool",
+        "default": false
+      },
+      "signature": {
+        "description": "日记签名",
+        "hint": "写在每篇日记页脚的那个名字，1-3 个字。留空则跟随当前人格名",
+        "type": "string",
+        "default": ""
+      },
+      "hour": {
+        "description": "几点写",
+        "hint": "0~23。太早写会漏掉晚上的事，太晚会跨天",
+        "type": "int",
+        "default": 23
+      },
+      "jitter_minutes": {
+        "description": "抖动（分钟）",
+        "hint": "避免每天整点开写，看着像定时任务",
+        "type": "int",
+        "default": 40
+      },
+      "length": {
+        "description": "目标字数",
+        "type": "int",
+        "default": 700
+      },
+      "max_atoms": {
+        "description": "最多引几条记忆",
+        "type": "int",
+        "default": 12
+      },
+      "use_dreams": {
+        "description": "引用梦境",
+        "hint": "开启「长夜如梦」的做梦后才有素材",
+        "type": "bool",
+        "default": true
+      },
+      "affinity_aware": {
+        "description": "按好感度调语气",
+        "hint": "好感低时客气、不点名；高了才会直呼其名",
+        "type": "bool",
+        "default": true
+      },
+      "min_stage_to_name": {
+        "description": "几档以上才写名字",
+        "hint": "0~5。低于这档时日记里只写「有个人」",
+        "type": "int",
+        "default": 3
+      },
+      "skip_when_empty": {
+        "description": "这天没记忆就不写",
+        "hint": "关掉的话会退回最近 72 小时的记忆硬写一篇",
+        "type": "bool",
+        "default": true
+      },
+      "backfill": {
+        "description": "启动时补昨天",
+        "hint": "最多补一天，防止停机一周后一次刷出七篇",
+        "type": "bool",
+        "default": true
+      },
+      "feel_in_prompt": {
+        "description": "让日记影响说话",
+        "hint": "开启后最近一篇的前 200 字会进提示词。会让她的回复变得「太记得自己写过什么」，默认关",
+        "type": "bool",
+        "default": false
+      },
+      "llm_provider_id": {
+        "description": "写日记用的模型",
+        "hint": "留空用默认模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": ""
+      }
+    }
+  },
+  "proactive": {
+    "description": "主动找人",
+    "hint": "没人说话的时候她自己会想找你。睡着不发、免打扰时段不发、连着没被回会退避。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用主动找人",
+        "hint": "默认关闭。开了先看「谁会收到」列表，确认没有不该找的人",
+        "type": "bool",
+        "default": false
+      },
+      "session_mode": {
+        "description": "对谁主动",
+        "hint": "recent = 最近聊过的私聊；whitelist = 只对白名单；all_private = 所有归档过的私聊",
+        "type": "string",
+        "options": [
+          "recent",
+          "whitelist",
+          "all_private"
+        ],
+        "default": "recent"
+      },
+      "whitelist": {
+        "description": "白名单",
+        "hint": "会话号（群号 / QQ 号），一行一个",
+        "type": "list",
+        "default": []
+      },
+      "idle_min_minutes": {
+        "description": "闲多久开始想人（分钟）",
+        "type": "int",
+        "default": 90
+      },
+      "idle_max_hours": {
+        "description": "超过多久就不再找（小时）",
+        "hint": "一周没说话的人突然冒一句很怪，所以有上限",
+        "type": "int",
+        "default": 48
+      },
+      "daily_cap": {
+        "description": "每天最多发几条",
+        "type": "int",
+        "default": 6
+      },
+      "per_session_cap": {
+        "description": "单个会话每天最多几条",
+        "type": "int",
+        "default": 2
+      },
+      "cooldown_minutes": {
+        "description": "同一会话冷却（分钟）",
+        "type": "int",
+        "default": 120
+      },
+      "unanswered_limit": {
+        "description": "连着几条没被回就退避",
+        "type": "int",
+        "default": 2
+      },
+      "backoff_hours": {
+        "description": "退避多久（小时）",
+        "type": "int",
+        "default": 12
+      },
+      "min_affinity_stage": {
+        "description": "几档好感以上才主动",
+        "hint": "0~5。默认 1，不熟的不会来找",
+        "type": "int",
+        "default": 1
+      },
+      "energy_min": {
+        "description": "精力低于多少不发",
+        "type": "int",
+        "default": 40
+      },
+      "respect_night": {
+        "description": "尊重长夜作息",
+        "hint": "睡着、刚醒、精力不够都不发",
+        "type": "bool",
+        "default": true
+      },
+      "quiet_hours": {
+        "description": "免打扰时段",
+        "hint": "格式 01:00-08:00，跨午夜也认",
+        "type": "string",
+        "default": "01:00-08:00"
+      },
+      "active_hours": {
+        "description": "活跃时段",
+        "hint": "留空跟随人格里的活跃时段",
+        "type": "string",
+        "default": ""
+      },
+      "allow_group": {
+        "description": "群里也主动",
+        "hint": "默认关。开了也只对安静满一段时间的群",
+        "type": "bool",
+        "default": false
+      },
+      "group_silence_minutes": {
+        "description": "群里要安静多久",
+        "type": "int",
+        "default": 30
+      },
+      "follow_up": {
+        "description": "补一句（你说了我没接）",
+        "type": "bool",
+        "default": true
+      },
+      "follow_up_delay_minutes": {
+        "description": "隔多久补",
+        "type": "int",
+        "default": 25
+      },
+      "promise_nudge": {
+        "description": "惦记没兑现的事",
+        "hint": "有「答应 / 说好 / 下次」这类记忆时加分",
+        "type": "bool",
+        "default": true
+      },
+      "use_quote": {
+        "description": "引用对方最后一句",
+        "type": "bool",
+        "default": false
+      },
+      "use_sticker": {
+        "description": "带表情包",
+        "hint": "能力层拿不到表情包就跳过",
+        "type": "bool",
+        "default": false
+      },
+      "as_voice": {
+        "description": "发语音",
+        "hint": "主动发语音太吵，默认关",
+        "type": "bool",
+        "default": false
+      },
+      "length": {
+        "description": "一句话多长（字）",
+        "type": "int",
+        "default": 40
+      },
+      "platform": {
+        "description": "老数据补平台名",
+        "hint": "归档里没有 umo 的老消息用这个拼",
+        "type": "string",
+        "default": "aiocqhttp"
+      },
+      "llm_provider_id": {
+        "description": "生成用的模型",
+        "hint": "留空用默认模型",
+        "type": "string",
+        "_special": "select_provider",
+        "default": ""
+      }
+    }
+  },
+  "close": {
+    "description": "收线静默",
+    "hint": "说了晚安/拜拜这类话之后真的停下来。长夜如梦不开时，这个也能单独起作用。",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用收线静默",
+        "type": "bool",
+        "default": true
+      },
+      "trigger_mode": {
+        "description": "谁能让它收线",
+        "hint": "whitelist 只认下面名单里的人（管理员始终算在内）；admin 只认管理员；all 谁说话都算，旧行为，不建议。默认值等于「只有你和名单里的人说了才停」",
+        "type": "string",
+        "options": [
+          "whitelist",
+          "admin",
+          "all"
+        ],
+        "default": "whitelist"
+      },
+      "trigger_whitelist": {
+        "description": "可触发收线的白名单",
+        "hint": "一行一个 QQ 号。私聊按对方 QQ 判，群聊按说话人 QQ 判；填群号则整群放行。名单空着时只有管理员能触发",
+        "type": "list",
+        "default": []
+      },
+      "strong_words": {
+        "description": "强档结束语",
+        "hint": "命中即静默到起床时间",
+        "type": "list",
+        "default": [
+          "晚安",
+          "我睡了",
+          "去睡了",
+          "先睡一步",
+          "我下了",
+          "下线了",
+          "关灯了",
+          "撑不住了",
+          "困死了",
+          "睡啦"
+        ]
+      },
+      "medium_words": {
+        "description": "中档结束语",
+        "hint": "命中静默一段时间",
+        "type": "list",
+        "default": [
+          "先这样",
+          "回头聊",
+          "有空再聊",
+          "去忙了",
+          "忙去了",
+          "拜拜",
+          "886",
+          "午安",
+          "午休了",
+          "眯一会儿",
+          "打个盹",
+          "先撤"
+        ]
+      },
+      "weak_words": {
+        "description": "弱档结束语",
+        "hint": "只降温，不静默",
+        "type": "list",
+        "default": [
+          "嗯",
+          "好",
+          "行",
+          "收到",
+          "ok",
+          "知道了",
+          "就这样"
+        ]
+      },
+      "noon_mute_minutes": {
+        "description": "午安静默分钟",
+        "type": "int",
+        "default": 75
+      },
+      "bye_mute_minutes": {
+        "description": "拜拜静默分钟",
+        "type": "int",
+        "default": 30
+      },
+      "max_closing_chars": {
+        "description": "收尾回复字数上限",
+        "type": "int",
+        "default": 12
+      },
+      "removed_words": {
+        "description": "屏蔽的结束语",
+        "hint": "想删掉某个默认词就写在这里，一行一个。默认词和上面的词表是合并关系，不是覆盖",
+        "type": "list",
+        "default": []
+      },
+      "break_window_minutes": {
+        "description": "安静解除窗口（分钟）",
+        "hint": "管理员在这个窗口内说够几条就解除安静",
+        "type": "int",
+        "default": 5
+      },
+      "break_count": {
+        "description": "安静解除条数",
+        "hint": "窗口内累计这么多条就恢复接话。群聊里管理员没 @ 或引用不算",
+        "type": "int",
+        "default": 2
+      }
+    }
+  },
+  "clock": {
+    "description": "时间来源",
+    "hint": "作息窗口、起床点、日记按哪天算，都用这套钟",
+    "type": "object",
+    "items": {
+      "source": {
+        "description": "用哪套时间",
+        "type": "string",
+        "options": [
+          "beijing",
+          "local"
+        ],
+        "default": "beijing",
+        "hint": "beijing 固定 UTC+8（中国无夏令时，等同 Asia/Shanghai，不需要额外依赖）；local 跟本机时区"
+      }
+    }
+  }
+}

@@ -104,7 +104,9 @@ def _reload_kards_engine():
     import kards_engine.per_card_effects_remaining
     import kards_engine.skipped_card_hooks
     import kards_engine
+    # reload 顺序：ke 先（产生新类）→ 包（从新 ke 取新类）→ 子模块（from 包 import 时拿到新类）
     importlib.reload(_ke)
+    importlib.reload(kards_engine)
     importlib.reload(kards_engine.per_card_effects)
     importlib.reload(kards_engine.per_card_effects_remaining)
     importlib.reload(kards_engine.skipped_card_hooks)
@@ -455,6 +457,34 @@ def handle_kardsengine(project_root: Path, text: str, sender: str = "", session_
     current = eng.current_player or "p1"
     adapter = new_adapter(eng)
     try:
+        # 优先处理动员交互：回合开始时若设置 pending_mobilize，玩家回复 1/2/3 选择
+        pm = getattr(eng, "pending_mobilize", None)
+        if pm and pm.get("player") == current and pm.get("stage") == "pick":
+            arg = (rest[0] if rest else "").strip().lower()
+            # 开发不能取消：必须吃下一张中立单位
+            ch = {"1": 0, "2": 1, "3": 2}.get(arg)
+            if ch is None:
+                if sub in {"end", "end_turn", "结束回合", "end-turn"}:
+                    # 直接过：自动选第1张（中立卫兵），先结算动员再结束回合
+                    chosen = eng.process_pending_mobilize(current, 0)
+                    save_engine(project_root, eng)
+                    notice = _morale_notices(eng)
+                    # 注意：此时回合开始的其余触发效果已随 start_turn 执行完，直接走 end_turn
+                    result = eng.end_turn()
+                    save_engine(project_root, eng)
+                    return (f"KARDS_ENGINE_MOBILIZE_AUTO {chosen.name}\n"
+                            + f"未选择，自动获得「{chosen.name}」\n"
+                            + "KARDS_ENGINE_END " + adapter.status(eng.current_player)
+                            + ("\n" + notice if notice else ""))
+                return "KARDS_ENGINE_MOBILIZE_WAIT 动员中，你在做什么?\n回答规则：回 1/2/3 选择一张卡（开发无法取消），回 end 直接过"
+            try:
+                chosen = eng.process_pending_mobilize(current, ch)
+                save_engine(project_root, eng)
+                return (f"KARDS_ENGINE_MOBILIZE_DONE {chosen.name}\n"
+                        + f"「{chosen.name}」已加入手牌\n"
+                        + adapter.status(current))
+            except ValueError as exc:
+                return f"KARDS_ENGINE_MOBILIZE_WAIT 无效选择（{exc}），回 1/2/3"
         if sub in {"new", "reset", "start", "开始"}:
             p1nation = rest[0] if len(rest) > 0 else "Britain"
             p2nation = rest[1] if len(rest) > 1 else "Germany"
@@ -546,6 +576,31 @@ def handle_kardsengine(project_root: Path, text: str, sender: str = "", session_
                 notice = _morale_notices(eng)
                 return ("KARDS_ENGINE_PLAY " + str(result) + "\n" + adapter.status(current) + ("\n" + notice if notice else ""))
             arg = (rest[0] if rest else "").strip().lower()
+        if sub in {"mobilize", "动员", "开发"}:
+            # 动员交互：回 1/2/3 选择一张中立token加入手牌，然后移除动员
+            pm = getattr(eng, "pending_mobilize", None)
+            if not pm:
+                return "KARDS_ENGINE_MOBILIZE_NONE 当前没有待动员开发的卡"
+            if pm.get("player") != current:
+                return f"KARDS_ENGINE_MOBILIZE_NOT_YOURS 这不是你的动员（当前玩家={current}）"
+            if pm.get("stage") != "pick":
+                return "KARDS_ENGINE_MOBILIZE_WAIT 动员交互中，请在正确时机回复"
+            arg = (rest[0] if rest else "").strip().lower()
+            if arg in {"c", "cancel", "取消"}:
+                eng.pending_mobilize = None
+                save_engine(project_root, eng)
+                return "KARDS_ENGINE_MOBILIZE_CANCEL 已收回动员，不生效"
+            ch = {"1": 0, "2": 1, "3": 2}.get(arg)
+            if ch is None:
+                return "KARDS_ENGINE_MOBILIZE_WAIT 动员中，你在做什么?\n回答规则：回 1/2/3 选择一张卡，回「取消」收回动员"
+            try:
+                chosen = eng.process_pending_mobilize(current, ch)
+                save_engine(project_root, eng)
+                return (f"KARDS_ENGINE_MOBILIZE_DONE {chosen.name}\n"
+                        + f"「{chosen.name}」已加入手牌\n"
+                        + adapter.status(current))
+            except ValueError as exc:
+                return f"KARDS_ENGINE_MOBILIZE_WAIT 无效选择（{exc}），回 1/2/3"
             if arg in {"c", "cancel", "取消"}:
                 eng.pending_choice = None
                 save_engine(project_root, eng)
@@ -674,7 +729,16 @@ def handle_kardsengine(project_root: Path, text: str, sender: str = "", session_
             who = rest[0] if rest else "p1"
             return "KARDS_ENGINE_DEPLOYED\n" + adapter.display_deployed_units(who)
         if sub in {"end", "end_turn", "结束回合", "end-turn"}:
-            eng.end_turn()
+            result = eng.end_turn()
+            # 处理动员自动选择
+            if result and result.get("type") == "mobilize_auto":
+                card = result.get("card")
+                return (f"KARDS_ENGINE_MOBILIZE_AUTO {card.name}\n"
+                        + f"未选择，自动获得「{card.name}」\n"
+                        + adapter.status(eng.current_player))
+            # 如果返回 pending_mobilize，暂停回合
+            if result and isinstance(result, dict) and "player" in result:
+                return "KARDS_ENGINE_MOBILIZE_PENDING 动员待选择，请回复 1/2/3 选择，或回「取消」收回动员"
             save_engine(project_root, eng)
             notice = _morale_notices(eng)
             return ("KARDS_ENGINE_END " + adapter.status(eng.current_player) + ("\n" + notice if notice else ""))

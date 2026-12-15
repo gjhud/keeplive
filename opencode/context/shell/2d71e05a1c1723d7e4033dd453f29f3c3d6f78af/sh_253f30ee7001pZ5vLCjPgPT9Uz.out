@@ -1,4 +1,0 @@
-  File "<string>", line 1
-    import sqlite3; db=r'data\data_v4.db'; con=sqlite3.connect(db); cur=con.cursor(); print([r[0] for r in cur.execute(" select name from sqlite_master where type=table\)])
-                                                                                                                       ^
-SyntaxError: unterminated string literal (detected at line 1)

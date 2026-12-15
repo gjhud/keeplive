@@ -1,0 +1,12 @@
+﻿{
+    "initial_tier": 0,
+    "initial_enabled": false,
+    "owner_umo": "",
+    "solo_persona": "",
+    "request_cap_micros": 0,
+    "solo_search": false,
+    "solo_tools": false,
+    "heartbeat": false,
+    "heartbeat_interval": 60,
+    "use_congling": false
+}

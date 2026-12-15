@@ -1,0 +1,52 @@
+{
+  "initial_tier": {
+    "type": "int",
+    "description": "已废弃：档位机制已移除，运行期固定完全模式。此项不再生效。",
+    "default": 0
+  },
+  "initial_enabled": {
+    "type": "bool",
+    "description": "首次初始化启用唤醒",
+    "default": false
+  },
+  "owner_umo": {
+    "type": "string",
+    "description": "管理员私聊 UMO，未指定时优先首个管理员会话。生活面板已保存的会话优先。",
+    "default": ""
+  },
+  "solo_persona": {
+    "type": "string",
+    "description": "独处人格名称；留空使用框架默认人格",
+    "default": ""
+  },
+  "request_cap_micros": {
+    "type": "int",
+    "description": "每次模型请求保守扣账微元。0 = 不按微元扣账（能跑起来优先）；填具体数值才真正记成本；-1 = 未确认，会让唤醒死在 NO_PRICE。这不是供应商账单。",
+    "default": 0
+  },
+  "solo_search": {
+    "type": "bool",
+    "description": "独处时允许调用内置网页搜索，关键词会发送到外部搜索引擎。默认关闭。",
+    "default": false
+  },
+  "solo_tools": {
+    "type": "bool",
+    "description": "历史兼容字段。当前独处按管理员会话唤醒，工具按目录选择并展开。",
+    "default": false
+  },
+  "heartbeat": {
+    "type": "bool",
+    "description": "本地补丁：心跳模式。开启后她一直在线，每隔 heartbeat_interval 秒醒一次、自己找事做（不占每日额外唤醒额度，安静时段仍然不醒）。代价是模型调用次数会成倍上涨。",
+    "default": false
+  },
+  "heartbeat_interval": {
+    "type": "int",
+    "description": "心跳间隔（秒），默认 60。心跳关闭时此项无效。",
+    "default": 60
+  },
+  "use_congling": {
+    "type": "bool",
+    "description": "读取从绫作息及已授权见闻，未安装时独立运行",
+    "default": false
+  }
+}
