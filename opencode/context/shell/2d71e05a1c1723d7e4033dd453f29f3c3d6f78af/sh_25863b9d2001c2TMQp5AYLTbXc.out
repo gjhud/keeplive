@@ -1,3 +1,0 @@
-LATEST_COMMIT=6f7f33095d826ab5e5fddd0951ac8b0ae9c565b9
-DATE=2026-11-07T03:27:08Z
-MSG=ci: deploy dist to gh-pages branch (Pages is in legacy branch mode)

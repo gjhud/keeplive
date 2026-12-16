@@ -1,0 +1,4 @@
+  File "<stdin>", line 12
+    elif ch in '"\'": quotes += 1
+               ^
+SyntaxError: unterminated string literal (detected at line 12)

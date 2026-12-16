@@ -1033,6 +1033,26 @@ def _render_info(
     return output_path
 
 
+def _safe_session_dir(session_id: str) -> str:
+    """Sanitize a session ID for use as a directory name.
+
+    Windows paths cannot contain ``:`` and other reserved characters, while
+    AstrBot session IDs look like ``platform:GroupMessage:xxxx``.  Replace
+    unsafe characters with ``_`` so the path stays valid.
+
+    Args:
+        session_id: Raw session ID.
+
+    Returns:
+        A filesystem-safe directory name, empty when input is empty.
+    """
+    import re as _re
+
+    if not session_id:
+        return ""
+    return _re.sub(r"[\\/:*?\"<>|]", "_", session_id)
+
+
 def _cleanup(directory: Path, keep: int) -> None:
     try:
         files = sorted(
@@ -1261,10 +1281,21 @@ def render_search_grid(
             f"{query}|{page}|{limit}|" + "|".join(str(c.get("card_id")) for c in cards)
         ).encode("utf-8")
     ).hexdigest()[:16]
-    IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    output_path = IMAGE_CACHE_DIR / f"search_{digest}.jpg"
+    # 会话 ID 存在时写入该用户的会话工作区（60 秒后清理），否则用共享缓存
+    session_id = str(cards[0].get("session_id") or "") if cards and isinstance(cards[0], dict) else ""
+    session_id = _safe_session_dir(session_id)
+    if session_id:
+        workspace_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces") / session_id
+        workspace_dir.mkdir(parents=True, exist_ok=True)
+        output_path = workspace_dir / f"search_{digest}.jpg"
+    else:
+        IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        output_path = IMAGE_CACHE_DIR / f"search_{digest}.jpg"
     canvas.save(output_path, "JPEG", quality=93, optimize=True)
-    _cleanup(IMAGE_CACHE_DIR, 60)
+    if session_id:
+        _cleanup(workspace_dir, 60)
+    else:
+        _cleanup(IMAGE_CACHE_DIR, 60)
     return output_path
 
 
@@ -1319,8 +1350,19 @@ def render_single_card(
             )
 
     digest = hashlib.sha1(f"single|{card_id}".encode("utf-8")).hexdigest()[:16]
-    IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    output_path = IMAGE_CACHE_DIR / f"single_{digest}.jpg"
+    # 会话 ID 存在时写入该用户的会话工作区（60 秒后清理），否则用共享缓存
+    session_id = str(item.get("session_id") or "") if isinstance(item, dict) else ""
+    session_id = _safe_session_dir(session_id)
+    if session_id:
+        workspace_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces") / session_id
+        workspace_dir.mkdir(parents=True, exist_ok=True)
+        output_path = workspace_dir / f"single_{digest}.jpg"
+    else:
+        IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        output_path = IMAGE_CACHE_DIR / f"single_{digest}.jpg"
     canvas.save(output_path, "JPEG", quality=93, optimize=True)
-    _cleanup(IMAGE_CACHE_DIR, 60)
+    if session_id:
+        _cleanup(workspace_dir, 60)
+    else:
+        _cleanup(IMAGE_CACHE_DIR, 60)
     return output_path

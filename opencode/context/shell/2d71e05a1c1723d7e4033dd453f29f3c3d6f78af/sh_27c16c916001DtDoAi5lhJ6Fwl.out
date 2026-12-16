@@ -1,0 +1,21 @@
+--- procs ---
+
+--- port 6185 ---
+
+--- keepalive ---
+
+ProcessId Name          
+--------- ----          
+     2420 powershell.exe
+
+
+
+--- log size ---
+
+Name             Length LastWriteTime      
+----             ------ -------------      
+astrbot.log     5271627 2026/12/15 22:00:38
+astrbot.err.log     829 2026/12/15 21:30:06
+
+
+

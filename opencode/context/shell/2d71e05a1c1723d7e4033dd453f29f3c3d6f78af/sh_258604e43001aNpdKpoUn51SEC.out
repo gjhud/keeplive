@@ -1,7 +1,0 @@
-所在位置 行:1 字符: 304
-+ ... gt 200000 } | Select-Object FullName,Length,LastWriteTime } | Sort-Ob ...
-+                                                                 ~
-不允许使用空管道元素。
-    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
-    + FullyQualifiedErrorId : EmptyPipeElement
- 

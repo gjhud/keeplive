@@ -1,0 +1,4 @@
+  File "<stdin>", line 3
+    p = subprocess.run(["powershell","-NoProfile","Invoke-WebRequest","-Uri","https://raw.githubusercontent.com/inevaluation/vscode-cpptools-downloader/master/README.md","-OutFile","null"]"; "powershell","-NoProfile","-ExecutionPolicy","Bypass","Get-ScheduledTask -TaskName \"AstrBot-KeepAlive\" | Select-Object -ExpandProperty Action"], capture_output=True, text=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

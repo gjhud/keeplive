@@ -49,6 +49,7 @@ TEMP_IMPORT_FILE = DATA_DIR / "temp_import_ids.json"
 NEW_CARDS_FILE = DATA_DIR / "new_cards.json"
 ADMIN_REVIEW_FILE = DATA_DIR / "admin_reviews.json"
 RENDER_CONFIG_FILE = DATA_DIR / "render_config.json"
+BUG_REPORTS_FILE = DATA_DIR / "bug_reports.json"
 
 THUMB_DIR = DATA_DIR / "deck_card_thumbs"
 CARD_CACHE_DIR = DATA_DIR / "deck_card_cache"

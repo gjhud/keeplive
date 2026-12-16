@@ -1,6 +1,0 @@
-DONE
-TOP_KEYS=['data', 'meta']
-data: list len=20
-meta: dict keys=['page', 'limit', 'total', 'total_pages']
-SAMPLE_KEYS=card_id,import_id,name_zh,name_en,description,faction,host_factions,is_exile,type,rarity,kredits,operation_cost,attack,defense,attributes,set,pool,is_reserved,is_derived,permanent_pool,return_set,rotation,image_url,image_proxy_url
-SAMPLE={"card_id": "10_5_cm_lefh", "import_id": "3L", "name_zh": "105 毫米轻型榴弹炮", "name_en": "10.5 cm leFH", "description": "部署：对敌方总部造成 2 点伤害。", "faction": "Germany", "host_factions": ["Germany"], "is_exile": false, "type": "artillery", "rarity": "Standard", "kredits": 5, "operation_cost": 1, "attack": 2, "defense": 3, "attributes": [], "set": "Base", "pool": "active", "is_reserved": false, "is_derived": false, "permanent_pool": false, "return_set": null, "rotation": {"pool_type": "active", "heading": "与基础一同轮换", "subheading": "处于现役卡池", "rotation_year": null, "rotation_set": "Base", "parent_set": null}, "image_url": "https://www.kards.com/images/card/v55/zh-Hans/10_5_cm_lefh.avif", "image_proxy_url": "https://1939.kardsdecker.com/img-proxy?url=https%3A%2F%2Fwww.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-H

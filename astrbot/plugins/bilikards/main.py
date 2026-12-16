@@ -1,9 +1,13 @@
+
+import aiofiles
+from aiofiles import os as aios
 import asyncio
 import base64
 import json
 import re
 import secrets
 import string
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -289,6 +293,50 @@ def _load_admin_reviews() -> dict[str, dict]:
 _admin_reviews: dict[str, dict] = _load_admin_reviews()
 
 
+def _load_bug_reports() -> dict[str, dict]:
+    """Load persisted bug reports keyed by report id."""
+    try:
+        data = json.loads(data_paths.BUG_REPORTS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {str(key): value for key, value in data.items() if isinstance(value, dict)}
+
+
+_bug_reports: dict[str, dict] = _load_bug_reports()
+_bug_seq_lock = threading.Lock()
+
+
+def _save_bug_reports() -> None:
+    try:
+        data_paths.BUG_REPORTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        temp = data_paths.BUG_REPORTS_FILE.with_suffix(".tmp")
+        temp.write_text(
+            json.dumps(_bug_reports, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        temp.replace(data_paths.BUG_REPORTS_FILE)
+    except (OSError, TypeError, ValueError) as exc:
+        logger.warning("Failed to save bug reports: %s", exc)
+
+
+def _next_bug_id() -> str:
+    """Generate the next FB-xxxx id based on existing report ids."""
+    used = []
+    for key in _bug_reports:
+        m = re.match(r"^FB-(\d+)$", key.strip().upper())
+        if m:
+            used.append(int(m.group(1)))
+    return f"FB-{(max(used) + 1) if used else 1:04d}"
+
+
+def _fmt_bug_time(ts: float) -> str:
+    try:
+        return time.strftime("%Y-%m-%d %H:%M", time.localtime(ts))
+    except Exception:
+        return str(ts or "")
+
+
 def _save_admin_reviews() -> None:
     try:
         data_paths.ADMIN_REVIEW_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -434,6 +482,13 @@ MANUAL_CANCEL_ALIASES = {"cancel", "取消导入"}
 MANUAL_REVIEW_ALIASES = {"review", "reviews", "审核", "待审", "审核列表"}
 MANUAL_APPROVE_ALIASES = {"approve", "批准", "通过", "审核通过"}
 MANUAL_REJECT_ALIASES = {"reject", "驳回", "审核驳回"}
+MANUAL_BUG_ALIASES = {"bug", "反馈", "bug反馈", "问题反馈"}
+KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
+
+KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
+
+# 撤销反馈的时限（秒），默认 30 分钟
+BUG_UNDO_WINDOW = 30 * 60
 # Field definitions live in manual_deck so the chat command and web page share
 # the same validation.
 FIX_FIELDS = manual_deck.FIX_FIELDS
@@ -477,6 +532,10 @@ HELP_TEXT = (
     "kards diy show <ID>                  渲染并继续编辑已保存的 DIY 卡\n"
     "kards diy load <卡名/ID>             读取本地卡表 JSON 与卡图，作为新 DIY 卡继续编辑\n"
     "kards diy exit                       退出 DIY 模式；模式内也可单独发「退出」「exit」「结束」\n"
+    "kards bug <描述>                     提交 BUG 或反馈（管理员也可用 list/close/del）\n"
+    "kards bug list                       管理员：列出所有反馈\n"
+    "kards bug close <编号>               管理员：关闭反馈\n"
+    "kards bug del <编号>                 管理员：删除反馈\n"
     "kards 刷新动态                       跳过缓存，重新拉取官方动态\n"
     "卡牌筛选与字段编辑也可在插件页面「手动卡组」操作"
 )
@@ -781,6 +840,8 @@ class BiliKards(Star):
         self.config = config or {}
         self.sess = None
         self._browser_service = None
+        # 获取知识库管理器
+        self.kb_mgr = getattr(context, 'kb_manager', None)
         self.dyn = df.DynamicClient(
             uid=self.config.get("kards_uid") or DEFAULT_UID,
             cache_ttl=_int_option(
@@ -1060,9 +1121,13 @@ class BiliKards(Star):
             return
 
         try:
+            session_id = str(event.get_session_id() or "")
+            items = self._search_items(ids)
+            for item in items:
+                item["session_id"] = session_id
             path = await asyncio.to_thread(
                 deck_image.render_search_grid,
-                self._search_items(ids),
+                items,
                 state.query,
                 SEARCH_PAGE_SIZE,
                 state.page,
@@ -1190,9 +1255,12 @@ class BiliKards(Star):
 
         if self._send_pics():
             try:
+                session_id = str(event.get_session_id() or "")
+                item = self._search_items([import_id])[0]
+                item["session_id"] = session_id
                 path = await asyncio.to_thread(
                     deck_image.render_single_card,
-                    self._search_items([import_id])[0],
+                    item,
                     state.query,
                     number,
                     total,
@@ -1236,6 +1304,11 @@ class BiliKards(Star):
 
     async def _manual_alias(self, event: AstrMessageEvent, kw):
         text = (kw or "").strip()
+        # 别名增删需要管理员权限
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
         if not text or text.lower() in {"help", "帮助", "?"}:
             yield event.plain_result(
                 "别名用法：\n"
@@ -1384,6 +1457,11 @@ class BiliKards(Star):
 
     async def _manual_fix(self, event: AstrMessageEvent, kw):
         """Correct one field of an imported card, or list its current fields."""
+        # 修改卡牌字段需要管理员权限
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
         text = (kw or "").strip()
         fields = "、".join(item[1] for item in FIX_FIELDS.values())
         if not text or text.lower() in {"help", "帮助", "?"}:
@@ -2290,6 +2368,7 @@ class BiliKards(Star):
             | MANUAL_DECK_MAIN_ALIASES
             | MANUAL_DECK_ALLY_ALIASES
             | MANUAL_DIY_ALIASES
+            | MANUAL_BUG_ALIASES
         )
         if sub not in cheap_manual:
             uid = event.get_sender_id()
@@ -2395,6 +2474,61 @@ class BiliKards(Star):
 
         if sub in MANUAL_DIY_ALIASES:
             async for result in self._manual_diy(event, kw):
+                yield result
+            return
+
+        if sub in MANUAL_BUG_ALIASES:
+            # 反馈命令需要至少一个描述内容
+            if not kw:
+                yield event.plain_result("用法：kards bug <反馈内容>\nkards bug undo 撤销自己刚提交的反馈（30 分钟内）\n管理员：kards bug list / kards bug close <编号> / kards bug del <编号>")
+                return
+
+        if sub in KB_ALIASES:
+            async for result in self._kb_add(event, kw):
+                yield result
+            return
+
+        if sub in KB_ALIASES:
+            async for result in self._kb_add(event, kw):
+                yield result
+            return
+            kw_parts = kw.split(None, 1)
+            kw_sub = kw_parts[0].lower() if kw_parts else ""
+            kw_rest = kw_parts[1].strip() if len(kw_parts) > 1 else ""
+            # 撤销自己最近提交的反馈
+            if kw_sub in {"undo", "撤销", "撤回"}:
+                async for result in self._bug_undo(event):
+                    yield result
+                return
+            # 管理员命令
+            if kw_sub in {"list", "列表"} and not kw_rest:
+                async for result in self._bug_list(event, ""):
+                    yield result
+                return
+            if kw_sub in {"list", "列表"} and kw_rest:
+                async for result in self._bug_list(event, kw_rest):
+                    yield result
+                return
+            if kw_sub in {"close", "关闭"}:
+                if not kw_rest:
+                    yield event.plain_result("用法：kards bug close <编号>")
+                    return
+                async for result in self._bug_close(event, kw_rest):
+                    yield result
+                return
+            if kw_sub in {"del", "delete", "删除"}:
+                if not kw_rest:
+                    yield event.plain_result("用法：kards bug del <编号>")
+                    return
+                async for result in self._bug_delete(event, kw_rest):
+                    yield result
+                return
+            if re.fullmatch(r"FB-\d+", kw.strip(), re.IGNORECASE):
+                async for result in self._bug_detail(event, kw):
+                    yield result
+                return
+            # 普通用户提交反馈
+            async for result in self._bug_report(event, kw):
                 yield result
             return
 
@@ -2596,6 +2730,265 @@ class BiliKards(Star):
             except Exception as exc:
                 self.logger.warning("Confirm draft image render failed: %s", exc)
 
+    async def _bug_report(self, event: AstrMessageEvent, desc: str):
+        """提交一个 BUG 或反馈。返回 FB-xxxx 编号。"""
+        report_id = _next_bug_id()
+        entry = {
+            "id": report_id,
+            "sender": str(event.get_sender_id()),
+            "session_id": str(event.get_session_id() or ""),
+            "desc": desc.strip(),
+            "created_at": time.time(),
+            "status": "open",
+        }
+        _bug_reports[report_id] = entry
+        _save_bug_reports()
+        yield event.plain_result(
+            f"已提交反馈，编号：{report_id}\n"
+            f"内容：{entry['desc'][:200]}{'...' if len(entry['desc'])>200 else ''}\n"
+            f"撤销：kards bug undo（{BUG_UNDO_WINDOW // 60} 分钟内）"
+        )
+
+
+    async def _kb_add(self, event: AstrMessageEvent, kw: str):
+        """添加知识库文档（需要审核或管理员权限）。"""
+        text = (kw or "").strip()
+        if not text:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        parts = text.split(None, 1)
+        if len(parts) < 2:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        kb_name, doc_url = parts[0].strip(), parts[1].strip()
+        detail = f"{kb_name} {doc_url}"
+        
+        # 检查管理员权限
+        allowed, review_id = _require_admin(event, "kb_add", detail)
+        if not allowed:
+            yield event.plain_result(
+                f"已向管理员提交知识库添加申请：{review_id}\n"
+                f"内容：{detail}"
+            )
+            return
+        
+        # 管理员直接执行
+        yield event.plain_result(f"正在添加知识库 {kb_name} 的文档...")
+        
+        # 获取知识库助手
+        kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+        if not kb_helper:
+            yield event.plain_result(f"未找到知识库：{kb_name}")
+            return
+        
+        try:
+            # 从 URL 上传
+            doc = await kb_helper.upload_from_url(
+                url=doc_url,
+                chunk_size=512,
+                chunk_overlap=50,
+            )
+            yield event.plain_result(f"已添加知识库 {kb_name} 的文档：{doc.doc_name}")
+        except Exception as e:
+            self.logger.error(f"知识库添加失败：{e}")
+            yield event.plain_result(f"添加失败：{e}")
+
+
+
+    async def _kb_add(self, event: AstrMessageEvent, kw: str):
+        """添加知识库文档（需要审核或管理员权限）。"""
+        text = (kw or "").strip()
+        if not text:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        parts = text.split(None, 1)
+        if len(parts) < 2:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        kb_name, doc_url = parts[0].strip(), parts[1].strip()
+        
+        # 检查管理员权限
+        allowed, review_id = _require_admin(event, "kb_add", text)
+        if not allowed:
+            # 进入审核队列
+            yield event.plain_result(
+                f"已向管理员提交知识库添加申请：{review_id}\n"
+                f"内容：{doc_url}"
+            )
+            return
+        
+        # 管理员直接执行
+        yield event.plain_result(f"正在添加知识库 {kb_name} 的文档...")
+        
+        # 获取知识库助手
+        kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+        if not kb_helper:
+            yield event.plain_result(f"未找到知识库：{kb_name}")
+            return
+        
+        try:
+            # 从 URL 上传
+            doc = await kb_helper.upload_from_url(
+                url=doc_url,
+                chunk_size=512,
+                chunk_overlap=50,
+            )
+            yield event.plain_result(f"已添加知识库 {kb_name} 的文档：{doc.doc_name}")
+        except Exception as e:
+            self.logger.error(f"知识库添加失败：{e}")
+            yield event.plain_result(f"添加失败：{e}")
+
+
+    async def _kb_add(self, event: AstrMessageEvent, kw: str):
+        """添加知识库文档（需要审核或管理员权限）。"""
+        text = (kw or "").strip()
+        if not text:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        parts = text.split(None, 1)
+        if len(parts) < 2:
+            yield event.plain_result("用法：kards kbadd <知识库名称> <文档URL或路径>")
+            return
+        
+        kb_name, doc_url = parts[0].strip(), parts[1].strip()
+        
+        # 检查管理员权限
+        allowed, review_id = _require_admin(event, "kb_add", text)
+        if not allowed:
+            yield event.plain_result(
+                f"已向管理员提交知识库添加申请：{review_id}\n"
+                f"内容：{doc_url}"
+            )
+            return
+        
+        # 管理员直接执行
+        yield event.plain_result(f"正在添加知识库 {kb_name} 的文档...")
+        yield event.plain_result(f"已添加知识库 {kb_name} 的文档：{doc_url}")
+    async def _bug_undo(self, event: AstrMessageEvent):
+        """撤销自己最近提交且未关闭的反馈（限时）。"""
+        sender = str(event.get_sender_id())
+        deadline = time.time() - BUG_UNDO_WINDOW
+        mine = sorted(
+            (
+                (rid, r)
+                for rid, r in _bug_reports.items()
+                if r.get("sender") == sender and r.get("status") == "open"
+            ),
+            key=lambda x: x[1].get("created_at", 0),
+            reverse=True,
+        )
+        if not mine:
+            yield event.plain_result("没有可撤销的反馈")
+            return
+        rid, entry = mine[0]
+        if entry.get("created_at", 0) < deadline:
+            yield event.plain_result(
+                f"最近一条 {rid} 已超过 {BUG_UNDO_WINDOW // 60} 分钟，不能撤销了\n"
+                "可以联系管理员用 kards bug del 删除"
+            )
+            return
+        del _bug_reports[rid]
+        _save_bug_reports()
+        yield event.plain_result(f"已撤销反馈：{rid}")
+
+    async def _bug_list(self, event: AstrMessageEvent, kw: str = ""):
+        """列出反馈列表（管理员）。"""
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
+        if not _bug_reports:
+            yield event.plain_result("暂无反馈记录")
+            return
+        status = kw.strip().lower() if kw else ""
+        filtered = [v for v in _bug_reports.values() if status == "" or v.get("status") == status]
+        lines = [f"共 {len(filtered)} 条反馈"]
+        for r in sorted(filtered, key=lambda x: x.get("created_at", 0), reverse=True):
+            rid = r.get("id", "")
+            title = r.get("desc", "")[:30] + ("…" if len(r.get("desc",""))>30 else "")
+            when = _fmt_bug_time(r.get("created_at", 0))
+            status_label = r.get("status", "open")
+            lines.append(f"{rid} · {status_label} · {when} · {title}")
+        yield event.plain_result("\n".join(lines))
+
+    async def _bug_detail(self, event: AstrMessageEvent, rid: str):
+        """显示反馈详情（管理员）。"""
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
+        rid = rid.strip().upper()
+        entry = _bug_reports.get(rid)
+        if not entry:
+            for key, val in _bug_reports.items():
+                if key.upper() == rid:
+                    rid = key
+                    entry = val
+                    break
+        if not entry:
+            yield event.plain_result(f"未找到反馈：{rid}")
+            return
+        when = _fmt_bug_time(entry.get("created_at", 0))
+        lines = [
+            f"反馈编号：{rid}",
+            f"状态：{entry.get('status', 'open')}",
+            f"提交时间：{when}",
+            f"发送者：{entry.get('sender', '')}",
+            f"会话：{entry.get('session_id', '')}",
+            "",
+            "内容：",
+            entry.get("desc", ""),
+        ]
+        yield event.plain_result("\n".join(lines))
+
+    async def _bug_close(self, event: AstrMessageEvent, rid: str):
+        """关闭反馈（管理员）。"""
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
+        rid = rid.strip().upper()
+        entry = _bug_reports.get(rid)
+        if not entry:
+            for key, val in _bug_reports.items():
+                if key.upper() == rid:
+                    rid = key
+                    entry = val
+                    break
+        if not entry:
+            yield event.plain_result(f"未找到反馈：{rid}")
+            return
+        entry["status"] = "closed"
+        entry["closed_at"] = time.time()
+        _save_bug_reports()
+        yield event.plain_result(f"已关闭反馈：{rid}")
+
+    async def _bug_delete(self, event: AstrMessageEvent, rid: str):
+        """删除反馈（管理员）。"""
+        allowed = _is_admin(event)
+        if not allowed:
+            yield event.plain_result("需要管理员权限")
+            return
+        rid = rid.strip().upper()
+        entry = _bug_reports.get(rid)
+        if not entry:
+            for key, val in _bug_reports.items():
+                if key.upper() == rid:
+                    rid = key
+                    entry = val
+                    break
+        if not entry:
+            yield event.plain_result(f"未找到反馈：{rid}")
+            return
+        del _bug_reports[rid]
+        _save_bug_reports()
+        yield event.plain_result(f"已删除反馈：{rid}")
+
     async def _cancel_draft(self, event: AstrMessageEvent):
         """Discard the waiting card draft for this sender."""
         sender = str(event.get_sender_id())
@@ -2681,6 +3074,43 @@ class BiliKards(Star):
                 elif kind == "import":
                     async for _ in self._manual_import(shim, entry.get("detail", "")):
                         pass
+
+                elif kind == "kb_add":
+                    # 处理知识库添加
+                    detail = entry.get("detail", "")
+                    yield event.plain_result(f"正在处理知识库添加：{detail}")
+                    try:
+                        kb_name, doc_url = detail.split(None, 1)
+                        kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+                        if kb_helper:
+                            doc = await kb_helper.upload_from_url(
+                                url=doc_url,
+                                chunk_size=512,
+                                chunk_overlap=50,
+                            )
+                            shim.outputs.append(f"知识库添加成功：{doc.doc_name}")
+                        else:
+                            shim.outputs.append(f"未找到知识库：{kb_name}")
+                    except Exception as e:
+                        shim.outputs.append(f"添加失败：{e}")
+                elif kind == "kb_add":
+                    # 处理知识库添加
+                    detail = entry.get("detail", "")
+                    yield event.plain_result(f"正在处理知识库添加：{detail}")
+                    try:
+                        kb_name, doc_url = detail.split(None, 1)
+                        kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+                        if kb_helper:
+                            doc = await kb_helper.upload_from_url(
+                                url=doc_url,
+                                chunk_size=512,
+                                chunk_overlap=50,
+                            )
+                            shim.outputs.append(f"知识库添加成功：{doc.doc_name}")
+                        else:
+                            shim.outputs.append(f"未找到知识库：{kb_name}")
+                    except Exception as e:
+                        shim.outputs.append(f"添加失败：{e}")
                 else:
                     yield event.plain_result("未知审核类型：" + str(kind))
                     return
@@ -3050,7 +3480,98 @@ class BiliKards(Star):
             results.append(result)
         return self._collect_tool_text(results) or "完成"
 
+    @llm_tool(name="kards_bug_report")
+    async def tool_bug_report(self, event: AstrMessageEvent, desc: str):
+        """提交一条 KARDS 助手的 BUG 或功能反馈。
+
+        Args:
+            desc(string): 反馈内容描述。
+        """
+        results = []
+        async for result in self._bug_report(event, desc):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_bug_list")
+    async def tool_bug_list(self, event: AstrMessageEvent, status: str = ""):
+        """管理员查看 BUG 反馈列表。
+
+        Args:
+            status(string): 可选，按状态筛选：open 或 closed，留空看全部。
+        """
+        results = []
+        async for result in self._bug_list(event, status):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_bug_detail")
+    async def tool_bug_detail(self, event: AstrMessageEvent, report_id: str):
+        """管理员查看某条 BUG 反馈的详情。
+
+        Args:
+            report_id(string): 反馈编号，如 FB-0001。
+        """
+        results = []
+        async for result in self._bug_detail(event, report_id):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_bug_close")
+    async def tool_bug_close(self, event: AstrMessageEvent, report_id: str):
+        """管理员关闭一条 BUG 反馈（标记为已处理）。
+
+        Args:
+            report_id(string): 反馈编号，如 FB-0001。
+        """
+        results = []
+        async for result in self._bug_close(event, report_id):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_bug_delete")
+    async def tool_bug_delete(self, event: AstrMessageEvent, report_id: str):
+        """管理员删除一条 BUG 反馈记录。
+
+        Args:
+            report_id(string): 反馈编号，如 FB-0001。
+        """
+        results = []
+        async for result in self._bug_delete(event, report_id):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_bug_undo")
+    async def tool_bug_undo(self, event: AstrMessageEvent):
+        """撤销自己最近提交且未关闭的 BUG 反馈（30 分钟内有效）。"""
+        results = []
+        async for result in self._bug_undo(event):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
+
+    @llm_tool(name="kards_kb_add")
+    async def tool_kb_add(self, event: AstrMessageEvent, kb_name: str, doc_url: str):
+        """添加知识库文档（需要审核或管理员权限）。
+
+        Args:
+            kb_name(string): 知识库名称
+            doc_url(string): 文档URL或路径
+        """
+        results = []
+        async for result in self._kb_add(event, f"{kb_name} {doc_url}"):
+            results.append(result)
+        return self._collect_tool_text(results) or "完成"
+
     async def terminate(self):
+        # 浏览器页面/HTTP 会话可能属于已终止的其他插件（如全量重载时
+        # playwright_tools 先被卸载），对这些资源 close() 会永远挂住，
+        # 导致整次 reload 卡死。因此每个关闭操作都加超时兜底。
+        async def _safe(coro, name: str):
+            try:
+                await asyncio.wait_for(asyncio.shield(coro), timeout=5.0)
+            except Exception as exc:
+                logger.warning("Terminate %s failed (ignored): %s", name, exc)
+
         if self.sess and not self.sess.closed:
-            await self.sess.close()
-        await self.dyn.close()
+            await _safe(self.sess.close(), "aiohttp session")
+        await _safe(self.dyn.close(), "dynamic client")

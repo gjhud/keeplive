@@ -1,7 +1,0 @@
-data/plugins/bilikards/main.py:460:    "kards confirm / 回复“同意�?          把草稿同步到正式卡表（确认后才写入）\n"
-data/plugins/bilikards/main.py:1279:                "回复“同意”或发�?kards confirm 后同步到正式卡表�?
-data/plugins/bilikards/main.py:1489:                "识别后先不写入卡表；回复“同意”或发�?kards confirm 才会同步正式 ID�?
-data/plugins/bilikards/main.py:1644:                "尚未写入卡表。确认无误请回复“同意”或发�?kards confirm 同步正式 ID�?
-data/plugins/bilikards/main.py:2469:            yield event.plain_result("同步卡表失败�? + str(exc))
-data/plugins/bilikards/main.py:2475:            yield event.plain_result("同步卡表失败，请查看 AstrBot 日志")
-data/plugins/bilikards/main.py:2481:            f"已同意并同步正式 ID：{draft.get('temp_id', '')}",

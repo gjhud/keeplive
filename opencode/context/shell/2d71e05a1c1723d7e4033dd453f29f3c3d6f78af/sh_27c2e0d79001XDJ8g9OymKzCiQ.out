@@ -1,0 +1,24 @@
+powershell : Continue=Stop : The term 'Continue=Stop' is not recognized as the name of a cmdlet, function, script file,
+ or operable 
+所在位置 行:1 字符: 65
++ ... ents\默认项目"; powershell -NoProfile -ExecutionPolicy Bypass -Command "& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Continue=Stop :...e, or operable :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:5
++ & { Continue='Stop'; . '.\keepalive_astrbot.ps1'; return \0 }
++     ~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Continue=Stop:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+AstrBot 淇濇椿鑴氭湰鍚姩 (PID=5020) ...
+\0 : The term '\0' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spe
+lling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:58
++ & { Continue='Stop'; . '.\keepalive_astrbot.ps1'; return \0 }
++                                                          ~~
+    + CategoryInfo          : ObjectNotFound: (\0:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

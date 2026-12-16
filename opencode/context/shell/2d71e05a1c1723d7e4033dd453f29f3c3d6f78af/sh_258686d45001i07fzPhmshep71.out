@@ -1,5 +1,0 @@
-FAIL https://api.kards.com/cards ERR=操作超时。
-FAIL https://api.kards.com/v1/cards ERR=操作超时。
-FAIL https://api.kards.com/api/cards ERR=操作超时。
-FAIL https://www.kards.com/api/cards ERR=操作超时。
-FAIL https://api.kards.com/cards?lang=zh-Hans ERR=操作超时。

@@ -1,0 +1,50 @@
+# AstrBot 保活脚本（增强版）：进程消失/端口假死时自动拉起，脚本自身 FAILURE 时自启动
+# 用法：powershell.exe -NoProfile -WindowStyle Hidden -File keepalive_astrbot.ps1
+
+$ErrorActionPreference = 'Continue'
+$MaximumErrorView = 'Detailed'
+
+$Root          = $PSScriptRoot
+$AstrbotExe    = Join-Path $env:USERPROFILE '.local\bin\astrbot.exe'
+$KeepAliveLog  = Join-Path $Root 'keepalive.log'
+$KeepAliveRsync = Join-Path $Root '.keepalive_heartbeat'  # 心跳文件
+$OutLog        = Join-Path $Root 'astrbot.log'
+$ErrLog        = Join-Path $Root 'astrbot.err.log'
+$CheckInterval = 10   # 检查间隔（秒）
+$UnhealthyMax  = 3    # 进程在但端口连续不监听多少次后强制重启
+
+# ---- 日志轮转配置 ----
+$LogRotateThreshold = 512MB
+$LogRotateChunk     = 512MB
+$LogRotateInclude   = @('*.log', '*.err', '*.out', '*.jsonl', '*log*.txt')
+$LogRotateLast      = 0
+
+# ---- 守护线程与自启动配置 ----
+$HeartbeatInterval = 15
+$ScriptStateKey   = 'HKCU:\Software\astrbot\keepalive'
+$PidFile          = Join-Path $Root '.keepalive.pid'
+$RestartDelay     = 20   # 脚本失败后延迟重启（秒）
+
+$script:UnhealthyCount = 0
+$script:ScriptStartTime = Get-Date
+$script:HeartbeatLast  = Get-Date
+$script:ComponentState = @{
+    'heartbeat' = $true
+    'parent'    = $false
+    'child'     = $false
+}
+
+# 确保注册表键存在（用于跨脚本识别）
+try {
+    if (-not (Test-Path $ScriptStateKey)) {
+        New-Item -Path $ScriptStateKey -Force | Out-Null
+    }
+} catch {
+    Write-KeepAliveLog "警告：无法创建注册表键 $ScriptStateKey : $($_.Exception.Message)"
+}
+
+function Write-KeepAliveLog {
+    param([string]$Message, [string]$Level = 'INFO')
+    $time = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    $line = "[$time] [$Level] $Message"
+    try {

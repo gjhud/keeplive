@@ -1,8 +1,0 @@
-DONE
-LEN_DIST {"13": 19, "12": 1629, "19": 27}
-len=12 sample_keys=['02', '03', '04', '05', '06']
-  value=["aa_barrage", "防空弹幕", "AA BARRAGE", "Britain", "order", "Standard", 1, 0, 0, 0, "使 1 个空军撤退，使友方总部获得 +2 防御力。", []]
-len=13 sample_keys=['01', 'Cu', 'DIY-Hs7v6f', 'DIY-KOQbzL', 'DIY-qgeAB8']
-  value=["155_c_modle_1917", "155 毫米榴弹炮 1917", "155 C MODèLE 1917", "France", "artillery", "Special", 6, 2, 2, 5, "部署：每有 1 个友方动员单位，获得一次 +2 攻击力。", [], []]
-len=19 sample_keys=['CA', 'CC', 'CD', 'CE', 'CG']
-  value=["monsoon_rain", "季风雨", "MONSOON RAIN", "Neutral", "order", "Token", 6, 0, 0, 0, "双方移除手中和/或场上 2 张花费最高的卡牌。", [], [], "OnlySpawnable", "CA", "/img-proxy?url=https%3A%2F%2Fwww.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2Fmonsoon_rain.avif&v=2", false, false, []]
