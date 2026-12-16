@@ -1,0 +1,24 @@
+
+kards_engine.py:23:CARD_TYPES = UNIT_TYPES | {"order", "counterorder", "countermeasure", "weather"}
+kards_engine.py:44:HQ_INITIAL_DEFENSE = 20
+kards_engine.py:45:HQ_MAX_DEFENSE = 99
+kards_engine.py:48:SPECIAL_WEATHER_NAMES = {"蓝天", "薄雾", "狂风", "晴天", "降雨", "风暴"}
+kards_engine.py:49:WEATHER_DIRECTIONS = ("blue_sky", "mist", "gale")
+kards_engine.py:50:WEATHER_DIRECTION_CN = {
+kards_engine.py:56:WEATHER_RULE_CONFLICT = (
+kards_engine.py:70:# 条件闪击卡：card_id -> {"attack_ge": N}（攻≥N 时具有闪击，持续检测）
+kards_engine.py:72:    "m2a4": {"attack_ge": 3},
+kards_engine.py:88:    SET_ATTACK = "set_attack"
+kards_engine.py:89:    SET_DEFENSE = "set_defense"
+kards_engine.py:93:    ADD_TEMPORARY_ATTACK = "add_temporary_attack"
+kards_engine.py:96:    ATTACK_BONUS_VS = "attack_bonus_vs"
+kards_engine.py:113:    SET_HQ_DEFENSE = "set_hq_defense"
+kards_engine.py:132:    WEATHER = "weather"
+kards_engine.py:200:    type: str = "order"              # infantry/tank/artillery/fighter/bomber/order/counterorder/we
+ather
+kards_engine.py:205:    attack: int = 0
+kards_engine.py:206:    defense: int = 0
+kards_engine.py:207:    max_attack: int | None = None
+kards_engine.py:208:    max_defense: int | None = None
+
+

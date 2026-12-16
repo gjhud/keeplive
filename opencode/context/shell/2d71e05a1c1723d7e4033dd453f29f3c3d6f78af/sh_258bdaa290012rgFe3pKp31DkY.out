@@ -1,4 +1,0 @@
-OK status=200 len=24572 ms=2028 url=https://wsrv.nl/?url=www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2Fob3_armored_train.avif&output=webp&w=400
-FAIL 远程服务器返回错误: (404) 未找到。 url=https://wsrv.nl/?url=www.kards.com%2Fimages%2Fcard%2Fv53%2Fzh-Hans%2Fob3_armored_train.avif&output=webp&w=400
-OK status=200 len=36100 ms=741 url=https://wsrv.nl/?url=www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2Fhumble.avif&output=webp&w=400
-FAIL 远程服务器返回错误: (404) 未找到。 url=https://wsrv.nl/?url=www.kards.com%2Fimages%2Fcard%2Fv55%2Fzh-Hans%2Fhq_britain.avif&output=webp&w=400

@@ -51,6 +51,56 @@ def register_per_card_effects(eng: KardsEngine, skipped_config=None) -> KardsEng
     except Exception as exc:
         eng.unapplied.append({"per_card_registry": "backfill", "error": str(exc)})
     try:
+        from kards_engine.BATCH_802 import register as register_batch802
+        register_batch802(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch802", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_803 import register as register_batch803
+        register_batch803(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch803", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_804 import register as register_batch804
+        register_batch804(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch804", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_805 import register as register_batch805
+        register_batch805(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch805", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_806 import register as register_batch806
+        register_batch806(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch806", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_807 import register as register_batch807
+        register_batch807(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch807", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_808 import register as register_batch808
+        register_batch808(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch808", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_809 import register as register_batch809
+        register_batch809(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch809", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_810 import register as register_batch810
+        register_batch810(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch810", "error": str(exc)})
+    try:
+        from kards_engine.BATCH_811 import register as register_batch811
+        register_batch811(eng)
+    except Exception as exc:
+        eng.unapplied.append({"per_card_registry": "batch811", "error": str(exc)})
+    try:
         from kards_engine.skipped_card_hooks import load_skipped_cards
         load_skipped_cards(eng, skipped_config)
     except Exception as exc:

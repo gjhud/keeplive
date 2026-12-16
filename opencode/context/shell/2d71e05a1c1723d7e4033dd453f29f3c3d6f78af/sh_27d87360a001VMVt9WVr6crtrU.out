@@ -1,0 +1,8 @@
+Get-Content : 找不到路径“C:\Users\Administrator\Documents\默认项目\kards_engine\????_20261215.md”，因为该路径不存在。
+所在位置 行:1 字符: 78
++ ... \kards_engine"; Get-Content .\????_20261215.md -Encoding UTF8 | Selec ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Admini...???_20261215.md:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
