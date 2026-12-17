@@ -115,10 +115,19 @@ class Composer:
         if len(text) <= 14:
             return [self.guard.clean(text)]
 
-        # 1) 按换行/分号断段（作者自己划的段落，优先级最高）
-        # 2) 段内按句末标点断句 → 3) 合并碎句 → 4) 超长句再按逗号切
+        # 1) 保护卡组码：%%... 到行尾或空白结束，用占位符暂存
+        deck_codes: list[str] = []
+        def replace_deck(match: re.Match) -> str:
+            idx = len(deck_codes)
+            deck_codes.append(match.group(0))
+            return f"__DECKCODE_{idx}__"
+
+        protected = re.sub(r'%%[^\s`\'"“”‘’]+', replace_deck, text)
+
+        # 2) 按换行/分号断段（作者自己划的段落，优先级最高）
+        # 此时分号已在占位符里，不会被当作段落分隔符吃掉
         groups: list[list[str]] = []
-        for block in _BLOCK_RE.split(text):
+        for block in _BLOCK_RE.split(protected):
             block = block.strip()
             if not block:
                 continue
@@ -144,6 +153,14 @@ class Composer:
         if len(parts) > max_bubbles:
             parts = parts[: max_bubbles - 1] + [self._join_parts(parts[max_bubbles - 1 :])]
 
+        # 3) 恢复卡组码占位符
+        def restore_deck(match: re.Match) -> str:
+            idx = int(match.group(1))
+            return deck_codes[idx]
+
+        parts = [re.sub(r'__DECKCODE_(\d+)__', restore_deck, part) for part in parts]
+
+        # 4) 清理气泡
         cleaned = [self.guard.clean(part) for part in parts]
         cleaned = [item for item in cleaned if item]
         return cleaned or [self.guard.clean(text)]
@@ -179,14 +196,16 @@ class Composer:
 
     @staticmethod
     def _join_parts(parts: list[str]) -> str:
-        """拼回一条消息：中文不加空格（中英混排处会挤出怪空格），缺口补个句号。"""
+        """拼回一条消息：中文不加空格（中英混排处会挤出怪空格）。
+
+        以前缺口会自动补个句号，但人设要求句末不加标点，
+        模型原本不带标点的话补出来的句号很突兀，去掉。
+        """
         buffer = ""
         for part in parts:
             part = (part or "").strip()
             if not part:
                 continue
-            if buffer and buffer[-1] not in "。！？!?…～~，,、；;：:":
-                buffer += "。"
             buffer += part
         return buffer
 
