@@ -133,7 +133,10 @@ class PerceptionService:
             text = " ".join(str(row.get("text") or "").split())
             if not text:
                 continue
-            if len(text) > 600:
+            # 卡组码（%%开头）不截断，保留全文
+            if "%%" in text and text.strip().startswith("%%"):
+                pass  # 不截断
+            elif len(text) > 600:
                 text = text[:600] + "…"
             # 角色由 sender_id 判定，不看名字。
             # 主动消息是插件自己发出去的，框架的对话历史里没有它，

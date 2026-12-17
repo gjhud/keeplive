@@ -614,6 +614,43 @@ class ConglingPlugin(Star):
             items = self.cfg.list("basic.admins", [])
         return [str(item).strip() for item in items if str(item).strip()]
 
+    # ---------------------------------------------------------------- 创造者人格切换
+    OWNER_PERSONA_ID = "11111"
+
+    async def _swap_owner_persona(self, event: AstrMessageEvent, req: Any) -> None:
+        """uid 是创造者（管理员）时，把框架拼进 system_prompt 的 default 人格段换成 11111。
+
+        框架在 on_llm_request 钩子之前已把 ``\n# Persona Instructions\n\n{prompt}\n``
+        追加进 req.system_prompt（astr_main_agent._ensure_persona_and_skills）。
+        这里整段替换成 11111 的 prompt，begin_dialogs 若有也一并前置，
+        防止 default 的「对方都是普通用户」和 11111 的「对方是创造者」打架。
+        """
+        try:
+            sender = str(event.get_sender_id() or "")
+        except Exception:
+            return
+        if not sender or sender not in self.admin_ids():
+            return
+        try:
+            pm = self.context.persona_manager
+            target = pm.get_persona_v3_by_id(self.OWNER_PERSONA_ID)
+            if not target or not target.get("prompt"):
+                logger.debug("[congling] 11111 人格不存在或为空，跳过替换")
+                return
+            sp = req.system_prompt or ""
+            marker = "# Persona Instructions"
+            if marker not in sp:
+                return  # 框架没拼人格段（比如会话被关了），不动
+            head, _, tail = sp.partition(marker)
+            # tail 到结尾就是默认人格段落，替换成目标人格
+            req.system_prompt = f"{head}{marker}\n\n{target['prompt']}\n"
+            bd = target.get("_begin_dialogs_processed") or []
+            if bd:
+                existing = getattr(req, "contexts", None) or []
+                req.contexts = list(bd) + list(existing)
+        except Exception as exc:
+            logger.debug(f"[congling] 创造者人格切换失败: {exc!r}")
+
     def admin_ids(self) -> list[str]:
         merged: list[str] = []
         for item in self.astrbot_admins() + self.extra_admins():
@@ -776,6 +813,10 @@ class ConglingPlugin(Star):
         if not self.enabled_for(event):
             return
         try:
+            # 创造者识别：uid 命中管理员就把框架拼的 default 人格换成 11111。
+            # 框架在钩子前已把 "# Persona Instructions" 写进 system_prompt，
+            # 这里整段替换，避免 default 的「对方都是普通用户」污染 11111 的「对方是创造者」。
+            await self._swap_owner_persona(event, req)
             if self.persona is not None:
                 await self.persona.inject(event, req)
             owner_private = False

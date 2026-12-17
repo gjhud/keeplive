@@ -250,6 +250,10 @@ class PersonaService:
                 req.system_prompt = existing + f"\n\n{marker}\n{block}\n<!--congling:persona:end-->"
 
         dynamic: list[str] = []
+        # 谁在说话：uid + 昵称每轮带上，认人靠这个
+        who = self._who_line(event)
+        if who:
+            dynamic.append(who)
         peer = getattr(self.plugin, "peer", None)
         # 判 dream 而不是 sleep：鱼开睡但关了做梦时，梦仍归从绫，这条规矩要留着。
         fish_dream = bool(peer.fish_owns_dream()) if peer is not None and hasattr(peer, "fish_owns_dream") else False
@@ -268,6 +272,33 @@ class PersonaService:
             add_temp_part(req, "\n\n".join(dynamic), "<!--congling:persona:dynamic-->")
 
     # ---------------------------------------------------------------- 分层
+    def _who_line(self, event: Any) -> str:
+        """说话人身份行：uid + 昵称 + 是否管理员。
+
+        qq_official 下 get_sender_name 可能拿不到（返回空），就只报 uid。
+        管理员判定复用主插件 is_admin，别在这里重复维护名单。
+        """
+        try:
+            uid = str(event.get_sender_id() or "")
+        except Exception:
+            return ""
+        if not uid:
+            return ""
+        try:
+            name = str(event.get_sender_name() or "").strip()
+        except Exception:
+            name = ""
+        try:
+            is_owner = bool(self.plugin.is_admin(event))
+        except Exception:
+            is_owner = False
+        bits = [f"uid {uid}"]
+        if name:
+            bits.append(f"昵称「{name}」")
+        if is_owner:
+            bits.append("这是你的创造者")
+        return "谁在说话：" + "，".join(bits)
+
     async def _relation_line(self, event: Any) -> str:
         if self.plugin.memory is None:
             return ""
