@@ -675,7 +675,9 @@ def _synthesize_code(cards: dict[str, int], main: str, ally: str | None) -> str:
     groups: dict[int, list[str]] = {1: [], 2: [], 3: [], 4: []}
     for import_id, count in cards.items():
         groups[min(max(int(count), 1), 4)].append(str(import_id))
-    body = ";".join("".join(groups[index]) for index in (1, 2, 3, 4))
+    # 四段式恒定3个分号：1;2;3;4，空段也保留分号占位
+    parts = ["".join(groups[idx]) for idx in (1, 2, 3, 4)]
+    body = ";".join(parts)
     return f"%%{header}|{body}"
 
 
