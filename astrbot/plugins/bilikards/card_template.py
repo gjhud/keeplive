@@ -164,9 +164,14 @@ def _font(size: int, cjk: bool = False, bold: bool = False,
 
 
 def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0,
-                latin_book: bool = False, latin_width_scale: float = 1.0):
+                latin_book: bool = False, latin_width_scale: float = 1.0,
+                latin_bold: bool | None = None):
     items = []
     book = latin_book or latin_factor != 1.0 or latin_width_scale != 1.0
+    # Latin/digit glyphs get their own bold switch (e.g. card names keep
+    # digits in the regular face while staying visually bold overall).
+    if latin_bold is None:
+        latin_bold = bold
     for ch in str(text):
         cjk = ord(ch) > 0x2E80
         # The bundled Latin fonts have a much smaller cap height than the CJK
@@ -176,8 +181,8 @@ def _text_items(text: str, size: int, bold: bool, latin_factor: float = 1.0,
         glyph_size = size if cjk or latin_factor == 1.0 else max(
             1, int(round(size * latin_factor))
         )
-        items.append((ch, _font(glyph_size, cjk=cjk, bold=bold,
-                                latin_book=book)))
+        items.append((ch, _font(glyph_size, cjk=cjk, bold=bold and latin_bold,
+                                latin_book=book or not (bold and latin_bold))))
     return items
 
 
@@ -258,44 +263,87 @@ def _draw_latin_run(draw, x: float, y: float, run, fill,
 
 
 def _draw_centered(draw, xy, text, size, fill, max_width, bold=False,
-                   soft_bold_alpha=0, latin_factor=1.0, latin_book=False):
+                   soft_bold_alpha=0, latin_factor=1.0, latin_book=False,
+                   latin_bold=None, stroke_width=0, digit_half=False,
+                   digit_stroke=0):
     """Draw mixed Chinese/Latin text centred at ``xy`` (vertical middle).
 
     ``soft_bold_alpha`` composites a faint same-colour outline on a separate
     layer before drawing the solid glyphs, giving Chinese names a little more
     weight without the heavy look of a full opaque stroke.
+    ``latin_bold`` decouples digit/Latin boldness from CJK boldness.
+    ``stroke_width`` draws a same-colour outline of that pixel width on CJK
+    glyphs only (digits stay clean).
+    ``digit_half`` renders each digit squeezed to half the font size wide.
     """
-    items = _text_items(text, size, bold, latin_factor, latin_book)
-    usable_width = max_width - (2 if soft_bold_alpha else 0)
-    width = _text_width(draw, items)
+    items = _text_items(text, size, bold, latin_factor, latin_book,
+                        latin_bold=latin_bold)
+    usable_width = max_width - (2 if (soft_bold_alpha or stroke_width) else 0)
+
+    def _advance(ch, font):
+        w = draw.textlength(ch, font=font)
+        if digit_half and ch.isdigit():
+            w = size * 0.5
+        return w
+
+    width = sum(_advance(ch, font) for ch, font in items)
     while width > usable_width and size > 8:
         size -= 1
-        items = _text_items(text, size, bold, latin_factor, latin_book)
-        width = _text_width(draw, items)
+        items = _text_items(text, size, bold, latin_factor, latin_book,
+                            latin_bold=latin_bold)
+        width = sum(_advance(ch, font) for ch, font in items)
     cx, cy = xy
     x = cx - width / 2
-    if soft_bold_alpha:
-        image = getattr(draw, "_image", None) or getattr(draw, "im", None)
-        if image is not None:
-            overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-            overlay_draw = ImageDraw.Draw(overlay)
-            ox = x
-            for ch, font in items:
-                if ord(ch) > 0x2E80:
-                    overlay_draw.text((ox, cy), ch, font=font, fill=fill,
-                                      anchor="lm", stroke_width=1,
-                                      stroke_fill=fill)
-                ox += draw.textlength(ch, font=font)
-            channel = overlay.getchannel("A")
-            scaled = channel.point(lambda value: value * soft_bold_alpha // 255)
-            channel.close()
-            overlay.putalpha(scaled)
-            scaled.close()
-            image.alpha_composite(overlay)
-            overlay.close()
+    # Single pass: stroke and fill are drawn together per glyph, so the
+    # advance used by the stroke pass and the fill pass can never drift
+    # apart (which used to leave "ghost" outlines behind digits).
     for ch, font in items:
-        draw.text((x, cy), ch, font=font, fill=fill, anchor="lm")
-        x += draw.textlength(ch, font=font)
+        cjk = ord(ch) > 0x2E80
+        sw = stroke_width if cjk else 0
+        if soft_bold_alpha and not stroke_width:
+            sw = 1 if cjk else 0
+        if digit_half and ch.isdigit():
+            _draw_digit_half(draw, x, xy[1], ch, font, fill, size,
+                             stroke_width=digit_stroke)
+            x += size * 0.5
+        else:
+            draw.text((x, cy), ch, font=font, fill=fill, anchor="lm",
+                      stroke_width=sw, stroke_fill=fill)
+            x += draw.textlength(ch, font=font)
+    if soft_bold_alpha and not stroke_width:
+        pass  # handled above per glyph via stroke_width=1 double draw
+
+
+def _draw_digit_half(draw, x, y, ch, font, fill, size, stroke_width=0):
+    """Render one digit squeezed horizontally to ``size * 0.5`` wide.
+
+    The glyph is rasterised at full size onto a transparent tile (with an
+    optional same-colour outline), then the tile is resized on the X axis
+    only, keeping height and baseline intact.
+    """
+    image = getattr(draw, "_image", None) or getattr(draw, "im", None)
+    if image is None:
+        draw.text((x, y), ch, font=font, fill=fill, anchor="lm",
+                  stroke_width=stroke_width, stroke_fill=fill)
+        return
+    advance = draw.textlength(ch, font=font)
+    whole = max(0, int(stroke_width))
+    pad = 4 + whole
+    bbox = font.getbbox(ch)
+    ink_h = max(1, bbox[3] - bbox[1])
+    tile_w = max(1, int(round(advance)) + 2 * pad)
+    tile = Image.new("RGBA", (tile_w, ink_h + 2 * pad), (0, 0, 0, 0))
+    tile_draw = ImageDraw.Draw(tile)
+    tile_draw.text((pad, pad - bbox[1]), ch, font=font, fill=fill,
+                   stroke_width=whole, stroke_fill=fill)
+    target_w = max(1, int(round(size * 0.5)))
+    tile = tile.resize((target_w, tile.height), Image.Resampling.LANCZOS)
+    # Anchor: middle of the digit's full advance maps to (x, y) centre.
+    paste_x = x + (size * 0.5 - target_w) / 2
+    paste_y = y - tile.height / 2
+    image.alpha_composite(tile, (int(round(paste_x)), int(round(paste_y))))
+    tile.close()
+    tile.close()
 
 
 def _items_ink_width(draw, items, latin_width_scale=1.0,
@@ -502,7 +550,7 @@ def _space_digits(text, count=BODY_DIGIT_SPACE):
 def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
                         max_size=None, latin_factor=1.0, latin_book=False,
                         latin_width_scale=1.0, latin_stroke=0,
-                        keyword_stroke=0, spacing=None):
+                        keyword_stroke=0, spacing=None, bold_keywords=None):
     """Return the largest body font whose wrapped lines fit above ``bottom``.
 
     Short descriptions get a bigger font; longer ones are stepped down until
@@ -524,7 +572,7 @@ def _adaptive_body_size(draw, text, max_width, start_y, bottom=BODY_BOTTOM,
 def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
                latin_factor=1.0, baseline_lift=0.0, latin_book=False,
                latin_width_scale=1.0, latin_stroke=0, keyword_stroke=0,
-               spacing=None):
+               spacing=None, bold_keywords=None):
     text = _space_digits(text)
     lines = _wrap_lines(draw, text, size, max_width, latin_factor,
                         latin_book, latin_width_scale, True, latin_stroke,
@@ -532,7 +580,9 @@ def _draw_body(draw, cx, start_y, text, size, max_width, bottom=BODY_BOTTOM,
     # _wrap_lines may drop spaces at a line boundary; build keyword flags
     # from the characters actually drawn so indices stay in sync.
     visible = "".join(ch for line in lines for ch, _ in line)
-    bold_flags = _keyword_bold_flags(visible) if keyword_stroke else []
+    bold_flags = _keyword_bold_flags(
+        visible, bold_keywords or BODY_BOLD_KEYWORDS
+    ) if keyword_stroke else []
     image = getattr(draw, "_image", None)
     bold_layer = None
     if keyword_stroke and image is not None:
@@ -679,7 +729,7 @@ _NUMERIC_SIGN_RE = re.compile(r"(?<=[^\sA-Za-z])[ \t]*([+-])")
 
 
 def _normalize_description(value):
-    text = str(value or "").replace("@加@", "+")
+    text = str(value or "").replace("@加@", "+").replace("@减@", "-")
     # ``P-40`` and other hyphenated Latin names must keep their hyphen.
     text = _NUMERIC_SIGN_RE.sub(lambda match: " " + match.group(1), text)
     if text and text[-1] not in "。．.!?！？":
@@ -720,6 +770,20 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
         keywords = "，".join(str(item) for item in keywords)
     else:
         keywords = str(keywords)
+    # User-supplied bold text: extra substrings (space/comma separated or a
+    # list) merged into the keyword bold table at render time only.
+    bold_extra = spec.get("bold_text")
+    if bold_extra is None:
+        bold_extra = spec.get("加粗")
+    if isinstance(bold_extra, (list, tuple)):
+        bold_words = [str(w).strip() for w in bold_extra if str(w).strip()]
+    elif bold_extra:
+        bold_words = [
+            w.strip() for w in re.split(r"[，,\s]+", str(bold_extra)) if w.strip()
+        ]
+    else:
+        bold_words = []
+    body_bold_keywords = tuple(bold_words) + tuple(BODY_BOLD_KEYWORDS) if bold_words else None
     fontsize_value = spec.get("fontsize")
     if fontsize_value is None:
         fontsize_value = spec.get("字号")
@@ -800,7 +864,9 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
     if is_unit:
         # Upstream KARDS-Card-Builder: nameFontSize 47, nameAreaWidth 255,
         # centre (332.5, 73), bold FranklinMed with auto-fit down to 6px.
-        _draw_centered(draw, (332, 73), name, 47, name_color, 255, bold=True)
+        _draw_centered(draw, (332, 73), name, 40, name_color, 255, bold=True,
+                       latin_bold=False, stroke_width=0.7, digit_half=True,
+                       digit_stroke=1)
         # Keyword size is resolved after body auto-fit so it matches the text.
         # Effect-text box lifted 6 output px on request; keyword label stays put.
         text_y = (534 if keywords else 504) - 6 / OUT_PER_TEMPLATE_Y
@@ -811,7 +877,8 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
         # 10px earlier and another 7px now, converted to template pixels.
         name_y = 486 - (10 + EXTRA_LIFT_PX) / OUT_PER_TEMPLATE_Y
         _draw_centered(draw, (325, name_y), name, 40, (68, 71, 77), 410,
-                       bold=True, soft_bold_alpha=NAME_SOFT_BOLD_ALPHA)
+                       bold=True, latin_bold=False, stroke_width=0.7,
+                       soft_bold_alpha=NAME_SOFT_BOLD_ALPHA)
         # Upstream textY 512 without keywords / 537 with keywords, keyword
         # label at 507.  All three keep their relative spacing while moving up
         # another 7 output pixels.
@@ -841,13 +908,17 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
                                         latin_stroke=(LATIN_BODY_STROKE
                                                       if body_latin_book else 0),
                                         keyword_stroke=BODY_KEYWORD_BOLD_STROKE,
+                                        bold_keywords=body_bold_keywords,
                                         spacing=body_spacing)
     if is_unit and keywords:
         # Keyword sits ~7 output px lower and carries a 0.5px same-colour
         # outline (stroke_width 1 at alpha 128/255) for the KARDS bold look.
+        # Font size is FIXED at BODY_MAX_SIZE (the size the body uses when
+        # there is no description to auto-fit), so the keyword no longer
+        # scales with the auto-fitted description size.
         _draw_centered(draw, (325, 510 + 2 / OUT_PER_TEMPLATE_Y), keywords,
-                       body_size if body_size is not None else body_max_size,
-                       BODY_COLOR, 360, bold=False, soft_bold_alpha=128)
+                       BODY_MAX_SIZE, BODY_COLOR, 360, bold=False,
+                       soft_bold_alpha=128)
     if description:
         _draw_body(draw, 325, text_y, description, body_size, body_width,
                    latin_factor=body_latin_factor,
@@ -856,6 +927,7 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
                    latin_width_scale=body_latin_width_scale,
                    latin_stroke=LATIN_BODY_STROKE if body_latin_book else 0,
                    keyword_stroke=BODY_KEYWORD_BOLD_STROKE,
+                   bold_keywords=body_bold_keywords,
                    spacing=body_spacing)
 
     card = canvas.crop(CARD_BOX).resize(OUT_SIZE, Image.Resampling.LANCZOS)

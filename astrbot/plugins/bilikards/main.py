@@ -579,6 +579,7 @@ DIY_FIELD_ALIASES = {
     "defense": "defense", "防": "defense", "防御": "defense",
     "description": "description", "描述": "description", "效果": "description", "文本": "description",
     "keywords": "keywords", "关键词": "keywords", "词条": "keywords",
+    "bold_text": "bold_text", "加粗": "bold_text", "正文加粗": "bold_text", "描粗": "bold_text",
     "fontsize": "fontsize", "字号": "fontsize", "正文字号": "fontsize",
     "body_fontsize": "fontsize",
     "line_spacing": "line_spacing", "行距": "line_spacing",

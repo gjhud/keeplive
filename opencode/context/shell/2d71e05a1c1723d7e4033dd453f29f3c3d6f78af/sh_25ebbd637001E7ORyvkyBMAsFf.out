@@ -1,8 +1,0 @@
-NEW_PWD status 200 status_field ok has_token True msg None
-token_len 133 username astrbot
-WRONG_PWD status 401 status_field error has_token False msg 用户名或密码错误
-Dashboard is bundled with the package ?C skipping download.
-[14:54:31.792] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
-[14:54:32.215] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://0.0.0.0:6185
-[14:54:32.215] [Core] [INFO] [dashboard.server:664]: WebUI listens on all interfaces. Check security. Set dashboard.host in data/cmd_config.json to change it.
-[14:54:34.284] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.

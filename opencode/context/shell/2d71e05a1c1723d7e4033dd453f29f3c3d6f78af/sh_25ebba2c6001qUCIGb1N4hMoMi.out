@@ -1,3 +1,0 @@
-api\auth.py:381:        await service.edit_account(_payload(payload)),
-api\auth.py:385:@router.post("/auth/login")
-api\auth.py:406:@legacy_router.post("/login")
