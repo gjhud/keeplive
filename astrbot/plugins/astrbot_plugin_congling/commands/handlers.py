@@ -19,7 +19,8 @@ HELP = (
     "/绫 空间 发 <内容> —— 发一条说说\n"
     "/绫 空间 回评 —— 现在就查一次新评论并回评\n"
     "/绫 兼容 —— 看和哪些插件共存\n"
-    "/绫 调试 开/关 —— 决策日志"
+    "/绫 调试 开/关 —— 决策日志\n"
+    "/绫 token —— 看会话 token 用量"
 )
 
 
@@ -47,6 +48,8 @@ class Commands:
             return self._compat()
         if action in {"调试", "debug"}:
             return self._debug(event, rest)
+        if action in {"token", "用量"}:
+            return await self._token_stats(event, rest)
         return HELP
 
     # ---------------------------------------------------------------- 状态
@@ -187,3 +190,36 @@ class Commands:
         value = rest[0] in {"开", "on", "1", "true"}
         self.plugin.cfg.override("debug.decision_log", value)
         return f"决策日志已{'打开' if value else '关闭'}"
+
+    async def _token_stats(self, event: Any, rest: list[str]) -> str:
+        if self.plugin.store is None or not getattr(self.plugin.store, "ready", False):
+            return "数据库没就绪"
+        session_id = str(event.get_group_id() or event.get_sender_id() or "")
+        if not session_id:
+            return "找不到会话ID"
+        sql = """
+            SELECT 
+                CASE 
+                    WHEN session_id = '' OR session_id IS NULL THEN '默认会话'
+                    ELSE session_id
+                END as session,
+                COUNT(*) as count,
+                COALESCE(SUM(cost_tokens), 0) as tokens
+            FROM decision_log
+            WHERE session_id = ?
+            GROUP BY session_id
+            ORDER BY tokens DESC
+        """
+        try:
+            rows = await self.plugin.store.fetch_all(sql, (session_id,))
+        except Exception as exc:
+            return f"查询失败：{exc}"
+        if not rows:
+            return "还没产生决策日志"
+        lines = [f"会话 {session_id} 的 token 用量："]
+        for row in rows:
+            session = row["session"]
+            count = row["count"]
+            tokens = row["tokens"]
+            lines.append(f"  {session}: {count} 条记录，{tokens} tokens")
+        return "\n".join(lines)
