@@ -65,8 +65,8 @@
     "websearch_serpapi_key": [],
     "web_search_link": false,
     "display_reasoning_text": true,
-    "identifier": false,
-    "group_name_display": false,
+    "identifier": true,
+    "group_name_display": true,
     "datetime_system_prompt": true,
     "persona_pool": [
       "*"
@@ -125,7 +125,7 @@
       "cua_api_key": ""
     },
     "image_compress_options": {
-      "max_size": 1280
+      "max_size": 1984
     }
   },
   "agent_runner": {
@@ -305,10 +305,13 @@
   "plugin_set": [
     "*"
   ],
-  "kb_names": [],
+  "kb_names": [
+    "梗",
+    "KARD知识"
+  ],
   "kb_fusion_top_k": 20,
   "kb_final_top_k": 5,
-  "kb_agentic_mode": false,
+  "kb_agentic_mode": true,
   "disable_builtin_commands": false,
   "disable_metrics": false
 }

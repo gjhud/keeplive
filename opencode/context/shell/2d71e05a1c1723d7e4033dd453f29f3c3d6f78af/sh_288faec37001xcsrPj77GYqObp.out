@@ -1,0 +1,118 @@
+_KEYWORD_ICON_MAP = {
+    "伏击": "T_set-icons-ambush-256.png",
+    "ambush": "T_set-icons-ambush-256.png",
+    "守护": "T_set-icons-guard-256.png",
+    "guard": "T_set-icons-guard-256.png",
+    "奋战": "T_set-icons-fury-256.png",
+    "fury": "T_set-icons-fury-256.png",
+    "重甲": "T_set-icons-heavy-armor-1-256.png",
+    "heavy_armor": "T_set-icons-heavy-armor-1-256.png",
+    "烟幕": "T_set-icons-smokescreen-256.png",
+    "smokescreen": "T_set-icons-smokescreen-256.png",
+    "隐蔽": "Covert.png",
+    "covert": "Covert.png",
+    "压制": "Supress.png",
+    "suppressed": "Supress.png",
+    "动员": "T_set-icons-mobilize-256.png",
+    "mobilize": "T_set-icons-mobilize-256.png",
+    "收缴": "T_set-icons-salvage-256.png",
+    "salvage": "T_set-icons-salvage-256.png",
+    "触发": "T_set-icons-trigger-256.png",
+    "trigger": "T_set-icons-trigger-256.png",
+    "被动效果": "T_set-icons-passive-effect-256.png",
+    "passive_effect": "T_set-icons-passive-effect-256.png",
+    "钳形攻势": "T_set-icons-pincer-256.png",
+    "pincer": "T_set-icons-pincer-256.png",
+    "压制": "T_set-icons-pinned-256.png",
+    "pinned": "T_set-icons-pinned-256.png",
+    "老兵": "T_state-icons-veteran-256.png",
+    "veteran": "T_state-icons-veteran-256.png",
+    "冲击": "T_shock_icons_256.png",
+    "shock": "T_shock_icons_256.png",
+    "被守护": "T_set-icons-guarded-256.png",
+    "guarded": "T_set-icons-guarded-256.png",
+    "闪击": None,
+    "blitz": None,
+}
+
+def _draw_unit(draw, img, x: int, y: int, u: Any, w: int, h: int, nation: str = None, current_player: str = None, guarded: bool = False):
+    """Draw one battlefield unit as a full template
+==================================================
+def _unit_card_image(u: Any, nation: str):
+    """原卡图铺黑底 + 按坐标替换攻防/行动费用数字（着色规则见下），带缓存。
+
+    着色规则：攻击绿 = 大于原数值，其余白（无红）；
+    防御受伤（低于原数值）→ 红，大于原数值且未受伤 → 绿，等于原数值且未受伤 → 白；
+    可行动/可攻击的单位行动费用 → 黄色；其余原色。
+    """
+    from PIL import Image, ImageDraw, ImageFont
+
+    attack = int(getattr(u, "attack", 0) or 0)
+    defense = int(getattr(u, "defense", 0) or 0)
+    max_defense = int(getattr(u, "max_defense", defense) or defense)
+    max_attack = int(getattr(u, "max_attack", attack) or attack)
+    op = int(getattr(u, "operation_cost", 0) or 0)
+    can_act = (not getattr(u, "moved", False)) and (not getattr(u, "attacked", False))
+    card_id = getattr(u, "card_id", "") or getattr(u, "id", "")
+    key = (card_id, attack, defense, op,
+           getattr(u, "suppressed", False), getattr(u, "inhibited", False),
+           can_act, nation)
+    hit = _UNIT_OVERLAY_CACHE.get(key)
+    if hit is not None:
+        return hit
+    # 1. 原卡图（不铺全卡黑罩，避免卡图变暗）
+    base = _card_image(card_id, 500, 702)
+    if base is None:
+        return None
+    canvas = base.convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    # 3. 先用黑块遮住卡图原有数字，再叠新数字
+    # 黑块范围 = 中心坐标 ± 字号反推（与 HQ 黑块同色 58,60,59）
+    # 用户规则：
+    # 攻击：绿 = 大于原数值，其余白（无红）
+    # 防御：受伤( < 原数值 )红；> 原数值且未受伤绿；= 原数值且未受伤白
+    atk_c = _STAT_COLOR_GREEN if attack > max_attack else (191, 197, 183)
+    if defense < max_defense:
+        def_c = _STAT_COLOR_RED
+    elif defense > max_defense:
+        def_c = _STAT_COLOR_GREEN
+    else:
+        def_c = (196, 201, 187)
+    op_c = _STAT_COLOR_YELLOW if can_act else (181, 185, 165)
+    num_font = _font(60)
+    op_font = _font(26)
+    ax, ay = _UNIT_STAT_POS["attack"]
+    dx, dy = _UNIT_STAT_POS["defense"]
+    ox, oy = _UNIT_STAT_POS["operation"]
+    block = (58, 60, 59)
+    # 攻击块 (105, 485)-(155, 535)，防御块 (340, 485)-(390, 535)
+    draw.rectangle([105, 485, 155, 535], fill=block)
+    draw.rectangle([340, 485, 390, 535], fill=block)
+    # 行动费用：左上角锚点 la，字号 26 → 手动算块
+    if op:
+        draw.rectangle([int(ox - 4), int(oy - 8), int(ox + 34), int(oy + 34)], fill=block)
+    draw.text((ax, ay), str(attack), font=num_font, fill=atk_c, anchor="mm",
+              stroke_width=2, stroke_fill=atk_c)
+    draw.text((dx, dy), str(defense), font=num_font, fill=def_c, anchor="mm",
+              stroke_width=2, stroke_fill=def_c)
+    if op:
+        draw.text((ox, oy), str(op), font=op_font, fill=op_c, anchor="la")
+    out = canvas.convert("RGB")
+    if len(_UNIT_OVERLAY_CACHE) > 300:
+        _UNIT_OVERLAY_CACHE.clear()
+    _UNIT_OVERLAY_CACHE[key] = out
+    return out
+
+
+# 关键词到图标文件的映射
+_KEYWORD_ICON_MAP = {
+    "伏击": "T_set-icons-ambush-256.png",
+    "ambush": "T_set-icons-ambush-256.png",
+    "守护": "T_set-icons-guard-256.png",
+    "guard": "T_set-icons-guard-256.png",
+    "奋战": "T_set-icons-fury-256.png",
+    "fury": "T_set-icons-fury-256.png",
+    "重甲": "T_set-icons-heavy-armor-1-256.png",
+    "heavy_armor": "T_set-icons-heavy-armor-1-256.png",
+    "烟幕": "T_set-icons-smokescreen-256.png",
+    "smokescreen": "T_set-icons

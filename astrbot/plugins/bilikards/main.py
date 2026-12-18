@@ -463,7 +463,7 @@ DECK_ALIASES = {
     "卡组代码",
     "卡组码",
 }
-MANUAL_SEARCH_ALIASES = {"s", "search", "find", "搜索", "查卡"}
+MANUAL_SEARCH_ALIASES = {"s", "ks", "search", "find", "搜索", "查卡"}
 MANUAL_ALIAS_ALIASES = {"alias", "aliases", "别名"}
 MANUAL_IMPORT_ALIASES = {"import", "cardupdate", "导入卡牌", "更新卡牌"}
 MANUAL_UPDATE_ALIASES = {"update", "更新"}
@@ -1197,6 +1197,16 @@ class BiliKards(Star):
             return
         async for result in self._send_search_page(event, state):
             yield result
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    @filter.command("ks")
+    async def ks_search(self, event: AstrMessageEvent, kw: GreedyStr):
+        """独立搜卡指令：#ks 关键词，效果同 kards s。"""
+        async for result in self._manual_search(event, (kw or "").strip()):
+            yield result
+        return
 
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
@@ -2177,6 +2187,16 @@ class BiliKards(Star):
     async def kardsdeck(self, event: AstrMessageEvent, code: GreedyStr):
         async for result in self._deck_reply(event, code):
             yield result
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    @filter.command("kd")
+    async def kd_deck(self, event: AstrMessageEvent, code: GreedyStr):
+        """独立卡组码解析指令：#kd 卡组码，效果同 kardsdeck。"""
+        async for result in self._deck_reply(event, (code or "").strip()):
+            yield result
+        return
 
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
@@ -3477,6 +3497,165 @@ class BiliKards(Star):
             results.append(result)
         return self._collect_tool_text(results) or "完成"
 
+
+    @llm_tool(name="kards_kb_search")
+    async def tool_kb_search(self, event: AstrMessageEvent, query: str, k: int = 5, min_similarity: float = 0.0, max_similarity: float = 1.0, kb_name: str = "KARD知识"):
+        """搜索知识库内容。
+
+        Args:
+            kb_name(string): 知识库名称，如"KARD知识"
+            query(string): 搜索关键词
+            k(int): 返回结果数量，默认5
+            min_similarity(float): 最低相似度，0.0-1.0，默认0.0
+            max_similarity(float): 最高相似度，0.0-1.0，默认1.0
+        """
+        from pathlib import Path
+        import sqlite3
+        import re
+
+        kb_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\knowledge_base")
+        kb_db = kb_dir / "kb.db"
+
+        conn = sqlite3.connect(str(kb_db))
+        cur = conn.cursor()
+        cur.execute("SELECT kb_id FROM knowledge_bases WHERE kb_name = ?", (kb_name,))
+        row = cur.fetchone()
+        if not row:
+            conn.close()
+            return f"未找到知识库：{kb_name}"
+
+        kb_id = row[0]
+        doc_db = kb_dir / kb_id / "doc.db"
+        conn.close()
+
+        if not doc_db.exists():
+            return f"知识库 {kb_name} 的文档数据库不存在"
+
+        conn = sqlite3.connect(str(doc_db))
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT doc_id, text FROM documents WHERE text LIKE ?",
+            (f"%{query}%",)
+        )
+        results = cur.fetchall()
+        conn.close()
+
+        if not results:
+            return f"在知识库 {kb_name} 中未找到与 '{query}' 相关的内容"
+
+        # 计算相似度
+        def calc_similarity(text, query):
+            text_lower = text.lower()
+            query_lower = query.lower()
+            if query_lower in text_lower:
+                return 1.0
+            text_words = set(re.findall(r'\w+', text_lower))
+            query_words = set(re.findall(r'\w+', query_lower))
+            if not query_words:
+                return 0.0
+            overlap = len(text_words & query_words)
+            return overlap / len(query_words)
+
+        texts = []
+        for doc_id, text in results:
+            similarity = calc_similarity(text, query)
+            if min_similarity <= similarity <= max_similarity:
+                preview = text[:150].replace("\n", " ")
+                texts.append(f"ID: {doc_id}\n相似度: {similarity:.2f}\n{preview}...")
+
+        if not texts:
+            return f"在知识库 {kb_name} 中未找到与 '{query}' 匹配且相似度在 {min_similarity}-{max_similarity} 范围内的内容"
+
+        return "\n\n".join(texts[:k])
+
+    @llm_tool(name="kards_kb_similar")
+    async def tool_kb_similar(self, event: AstrMessageEvent, card: str, k: int = 10, min_similarity: float = 0.3, max_similarity: float = 1.0):
+        """联想搜索：由一张卡找到效果相似但名字不同的卡。输入卡名，自动取其效果原文，与全库所有卡的效果算 2-gram 余弦相似度，按分数排序返回最相似的卡。
+
+        Args:
+            card(string): 卡牌名称，如"马恩河磐石师"或"磐石师"
+            k(int): 返回结果数量，默认10
+            min_similarity(float): 最低相似度过滤，0.0-1.0，默认0.3
+            max_similarity(float): 最高相似度过滤，0.0-1.0，默认1.0
+        """
+        from pathlib import Path
+        import sqlite3
+        import re
+        from collections import Counter
+
+        kb_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\knowledge_base")
+        kb_db = kb_dir / "kb.db"
+
+        conn = sqlite3.connect(str(kb_db))
+        cur = conn.cursor()
+        cur.execute("SELECT kb_id FROM knowledge_bases WHERE kb_name = 'KARD知识'")
+        row = cur.fetchone()
+        if not row:
+            conn.close()
+            return "未找到知识库：KARD知识"
+        kb_id = row[0]
+        conn.close()
+
+        doc_db = kb_dir / kb_id / "doc.db"
+        if not doc_db.exists():
+            return "知识库文档数据库不存在"
+
+        conn = sqlite3.connect(str(doc_db))
+        cur = conn.cursor()
+        cur.execute("SELECT doc_id, text FROM documents")
+        all_docs = cur.fetchall()
+        conn.close()
+
+        def _field(text, key):
+            m = re.search(key + r":\s*(.+)", text)
+            return m.group(1).strip() if m else ""
+
+        src = None
+        for doc_id, text in all_docs:
+            name = _field(text, "名称")
+            if card == name or card in name or name in card:
+                src = (doc_id, text)
+                break
+        if not src:
+            return f"卡表中未找到卡片：{card}"
+
+        src_doc_id, src_text = src
+        query_desc = _field(src_text, "描述")
+        if not query_desc:
+            return f"卡片 {card} 没有效果描述，无法联想"
+
+        def ngrams(s, n=2):
+            s = re.sub(r"[，。、；：？！\s]", "", s)
+            return Counter(s[i:i+n] for i in range(len(s)-n+1))
+
+        def cosine(a, b, n=2):
+            ca, cb = ngrams(a, n), ngrams(b, n)
+            if not ca or not cb:
+                return 0.0
+            dot = sum(ca[g] * cb[g] for g in ca.keys() & cb.keys())
+            na = sum(v*v for v in ca.values()) ** 0.5
+            nb = sum(v*v for v in cb.values()) ** 0.5
+            return dot / (na * nb) if na and nb else 0.0
+
+        scored = []
+        for doc_id, text in all_docs:
+            if doc_id == src_doc_id:
+                continue
+            desc = _field(text, "描述")
+            if not desc:
+                continue
+            s = cosine(query_desc, desc)
+            if min_similarity <= s <= max_similarity:
+                scored.append((s, _field(text, "名称"), desc))
+
+        scored.sort(reverse=True)
+        if not scored:
+            return f"没有找到与 {card} 效果相似度在 {min_similarity}-{max_similarity} 之间的卡"
+
+        out = [f"与「{_field(src_text, '名称')}」效果最相似的卡（效果：{query_desc[:60]}…）："]
+        for s, name, desc in scored[:k]:
+            out.append(f"{s:.3f} {name}｜{desc[:70]}")
+        return "\n".join(out)
 
     @llm_tool(name="kards_kb_add")
     async def tool_kb_add(self, event: AstrMessageEvent, kb_name: str, doc_url: str):

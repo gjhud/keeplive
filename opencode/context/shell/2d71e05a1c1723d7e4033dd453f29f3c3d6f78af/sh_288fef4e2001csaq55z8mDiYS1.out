@@ -1,0 +1,38 @@
+
+Path                                                       LineNumber Line                                             
+----                                                       ---------- ----                                             
+C:\Users\Administrator\Documents\默认项目\render_test_board.py          2 """按指定 4 个单位及关键词建局并渲染棋盘图 test_board.png（size=760）
+                                                                      。"""                                             
+C:\Users\Administrator\Documents\默认项目\render_test_board.py         13 OUT = ROOT / "test_board.png"                    
+
+
+
+Name               Length LastWriteTime     
+----               ------ -------------     
+_smoke_qq_board.py   2518 2026/12/5 11:28:38
+
+
+
+
+ProcessId    : 5212
+CreationDate : 2026/12/16 7:43:38
+CommandLine  : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.lo
+               cal\bin\astrbot.exe" run 
+
+ProcessId    : 3496
+CreationDate : 2026/12/16 7:43:38
+CommandLine  : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Us
+               ers\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId    : 5496
+CreationDate : 2026/12/17 13:12:21
+CommandLine  : "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\
+               Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+ProcessId    : 4472
+CreationDate : 2026/12/17 13:12:21
+CommandLine  : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe"  C:\Users
+               \Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+
+

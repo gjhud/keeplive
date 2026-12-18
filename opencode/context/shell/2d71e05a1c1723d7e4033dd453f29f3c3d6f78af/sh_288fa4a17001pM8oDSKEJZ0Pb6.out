@@ -1,0 +1,76 @@
+class Player:
+    id: str
+    nation: str = "neutral"  # 主国
+    ally_nation: str = "neutral"  # 盟国
+    hq_defense: int = HQ_INITIAL_DEFENSE
+    max_hq_defense: int = HQ_MAX_DEFENSE
+    deck: list[Card] = field(default_factory=list)
+    hand: list[Card] = field(default_factory=list)
+    discard: list[Card] = field(default_factory=list)
+    k: int = 0
+    natural_slots: int = 0
+    extra_slots: int = 0
+    slots_lost: int = 0  # 本局对战中失去的指挥点槽数（炸槽体系）
+    morale: int = 0
+    mulligan_used: bool = False
+    turns_started: int = 0
+    first_order_used: bool = False
+    deployed_this_turn: int = 0  # 本回合已部署单位数（13e_dragons 部署限制用）
+    normal_weather_used: int = 0
+    hq_damage_cap_this_turn: int | None = None  # 本回合 HQ 单次受伤上限（national_fire_service）
+    hand_cost_mod_this_turn: int = 0          # 本回合手牌花费修正（raid：敌方手牌 +2）
+    hq_damaged_this_turn: bool = False         # 本回合友方 HQ 是否受过伤害（qf_40mm）
+    turn_start_own_nations: set[str] = field(default_factory=set)
+    activated_counterorders: list["CounterorderState"] = field(default_factory=list)
+    pending_weather: list[Card] = field(default_factory=list)
+    # 总部持久效果（front_formation：友方回合开始伤害+召集 T-34，回合结束消灭）
+    hq_effects: list[Effect] = field(default_factory=list)
+    hq_extra: dict[str, Any] = field(default_factory=dict)
+    # card_id -> pending deploy buffs granted to that card while it is in hand
+    # (e.g. 407 zhukov / 835 promotion: draw a card, it gains these stats on deploy)
+    card_marks: dict[str, list[dict]] = field(default_factory=dict)
+    # HQ 在后线编号序列中的位置（0 起）；单位部署后重排，HQ 编号随插入变化。
+    hq_slot: int = 0
+    cards_used_this_turn: list[str] = field(default_factory=list)  # 本回合使用过的卡 id（order 回合结束触发）
+
+    @property
+    def slots(self) -> int:
+        return min(MAX_COMMAND_SLOTS, self.natural_slots + self.extra_slots)
+
+    d
+========================================
+def add_player(self, player_id: str, nation: str = "neutral", ally_nation: str = "neutral", deck: list[Card] | None = None, hq_defense: int = HQ_INITIAL_DEFENSE) -> Player:
+        p = Player(id=player_id, nation=nation, ally_nation=ally_nation, hq_defense=hq_defense, deck=list(deck or []))
+        self.players[player_id] = p
+        return p
+
+    def add_card_to_deck(self, player_id: str, card: Card) -> None:
+        self.players[player_id].deck.append(card)
+
+    def validate_deck(self, player_id: str, nation: str | None = None, standard_size: int = STANDARD_DECK_SIZE) -> list[str]:
+        p = self.players[player_id]
+        nation = nation or p.nation
+        ally_nation = getattr(p, 'ally_nation', 'neutral')
+        errors: list[str] = []
+        if len(p.deck) != standard_size:
+            errors.append(f"标准卡组必须{standard_size}张，当前{len(p.deck)}张")
+        counts: dict[str, int] = {}
+        for c in p.deck:
+            if c.is_token:
+                errors.append(f"衍生牌不能加入卡组构筑: {c.id} {c.name}")
+                continue
+            if c.out_of_deck:
+                errors.append(f"构筑外卡牌不能放入初始卡组: {c.id} {c.name}")
+                continue
+            # 老兵卡不可进构筑（新兵原版满足条件后升为老兵；_vet 版只能由升级产生）
+            if str(c.id).endswith("_vet"):
+                errors.append(f"老兵卡不可加入卡组构筑（只能由新兵升级获得）: {c.id} {c.name}")
+                continue
+            # 检查国家规则：主国或中立，或盟国（但主国不能带盟国牌）
+            if c.nation not in ("neutral", nation, ally_nation):
+                errors.append(f"国家不符: {c.id} {c.name} nation={c.nation} deck_nation={nation}/{ally_nation}")
+                continue
+            # 检查精英牌只能由主国携带
+            if c.rarity == "Elite" and c.nation != nation:
+                errors.append(f"精英牌必须由主国携带: {c.id} {c.name} rarity=Elite nation={c.nation}")
+            counts[c.id] =

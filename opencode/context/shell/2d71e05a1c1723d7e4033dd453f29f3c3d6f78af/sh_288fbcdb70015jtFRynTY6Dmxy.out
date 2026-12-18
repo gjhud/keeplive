@@ -1,0 +1,8 @@
+from kards_engine.kards_engine import ENEMY_SUPPORT, FRONT, FRIENDLY_SUPPORT
+LINE_NAMES = {FRIENDLY_SUPPORT: "友方支援线", FRONT: "前线", ENEMY_SUPPORT: "敌方支援线"}
+    _push(viewer, FRIENDLY_SUPPORT, 0, True)
+    for u in sorted((x for x in engine.units if getattr(x, "line", None) == FRONT),
+        seq.append({"kind": "unit", "uid": u.id, "owner": getattr(u, "owner", ""), "line": FRONT, "group": 1})
+        _push(enemy, FRIENDLY_SUPPORT, 2, True)
+            (u for u in owned if getattr(u, "line", None) == FRIENDLY_SUPPORT),
+            (u for u in owned if getattr(u, "line", None) == FRONT),

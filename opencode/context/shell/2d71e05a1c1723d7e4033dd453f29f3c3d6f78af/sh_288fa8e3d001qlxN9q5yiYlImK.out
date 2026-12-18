@@ -1,0 +1,23 @@
+FRIENDLY_SUPPORT = "friendly_support"
+FRONT = "front"
+ENEMY_SUPPORT = "enemy_support"
+MAX_HAND = 9
+def from_card(card: Card, owner: str, uid: str, line: str, slot: int, turn: int) -> "Unit":
+        return Unit(
+            id=uid,
+            card_id=card.id,
+            name=card.name,
+            owner=owner,
+            nation=card.nation,
+            type=card.type,
+            rarity=card.rarity,
+            attack=card.attack,
+            defense=card.defense,
+            max_attack=card.max_attack or card.attack,
+            max_defense=card.max_defense or card.defense,
+
+            operation_cost=int(card.raw.get("operation_cost", 1) or 0),
+            kredits=int(card.cost or 0),
+            abilities=list(card.abilities),
+            effects=list(card.effects),
+            line

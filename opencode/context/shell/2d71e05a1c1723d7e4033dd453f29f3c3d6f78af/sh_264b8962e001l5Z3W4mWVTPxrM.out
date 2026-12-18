@@ -1,8 +1,0 @@
-trying https://ghfast.top/https://github.com/scrapfly/fingerprint-generator/releases/download/model-2/2026/model-release.zip
-sha256: 6530b8322cdaa4ec042921c8d9a0369a0e6e0269ba636c01a7203e4a2f109936
-data dir: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\fpgen\data
-members: ['fingerprint-network.json.zst', 'values.dat.zst', 'values.json.zst']
-wrote fingerprint-network.json.zst 216954
-wrote values.dat.zst 1286988
-wrote values.json.zst 60675
-is_pinned: True

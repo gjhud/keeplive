@@ -1,0 +1,62 @@
+def unit_card(uid: str = "u", utype: str = "infantry", attack: int = 1, defense: int = 1, nation: str = "Britain", rarity: str = "Standard", abilities=None) -> Card:
+    return Card(id=uid, name=uid, type=utype, nation=nation, rarity=rarity, cost=1, attack=attack, defense=defense, abilities=list(abilities or []))
+
+
+def new_game() -> KardsEngine:
+    eng = KardsEngine(seed=0)
+    eng.add_player("p1", nation="Britain")
+    eng.add_player("p2", nation="Germany")
+    eng.start_game(first_player="p1", shuffle=False, initial_draw=False)
+    return eng
+
+
+def put_unit(eng: KardsEngine, owner: str, card: Card, line: str = FRONT, slot: int = 0, uid: str | None = None):
+    from kards_engine import Unit
+    u = Unit.from_card(card, owner, uid or f"u{len(eng.units)+1}", line, slot, 0)
+    u.deployed_turn = 0
+    eng.units.append(u)
+    return u
+
+
+class KardsEngineTest(unittest.TestCase):
+    def test_natural_extra_slots_and_k(self):
+        eng = new_game()
+        p = eng.players["p1"]
+        self.assertEqual(p.natural_slots, 1)
+        self.assertEqual(p.k, 1)
+        p.extra_slots = 4
+        self.assertEqual(p.slots, 5)
+        p.natural_slots = MAX_NATURAL_SLOTS
+        p.extra_slots = 9
+========================================
+def put_unit(eng: KardsEngine, owner: str, card: Card, line: str = FRONT, slot: int = 0, uid: str | None = None):
+    from kards_engine import Unit
+    u = Unit.from_card(card, owner, uid or f"u{len(eng.units)+1}", line, slot, 0)
+    u.deployed_turn = 0
+    eng.units.append(u)
+    return u
+
+
+class KardsEngineTest(unittest.TestCase):
+    def test_natural_extra_slots_and_k(self):
+        eng = new_game()
+        p = eng.players["p1"]
+        self.assertEqual(p.natural_slots, 1)
+        self.assertEqual(p.k, 1)
+        p.extra_slots = 4
+        self.assertEqual(p.slots, 5)
+        p.natural_slots = MAX_NATURAL_SLOTS
+        p.extra_slots = 999
+        self.assertEqual(p.slots, MAX_COMMAND_SLOTS)
+        p.reset_turn_resources(is_first=False)
+        self.assertEqual(p.natural_slots, MAX_NATURAL_SLOTS)
+        self.assertEqual(p.k, MAX_COMMAND_SLOTS)
+
+    def test_draw_order_hand_limit_and_morale_on_empty_deck(self):
+        eng = new_game()
+        p = eng.players["p1"]
+        p.deck = [Card(id=f"c{i}", name=f"c{i}", rarity="Standard") for i in range(2)]
+        p.hand = [Card(id=f"h{i}", name=f"h{i}", rarity="Standard") for i in range(MAX_HAND - 1)]
+        before = p.hq_defense
+   
+========================================

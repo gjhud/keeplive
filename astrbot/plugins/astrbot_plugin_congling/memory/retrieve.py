@@ -248,7 +248,7 @@ class Retriever:
             "(COALESCE(m.session_id,''),COALESCE(m.session_kind,'')) NOT IN "
             "(SELECT COALESCE(p.session_id,''),COALESCE(p.session_kind,'') FROM msg_archive p "
             "WHERE COALESCE(lower(p.platform),'') NOT IN ('','default') "
-            "AND lower(p.platform) NOT IN (?,?,?,?))"
+            "AND lower(p.platform) NOT IN (?,?,?,?,?,?))"
         )
         aliases = (platform, "aiocqhttp", "onebot", "onebot_v11", "qq_official", "qqguild") if platform == "qq" else (platform,) * 6
         if platform != "qq":

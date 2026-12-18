@@ -1,8 +1,0 @@
-code=206 size=1291648 speed=21527 time=59.999922
-curl.exe : curl: (28) Operation timed out after 60000 milliseconds with 1291648 out of 5242880 bytes received
-所在位置 行:1 字符: 117
-+ ... 86_64.zip'; & curl.exe -sS -L --max-time 60 --connect-timeout 15 -r 0 ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (curl: (28) Oper... bytes received:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 

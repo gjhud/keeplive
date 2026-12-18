@@ -263,7 +263,45 @@ def _unit_card_image(u: Any, nation: str):
     return out
 
 
-def _draw_unit(draw, img, x: int, y: int, u: Any, w: int, h: int, nation: str = None):
+# 关键词到图标文件的映射
+_KEYWORD_ICON_MAP = {
+    "伏击": "T_set-icons-ambush-256.png",
+    "ambush": "T_set-icons-ambush-256.png",
+    "守护": "T_set-icons-guard-256.png",
+    "guard": "T_set-icons-guard-256.png",
+    "奋战": "T_set-icons-fury-256.png",
+    "fury": "T_set-icons-fury-256.png",
+    "重甲": "T_set-icons-heavy-armor-1-256.png",
+    "heavy_armor": "T_set-icons-heavy-armor-1-256.png",
+    "烟幕": "T_set-icons-smokescreen-256.png",
+    "smokescreen": "T_set-icons-smokescreen-256.png",
+    "隐蔽": "Covert.png",
+    "covert": "Covert.png",
+    "压制": "Supress.png",
+    "suppressed": "Supress.png",
+    "动员": "T_set-icons-mobilize-256.png",
+    "mobilize": "T_set-icons-mobilize-256.png",
+    "收缴": "T_set-icons-salvage-256.png",
+    "salvage": "T_set-icons-salvage-256.png",
+    "触发": "T_set-icons-trigger-256.png",
+    "trigger": "T_set-icons-trigger-256.png",
+    "被动效果": "T_set-icons-passive-effect-256.png",
+    "passive_effect": "T_set-icons-passive-effect-256.png",
+    "钳形攻势": "T_set-icons-pincer-256.png",
+    "pincer": "T_set-icons-pincer-256.png",
+    "压制": "T_set-icons-pinned-256.png",
+    "pinned": "T_set-icons-pinned-256.png",
+    "老兵": "T_state-icons-veteran-256.png",
+    "veteran": "T_state-icons-veteran-256.png",
+    "冲击": "T_shock_icons_256.png",
+    "shock": "T_shock_icons_256.png",
+    "被守护": "T_set-icons-guarded-256.png",
+    "guarded": "T_set-icons-guarded-256.png",
+    "闪击": None,
+    "blitz": None,
+}
+
+def _draw_unit(draw, img, x: int, y: int, u: Any, w: int, h: int, nation: str = None, current_player: str = None, guarded: bool = False):
     """Draw one battlefield unit as a full template-rendered card image."""
     from PIL import Image as _PILImage
 
@@ -271,6 +309,59 @@ def _draw_unit(draw, img, x: int, y: int, u: Any, w: int, h: int, nation: str = 
     if im is not None:
         img.paste(im.resize((int(w), int(h)), _PILImage.LANCZOS), (x, y))
         draw.rectangle([x, y, x + w, y + h], outline=(0, 0, 0), width=2)
+        # 在卡牌右侧绘制关键词图标
+        # 图标按卡牌高度比例缩放：最多4个垂直堆叠，总高不超过卡牌高度
+        # 从卡牌最右上角开始往下渲染
+        abilities = getattr(u, "abilities", []) or []
+        display_abilities = abilities[:4]  # 最多显示4个
+        # 被守护状态：自身无守护词条但被相邻守护单位保护，追加一个被守护图标
+        if guarded and "被守护" not in display_abilities:
+            display_abilities = display_abilities + ["被守护"]
+        icon_count = len(display_abilities)
+        if icon_count == 0:
+            pass  # 无图标
+        else:
+            # 每个图标背景块边长 = 卡牌高度 / 4，垂直堆叠后整体从右上角开始
+            icon_h = h / 4.0
+            icon_w = icon_h  # 正方形背景块
+            total_icon_h = icon_h * icon_count
+            icon_x = x + w + 5
+            icon_y = y  # 从卡牌顶部开始
+            # 冲击图标按回合着色：单位主人回合黄色，非其回合白色
+            is_owner_turn = (getattr(u, "owner", None) is not None
+                             and getattr(u, "owner", None) == current_player)
+            # 绘制每个图标
+            for i, ab in enumerate(display_abilities):
+                ab_str = str(ab)
+                icon_file = _KEYWORD_ICON_MAP.get(ab_str)
+                if icon_file:
+                    try:
+                        icon_path = f"C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\assets\\kards_builder\\Keywords\\{icon_file}"
+                        icon_im = _PILImage.open(icon_path).convert("RGBA")
+                        # 图标本体缩小为背景块的一半，稍后居中贴入
+                        draw_size = (max(1, int(icon_w / 2)), max(1, int(icon_h / 2)))
+                        icon_im = icon_im.resize(draw_size, _PILImage.LANCZOS)
+                        if ab_str in ("冲击", "shock"):
+                            # 冲击图标按回合着色：主人回合黄，否则白
+                            tint = (255, 200, 0) if is_owner_turn else (255, 255, 255)
+                            solid = _PILImage.new("RGBA", icon_im.size, tint + (255,))
+                            solid.putalpha(icon_im.getchannel("A"))
+                            icon_im = solid
+                        elif ab_str != "被守护":
+                            # 其余词条图标统一调灰（保留轮廓，去饱和）
+                            gray = icon_im.convert("LA").convert("RGBA")
+                            gray.putalpha(icon_im.getchannel("A"))
+                            icon_im = gray
+                        iy = icon_y + i * icon_h
+                        # 图标背景（大小不变）
+                        bg_alpha = 120
+                        draw.rounded_rectangle([icon_x, iy, icon_x + icon_w, iy + icon_h], radius=4, fill=(40, 40, 40, bg_alpha), outline=(100, 100, 100, 180), width=1)
+                        # 图标本体在背景块内居中
+                        ox = icon_x + (icon_w - draw_size[0]) / 2.0
+                        oy = iy + (icon_h - draw_size[1]) / 2.0
+                        img.paste(icon_im, (int(ox), int(oy)), icon_im)
+                    except Exception:
+                        pass  # 图标加载失败则跳过
         return
     # 模板不可用时退回卡图 + 状态条
     _paste_card(draw, img, x, y, getattr(u, "card_id", None) or getattr(u, "id", ""), getattr(u, "name", ""), w, h)
@@ -669,7 +760,8 @@ def render_board(engine: Any, output: str | Path, size: int = 760) -> Path:
                 else:
                     u = next((uu for uu in owned if uu.id == item[0]), None)
                     if u is not None:
-                        _draw_unit(draw, img, x, row_y, u, hq_w, hq_h, nation=p.nation)
+                        guarded = engine.is_guarded_target(u)
+                        _draw_unit(draw, img, x, row_y, u, hq_w, hq_h, nation=p.nation, current_player=engine.current_player, guarded=guarded)
                 # 编号标签：左下角大号黄字 + 黑色圆角底框，清晰醒目
                 num_font = _font(max(24, hq_h // 6))
                 num_text = str(num)
@@ -710,7 +802,8 @@ def render_board(engine: Any, output: str | Path, size: int = 760) -> Path:
                         return e["num"]
                 return 0
             for u in front_units:
-                _draw_unit(draw, img, fx, fy, u, front_w, front_h, nation=engine.players[u.owner].nation)
+                guarded = engine.is_guarded_target(u)
+                _draw_unit(draw, img, fx, fy, u, front_w, front_h, nation=engine.players[u.owner].nation, current_player=engine.current_player, guarded=guarded)
                 # 编号 + 单位 id 标签放左下角（左上角是行动花费圆点，右下角是防御）
                 uid_text = str(_front_num(u))
                 uid_font = _font(max(12, front_h // 6))

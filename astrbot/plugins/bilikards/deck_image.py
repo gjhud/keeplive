@@ -1243,6 +1243,27 @@ def render_search_grid(
         raise ValueError("没有可渲染的卡牌")
 
     rows = math.ceil(len(cards) / SEARCH_COLS)
+    # 同一次搜索结果（查询词、页码、卡牌列表都相同）直接复用已渲染的图片，
+    # 避免重复渲染和重复读缩略图。
+    digest = hashlib.sha1(
+        (
+            f"{query}|{page}|{limit}|" + "|".join(str(c.get("card_id")) for c in cards)
+        ).encode("utf-8")
+    ).hexdigest()[:16]
+    session_id = _safe_session_dir(
+        str(cards[0].get("session_id") or "") if isinstance(cards[0], dict) else ""
+    )
+    if session_id:
+        workspace_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces") / session_id
+        workspace_dir.mkdir(parents=True, exist_ok=True)
+        output_path = workspace_dir / f"search_{digest}.jpg"
+    else:
+        workspace_dir = None
+        IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        output_path = IMAGE_CACHE_DIR / f"search_{digest}.jpg"
+    if output_path.exists() and output_path.stat().st_size > 0:
+        return output_path
+
     grid_h = rows * (SEARCH_IMG_H + SEARCH_LABEL_H) + (rows - 1) * SEARCH_GAP
     height = SEARCH_HEADER_H + grid_h + SEARCH_MARGIN
     canvas = _background(height)
@@ -1276,22 +1297,7 @@ def render_search_grid(
         image = _local_thumb(str(item.get("card_id") or ""))
         _draw_search_tile(canvas, draw, item, image, x, y)
 
-    digest = hashlib.sha1(
-        (
-            f"{query}|{page}|{limit}|" + "|".join(str(c.get("card_id")) for c in cards)
-        ).encode("utf-8")
-    ).hexdigest()[:16]
-    # 会话 ID 存在时写入该用户的会话工作区（60 秒后清理），否则用共享缓存
-    session_id = str(cards[0].get("session_id") or "") if cards and isinstance(cards[0], dict) else ""
-    session_id = _safe_session_dir(session_id)
-    if session_id:
-        workspace_dir = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces") / session_id
-        workspace_dir.mkdir(parents=True, exist_ok=True)
-        output_path = workspace_dir / f"search_{digest}.jpg"
-    else:
-        IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        output_path = IMAGE_CACHE_DIR / f"search_{digest}.jpg"
-    canvas.save(output_path, "JPEG", quality=93, optimize=True)
+    canvas.save(output_path, "JPEG", quality=85, optimize=True, progressive=True)
     if session_id:
         _cleanup(workspace_dir, 60)
     else:

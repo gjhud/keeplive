@@ -1,5 +1,0 @@
-https://api.github.com -> ERR 找不到与参数名称“SkipHttpErrorCheck”匹配的参数。
-https://github.com -> ERR 找不到与参数名称“SkipHttpErrorCheck”匹配的参数。
-https://objects.githubusercontent.com -> ERR 找不到与参数名称“SkipHttpErrorCheck”匹配的参数。
-https://raw.githubusercontent.com -> ERR 找不到与参数名称“SkipHttpErrorCheck”匹配的参数。
-https://hf-mirror.com -> ERR 找不到与参数名称“SkipHttpErrorCheck”匹配的参数。

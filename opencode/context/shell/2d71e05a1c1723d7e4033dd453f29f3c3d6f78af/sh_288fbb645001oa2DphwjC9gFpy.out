@@ -1,0 +1,134 @@
+        
+        # 先绘制黑色填充
+        draw.rectangle([box_left + 1, box_top + 1, box_right - 1, box_bottom - 1], fill=(0, 0, 0), width=2)
+        
+        # 再绘制边框（在顶层）
+        draw.rectangle([box_left, box_top, box_right, box_bottom], outline=border_color, width=2)
+        
+        # 绘制文字：点数在40×80区域，槽数在20×40区域，上移到块左中位置
+        # 字号
+        large_font = _font(85)  # 点数字号
+        small_font = _font(30)  # 槽数字号
+        
+        # 计算文本位置
+        # 点数：块左中位置，黄色，垂直居中，上移10px，整体左移2px
+        point_text = str(p.k)
+        point_size = large_font.getbbox(point_text)
+        point_x = box_left + 5 + 10 - 2
+        point_y = box_top + (100 - point_size[3]) // 2 - 10
+        
+        # 槽数：点数右侧，左移5px，槽数的下边界和点数的下边界对齐，整体左移2px
+        slot_text = f"{p.slots}"
+        slot_size = small_font.getbbox(slot_text)
+        slot_x = point_x + point_size[2] + 10 - 5 - 2
+        slot_y = point_y + point_size[3] - slot_size[3]  # 下边界对齐
+        
+        # 添加K字母，放在槽数字上方，K的下边界和槽数字的上边界对齐，再上移7px，整体左移2px
+        k_text = "K"
+        k_font = _font(30)  # K的字号
+        k_size = k_font.getbbox(k_text)
+        k_x = slot_x - 2
+        k_y = slot_y - k_size[3] - 7  # K的下边界和槽数字的上边界对齐，再上移7px
+        
+        # 绘制文字
+        draw.text((point_x, point_y), point_text, font=large_font, fill=(255, 200, 0))
+        draw.text((k_x, k_y), k_text, font=k_font, fill=(255, 200, 0))
+        draw.text((slot_x, slot_y), slot_text, font=small_font, fill=(255, 255, 255))
+        
+        # 在K和槽数字之间添加等宽短横线，颜色同点数（橙黄色）
+        # 横线位置：K的下方，槽数字的上方，宽度与槽数字相同
+        line_y = k_y + k_size[3]  # K的下边界
+        line_x = k_x
+        line_w = slot_size[2]  # 槽数字宽度
+        line_h = 2
+        draw.rectangle([line_x, line_y, line_x + line_w, line_y + line_h], fill=(255, 200, 0))
+        
+        # 添加噪点遮挡效果（黑色噪点）
+        import random
+        random.seed(hash((point_x, point_y, k_x, k_y, slot_x, slot_y)))  # 固定种子使得每次相同
+        
+        # 在边框上添加噪点（黑色）
+        for _ in range(30):  # 30个噪点
+            edge = random.choice([0, 1, box_right - 1, box_left])
+            py = random.randint(box_top, box_bottom)
+            draw.point((edge, py), fill=(0, 0, 0))
+            py = random.choice([box_top, box_bottom])
+            px = random.randint(box_left, box_right)
+            draw.point((px, py), fill=(0, 0, 0))
+        
+        # 绘制该方后线序列：HQ + 部署单位，按编号（slot+1）从左到右排布，同一水平行。
+        # 单位只能部署在后线；HQ 不可攻击/移动/反击，仅作序列固定元素并显示编号。
+        # HQ 编号随单位插入位置动态变化（hq_slot 参与重排）。
+        # 该方所有单位（供编号序列按 id 查卡）
+        owned = [u for u in engine.units if getattr(u, "owner", None) == pid]
+        # 后线（支援线）单位：参与 HQ 编号序列
+        back_units = sorted(
+            (u for u in owned if getattr(u, "line", None) == FRIENDLY_SUPPORT),
+            key=lambda u: (getattr(u, "slot", 0) or 0, getattr(u, "id", "")),
+        )
+        # 前线单位：单独一行小尺寸渲染，不参与后线编号
+        front_units = sorted(
+            (u for u in owned if getattr(u, "line", None) == FRONT),
+            key=lambda u: (getattr(u, "slot", 0) or 0, getattr(u, "id", "")),
+        )
+        # 序列元素：("HQ", hq_slot) + 单位；编号取自全场统一序列（敌方己方共用一套）
+        seq = [("HQ", int(getattr(p, "hq_slot", 0) or 0))]
+        for u in back_units:
+            seq.append((u.id, int(getattr(u, "slot", 0) or 0)))
+        seq.sort(key=lambda item: (item[1], item[0]))
+        board_seq = _board_sequence(engine, engine.current_player)
+        def _board_num(uid: str, owner: str, is_hq: bool) -> int:
+            for e in board_seq:
+                if is_hq and e["kind"] == "hq" and e["owner"] == owner:
+                    return e["num"]
+                if not is_hq and e["kind"] == "unit" and e["uid"] == uid:
+                    return e["num"]
+            return 0
+        if seq:
+            # 同一水平行 y：友方=HQ 所在行（friendly_hq_y），敌方=enemy_hq_y
+            row_y = int(friendly_hq_y) if current else int(enemy_hq_y)
+            gap = 50
+            n = len(seq)
+            total_w = n * hq_w + (n - 1) * gap
+            start_x = int(area_cx - total_w / 2)
+            for i, item in enumerate(seq):
+                x = start_x + i * (hq_w + gap)
+                num = _board_num(item[0], pid, item[0] == "HQ")  # 全场统一编号
+                if item[0] == "HQ":
+                    _draw_hq(draw, img, x, row_y, hq_w, hq_h, hq_label, int(p.hq_defense), int(p.max_hq_defense), current, nation=p.nation)
+                else:
+                    u = next((uu for uu in owned if uu.id == item[0]), None)
+                    if u is not None:
+                        guarded = engine.is_guarded_target(u)
+                        _draw_unit(draw, img, x, row_y, u, hq_w, hq_h, nation=p.nation, current_player=engine.current_player, guarded=guarded)
+                # 编号标签：左下角大号黄字 + 黑色圆角底框，清晰醒目
+                num_font = _font(max(24, hq_h // 6))
+                num_text = str(num)
+                num_size = draw.textbbox((0, 0), num_text, font=num_font)
+                label_w = num_size[2] - num_size[0] + 12
+                label_h = num_size[3] - num_size[1] + 8
+                label_y = row_y + hq_h - label_h
+                draw.rounded_rectangle(
+                    (x, label_y, x + label_w, label_y + label_h),
+                    radius=8, fill=(0, 0, 0), outline=(255, 230, 0), width=2,
+                )
+                draw.text((x + 6, label_y + 4 - 13), num_text, font=num_font, fill=(255, 230, 0))
+        # 前线单位行：位于后线序列与中线锯齿线之间，小尺寸渲染。
+        # 前线是双方共享的单一阵线：只在其中一侧绘制一次（由外层控制），
+        # 位置紧贴未占领前线的一方——敌方压线时贴友方行上沿，友方压线时贴敌方行下沿。
+        # 前线单位不参与后线编号，标签直接显示单位 id（如 u1），便于 ke 指令引用。
+        if front_units:
+            # 占领前线的单位尺寸与后线候选单位一致（hq_w × hq_h）
+            front_h = hq_h
+            front_w = hq_w
+            # 前线行固定在棋盘几何中心（不受锯齿线 mid_y 影响）
+            controller = getattr(engine, "front_controller", None)
+            fy = height // 2 - front_h // 2
+            gap = 50
+            n = len(front_units)
+            total_w = n * front_w + (n - 1) * gap
+            fx = int(area_cx - total_w / 2)
+            # 行首标签：前线 + 占领方提示
+            ctrl_text = "前线"
+            if controller:
+                # 

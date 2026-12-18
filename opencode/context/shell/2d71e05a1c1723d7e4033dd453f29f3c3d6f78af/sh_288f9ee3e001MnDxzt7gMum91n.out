@@ -1,0 +1,43 @@
+astrbot.log size: 15841307
+total lines: 181479
+=== tail 40 ===
+[19:43:39.150] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:43:40.210] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:43:42.261] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:43:46.339] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:43:54.462] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:43:55.461] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:44:10.582] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:11.625] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:13.677] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:17.743] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:25.844] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:44:26.839] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:44:42.425] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:43.706] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:45.769] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:49.801] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:44:57.904] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:44:58.899] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:45:14.050] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:15.111] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:17.152] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:21.281] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:29.439] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:45:30.440] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:45:45.571] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:46.619] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:48.678] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:45:52.723] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:00.828] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:46:01.826] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:46:16.963] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:18.034] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:20.350] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:24.416] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:32.519] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[19:46:33.517] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[19:46:48.736] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:49.878] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (3/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:51.942] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (4/5): RateLimitError: Error code: 429 - quota exceeded
+[19:46:56.088] [Core] [WARN] [v4.29.4] [sources.request_retry:68]: [OpenAI Responses] Request failed with retryable error; retrying (5/5): RateLimitError: Error code: 429 - quota exceeded

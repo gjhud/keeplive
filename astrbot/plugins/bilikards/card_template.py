@@ -103,6 +103,60 @@ def _draw_set_icon(card: Image.Image, value=None) -> None:
         card.alpha_composite(icon, dest=(488 - icon.width, 692 - icon.height))
 
 
+def _draw_keyword_icon_with_background(draw, x, y, icon_path, size=24):
+    """Draw a keyword icon with a light black background."""
+    if icon_path is None or not icon_path.is_file():
+        return
+    
+    image = getattr(draw, "_image", None)
+    if image is None:
+        return
+    
+    # 创建背景 (浅黑色，半透明)
+    bg_size = size + 4
+    bg = Image.new("RGBA", (bg_size, bg_size), (20, 20, 20, 180))
+    
+    # 加载并缩放图标
+    with _open(icon_path) as icon:
+        icon = icon.resize((size, size), Image.Resampling.LANCZOS)
+        # 合成到背景上
+        bg.alpha_composite(icon, (2, 2))
+    
+    # 绘制到画布
+    image.alpha_composite(bg, (int(round(x)), int(round(y))))
+
+
+def _draw_keyword_icons(draw, x_start, y, keywords_str, icon_size=24):
+    """Draw keyword icons next to keyword text."""
+    if not keywords_str:
+        return
+    
+    # 分割关键词
+    keywords = [k.strip() for k in keywords_str.split("，") if k.strip()]
+    
+    # 计算总宽度
+    text_width = 0
+    for kw in keywords:
+        text_width += draw.textlength(kw, font=_font(BODY_MAX_SIZE)) + 4  # 间距
+    
+    # 计算起始 x 位置
+    start_x = x_start - text_width / 2
+    
+    # 绘制每个关键词及其图标
+    current_x = start_x
+    for kw in keywords:
+        # 绘制关键词文字
+        draw.text((current_x, y), kw, font=_font(BODY_MAX_SIZE), fill=BODY_COLOR, anchor="lm")
+        current_x += draw.textlength(kw, font=_font(BODY_MAX_SIZE)) + 4
+        
+        # 查找对应图标
+        icon_file = KEYWORD_ICON_MAP.get(kw)
+        if icon_file:
+            icon_path = KEYWORDS_DIR / icon_file
+            _draw_keyword_icon_with_background(draw, current_x, y - icon_size, icon_path, icon_size)
+            current_x += icon_size + 2  # 图标宽度 + 间距
+
+
 NAME_COLOR = {
     "Finland": (53, 55, 61),
 }
@@ -468,6 +522,49 @@ BODY_BOLD_KEYWORDS = (
     "山地", "伏击", "闪击", "协力", "隐蔽", "奋战", "守护", "动员",
     "钳击", "收缴", "冲击", "烟幕", "重甲", "情报",
 )
+
+# Keywords to icon file names (PNG) in Keywords directory.
+# None means no icon.
+KEYWORD_ICON_MAP = {
+    # English keywords
+    "ambush": "T_set-icons-ambush-256.png",
+    "guard": "T_set-icons-guard-256.png",
+    "guarded": "T_set-icons-guarded-256.png",
+    "smokescreen": "T_set-icons-smokescreen-256.png",
+    "heavyArmor": "T_set-icons-heavy-armor-1-256.png",  # 默认用1级，实际可能需要根据数值选择
+    "mobilize": "T_set-icons-mobilize-256.png",
+    "pincer": "T_set-icons-pincer-256.png",
+    "salvage": "T_set-icons-Salvaged_256.png",
+    "supress": "Supress.png",
+    "fury": "T_set-icons-fury-256.png",
+    "shock": "T_set-icons-trigger-256.png",
+    "intel": "T_set-icons-passive-effect-256.png",
+    "covert": "Covert.png",
+    "blitz": None,
+    "bond": "T_set-icons-more-256.png",
+    
+    # Chinese keywords
+    "伏击": "T_set-icons-ambush-256.png",
+    "守护": "T_set-icons-guard-256.png",
+    "被守护": "T_set-icons-guarded-256.png",
+    "烟幕": "T_set-icons-smokescreen-256.png",
+    "重甲": "T_set-icons-heavy-armor-1-256.png",
+    "动员": "T_set-icons-mobilize-256.png",
+    "钳击": "T_set-icons-pincer-256.png",
+    "收缴": "T_set-icons-Salvaged_256.png",
+    "压制": "Supress.png",
+    "协力": "T_set-icons-more-256.png",
+    "隐蔽": "Covert.png",
+    "奋战": "T_set-icons-fury-256.png",
+    "冲击": "T_set-icons-trigger-256.png",
+    "情报": "T_set-icons-passive-effect-256.png",
+    "闪击": None,
+    "山地": None,
+}
+
+# Keywords directory: assets/kards_builder/Keywords
+KEYWORDS_DIR = ASSET_DIR / "Keywords"
+
 # Spaces inserted around digit groups that touch CJK text in the effect text.
 # 0 disables it.  Digit groups glued to ASCII letters (e.g. 40 in P-40) stay
 # untouched so aircraft names and similar tokens keep their original shape.
@@ -911,14 +1008,8 @@ def render_template(spec: dict, art=None, stat_colors: dict | None = None) -> Im
                                         bold_keywords=body_bold_keywords,
                                         spacing=body_spacing)
     if is_unit and keywords:
-        # Keyword sits ~7 output px lower and carries a 0.5px same-colour
-        # outline (stroke_width 1 at alpha 128/255) for the KARDS bold look.
-        # Font size is FIXED at BODY_MAX_SIZE (the size the body uses when
-        # there is no description to auto-fit), so the keyword no longer
-        # scales with the auto-fitted description size.
-        _draw_centered(draw, (325, 510 + 2 / OUT_PER_TEMPLATE_Y), keywords,
-                       BODY_MAX_SIZE, BODY_COLOR, 360, bold=False,
-                       soft_bold_alpha=128)
+        # 绘制关键词文字和图标
+        _draw_keyword_icons(draw, 325, 510 + 2 / OUT_PER_TEMPLATE_Y, keywords, icon_size=20)
     if description:
         _draw_body(draw, 325, text_y, description, body_size, body_width,
                    latin_factor=body_latin_factor,

@@ -1,3 +1,0 @@
-https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/24.04/ubuntu-24.04.3-live-server-amd64.iso => code=206 size=5242880 speed=2496441
-https://mirrors.aliyun.com/ubuntu-releases/24.04/ubuntu-24.04.3-live-server-amd64.iso => curl: (7) Failed to connect to iso-osm.mirrors.aliyuncs.com:80 after 2626 ms: Could not connect to server code=302 size=0 speed=1246
-https://hf-mirror.com/openai-community/gpt2/resolve/main/pytorch_model.bin => code=206 size=5242880 speed=465361

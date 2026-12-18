@@ -1,8 +1,0 @@
-https://gh-proxy.org/ => code=206 size=1048576 speed=196856
-https://ghproxy.link/ => code=200 size=1586 speed=927
-https://gh-proxy.jp/ => curl: (6) Could not resolve host: gh-proxy.jp code=000 size=0 speed=0
-https://gh-proxy.lazyweb.win/ => curl: (6) Could not resolve host: gh-proxy.lazyweb.win code=000 size=0 speed=0
-https://gh.nxnow.top/ => code=206 size=1048576 speed=225531
-https://gh-proxy.eu.org/ => code=206 size=1048576 speed=111013
-https://gh.role.workers.dev/ => curl: (28) Connection timed out after 8009 milliseconds code=000 size=0 speed=0
-https://gh.api.99988866.xyz/ => curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log. code=000 size=0 speed=0
