@@ -21,3 +21,7 @@
 [2026-12-19 12:01:45] robocopy C:\Users\Administrator\Documents\默认项目\data\plugins -> 退出码 0
 [2026-12-19 12:01:45] robocopy C:\Users\Administrator\Documents\默认项目\data\config -> 退出码 0
 [2026-12-19 12:01:45] robocopy C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards -> 退出码 0
+[2026-12-19 13:10:51] === 备份开始 2026-12-19 13:10:51 ===
+[2026-12-19 13:10:53] robocopy C:\Users\Administrator\Documents\默认项目\data\plugins -> 退出码 1
+[2026-12-19 13:10:53] robocopy C:\Users\Administrator\Documents\默认项目\data\config -> 退出码 1
+[2026-12-19 13:10:59] robocopy C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards -> 退出码 1
