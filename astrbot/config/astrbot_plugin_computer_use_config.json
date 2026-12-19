@@ -1,0 +1,16 @@
+﻿{
+    "enabled": false,
+    "permission_mode": "approval",
+    "approval_timeout_seconds": 60,
+    "preapproved_apps": [],
+    "blocked_apps": [
+        "1Password",
+        "Keychain Access",
+        "Passwords",
+        "System Settings",
+        "System Preferences",
+        "Bitwarden",
+        "KeePassXC"
+    ],
+    "cua_driver_command": ""
+}

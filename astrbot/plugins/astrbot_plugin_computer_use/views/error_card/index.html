@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 4px 0;
+    font: 13px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--astrbot-color-text, #1b1c1d);
+    background: transparent;
+  }
+  .card {
+    --accent: var(--astrbot-color-error, #f44336);
+    --accent-bg: rgba(244, 67, 54, 0.08);
+    --accent-border: rgba(244, 67, 54, 0.35);
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+  }
+  .card.is-warning {
+    --accent: #d97706;
+    --accent-bg: rgba(217, 119, 6, 0.09);
+    --accent-border: rgba(217, 119, 6, 0.4);
+  }
+  .icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .summary {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--astrbot-color-text-secondary, #555);
+  }
+  .steps {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  details {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--astrbot-color-text-secondary, #555);
+  }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+  pre {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    background: var(--astrbot-color-surface, rgba(127, 127, 127, 0.08));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+</style>
+<body>
+<div class="card is-warning" id="card" role="status">
+  <svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="8" x2="12" y2="12"></line>
+    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+  </svg>
+  <div class="content">
+    <div class="title" id="title">Desktop Computer Use Needs Setup</div>
+    <p class="summary" id="summary">Complete the steps below to enable desktop control:</p>
+    <ol class="steps" id="steps"></ol>
+    <details id="details-box" hidden>
+      <summary id="details-label">Details</summary>
+      <pre id="details-pre"></pre>
+    </details>
+  </div>
+</div>
+<script>
+(() => {
+  const bridge = window.AstrBotPluginView;
+  const cardEl = document.getElementById("card");
+  const titleEl = document.getElementById("title");
+  const summaryEl = document.getElementById("summary");
+  const stepsEl = document.getElementById("steps");
+  const detailsBoxEl = document.getElementById("details-box");
+  const detailsLabelEl = document.getElementById("details-label");
+  const detailsPreEl = document.getElementById("details-pre");
+
+  function render(view) {
+    const data = view?.data || {};
+    const severity = data.severity === "error" ? "error" : "warning";
+    cardEl.className = severity === "error" ? "card" : "card is-warning";
+
+    titleEl.textContent =
+      data.title ||
+      bridge.t("error_card.title", "Desktop Computer Use Needs Setup");
+    summaryEl.textContent =
+      data.summary ||
+      bridge.t(
+        "error_card.summary",
+        "Complete the steps below to enable desktop control:",
+      );
+
+    stepsEl.innerHTML = "";
+    const steps = Array.isArray(data.steps) ? data.steps : [];
+    stepsEl.hidden = steps.length === 0;
+    for (const step of steps) {
+      const li = document.createElement("li");
+      li.textContent = String(step);
+      stepsEl.append(li);
+    }
+
+    const details = typeof data.details === "string" ? data.details.trim() : "";
+    if (details) {
+      detailsLabelEl.textContent = bridge.t("error_card.details_label", "Details");
+      detailsPreEl.textContent = details;
+      detailsBoxEl.hidden = false;
+    } else {
+      detailsPreEl.textContent = "";
+      detailsBoxEl.hidden = true;
+    }
+  }
+
+  bridge.ready().then(() => {
+    bridge.view.subscribe(render);
+  });
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ import hashlib
 import io
 import math
 import socket
+import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -42,6 +43,9 @@ PLUGIN_DIR = data_paths.PLUGIN_DIR
 LOCAL_THUMB_DIR = data_paths.THUMB_DIR
 CARD_CACHE_DIR = data_paths.CARD_CACHE_DIR
 IMAGE_CACHE_DIR = data_paths.IMAGE_CACHE_DIR
+
+# 持有后台清理任务的强引用，防止 asyncio 弱引用被 GC 提前回收。
+_BACKGROUND_TASKS: set[asyncio.Task] = set()
 
 # 卡图下载优先级：1.wsrv.nl中转 2.weserv.nl中转 3.kardsdecker代理 4.官网直连 5.v53旧版回退 6.kardscm API
 # 2026-12 官方卡图版本升级到 v55，新增卡（如 CallToArms 系列）在 v53 下为 404。
@@ -1053,7 +1057,12 @@ def _safe_session_dir(session_id: str) -> str:
     return _re.sub(r"[\\/:*?\"<>|]", "_", session_id)
 
 
-def _cleanup(directory: Path, keep: int) -> None:
+def _cleanup(directory: Path, keep: int, max_age: float = 0.0) -> None:
+    """删除多余或过期的缓存文件。
+
+    keep: 最多保留多少个文件（按修改时间从新到旧）。
+    max_age: 大于 0 时，超过该秒数的文件无论排名都会删除。
+    """
     try:
         files = sorted(
             (path for path in directory.iterdir() if path.is_file()),
@@ -1062,11 +1071,73 @@ def _cleanup(directory: Path, keep: int) -> None:
         )
     except OSError:
         return
-    for path in files[keep:]:
+    now = time.time()
+    for index, path in enumerate(files):
+        expired = False
+        if max_age > 0:
+            try:
+                expired = (now - path.stat().st_mtime) > max_age
+            except OSError:
+                continue
+        if index >= keep or expired:
+            try:
+                path.unlink()
+            except OSError:
+                pass
+
+
+WORKSPACES_DIR = Path(r"C:\Users\Administrator\Documents\默认项目\data\workspaces")
+
+
+def sweep_caches(workspace_max_age: float = 300, shared_max_age: float = 3600) -> tuple[int, int]:
+    """全量清扫所有图片缓存，返回 (删除文件数, 释放字节数)。
+
+    覆盖所有会话工作区与共享缓存目录。供定时任务调用，防止长期无人
+    使用出图功能时过期图片一直堆积。
+    """
+    removed = 0
+    freed = 0
+    targets = [IMAGE_CACHE_DIR]
+    try:
+        targets.extend(p for p in WORKSPACES_DIR.iterdir() if p.is_dir())
+    except OSError:
+        pass
+    for directory in targets:
         try:
-            path.unlink()
+            entries = [p for p in directory.iterdir() if p.is_file()]
         except OSError:
-            pass
+            continue
+        max_age = workspace_max_age if directory != IMAGE_CACHE_DIR else shared_max_age
+        now = time.time()
+        for path in entries:
+            try:
+                stat = path.stat()
+            except OSError:
+                continue
+            if (now - stat.st_mtime) <= max_age:
+                continue
+            try:
+                path.unlink()
+            except OSError:
+                continue
+            removed += 1
+            freed += stat.st_size
+    return removed, freed
+
+
+async def sweep_caches_forever(interval: float = 4 * 3600, logger=None) -> None:
+    """按固定间隔清扫缓存，默认每 4 小时一次。"""
+    while True:
+        try:
+            removed, freed = await asyncio.to_thread(sweep_caches)
+            if removed and logger is not None:
+                logger.info("图片缓存清扫：删除 %d 个文件，释放 %.1f MB", removed, freed / 1024 / 1024)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            if logger is not None:
+                logger.warning("图片缓存清扫失败（忽略）：%s", exc)
+        await asyncio.sleep(interval)
 
 
 async def render_deck_images(
@@ -1109,17 +1180,23 @@ async def render_deck_images(
     await asyncio.to_thread(_render_cards, deck, images, cards_path)
     await asyncio.to_thread(_render_info, deck, info_path)
     
-    # 非工作区缓存不 cleanup，工作区需要清理
+    # 非工作区缓存按时间清理，工作区交给延迟任务删除。
+    # asyncio 只对任务保持弱引用，不显式持有会被 GC 回收，导致 60 秒删除不执行。
     if session_id:
-        async def cleanup():
+        async def cleanup() -> None:
             await asyncio.sleep(60)
-            if cards_path.exists():
-                cards_path.unlink()
-            if info_path.exists():
-                info_path.unlink()
-        asyncio.create_task(cleanup())
+            for path in (cards_path, info_path):
+                try:
+                    if path.exists():
+                        path.unlink()
+                except OSError:
+                    pass
+
+        task = asyncio.create_task(cleanup())
+        _BACKGROUND_TASKS.add(task)
+        task.add_done_callback(_BACKGROUND_TASKS.discard)
     else:
-        _cleanup(IMAGE_CACHE_DIR, 60)
+        _cleanup(IMAGE_CACHE_DIR, 60, max_age=3600)
     # 卡图缓存持久保留，渲染卡组时不再裁剪
     return cards_path, info_path
 
@@ -1299,9 +1376,9 @@ def render_search_grid(
 
     canvas.save(output_path, "JPEG", quality=85, optimize=True, progressive=True)
     if session_id:
-        _cleanup(workspace_dir, 60)
+        _cleanup(workspace_dir, 60, max_age=300)
     else:
-        _cleanup(IMAGE_CACHE_DIR, 60)
+        _cleanup(IMAGE_CACHE_DIR, 60, max_age=3600)
     return output_path
 
 
@@ -1368,7 +1445,7 @@ def render_single_card(
         output_path = IMAGE_CACHE_DIR / f"single_{digest}.jpg"
     canvas.save(output_path, "JPEG", quality=93, optimize=True)
     if session_id:
-        _cleanup(workspace_dir, 60)
+        _cleanup(workspace_dir, 60, max_age=300)
     else:
-        _cleanup(IMAGE_CACHE_DIR, 60)
+        _cleanup(IMAGE_CACHE_DIR, 60, max_age=3600)
     return output_path

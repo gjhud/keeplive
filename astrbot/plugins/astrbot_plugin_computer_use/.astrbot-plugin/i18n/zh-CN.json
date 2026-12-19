@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "display_name": "本地桌面控制",
+    "short_desc": "通过 cua-driver 在 WebChat 中用自然语言安全操控本机桌面。",
+    "desc": "在 WebChat 中用自然语言操控本机桌面，支持按应用审批，自动识别当前会话的模型。"
+  },
+  "pages": {
+    "control": {
+      "title": "桌面控制",
+      "description": "切换审批模式与 Full Access，查看驱动状态与审计记录。"
+    },
+    "error_card": {
+      "title": "桌面控制配置提示",
+      "description": "当插件未开启、账号未加入管理员或驱动未就绪时展示修复步骤。"
+    }
+  },
+  "error_card": {
+    "title": "本地桌面控制尚未完成配置",
+    "summary": "请先在 AstrBot WebUI 中完成以下步骤后再试：",
+    "details_label": "详细信息"
+  },
+  "control": {
+    "setup_title": "使用桌面控制前需先完成以下配置",
+    "setup_summary": "当前环境缺少必要配置，请在 WebUI 中按顺序开启后重试：",
+    "issue_admin": "在「配置 → 访问控制 → 管理员 ID（admins_id）」中添加当前用户 \"{user}\" 并保存。",
+    "issue_enabled": "在「插件 → 本地桌面控制 → 配置」中开启 `enabled` 总开关并保存。",
+    "issue_driver": "在本机安装 cua-driver，或在插件配置中填写 `cua_driver_command` 路径。",
+    "issue_permissions": "在系统设置 → 隐私与安全性中为 Cua Driver 开启「辅助功能」和「屏幕录制」权限。",
+    "mode_heading": "桌面权限模式",
+    "mode_sub": "审批模式按应用确认。Full Access 跳过应用审批。",
+    "mode_approval": "审批模式",
+    "mode_full": "Full Access",
+    "banner_approval": "未信任的应用需要审批。前台或整屏输入、操作已有浏览器窗口、借用日常 Chrome 登录态和打开登录窗口都需逐次确认。",
+    "banner_full": "Full Access 已开启。前台或整屏输入、操作已有浏览器窗口、借用日常 Chrome 登录态和打开登录窗口都需逐次确认。应用黑名单始终生效。",
+    "driver_heading": "驱动与策略状态",
+    "audit_heading": "最近审计记录",
+    "audit_empty": "暂无审计记录。",
+    "refresh": "刷新",
+    "resume": "恢复桌面控制",
+    "issue_stopped": "所有会话的桌面控制均已暂停。点击「恢复桌面控制」后可继续使用。",
+    "issue_error": "驱动检查失败，请检查 cua-driver 后刷新。",
+    "stop": "紧急停止",
+    "stat_admin": "WebChat 身份",
+    "stat_enabled": "总开关",
+    "stat_driver": "cua-driver",
+    "stat_ax": "辅助功能",
+    "stat_sr": "屏幕录制",
+    "stat_pending": "待审批数",
+    "stat_blocked": "黑名单"
+  },
+  "approval": {
+    "title": "桌面操作授权确认",
+    "app_label": "目标应用",
+    "tool_label": "执行动作",
+    "args_label": "参数摘要",
+    "full_title": "为所有会话开启 Full Access？",
+    "full_scope": "所有会话将跳过应用审批，重启后依然生效。前台或整屏输入、操作已有浏览器窗口、借用日常 Chrome 登录态和打开登录窗口都需逐次确认。",
+    "confirm_full": "保存并开启 Full Access",
+    "status_confirmed_full": "已确认",
+    "approve_once": "仅本次允许",
+    "approve_app": "本会话信任该应用",
+    "deny": "拒绝",
+    "status_pending": "等待确认",
+    "status_approved_once": "已允许本次执行",
+    "status_approved_app": "已在本会话信任该应用",
+    "status_denied": "已拒绝",
+    "status_timeout": "审批已超时",
+    "status_cancelled": "已取消",
+    "timeout_hint": "超时未确认将自动拒绝",
+    "user_browser": "允许在隐藏页面中使用日常 Chrome 的登录状态访问此网站并截图？",
+    "browser_login": "打开单独的 Chrome 窗口供你手动登录？",
+    "visible_input": "允许这次操作改变当前窗口或焦点？"
+  },
+  "config": {
+    "enabled": {
+      "description": "启用本地桌面控制",
+      "hint": "仅允许 WebChat 管理员操控本机桌面。"
+    },
+    "permission_mode": {
+      "description": "权限模式",
+      "labels": [
+        "审批模式",
+        "跳过应用审批（Full Access）"
+      ],
+      "hint": "Full Access 跳过应用审批。前台或整屏输入、操作已有浏览器窗口、借用日常 Chrome 登录态和打开登录窗口都需逐次确认。"
+    },
+    "approval_timeout_seconds": {
+      "description": "审批超时（秒）",
+      "hint": "超时自动拒绝。重新打开会话不会延长等待时间。"
+    },
+    "preapproved_apps": {
+      "description": "预授权应用",
+      "hint": "所有会话跳过这些应用的常规审批，仍保留逐次确认。"
+    },
+    "blocked_apps": {
+      "description": "应用黑名单",
+      "hint": "禁止操控的应用名称。黑名单优先于预授权。"
+    },
+    "cua_driver_command": {
+      "description": "cua-driver 路径（可选）",
+      "hint": "留空自动查找。仅在无法识别安装位置时填写可执行文件的绝对路径。"
+    }
+  }
+}

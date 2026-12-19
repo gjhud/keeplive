@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "display_name": "Local Desktop Computer Use",
+    "short_desc": "Safely control your local desktop in WebChat via natural language and cua-driver.",
+    "desc": "Control your local desktop from WebChat with per-app approvals and automatic model detection."
+  },
+  "pages": {
+    "control": {
+      "title": "Desktop Control",
+      "description": "Switch between Approval Mode and Full Access mode, inspect driver status, and view audit logs."
+    },
+    "error_card": {
+      "title": "Computer Use Setup",
+      "description": "Displays missing prerequisites or driver errors with fix steps."
+    }
+  },
+  "error_card": {
+    "title": "Desktop Computer Use Needs Setup",
+    "summary": "Complete the steps below in AstrBot WebUI and try again:",
+    "details_label": "Details"
+  },
+  "control": {
+    "setup_title": "Setup Required Before Using Computer Use",
+    "setup_summary": "Complete the items below before sending desktop tasks in WebChat:",
+    "issue_admin": "Add \"{user}\" under Config → Access Control → Administrators (admins_id) and save.",
+    "issue_enabled": "Turn on `enabled` under Plugins → Local Desktop Computer Use → Config and save.",
+    "issue_driver": "Install cua-driver on the host or set `cua_driver_command` in plugin config.",
+    "issue_permissions": "Grant Accessibility and Screen Recording permissions to Cua Driver in System Settings.",
+    "mode_heading": "Permission Mode",
+    "mode_sub": "Approval Mode asks per app. Full Access skips app approvals.",
+    "mode_approval": "Approval Mode",
+    "mode_full": "Full Access",
+    "banner_approval": "Untrusted apps require approval. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request.",
+    "banner_full": "Full Access skips app approvals. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request. Blocked apps remain blocked.",
+    "driver_heading": "Driver & Policy Status",
+    "audit_heading": "Recent Audit Trail",
+    "audit_empty": "No audit records yet.",
+    "refresh": "Refresh",
+    "resume": "Resume desktop control",
+    "issue_stopped": "Desktop control is paused for all sessions. Select Resume desktop control to continue.",
+    "issue_error": "The driver health check failed. Check cua-driver and refresh.",
+    "stop": "Emergency Stop",
+    "stat_admin": "WebChat Role",
+    "stat_enabled": "Master Switch",
+    "stat_driver": "cua-driver",
+    "stat_ax": "Accessibility",
+    "stat_sr": "Screen Recording",
+    "stat_pending": "Pending Approvals",
+    "stat_blocked": "Blocked Apps"
+  },
+  "approval": {
+    "title": "Desktop Action Approval",
+    "app_label": "Target App",
+    "tool_label": "Action",
+    "args_label": "Parameters",
+    "full_title": "Enable Full Access for all sessions?",
+    "full_scope": "All sessions skip app approvals, even after restart. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request.",
+    "confirm_full": "Save and enable Full Access",
+    "status_confirmed_full": "Confirmed",
+    "approve_once": "Allow once",
+    "approve_app": "Trust app in session",
+    "deny": "Deny",
+    "status_pending": "Waiting for approval",
+    "status_approved_once": "Allowed once",
+    "status_approved_app": "Trusted for this session",
+    "status_denied": "Denied",
+    "status_timeout": "Approval timed out",
+    "status_cancelled": "Cancelled",
+    "timeout_hint": "Automatically denied if not confirmed in time",
+    "user_browser": "Capture this site in a hidden page using your personal Chrome login?",
+    "browser_login": "Open a separate Chrome window for you to sign in?",
+    "visible_input": "Allow this action to change the active window or focus?"
+  },
+  "config": {
+    "enabled": {
+      "description": "Enable local desktop control",
+      "hint": "Only WebChat administrators can control this desktop."
+    },
+    "permission_mode": {
+      "description": "Permission mode",
+      "labels": [
+        "Approval Mode",
+        "Full Access"
+      ],
+      "hint": "Full Access skips app approvals. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request."
+    },
+    "approval_timeout_seconds": {
+      "description": "Approval timeout (seconds)",
+      "hint": "Requests expire automatically. Reopening the chat keeps the original deadline."
+    },
+    "preapproved_apps": {
+      "description": "Pre-approved applications",
+      "hint": "Skip app approvals for these applications in all sessions. One-time confirmations still apply."
+    },
+    "blocked_apps": {
+      "description": "Blocked applications",
+      "hint": "Blocked applications take priority over pre-approved applications."
+    },
+    "cua_driver_command": {
+      "description": "cua-driver binary path (optional)",
+      "hint": "Leave blank for automatic discovery. Enter the absolute path only if discovery fails."
+    }
+  }
+}

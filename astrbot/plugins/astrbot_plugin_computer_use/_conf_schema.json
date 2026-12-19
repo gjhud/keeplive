@@ -1,0 +1,60 @@
+{
+  "enabled": {
+    "description": "启用本地桌面控制",
+    "type": "bool",
+    "default": false,
+    "hint": "仅允许 WebChat 管理员操控本机桌面。"
+  },
+  "permission_mode": {
+    "description": "权限模式",
+    "type": "string",
+    "default": "approval",
+    "options": [
+      "approval",
+      "full_access"
+    ],
+    "labels": [
+      "审批模式",
+      "跳过应用审批（Full Access）"
+    ],
+    "hint": "Full Access 跳过应用审批。前台或整屏输入、操作已有浏览器窗口、借用日常 Chrome 登录态和打开登录窗口都需逐次确认。"
+  },
+  "approval_timeout_seconds": {
+    "description": "审批超时（秒）",
+    "type": "int",
+    "default": 60,
+    "hint": "超时自动拒绝。重新打开会话不会延长等待时间。",
+    "condition": {
+      "permission_mode": "approval"
+    }
+  },
+  "preapproved_apps": {
+    "description": "预授权应用",
+    "type": "list",
+    "default": [],
+    "hint": "所有会话跳过这些应用的常规审批，仍保留逐次确认。",
+    "condition": {
+      "permission_mode": "approval"
+    }
+  },
+  "blocked_apps": {
+    "description": "应用黑名单",
+    "type": "list",
+    "default": [
+      "1Password",
+      "Keychain Access",
+      "Passwords",
+      "System Settings",
+      "System Preferences",
+      "Bitwarden",
+      "KeePassXC"
+    ],
+    "hint": "禁止操控的应用名称。黑名单优先于预授权。"
+  },
+  "cua_driver_command": {
+    "description": "cua-driver 路径（可选）",
+    "type": "string",
+    "default": "",
+    "hint": "留空自动查找。仅在无法识别安装位置时填写可执行文件的绝对路径。"
+  }
+}

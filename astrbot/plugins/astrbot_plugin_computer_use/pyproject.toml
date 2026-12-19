@@ -1,0 +1,33 @@
+[project]
+name = "astrbot-plugin-computer-use"
+version = "0.1.0"
+description = "AstrBot plugin for local desktop Computer Use in WebChat via cua-driver, with per-app consent and approval cards"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+requires-python = ">=3.12"
+# The plugin's own runtime dependencies. AstrBot (and its framework
+# dependencies, including mcp, Pillow, and pydantic) is provided by the
+# AstrBot process the plugin runs in.
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15,<3",
+    "ruff>=0.9,<1",
+    "Pillow>=10.0",
+]
+
+[tool.mypy]
+files = [
+    "src/policy.py",
+    "src/audit.py",
+    "src/model_profile.py",
+    "src/image_utils.py",
+    "src/messages.py",
+    "src/driver/base.py",
+]
+follow_imports = "skip"
+check_untyped_defs = true

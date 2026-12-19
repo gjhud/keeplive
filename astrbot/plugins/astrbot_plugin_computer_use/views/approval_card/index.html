@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 4px 0;
+    font: 13px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--astrbot-color-text, #1b1c1d);
+    background: transparent;
+  }
+  .card {
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    background: var(--astrbot-color-surface, #ffffff);
+    border-radius: 12px;
+    padding: 12px 14px;
+    max-width: 520px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    color: var(--astrbot-color-text-secondary, #666);
+  }
+  .badge.pending {
+    border-color: var(--astrbot-color-primary, #3c96ca);
+    color: var(--astrbot-color-primary, #3c96ca);
+  }
+  .badge.approved {
+    border-color: #16a34a;
+    color: #16a34a;
+  }
+  .badge.denied {
+    border-color: var(--astrbot-color-error, #f44336);
+    color: var(--astrbot-color-error, #f44336);
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .label {
+    color: var(--astrbot-color-text-secondary, #666);
+    white-space: nowrap;
+  }
+  .value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    word-break: break-word;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    appearance: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    background: transparent;
+    color: var(--astrbot-color-text, #1b1c1d);
+  }
+  button.primary {
+    background: var(--astrbot-color-primary, #3c96ca);
+    border-color: var(--astrbot-color-primary, #3c96ca);
+    color: var(--astrbot-color-on-primary, #ffffff);
+  }
+  button.danger {
+    color: var(--astrbot-color-error, #f44336);
+    border-color: var(--astrbot-color-error, #f44336);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .hint {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--astrbot-color-text-secondary, #666);
+  }
+</style>
+<body>
+<div class="card">
+  <div class="header">
+    <span class="title" id="title">Desktop Action Approval</span>
+    <span class="badge pending" id="status-badge">Waiting for approval</span>
+  </div>
+  <div class="meta">
+    <span class="label" id="app-label">Target App</span>
+    <span class="value" id="app-value">-</span>
+    <span class="label" id="tool-label">Action</span>
+    <span class="value" id="tool-value">-</span>
+    <span class="label" id="args-label">Parameters</span>
+    <span class="value" id="args-value">-</span>
+  </div>
+  <div class="actions">
+    <button type="button" class="primary" id="btn-once">Allow once</button>
+    <button type="button" id="btn-app">Trust app in session</button>
+    <button type="button" class="danger" id="btn-deny">Deny</button>
+  </div>
+  <div class="hint" id="hint"></div>
+</div>
+<script>
+(() => {
+  const bridge = window.AstrBotPluginView;
+  const titleEl = document.getElementById("title");
+  const statusEl = document.getElementById("status-badge");
+  const appLabelEl = document.getElementById("app-label");
+  const toolLabelEl = document.getElementById("tool-label");
+  const argsLabelEl = document.getElementById("args-label");
+  const appValueEl = document.getElementById("app-value");
+  const toolValueEl = document.getElementById("tool-value");
+  const argsValueEl = document.getElementById("args-value");
+  const hintEl = document.getElementById("hint");
+  const btnOnce = document.getElementById("btn-once");
+  const btnApp = document.getElementById("btn-app");
+  const btnDeny = document.getElementById("btn-deny");
+  const buttons = [btnOnce, btnApp, btnDeny];
+
+  let fullAccess = false;
+  let expiryTimer;
+  let expiresAt = 0;
+
+  function setStatusBadge(status) {
+    statusEl.className = "badge";
+    if (status === "pending") {
+      statusEl.classList.add("pending");
+      statusEl.textContent = bridge.t("approval.status_pending", "Waiting for approval");
+    } else if (status === "confirmed_full_access") {
+      statusEl.classList.add("approved");
+      statusEl.textContent = bridge.t("approval.status_confirmed_full", "Confirmed");
+    } else if (status === "approved_once") {
+      statusEl.classList.add("approved");
+      statusEl.textContent = bridge.t("approval.status_approved_once", "Allowed once");
+    } else if (status === "approved_app") {
+      statusEl.classList.add("approved");
+      statusEl.textContent = bridge.t("approval.status_approved_app", "Trusted for this session");
+    } else if (status === "denied") {
+      statusEl.classList.add("denied");
+      statusEl.textContent = bridge.t("approval.status_denied", "Denied");
+    } else if (status === "expired" || status === "timeout") {
+      statusEl.classList.add("denied");
+      statusEl.textContent = bridge.t("approval.status_timeout", "Approval timed out");
+    } else {
+      statusEl.classList.add("denied");
+      statusEl.textContent = bridge.t("approval.status_cancelled", "Cancelled");
+    }
+  }
+
+  function render(view) {
+    const data = view?.data || {};
+    fullAccess = data.full_access;
+    if (fullAccess) {
+      titleEl.textContent = bridge.t("approval.full_title", "Enable Full Access for all sessions?");
+    } else if (data.browser_profile === "user") {
+      titleEl.textContent = bridge.t("approval.user_browser", "Capture this site in a hidden page using your personal Chrome login?");
+    } else if (data.browser_login) {
+      titleEl.textContent = bridge.t("approval.browser_login", "Open a separate Chrome window for you to sign in?");
+    } else {
+      titleEl.textContent = data.once_only
+        ? bridge.t("approval.visible_input", "Allow this action to change the active window or focus?")
+        : bridge.t("approval.title", "Desktop Action Approval");
+    }
+    appLabelEl.textContent = bridge.t("approval.app_label", "Target App");
+    toolLabelEl.textContent = bridge.t("approval.tool_label", "Action");
+    argsLabelEl.textContent = bridge.t("approval.args_label", "Parameters");
+    btnApp.hidden = fullAccess || data.once_only;
+    btnOnce.textContent = fullAccess
+      ? bridge.t("approval.confirm_full", "Save and enable Full Access")
+      : bridge.t("approval.approve_once", "Allow once");
+    btnApp.textContent = bridge.t("approval.approve_app", "Trust app in session");
+    btnDeny.textContent = bridge.t("approval.deny", "Deny");
+
+    appValueEl.textContent = data.app_name || "-";
+    toolValueEl.textContent = data.tool_name || "-";
+    argsValueEl.textContent = fullAccess
+      ? bridge.t("approval.full_scope", "All sessions skip app approvals, even after restart. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request.")
+      : data.args_summary || "{}";
+
+    clearTimeout(expiryTimer);
+    expiresAt = data.status === "pending" ? data.expires_at_ms : 0;
+    const remaining = expiresAt - Date.now();
+    const pending = remaining > 0;
+    const expired = data.status === "pending" && !pending;
+    setStatusBadge(expired ? "timeout" : data.status);
+    buttons.forEach((btn) => { btn.disabled = !pending; });
+    if (pending) {
+      expiryTimer = setTimeout(() => {
+        setStatusBadge("timeout");
+        buttons.forEach((btn) => { btn.disabled = true; });
+        hintEl.textContent = "";
+      }, remaining);
+    }
+    hintEl.textContent = pending && data.timeout_seconds
+      ? `${bridge.t("approval.timeout_hint", "Automatically denied if not confirmed in time")} (${data.timeout_seconds}s)`
+      : "";
+  }
+
+  async function submit(actionId) {
+    buttons.forEach((btn) => { btn.disabled = true; });
+    try {
+      await bridge.view.action(actionId);
+    } catch (error) {
+      if (expiresAt > Date.now()) {
+        buttons.forEach((btn) => { btn.disabled = false; });
+        hintEl.textContent = error?.message || "Action failed.";
+      }
+    }
+  }
+
+  btnOnce.addEventListener("click", () => submit(fullAccess ? "confirm_full_access" : "approve_once"));
+  btnApp.addEventListener("click", () => submit("approve_app"));
+  btnDeny.addEventListener("click", () => submit("deny"));
+
+  bridge.ready().then(() => {
+    bridge.view.subscribe(render);
+  });
+})();
+</script>
+</body>
+</html>

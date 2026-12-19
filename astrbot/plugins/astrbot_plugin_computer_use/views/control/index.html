@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--astrbot-color-text, #1b1c1d);
+    background: var(--astrbot-color-background, #ffffff);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+  .card {
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    background: var(--astrbot-color-surface, #ffffff);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  h2 { margin: 0 0 10px; font-size: 15px; }
+  .muted { color: var(--astrbot-color-text-secondary, #666); font-size: 13px; }
+  .segmented {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    background: var(--astrbot-color-background, #f6f7f9);
+  }
+  button {
+    appearance: none;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--astrbot-color-text, #1b1c1d);
+  }
+  .segmented button { border-color: transparent; }
+  .segmented button.active {
+    background: var(--astrbot-color-primary, #3c96ca);
+    color: var(--astrbot-color-on-primary, #ffffff);
+  }
+  .segmented button.active.warn {
+    background: #d97706;
+    color: #ffffff;
+  }
+  button.danger {
+    color: var(--astrbot-color-error, #f44336);
+    border-color: var(--astrbot-color-error, #f44336);
+  }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .banner {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+  }
+  .banner.warn {
+    border-color: #d97706;
+    background: rgba(217, 119, 6, 0.1);
+  }
+  .setup-card:not([hidden]) {
+    border-color: rgba(217, 119, 6, 0.45);
+    background: rgba(217, 119, 6, 0.08);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .setup-card.is-error {
+    border-color: rgba(244, 67, 54, 0.4);
+    background: rgba(244, 67, 54, 0.08);
+  }
+  .setup-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #d97706;
+  }
+  .setup-card.is-error .setup-icon {
+    color: var(--astrbot-color-error, #f44336);
+  }
+  .setup-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .setup-steps {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .stat .k { font-size: 12px; color: var(--astrbot-color-text-secondary, #666); }
+  .stat .v { font-size: 14px; font-weight: 600; margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+  .audit-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .audit-list li {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--astrbot-color-border, #d0d0d0);
+    word-break: break-word;
+  }
+</style>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="row">
+      <div>
+        <h1 id="page-title">Desktop Computer Use</h1>
+        <div class="muted" id="page-desc">Switch permission modes, inspect driver status, or stop active sessions.</div>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-refresh">Refresh</button>
+        <button type="button" class="danger" id="btn-stop">Emergency Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card setup-card" id="setup-card" hidden role="status">
+    <svg class="setup-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <div class="setup-body">
+      <h2 id="setup-title">Setup Required</h2>
+      <div class="muted" id="setup-summary">Complete the steps below before using desktop control in WebChat:</div>
+      <ol class="setup-steps" id="setup-steps"></ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2 id="mode-heading">Permission Mode</h2>
+        <div class="muted" id="mode-sub">Approval Mode asks per app. Full Access skips app approvals.</div>
+      </div>
+      <div class="segmented" role="group" aria-label="Permission Mode">
+        <button type="button" id="btn-approval">Approval Mode</button>
+        <button type="button" id="btn-full">Full Access</button>
+      </div>
+    </div>
+    <div class="banner" id="mode-banner"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="driver-heading">Driver &amp; Policy Status</h2>
+    <div class="grid" id="status-grid"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="audit-heading">Recent Audit Trail</h2>
+    <ul class="audit-list" id="audit-list"></ul>
+  </div>
+</div>
+
+<script>
+(() => {
+  const bridge = window.AstrBotPluginView;
+  const btnRefresh = document.getElementById("btn-refresh");
+  const btnStop = document.getElementById("btn-stop");
+  const btnApproval = document.getElementById("btn-approval");
+  const btnFull = document.getElementById("btn-full");
+  const modeBanner = document.getElementById("mode-banner");
+  const setupCard = document.getElementById("setup-card");
+  const setupTitle = document.getElementById("setup-title");
+  const setupSummary = document.getElementById("setup-summary");
+  const setupSteps = document.getElementById("setup-steps");
+  const statusGrid = document.getElementById("status-grid");
+  const auditList = document.getElementById("audit-list");
+
+  let stopped = false;
+
+  function applyTexts() {
+    document.getElementById("page-title").textContent = bridge.t("pages.control.title", "Desktop Computer Use");
+    document.getElementById("page-desc").textContent = bridge.t("pages.control.description", "Switch permission modes, inspect driver status, or stop active sessions.");
+    document.getElementById("mode-heading").textContent = bridge.t("control.mode_heading", "Permission Mode");
+    document.getElementById("mode-sub").textContent = bridge.t("control.mode_sub", "Approval Mode asks per app. Full Access skips app approvals.");
+    document.getElementById("driver-heading").textContent = bridge.t("control.driver_heading", "Driver & Policy Status");
+    document.getElementById("audit-heading").textContent = bridge.t("control.audit_heading", "Recent Audit Trail");
+    btnRefresh.textContent = bridge.t("control.refresh", "Refresh");
+    btnStop.textContent = stopped
+      ? bridge.t("control.resume", "Resume desktop control")
+      : bridge.t("control.stop", "Emergency Stop");
+    btnApproval.textContent = bridge.t("control.mode_approval", "Approval Mode");
+    btnFull.textContent = bridge.t("control.mode_full", "Full Access");
+  }
+
+  function renderStatus(data) {
+    const policy = data?.policy || {};
+    const driver = data?.driver || {};
+    const setup = data?.setup || {};
+    const mode = policy.permission_mode || "approval";
+    const isFull = mode === "full_access";
+
+    stopped = driver.overall === "stopped";
+    applyTexts();
+    const issues = Array.isArray(setup.issues) ? setup.issues : [];
+    setupSteps.innerHTML = "";
+    if (issues.length) {
+      const hasError = issues.includes("driver_missing") || issues.includes("driver_error") || issues.includes("permissions_missing");
+      setupCard.className = hasError ? "card setup-card is-error" : "card setup-card";
+      setupTitle.textContent = bridge.t("control.setup_title", "Setup Required Before Using Computer Use");
+      setupSummary.textContent = bridge.t("control.setup_summary", "Complete the items below before sending desktop tasks in WebChat:");
+      const user = setup.username || "astrbot";
+      const issueTextMap = {
+        stopped: bridge.t("control.issue_stopped", "Desktop control is paused for all sessions. Select Resume desktop control to continue."),
+        driver_error: driver.error || bridge.t("control.issue_error", "The driver health check failed. Check cua-driver and refresh."),
+        admin_only: bridge
+          .t("control.issue_admin", `Add "${user}" under Config → Access Control → Administrators (admins_id) and save.`)
+          .replace("{user}", user),
+        plugin_disabled: bridge.t("control.issue_enabled", "Turn on enabled under Plugins → Local Desktop Computer Use → Config and save."),
+        driver_missing: bridge.t("control.issue_driver", "Install cua-driver on the host or set cua_driver_command in plugin config."),
+        permissions_missing: bridge.t("control.issue_permissions", "Grant Accessibility and Screen Recording permissions to Cua Driver in System Settings."),
+      };
+      for (const code of issues) {
+        const li = document.createElement("li");
+        li.textContent = issueTextMap[code] || code;
+        setupSteps.append(li);
+      }
+      setupCard.hidden = false;
+    } else {
+      setupCard.hidden = true;
+    }
+
+    btnApproval.className = !isFull ? "active" : "";
+    btnFull.className = isFull ? "active warn" : "";
+    modeBanner.className = isFull ? "banner warn" : "banner";
+    modeBanner.textContent = isFull
+      ? bridge.t("control.banner_full", "Full Access skips app approvals. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request. Blocked apps remain blocked.")
+      : bridge.t("control.banner_approval", "Untrusted apps require approval. Confirm each foreground or desktop input, input to an existing browser window, use of personal Chrome, and sign-in window request.");
+
+    const adminRoleLabel = `${setup.username || "-"} (${setup.is_admin ? "admin" : "member"})`;
+    const stats = [
+      [bridge.t("control.stat_admin", "WebChat Role"), adminRoleLabel],
+      [bridge.t("control.stat_enabled", "Master Switch"), String(Boolean(policy.enabled))],
+      [bridge.t("control.stat_driver", "cua-driver"), stopped ? "stopped" : driver.installed ? `${driver.driver_version || "installed"} (${driver.overall || "ok"})` : "missing"],
+      [bridge.t("control.stat_ax", "Accessibility"), String(Boolean(driver.accessibility))],
+      [bridge.t("control.stat_sr", "Screen Recording"), String(Boolean(driver.screen_recording))],
+      [bridge.t("control.stat_pending", "Pending Approvals"), String(data?.pending_approvals ?? 0)],
+      [bridge.t("control.stat_blocked", "Blocked Apps"), (policy.blocked_apps || []).length + " apps"],
+    ];
+    statusGrid.innerHTML = "";
+    for (const [k, v] of stats) {
+      const box = document.createElement("div");
+      box.className = "stat";
+      const ke = document.createElement("div");
+      ke.className = "k";
+      ke.textContent = k;
+      const ve = document.createElement("div");
+      ve.className = "v";
+      ve.textContent = v;
+      box.append(ke, ve);
+      statusGrid.append(box);
+    }
+
+    const entries = (data?.recent_audit || []).slice().reverse();
+    auditList.innerHTML = "";
+    if (!entries.length) {
+      const li = document.createElement("li");
+      li.textContent = bridge.t("control.audit_empty", "No audit records yet.");
+      auditList.append(li);
+      return;
+    }
+    for (const item of entries) {
+      const li = document.createElement("li");
+      li.textContent = `[${item.phase}] ${item.tool} | app=${item.app} | decision=${item.decision || "-"} | ok=${item.ok}`;
+      auditList.append(li);
+    }
+  }
+
+  async function refresh() {
+    btnRefresh.disabled = true;
+    try {
+      const data = await bridge.apiGet("status");
+      renderStatus(data);
+    } catch (err) {
+      modeBanner.className = "banner warn";
+      modeBanner.textContent = err?.message || "Failed to load status.";
+    } finally {
+      btnRefresh.disabled = false;
+    }
+  }
+
+  async function setMode(mode) {
+    btnApproval.disabled = true;
+    btnFull.disabled = true;
+    try {
+      await bridge.apiPost("mode", { mode });
+      await refresh();
+    } catch (err) {
+      await refresh();
+      modeBanner.className = "banner warn";
+      modeBanner.textContent = err.message;
+    } finally {
+      btnApproval.disabled = false;
+      btnFull.disabled = false;
+    }
+  }
+
+  async function toggleStop() {
+    btnStop.disabled = true;
+    try {
+      await bridge.apiPost(stopped ? "resume" : "stop", {});
+      await refresh();
+    } catch (err) {
+      modeBanner.className = "banner warn";
+      modeBanner.textContent = err.message;
+    } finally {
+      btnStop.disabled = false;
+    }
+  }
+
+  btnRefresh.addEventListener("click", refresh);
+  btnStop.addEventListener("click", toggleStop);
+  btnApproval.addEventListener("click", () => setMode("approval"));
+  btnFull.addEventListener("click", () => setMode("full_access"));
+
+  bridge.ready().then(() => {
+    bridge.onContext(applyTexts);
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>

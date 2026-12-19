@@ -863,6 +863,11 @@ class BiliKards(Star):
         except Exception as exc:
             self.logger.warning("Manual deck Web API registration failed: %s", exc)
 
+        # 每 4 小时清扫一次图片缓存，避免长期无人出图时过期文件堆积。
+        self._cache_sweeper = asyncio.create_task(
+            deck_image.sweep_caches_forever(logger=self.logger)
+        )
+
     def _get_browser_service(self):
         """Lazily locate the PlaywrightTool shared browser service (Star lookup)."""
         if self._browser_service is not None:
@@ -3671,6 +3676,13 @@ class BiliKards(Star):
         return self._collect_tool_text(results) or "完成"
 
     async def terminate(self):
+        sweeper = getattr(self, "_cache_sweeper", None)
+        if sweeper is not None and not sweeper.done():
+            sweeper.cancel()
+            try:
+                await asyncio.wait_for(sweeper, timeout=3.0)
+            except (asyncio.CancelledError, asyncio.TimeoutError, Exception):
+                pass
         # 浏览器页面/HTTP 会话可能属于已终止的其他插件（如全量重载时
         # playwright_tools 先被卸载），对这些资源 close() 会永远挂住，
         # 导致整次 reload 卡死。因此每个关闭操作都加超时兜底。

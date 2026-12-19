@@ -162,16 +162,15 @@ function Start-Astrbot {
 function Get-AllKeepAlivePids {
     try {
         $pids = @()
-        Get-Process powershell -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $PID } | ForEach-Object { $pids += $_.Id }
-        $cmdLines = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -in $pids } | Select-Object ProcessId,CommandLine
-        foreach ($c in $cmdLines) {
-            try {
-                if ($c.CommandLine -like "*keepalive_astrbot.ps1*") {
-                    $c.ProcessId
-                }
-            } catch { }
+        Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID } | ForEach-Object {
+            $cl = $_.CommandLine
+            # 只认真实以 -File 方式加载本脚本的实例，避免把命令行里提到脚本名的其他进程算成重复
+            if ($cl -and $cl -match '-File\s+"?[^"]*keepalive_astrbot\.ps1') {
+                $pids += $_.ProcessId
+            }
         }
-    } catch { }
+        return $pids
+    } catch { return @() }
 }
 
 function Register-SelfRestart {
@@ -182,7 +181,8 @@ function Register-SelfRestart {
             $taskTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Seconds 30)
             $taskSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
             $user = [Environment]::UserName
-            Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Settings $taskSettings -User $user -Force | Out-Null
+            $pass = $null
+            Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Settings $taskSettings -User $user -Force -ErrorAction Stop | Out-Null
             Write-KeepAliveLog "自重启任务已注册：$taskName" 'INFO'
         }
     } catch {
@@ -268,8 +268,7 @@ while ($true) {
         $now = [DateTime]::UtcNow.Ticks
         if (($now - $LogRotateLast) -gt ([TimeSpan]::FromMinutes(30).Ticks)) {
             $script:LogRotateLast = $now
-            $rotated = Invoke-LogRotate -Paths @($Root, (Join-Path $Root 'data')) `
-                -Threshold $LogRotateThreshold -Chunk $LogRotateChunk -Include $LogRotateInclude
+            $rotated = Invoke-LogRotate
             if ($rotated -gt 0) {
                 Write-KeepAliveLog "本轮轮转完成，处理 $rotated 个文件" 'INFO'
             }

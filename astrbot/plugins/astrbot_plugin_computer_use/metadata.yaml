@@ -1,0 +1,35 @@
+﻿name: astrbot_plugin_computer_use
+display_name: 鏈湴妗岄潰鎺у埗
+short_desc: 閫氳繃 cua-driver 鍦?WebChat 涓敤鑷劧璇█瀹夊叏鎿嶆帶鏈満妗岄潰銆?
+desc: 鍦?WebChat 涓敤鑷劧璇█鎿嶆帶鏈満妗岄潰锛屾敮鎸佹寜搴旂敤瀹℃壒锛岃嚜鍔ㄨ瘑鍒綋鍓嶄細璇濈殑妯″瀷銆?
+version: 0.1.0
+author: wcqqq1214
+repo: https://github.com/wcqqq1214/astrbot_plugin_computer_use
+category: agent
+tags:
+  - computer-use
+  - cua-driver
+  - webchat
+  - desktop
+  - mcp
+astrbot_version: ">=4.29.4"
+views:
+  - name: control
+    target: plugin_page
+    title: 妗岄潰鎺у埗
+    description: 鍒囨崲瀹℃壒妯″紡涓?Full Access锛屾煡鐪嬮┍鍔ㄧ姸鎬佷笌瀹¤璁板綍銆?
+  - name: approval_card
+    target: chat_message
+    title: Computer Use Approval
+    description: Approve or deny a desktop action for an application.
+    version: 1
+    actions:
+      - approve_once
+      - approve_app
+      - confirm_full_access
+      - deny
+  - name: error_card
+    target: chat_message
+    title: Computer Use Setup
+    description: Displays missing prerequisites or driver errors with fix steps.
+    version: 1
