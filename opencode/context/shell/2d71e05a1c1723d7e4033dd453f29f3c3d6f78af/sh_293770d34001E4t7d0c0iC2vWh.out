@@ -1,0 +1,12 @@
+start free: 2,905 MB
+== project temp ==
+     860.4 MB  data\temp contents
+== event logs ==
+     365.1 MB  event logs (non-Security)
+== LCU residue ==
+   1,350.7 MB  C:\Windows\servicing\LCU
+== misc ==
+      13.3 MB  C:\Windows\WinSxS\Temp
+      35.3 MB  C:\Windows\SoftwareDistribution\DataStore
+       0.6 MB  C:\Windows\System32\winevt\Logs
+end free: 5,530 MB | this batch freed: 2,625 MB

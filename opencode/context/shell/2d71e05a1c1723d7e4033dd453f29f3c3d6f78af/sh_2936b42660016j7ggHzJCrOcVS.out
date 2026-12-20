@@ -1,0 +1,27 @@
+== root big files ==
+
+Name                MB
+----                --
+pagefile.sys      6898
+DumpStack.log.tmp    0
+
+
+== depth-1 dirs ==
+---- C:\ ----
+
+     MB Path                        
+     -- ----                        
+16757.6 C:\Windows                  
+16073.8 C:\Users                    
+ 3508.9 C:\Program Files (x86)      
+ 2069.8 C:\Program Files            
+ 1683.6 C:\ProgramData              
+ 1185.8 C:\SnowCat.Portable         
+  490.7 C:\Recovery                 
+    0.2 C:\inetpub                  
+      0 C:\Documents and Settings   
+      0 C:\$Recycle.Bin             
+      0 C:\PerfLogs                 
+      0 C:\System Volume Information
+
+

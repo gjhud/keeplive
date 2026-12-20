@@ -1,0 +1,100 @@
+---- C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿ ----
+
+Type     MB Name                       
+----     -- ----                       
+DIR  1853.7 data                       
+DIR   597.4 SnowCatQQ                  
+DIR   266.7 backup                     
+DIR   244.8 local_embedding            
+DIR      68 kards_engine               
+FILE   17.7 astrbot-20261218-230222.log
+FILE   13.1 astrbot-20261210-145325.log
+DIR    10.7 temp                       
+FILE    9.3 astrbot-20261209-083931.log
+FILE    5.7 astrbot-20261214-102509.log
+FILE    5.2 astrbot-20261220-200654.log
+FILE    1.6 congling_alias.db          
+FILE    0.8 rotate-logs.log            
+DIR     0.6 plugin_backups             
+
+
+---- C:\Users\Administrator\Documents\keeplive ----
+
+Type    MB Name       
+----    -- ----       
+DIR  652.9 .git       
+DIR  346.1 opencode   
+DIR  226.6 astrbot    
+FILE     0 MANIFEST.md
+FILE     0 RESTORE.md 
+FILE     0 .gitignore 
+FILE     0 backup.log 
+
+
+---- C:\Users\Administrator\AppData\Local\camoufox\camoufox ----
+
+Type   MB Name 
+----   -- ---- 
+DIR  2468 Cache
+
+
+== SnowCat processes ==
+== SnowCat folder files ==
+
+Mode   Length  Name                                         
+----   ------  ----                                         
+da----         extension                                    
+da----         versions                                     
+-a---- 19136   api-ms-win-core-console-l1-1-0.dll           
+-a---- 18112   api-ms-win-core-datetime-l1-1-0.dll          
+-a---- 18112   api-ms-win-core-debug-l1-1-0.dll             
+-a---- 18624   api-ms-win-core-errorhandling-l1-1-0.dll     
+-a---- 22208   api-ms-win-core-file-l1-1-0.dll              
+-a---- 18624   api-ms-win-core-file-l1-2-0.dll              
+-a---- 18624   api-ms-win-core-file-l2-1-0.dll              
+-a---- 18624   api-ms-win-core-handle-l1-1-0.dll            
+-a---- 18624   api-ms-win-core-heap-l1-1-0.dll              
+-a---- 18624   api-ms-win-core-interlocked-l1-1-0.dll       
+-a---- 19136   api-ms-win-core-libraryloader-l1-1-0.dll     
+-a---- 21184   api-ms-win-core-localization-l1-2-0.dll      
+-a---- 19136   api-ms-win-core-memory-l1-1-0.dll            
+-a---- 18624   api-ms-win-core-namedpipe-l1-1-0.dll         
+-a---- 19648   api-ms-win-core-processenvironment-l1-1-0.dll
+-a---- 20672   api-ms-win-core-processthreads-l1-1-0.dll    
+-a---- 19136   api-ms-win-core-processthreads-l1-1-1.dll    
+-a---- 18120   api-ms-win-core-profile-l1-1-0.dll           
+-a---- 18624   api-ms-win-core-rtlsupport-l1-1-0.dll        
+-a---- 18624   api-ms-win-core-string-l1-1-0.dll            
+-a---- 20672   api-ms-win-core-synch-l1-1-0.dll             
+-a---- 19136   api-ms-win-core-synch-l1-2-0.dll             
+-a---- 19656   api-ms-win-core-sysinfo-l1-1-0.dll           
+-a---- 18624   api-ms-win-core-timezone-l1-1-0.dll          
+-a---- 18624   api-ms-win-core-util-l1-1-0.dll              
+-a---- 19648   api-ms-win-crt-conio-l1-1-0.dll              
+-a---- 22720   api-ms-win-crt-convert-l1-1-0.dll            
+-a---- 19136   api-ms-win-crt-environment-l1-1-0.dll        
+-a---- 20672   api-ms-win-crt-filesystem-l1-1-0.dll         
+-a---- 19136   api-ms-win-crt-heap-l1-1-0.dll               
+-a---- 19136   api-ms-win-crt-locale-l1-1-0.dll             
+-a---- 27840   api-ms-win-crt-math-l1-1-0.dll               
+-a---- 26304   api-ms-win-crt-multibyte-l1-1-0.dll          
+-a---- 70848   api-ms-win-crt-private-l1-1-0.dll            
+-a---- 19648   api-ms-win-crt-process-l1-1-0.dll            
+-a---- 23232   api-ms-win-crt-runtime-l1-1-0.dll            
+-a---- 24768   api-ms-win-crt-stdio-l1-1-0.dll              
+-a---- 24768   api-ms-win-crt-string-l1-1-0.dll             
+-a---- 21184   api-ms-win-crt-time-l1-1-0.dll               
+-a---- 19136   api-ms-win-crt-utility-l1-1-0.dll            
+-a---- 567336  msvcp140.dll                                 
+-a---- 1718832 QQ.exe                                       
+-a---- 2052656 QQEX.exe                                     
+-a---- 156208  qq_shell_extension_32.dll                    
+-a---- 385576  qq_shell_extension_64.dll                    
+-a---- 281     snowcat-portable.json                        
+-a---- 997056  ucrtbase.dll                                 
+-a---- 643624  Uninstall.exe                                
+-a---- 181808  vcomp140.dll                                 
+-a---- 97152   vcruntime140.dll                             
+-a---- 38432   vcruntime140_1.dll                           
+
+

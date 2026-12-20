@@ -1,0 +1,44 @@
+{"id": "openai-responses/Agents-A1", "enable": true, "provider_source_id": "openai-responses", "model": "Agents-A1", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {"max_output_tokens": 16384}, "max_context_tokens": 128000}
+{"id": "openai-responses/Sage-S2.1-Flash", "enable": true, "provider_source_id": "openai-responses", "model": "Sage-S2.1-Flash", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {"max_output_tokens": 16384}, "max_context_tokens": 128000}
+{"id": "openai-responses/deepseek-v4.1-flash-1017", "enable": true, "provider_source_id": "openai-responses", "model": "deepseek-v4.1-flash-1017", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {"max_output_tokens": 16384}, "max_context_tokens": 1048576}
+{"id": "openai-responses_1/sensenova-6.8-flash-lite", "enable": true, "provider_source_id": "openai-responses_1", "model": "sensenova-6.8-flash-lite", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "openai-responses_1/sensenova-6.8-flash", "enable": true, "provider_source_id": "openai-responses_1", "model": "sensenova-6.8-flash", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "openai-responses_1/glm-5.3", "enable": true, "provider_source_id": "openai-responses_1", "model": "glm-5.3", "modalities": ["text", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "openai_embedding", "type": "openai_embedding", "provider": "openai", "provider_type": "embedding", "hint": "provider_group.provider.openai_embedding.hint", "enable": true, "embedding_api_key": "local", "embedding_api_base": "http://127.0.0.1:8788/v1", "embedding_model": "BAAI/bge-small-zh-v1.5", "embedding_dimensions": 512, "embedding_dimensions_mode": "auto", "timeout": 20, "proxy": ""}
+{"id": "openai-responses/glm-5.3", "enable": true, "provider_source_id": "openai-responses", "model": "glm-5.3", "modalities": ["text", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "openai-responses/Atria-Dawn", "enable": true, "provider_source_id": "openai-responses", "model": "Atria-Dawn", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 0}
+{"id": "zhipu/glm-4.7-flash", "enable": true, "provider_source_id": "zhipu", "model": "glm-4.7-flash", "modalities": ["text", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "zhipu/glm-4-flash-250414", "enable": true, "provider_source_id": "zhipu", "model": "glm-4-flash-250414", "modalities": ["text", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "zhipu/glm-z1-flash", "enable": true, "provider_source_id": "zhipu", "model": "glm-z1-flash", "modalities": ["text", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "zhipu/glm-4.6v-flash", "enable": true, "provider_source_id": "zhipu", "model": "glm-4.6v-flash", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "zhipu/glm-4v-flash", "enable": true, "provider_source_id": "zhipu", "model": "glm-4v-flash", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "zhipu/glm-4.1v-thinking-flash", "enable": true, "provider_source_id": "zhipu", "model": "glm-4.1v-thinking-flash", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+{"id": "openai-responses_1/sensenova-u1.6-lite", "enable": true, "provider_source_id": "openai-responses_1", "model": "sensenova-u1.6-lite", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+
+== subagent router keys ==
+{'main_enable': True, 'remove_main_duplicate_tools': False}
+
+== recent log model mentions ==
+[19:17:06.452] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���õ�ֻ�� best/verdict/top������Ӱ�졣�������� [ͼƬ]
+[19:17:44.125] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���سɹ�������ʵ��ڶ˵�����֤һ�� [ͼƬ]
+[19:18:27.096] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �˵��˻��Ǿɽ��������û���´�����Ч����������о�ģ��ʵ����CACHE_VERSION ���� [ͼƬ]
+[19:19:08.494] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ����û�����߼���Ч���������еĸ����������Ǹĵ��Ƿ��ļ����˶Բ��ʵ�ʼ���·�� [ͼƬ]
+[19:19:24.059] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ����û��Ч���һ���ʶͼ����ߵĲ��� `search`���� main.py ������·�� [ͼƬ]
+[19:19:40.988] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���سɹ���������Ǿɵġ����������� `_art_searcher` ��ʵ�����滹���žɴ�������� CACHE_VERSION ǿ���ؽ� searcher ʵ�� [ͼƬ]
+[19:20:00.595] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �� CACHE_VERSION ���ò����Ϊ������������ڣ������� 200 ��ȫ���ؽ�����������㷨û�� ��ֱ�����þɻ����ļ����� [ͼƬ]
+[19:20:23.295] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��������㷨û������ѯ��Ķ���Ӱ��⻺�档ֱ�Ӹ��� v6 ���棬���� 200 ��ȫ���ؽ� [ͼƬ]
+[19:20:50.693] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����Ѿ�λ�������������´�����Ч [ͼƬ]
+[19:21:19.566] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ������Ч�ˡ�����ʵ�������֤һ�ζ˵��� [ͼƬ]
+[19:21:35.255] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���Ǿɽ��������ʶͼ�����ߵ��� web_api.py ����·���������� main.py �� searcher [ͼƬ]
+[19:21:45.392] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[19:22:01.801] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����ߵĿ�������һ�ݴ��롣ȫ��Ŀ��һ��ʶͼʵ�� [ͼƬ]
+[19:22:27.849] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���߻����ؾɽ����������ȷʵ�����ˡ�����һ�������־ȷ�����еĵ������ķݴ��� [ͼƬ]
+[19:22:40.945] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[19:22:58.748] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[19:23:14.794] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[19:23:25.082] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: search() ����û�����á���ʶͼ�����ߵ�����һ��·������ kards_art_search ������ߵ��������� [ͼƬ]
+[19:23:42.673] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��ȫ��Ŀ�е������������� [ͼƬ]
+[19:24:27.989] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc �������ڡ�A STRbot�õ����ĸ�AP��ģ�ͣ�
+[19:24:28.628] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+[19:24:50.976] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ȫ��Ŀɨ̫����ֱ�Ӷ�λ main.py �� kards_art_search �Ķ��� [ͼƬ]
+[19:24:58.639] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 

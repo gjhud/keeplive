@@ -1,0 +1,4 @@
+subagent keys: ['main_enable', 'remove_main_duplicate_tools', 'router_system_prompt', 'agents']
+main_enable => true
+remove_main_duplicate_tools => false
+agents => []

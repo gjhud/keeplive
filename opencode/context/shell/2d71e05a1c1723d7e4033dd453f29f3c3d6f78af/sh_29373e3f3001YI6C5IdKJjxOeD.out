@@ -1,0 +1,75 @@
+== camoufox browsers ==
+
+  MB Name     Modified           
+  -- ----     --------           
+2468 official 2026/12/11 18:46:11
+
+
+== SnowCatQQ ==
+
+Mode   Length Name                       LastWriteTime     
+----   ------ ----                       -------------     
+d--h--        .git                       2026/12/19 2:09:50
+d-----        .github                    2026/12/19 1:49:41
+d-----        .vscode                    2026/12/19 1:49:41
+d-----        docs-open                  2026/12/19 1:49:41
+d-----        node_modules               2026/12/19 2:13:30
+d-----        packages                   2026/12/19 1:49:42
+d-----        projects                   2026/12/19 1:49:43
+d-----        release-tools              2026/12/19 1:49:43
+d-----        scripts                    2026/12/19 1:49:43
+-a---- 634    .editorconfig              2026/12/19 1:49:41
+-a---- 259    .gitignore                 2026/12/19 1:49:41
+-a---- 4637   CHARTER.md                 2026/12/19 1:49:41
+-a---- 5350   CODE_OF_CONDUCT.md         2026/12/19 1:49:41
+-a---- 1300   eslint.config.js           2026/12/19 1:49:41
+-a---- 1218   LICENSE                    2026/12/19 1:49:41
+-a---- 256468 logo.png                   2026/12/19 1:49:41
+-a---- 1411   package.json               2026/12/19 1:49:41
+-a---- 1411   package.json.orig          2026/12/19 1:49:41
+-a---- 577991 pnpm-lock.yaml             2026/12/19 1:49:43
+-a---- 210    pnpm-workspace.yaml        2026/12/19 2:11:09
+-a---- 3508   README-SNOWCAT.md          2026/12/19 1:49:41
+-a---- 41571  README.md                  2026/12/19 1:49:41
+-a---- 240    SECURITY.md                2026/12/19 1:49:41
+-a---- 5359   snowcat-doctor.ps1         2026/12/19 1:49:43
+-a---- 2136   snowcat-launch-9937.ps1    2026/12/19 1:49:43
+-a---- 9212   snowcat-launch.ps1         2026/12/19 1:49:43
+-a---- 1724   snowcat-logo.png           2026/12/19 1:49:43
+-a---- 6224   snowcat-portable-maker.ps1 2026/12/19 1:49:43
+-a---- 5432   snowcat-qq-unpack.ps1      2026/12/19 1:49:43
+-a---- 2557   tsconfig.base.json         2026/12/19 1:49:43
+
+
+== RAM / pagefile ==
+
+
+TotalPhysicalMemory      : 4142182400
+AutomaticManagedPagefile : False
+
+
+
+
+
+Name        : C:\pagefile.sys
+InitialSize : 6898
+MaximumSize : 6898
+
+
+
+== ProgramData\Microsoft ==
+
+    MB Name                 
+    -- ----                 
+1307.9 Windows Defender     
+  13.5 EdgeUpdate           
+     9 Diagnosis            
+   7.4 Windows              
+   6.3 Network              
+   1.2 User Account Pictures
+   1.2 Device Stage         
+   0.6 UEV                  
+   0.5 Storage Health       
+     0 Speech_OneCore       
+
+

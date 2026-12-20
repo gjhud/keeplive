@@ -1,0 +1,27 @@
+C: used=34.5GB free=5.4GB total=39.9GB
+== services ==
+
+Name       Status StartType
+----       ------ ---------
+BITS      Stopped    Manual
+WinDefend Running Automatic
+wuauserv  Stopped    Manual
+
+
+== astrbot ==
+
+   Id ProcessName StartTime          
+   -- ----------- ---------          
+11200 astrbot     2026/12/20 20:07:06
+ 4472 python      2026/12/17 13:12:21
+ 5496 python      2026/12/17 13:12:21
+ 8016 python      2026/12/20 20:07:06
+11004 python      2026/12/20 20:07:06
+
+
+== key dirs now ==
+   177.9 MB  C:\Users\Administrator\AppData\Local\uv\cache
+GONE            C:\Users\Administrator\AppData\Local\pnpm-cache
+    17.5 MB  C:\Windows\servicing\LCU
+     0.1 MB  C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿\data\temp
+    39.5 MB  C:\Windows\System32\winevt\Logs

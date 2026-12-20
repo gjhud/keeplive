@@ -1,7 +1,0 @@
-backup: data\cmd_config.json.bak_20261213_152441
-PUT result: ok ±£´æ³É¹¦~
-runtime show_tool_use_status = False
-runtime show_tool_call_result = False
---- file values ---
-file show_tool_use_status = False
-file show_tool_call_result = False

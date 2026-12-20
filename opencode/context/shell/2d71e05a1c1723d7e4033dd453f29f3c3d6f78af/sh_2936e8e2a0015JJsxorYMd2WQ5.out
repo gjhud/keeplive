@@ -1,0 +1,63 @@
+---- C:\Users ----
+
+     MB Path                  
+     -- ----                  
+15986.9 C:\Users\Administrator
+ 1683.6 C:\Users\All Users    
+     87 C:\Users\Default      
+      0 C:\Users\Public       
+      0 C:\Users\Default User 
+
+
+---- C:\Users\Administrator ----
+
+    MB Path                              
+    -- ----                              
+9661.2 C:\Users\Administrator\AppData    
+4751.5 C:\Users\Administrator\Documents  
+ 663.2 C:\Users\Administrator\Desktop    
+ 389.1 C:\Users\Administrator\Downloads  
+ 356.2 C:\Users\Administrator\.local     
+  84.2 C:\Users\Administrator\.cua-driver
+  53.2 C:\Users\Administrator\.config    
+  25.4 C:\Users\Administrator\.cache     
+   0.5 C:\Users\Administrator\data       
+     0 C:\Users\Administrator\Pictures   
+     0 C:\Users\Administrator\Saved Games
+     0 C:\Users\Administrator\NetHood    
+
+
+---- C:\Users\Administrator\AppData\Local ----
+
+    MB Path                                                         
+    -- ----                                                         
+  2468 C:\Users\Administrator\AppData\Local\camoufox                
+1323.5 C:\Users\Administrator\AppData\Local\Programs                
+ 868.6 C:\Users\Administrator\AppData\Local\uv                      
+   701 C:\Users\Administrator\AppData\Local\ms-playwright           
+ 428.5 C:\Users\Administrator\AppData\Local\pnpm                    
+ 421.8 C:\Users\Administrator\AppData\Local\pnpm-cache              
+ 307.7 C:\Users\Administrator\AppData\Local\Microsoft               
+ 219.2 C:\Users\Administrator\AppData\Local\pip                     
+ 160.9 C:\Users\Administrator\AppData\Local\@opencodedesktop-updater
+  64.2 C:\Users\Administrator\AppData\Local\Temp                    
+  51.3 C:\Users\Administrator\AppData\Local\node-gyp                
+  50.3 C:\Users\Administrator\AppData\Local\npm-cache               
+
+
+---- C:\Users\Administrator\AppData\Roaming ----
+
+    MB Path                                                      
+    -- ----                                                      
+1118.9 C:\Users\Administrator\AppData\Roaming\npm                
+ 932.3 C:\Users\Administrator\AppData\Roaming\uv                 
+ 413.3 C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop
+  57.7 C:\Users\Administrator\AppData\Roaming\QQ                 
+   0.5 C:\Users\Administrator\AppData\Roaming\Tencent            
+   0.4 C:\Users\Administrator\AppData\Roaming\Microsoft          
+     0 C:\Users\Administrator\AppData\Roaming\Adobe              
+     0 C:\Users\Administrator\AppData\Roaming\QwenWorkCN         
+     0 C:\Users\Administrator\AppData\Roaming\camoufox           
+     0 C:\Users\Administrator\AppData\Roaming\npm-cache          
+
+

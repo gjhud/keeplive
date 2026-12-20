@@ -1,0 +1,18 @@
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 124, in retry_provider_request
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 126, in retry_provider_request
+[18:28:34.990] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+    response = await retry_provider_request(
+                     �� <function retry_provider_request at 0x000002509CC1EDE0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 124, in retry_provider_request
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 126, in retry_provider_request
+[18:28:52.457] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+    response = await retry_provider_request(
+                     �� <function retry_provider_request at 0x000002509CC1EDE0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 124, in retry_provider_request
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 126, in retry_provider_request
+[18:29:09.957] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+    response = await retry_provider_request(
+                     �� <function retry_provider_request at 0x000002509CC1EDE0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 124, in retry_provider_request
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 126, in retry_provider_request
+[18:29:27.935] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite

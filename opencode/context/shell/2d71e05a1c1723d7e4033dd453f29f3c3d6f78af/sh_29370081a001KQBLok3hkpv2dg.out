@@ -1,0 +1,36 @@
+---- C:\Windows ----
+
+    MB Path                      
+    -- ----                      
+7825.1 C:\Windows\WinSxS         
+3523.6 C:\Windows\System32       
+1229.3 C:\Windows\servicing      
+ 973.8 C:\Windows\SysWOW64       
+ 959.8 C:\Windows\assembly       
+ 655.1 C:\Windows\Microsoft.NET  
+   465 C:\Windows\Fonts          
+ 154.3 C:\Windows\SystemResources
+ 134.6 C:\Windows\SystemApps     
+ 130.1 C:\Windows\IME            
+  93.4 C:\Windows\InputMethod    
+  92.8 C:\Windows\Speech_OneCore 
+
+
+---- C:\ProgramData ----
+
+    MB Path                              
+    -- ----                              
+1347.6 C:\ProgramData\Microsoft          
+ 238.5 C:\ProgramData\aliyun             
+  83.8 C:\ProgramData\chocolatey         
+   7.4 C:\ProgramData\Package Cache      
+   5.8 C:\ProgramData\USOShared          
+   0.3 C:\ProgramData\USOPrivate         
+   0.2 C:\ProgramData\ChocolateyHttpCache
+     0 C:\ProgramData\Tencent            
+     0 C:\ProgramData\Templates          
+     0 C:\ProgramData\「开始」菜单             
+     0 C:\ProgramData\桌面                 
+     0 C:\ProgramData\xfolder            
+
+

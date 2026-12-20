@@ -1,0 +1,13 @@
+log mtime: 2026-12-20 19:25:00 size: 5014115
+last line: 
+sensenova: 49 hits | last: [18:29:27.935] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-respon
+glm-4.7: 6 hits | last: [14:10:20.261] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/gl
+glm-z1: 4 hits | last: [00:52:44.601] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_a7d7b80b0e34468b", "pid": 6832, "status": "ter
+Sage-S2: 63 hits | last: [18:29:09.957] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/
+deepseek-v4: 5 hits | last: [00:52:44.601] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_a7d7b80b0e34468b", "pid": 6832, "status": "ter
+discovery-api: 1 hits | last: [00:52:40.528] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_a7d7b80b0e34468b", "pid": 6832, "status": "com
+token.sensenova: 1 hits | last: [00:52:40.528] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_a7d7b80b0e34468b", "pid": 6832, "status": "com
+open.bigmodel: 1 hits | last: [00:52:40.528] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_a7d7b80b0e34468b", "pid": 6832, "status": "com
+provider_id: 11 hits | last: [01:37:07.715] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: === vision_provider_id: 0 �� ===
+Using provider: 0 hits 
+provider:: 85 hits | last: [18:29:27.935] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-respon

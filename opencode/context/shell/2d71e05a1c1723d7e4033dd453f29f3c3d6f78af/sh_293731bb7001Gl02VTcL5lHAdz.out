@@ -1,0 +1,58 @@
+---- C:\SnowCat.Portable ----
+
+Type     MB Name                      
+----     -- ----                      
+DIR  1185.8 SnowCat.9.9.37-54395.Shell
+
+
+---- C:\Users\Administrator\AppData\Local\camoufox ----
+
+Type   MB Name    
+----   -- ----    
+DIR  2468 camoufox
+
+
+---- C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop ----
+
+Type    MB Name             
+----    -- ----             
+DIR  263.6 cli              
+DIR   84.2 Partitions       
+DIR   34.4 Cache            
+DIR   15.4 Code Cache       
+DIR   10.9 compile-cache    
+DIR    0.6 logs             
+DIR    0.5 DawnWebGPUCache  
+DIR    0.5 DawnGraphiteCache
+DIR    0.5 GrShaderCache    
+DIR    0.5 ShaderCache      
+DIR    0.5 GPUCache         
+FILE   0.4 drafts.sqlite    
+DIR    0.4 Dictionaries     
+FILE   0.2 DIPS-wal         
+DIR    0.1 Local Storage    
+
+
+---- C:\Users\Administrator\AppData\Local\@opencodedesktop-updater ----
+
+Type    MB Name            
+----    -- ----            
+DIR  160.6 pending         
+FILE   0.3 current.blockmap
+
+
+---- C:\Users\Administrator\Documents ----
+
+Type     MB Name             
+----     -- ----             
+DIR  3099.2 Ä¬ÈÏÏîÄ¿             
+DIR  1225.6 keeplive         
+DIR   426.8 Tencent Files    
+DIR       0 My Music         
+FILE      0 Default.rdp      
+FILE      0 desktop.ini      
+DIR       0 My Videos        
+DIR       0 My Pictures      
+DIR       0 WindowsPowerShell
+
+

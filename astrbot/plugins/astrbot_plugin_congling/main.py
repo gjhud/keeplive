@@ -899,6 +899,22 @@ class ConglingPlugin(Star):
             if result is None or not getattr(result, "chain", None):
                 await _note("no_chain")
                 return
+
+            # silence 短路：模型只输出 silence 时整条静默，什么都不发。
+            # 判据——链上必须全是 Plain，且拼接 strip 后整串就是 silence（大小写不敏感）。
+            # 出现在句中间（如"说 silence 这个词"）或混了图片卡片时不会误杀。
+            from astrbot.api.message_components import Plain as _Plain
+
+            comps = list(result.chain)
+            if all(isinstance(c, _Plain) for c in comps) and comps:
+                plain_text = "".join(getattr(c, "text", "") or "" for c in comps)
+                if plain_text.strip().lower() == "silence":
+                    # 只清链不调 stop_event：respond stage 见到空链会直接 return，
+                    # 不发任何消息，也不触发 after_message_sent。
+                    # 调 stop_event 反而会覆盖 result，影响后续 stage 判断。
+                    result.chain.clear()
+                    await _note("silence", {"raw": plain_text[:40]})
+                    return
             # 流式输出不做分句：分句会把流式体验撕碎
             try:
                 from astrbot.core.message.message_event_result import ResultContentType

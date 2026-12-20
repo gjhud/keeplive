@@ -1,0 +1,36 @@
+---- C:\Users\Administrator\AppData\Local\Programs ----
+
+Type    MB Name                                          
+----    -- ----                                          
+DIR  878.8 ai.opencode.desktop                           
+DIR  444.7 .ai.opencode.desktop.prestage-2c7c321a43463a4a
+DIR      0 Cua                                           
+
+
+---- C:\Users\Administrator\AppData\Roaming\uv ----
+
+Type   MB Name  
+----   -- ----  
+DIR   868 tools 
+DIR  64.3 python
+
+
+---- C:\Users\Administrator\.local ----
+
+Type    MB Name 
+----    -- ---- 
+DIR  324.2 share
+DIR   31.9 bin  
+DIR      0 state
+
+
+== Defender Scans ==
+
+ MB Name       
+ -- ----       
+2.6 History    
+  0 Scans      
+  0 RtSigs     
+  0 BackupStore
+
+

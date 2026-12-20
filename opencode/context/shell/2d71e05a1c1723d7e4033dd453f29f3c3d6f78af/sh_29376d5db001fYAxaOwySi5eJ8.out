@@ -1,0 +1,32 @@
+== data breakdown ==
+
+   MB Name          
+   -- ----          
+874.4 plugin_data   
+856.1 temp          
+ 44.4 plugins       
+  9.9 knowledge_base
+  5.2 attachments   
+    1 workspaces    
+  0.1 config        
+  0.1 logs          
+    0 t2i_templates 
+    0 webchat       
+
+
+== deck cache ==
+809.2 MB  C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿\data\plugin_data\bilikards\deck_card_cache
+== Defender definitions ==
+
+   MB Name                                   Modified           
+   -- ----                                   --------           
+452.7 Backup                                 2026/12/20 14:58:13
+226.4 {0F3ACC4C-E962-4027-BAA8-EB96E7589124} 2026/12/20 14:58:00
+104.7 Default                                2021/5/8 16:20:26  
+  0.1 StableEngineEtwLocation                2026/12/9 7:46:23  
+    0 NisBackup                              2021/5/8 16:20:24  
+    0 Updates                                2021/5/8 16:20:24  
+
+
+== uv cache leftover ==
+177.9 MB

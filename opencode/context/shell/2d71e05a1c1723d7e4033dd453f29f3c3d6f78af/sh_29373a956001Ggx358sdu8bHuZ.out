@@ -1,0 +1,30 @@
+== browsers/automation processes ==
+== camoufox tree ==
+
+Mode   Name 
+----   ---- 
+d----- Cache
+
+
+
+Mode   Name       
+----   ----       
+d----- browsers   
+-a---- .0.5_FLAG  
+-a---- config.json
+
+
+== edge cache dirs ==
+
+   MB Name                               
+   -- ----                               
+109.4 Cache                              
+ 21.4 Service Worker                     
+ 18.7 Code Cache                         
+  0.5 GPUCache                           
+  0.5 DawnWebGPUCache                    
+  0.5 DawnGraphiteCache                  
+    0 AutofillAiModelCache               
+    0 optimization_guide_hint_cache_store
+
+

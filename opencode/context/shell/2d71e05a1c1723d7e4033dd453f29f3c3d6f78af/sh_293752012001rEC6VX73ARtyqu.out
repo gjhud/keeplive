@@ -1,0 +1,30 @@
+EXISTS    868.6 MB  C:\Users\Administrator\AppData\Local\uv\cache
+EXISTS    219.2 MB  C:\Users\Administrator\AppData\Local\pip\Cache
+EXISTS     50.3 MB  C:\Users\Administrator\AppData\Local\npm-cache
+EXISTS     51.3 MB  C:\Users\Administrator\AppData\Local\node-gyp
+EXISTS    428.5 MB  C:\Users\Administrator\AppData\Local\pnpm
+EXISTS    421.8 MB  C:\Users\Administrator\AppData\Local\pnpm-cache
+EXISTS    109.4 MB  C:\Users\Administrator\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+EXISTS    160.6 MB  C:\Users\Administrator\AppData\Local\@opencodedesktop-updater\pending
+EXISTS    444.7 MB  C:\Users\Administrator\AppData\Local\Programs\.ai.opencode.desktop.prestage-2c7c321a43463a4a
+== processes holding caches ==
+
+   Id ProcessName 
+   -- ----------- 
+ 7304 OpenCode    
+ 7848 OpenCode    
+ 9224 OpenCode    
+11176 OpenCode    
+14348 OpenCode    
+14724 OpenCode    
+14944 OpenCode    
+13620 opencode-cli
+ 5380 opencode-pty
+ 4472 python      
+ 5496 python      
+ 8016 python      
+11004 python      
+
+
+== free ==
+927 MB

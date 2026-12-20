@@ -1,0 +1,23 @@
+data\cmd_config.json True 15481
+data\config\cmd_config.json False -
+data\config\astrbot_config.json False -
+FILE: data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+FILE: data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_20261214_002006
+FILE: data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_20261214_203812
+FILE: data\config\astrbot_plugin_computer_use_config.json
+FILE: data\config\astrbot_plugin_congling_config.json
+FILE: data\config\astrbot_plugin_congling_config.json.bak_platform_20261215
+FILE: data\config\astrbot_plugin_life_config.json
+FILE: data\config\astrbot_plugin_life_config.json.bak_20261215_enable
+FILE: data\config\astrbot_plugin_playwright_tools_config.json
+FILE: data\config\astrbot_plugin_vote_config.json
+FILE: data\config\bilikards_backup_config.json
+FILE: data\config\bilikards_config.json
+FILE: data\config\kards_match_config.json
+FILE: data\config\opencode_bridge_config.json
+FILE: data\config\watchmode_config.json
+FILE: data\config\watch_mode_config.json
+FILE: data\cmd_config.json
+FILE: data\mcp_server.json
+FILE: data\plugins.json
+FILE: data\skills.json

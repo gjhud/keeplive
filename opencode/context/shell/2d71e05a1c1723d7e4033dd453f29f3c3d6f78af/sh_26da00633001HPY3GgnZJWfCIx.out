@@ -1,9 +1,0 @@
-
-Path                                                                            LineNumber Line                                                                                  
-----                                                                            ---------- ----                                                                                  
-C:\Users\Administrator\Documents\默认项目\_smoke_backfill3.py                                6 from kards_engine.per_card_effects_backfill import register_backfill_effects, BACKFILL
-C:\Users\Administrator\Documents\默认项目\_smoke_backfill3.py                               20     register_backfill_effects(e)                                                      
-C:\Users\Administrator\Documents\默认项目\kards_engine\per_card_effects_backfill.py        347 def register_backfill_effects(engine) -> None:                                        
-
-
-

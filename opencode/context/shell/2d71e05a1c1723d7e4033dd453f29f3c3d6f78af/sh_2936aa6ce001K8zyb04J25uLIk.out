@@ -1,0 +1,27 @@
+C: used=39.1GB free=0.8GB total=39.9GB
+----
+       0.4 MB  C:\Windows\Temp
+      64.2 MB  C:\Users\Administrator\AppData\Local\Temp
+       7.0 MB  C:\Windows\SoftwareDistribution\Download
+       0.0 MB  C:\Windows\Prefetch
+      17.4 MB  C:\Windows\Logs
+       0.0 MB  C:\Windows\LiveKernelReports
+MISSING  C:\Windows\Minidump
+MISSING  C:\Windows\memory.dmp
+       0.0 MB  C:\$Recycle.Bin
+MISSING  C:\Windows.old
+MISSING  C:\Users\Administrator\AppData\Local\CrashDumps
+     219.2 MB  C:\Users\Administrator\AppData\Local\pip\Cache
+     868.6 MB  C:\Users\Administrator\AppData\Local\uv\cache
+      50.3 MB  C:\Users\Administrator\AppData\Local\npm-cache
+MISSING  C:\Users\Administrator\AppData\Local\Yarn\Cache
+     428.5 MB  C:\Users\Administrator\AppData\Local\pnpm\store
+MISSING  C:\ProgramData\Docker
+MISSING  C:\Users\Administrator\AppData\Local\Docker
+      42.6 MB  C:\Windows\SoftwareDistribution
+       4.9 MB  C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization
+       9.4 MB  C:\Users\Administrator\AppData\Local\Microsoft\Windows\Explorer
+MISSING  C:\Users\Administrator\AppData\Local\Google\Chrome\User Data\Default\Cache
+     109.4 MB  C:\Users\Administrator\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+      25.9 MB  C:\Users\Administrator\AppData\Local\Packages
+     389.1 MB  C:\Users\Administrator\Downloads

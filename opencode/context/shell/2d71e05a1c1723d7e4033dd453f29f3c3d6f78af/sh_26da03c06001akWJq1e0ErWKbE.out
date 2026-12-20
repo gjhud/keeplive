@@ -1,7 +1,0 @@
-
-Filename       LineNumber Line                                                         
---------       ---------- ----                                                         
-manual_deck.py         34         from kards_engine.kards_engine import derive_subtypes
-
-
-

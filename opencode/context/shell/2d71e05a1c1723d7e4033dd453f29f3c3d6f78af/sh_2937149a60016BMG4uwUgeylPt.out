@@ -1,0 +1,73 @@
+== DISM AnalyzeComponentStore ==
+
+Deployment Image Servicing and Management tool
+Version: 10.0.20348.2849
+
+Image Version: 10.0.20348.5761
+
+[=                          2.8%                           ] 
+[==                         4.7%                           ] 
+[====                       7.4%                           ] 
+[=====                      10.1%                          ] 
+[=======                    13.7%                          ] 
+[========                   15.4%                          ] 
+[==========                 18.0%                          ] 
+[==========                 18.7%                          ] 
+[==========                 18.7%                          ] 
+[==========                 18.7%                          ] 
+[============               20.7%                          ] 
+[==============             25.3%                          ] 
+[================           29.1%                          ] 
+[==================         32.1%                          ] 
+[===================        34.3%                          ] 
+[=====================      37.8%                          ] 
+[=======================    41.1%                          ] 
+[=========================  44.6%                          ] 
+[===========================48.4%                          ] 
+[===========================52.3%                          ] 
+[===========================55.5%                          ] 
+[===========================60.0%==                        ] 
+[===========================90.5%====================      ] 
+[===========================92.0%=====================     ] 
+[===========================93.2%======================    ] 
+[===========================93.2%======================    ] 
+[===========================99.3%========================= ] 
+[===========================99.3%========================= ] 
+
+组件存储(WinSxS)信息:
+
+Windows 资源管理器报告的组件存储大小 : 8.20 GB
+
+组件存储的实际大小 : 8.09 GB
+
+    已与 Windows 共享 : 5.80 GB
+    备份和已禁用的功能 : 2.29 GB
+    缓存和临时数据 :  0 bytes
+
+上次清理的日期 : 2026-11-11 10:11:36
+
+可回收的程序包数 : 0
+推荐使用组件存储清理 : 是
+
+The operation completed successfully.
+== vssadmin shadowstorage ==
+vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool
+(C) Copyright 2001-2013 Microsoft Corp.
+
+No items found that satisfy the query.
+== servicing breakdown ==
+
+    MB Path                                      
+    -- ----                                      
+1124.3 C:\Windows\servicing\LCU                  
+  63.8 C:\Windows\servicing\Packages             
+  34.1 C:\Windows\servicing\Sessions             
+   3.1 C:\Windows\servicing\InboxFodMetadataCache
+   3.1 C:\Windows\servicing\WUFodMetadataCache   
+   0.4 C:\Windows\servicing\FodMetadata          
+   0.1 C:\Windows\servicing\Editions             
+     0 C:\Windows\servicing\zh-CN                
+     0 C:\Windows\servicing\SQM                  
+     0 C:\Windows\servicing\Version              
+
+
