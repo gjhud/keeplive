@@ -4,6 +4,7 @@ from aiofiles import os as aios
 import asyncio
 import base64
 import json
+import os
 import re
 import secrets
 import string
@@ -24,6 +25,7 @@ from . import bili_fetch as bf
 from . import data_paths, deck_code, deck_image, diy_card, manual_deck, web_api
 from . import dynamic_fetch as df
 from . import dynamic_render as dr
+from . import card_adversarial_search as cas
 from .media_cache import ImageCache
 
 COOLDOWN = 3.0
@@ -31,6 +33,16 @@ PENDING_IMPORT_TTL = 60
 SEARCH_PAGE_SIZE = 15
 SEARCH_PAGE_TTL = 300
 _last = {}
+# 卡图对抗检索器单例（全库特征常驻内存）
+_art_searcher = {}
+# 识图用的图片暂存：key 为 (session_id, sender_id)，value 为 (本地路径, 时间戳)
+# 用户常把图和文字分成两条发，工具调用时本条消息里没有图，就回这里找最近一张
+_art_recent_images: dict[str, tuple[str, float]] = {}
+ART_RECENT_TTL = 180.0
+# 「kards art / #art」先发命令后补图的等待状态：
+# key 同 _art_recent_images，value 为到期时间戳。等待期内该用户发图即自动识别
+_art_awaiting_image: dict[str, float] = {}
+ART_AWAIT_TTL = 60.0
 # Persist the "command then image" state so a plugin reload cannot silently
 # swallow the card images the user sends afterwards.
 PENDING_IMPORT_FILE = data_paths.PENDING_IMPORT_FILE
@@ -483,6 +495,7 @@ MANUAL_REVIEW_ALIASES = {"review", "reviews", "审核", "待审", "审核列表"
 MANUAL_APPROVE_ALIASES = {"approve", "批准", "通过", "审核通过"}
 MANUAL_REJECT_ALIASES = {"reject", "驳回", "审核驳回"}
 MANUAL_BUG_ALIASES = {"bug", "反馈", "bug反馈", "问题反馈"}
+MANUAL_ART_SEARCH_ALIASES = {"art", "识图", "认卡", "卡图识别", "猜卡"}
 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
 
 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
@@ -495,49 +508,14 @@ FIX_FIELDS = manual_deck.FIX_FIELDS
 fix_field_key = manual_deck.fix_field_key
 
 HELP_TEXT = (
-    "KARDS B站助手\n"
-    "kards news / kards dyn / kards 动态  查看 KARDS 官方最新动态\n"
-    "kards news n                         只看倒数第 n 条动态（1-20）\n"
-    "kards news list                      列出动态标题和序号\n"
-    "kards now 关键词                     搜索 KARDS 相关视频\n"
-    "kards deck 卡组码                    解析卡组码并生成卡图 + 信息图\n"
-    "  也可用：kards 卡组代码 / kards code / kardsdeck 卡组码\n"
-    "kards s 关键词                       搜索本地卡表（含别名/描述/标签/属性）\n"
-    "  支持 :ID: 字段只搜指定ID（区分大小写）如 kards s :SE: 或 kards s :SE: 步兵\n"
-    "kards alias 卡名 ～ 别名            给卡牌加别名\n"
-    "kards alias list                     查看别名库\n"
-    "kards alias del 别名                 删除别名\n"
-    "【管理员权限】import / confirm / cancel / fix / setid 仅管理员可直接执行；\n"
-    "  其他用户提交后进入审核队列，由管理员批准或驳回\n"
-    "kards import                         生成两位临时短码，发卡图后先出草稿\n"
-    "kards import 卡牌ID/JSON/文件名      按指定 ID 导入，或发完整卡图自动识别\n"
-    "kards update                         DIY 模式内把当前卡收录卡表（同 import）；模式外用法同 import\n"
-    "kards confirm / 回复“同意”           把草稿同步到正式卡表（确认后才写入）\n"
-    "kards cancel                         放弃待确认的卡牌草稿\n"
-    "kards fix <字段> <新值>              修改刚导入卡牌的识别错误\n"
-    "kards fix <卡牌> <字段> <新值>       修改指定卡牌的字段\n"
-    "kards setid 临时ID/卡名 永久ID       设置新卡永久 ID（2 位字母/数字）\n"
-    "kards review                         管理员查看待审核请求\n"
-    "kards approve <审核编号>             管理员批准请求（也可 kards reject 驳回）\n"
-    "kards add 卡名 [x2]                  手动卡组加卡（衍生牌不可加入）\n"
-    "kards del 卡名 [x2]                  手动卡组删卡\n"
-    "kards list / kards show              查看手动卡组文字 / 图片\n"
-    "kards clear                          清空手动卡组\n"
-    "kards setmain 国家 / setally 国家    设置手动卡组主国 / 盟国\n"
-    "kards diy                           新建一张卡并进入 DIY 模式（每次修改自动保存）\n"
-    "kards diy new                        强制新建一张卡（不用上次的）\n"
-    "kards diy last                       继续编辑最近保存的 DIY 卡\n"
-    "kards diy 字段=值 ...                新建一张卡，保存并渲染，随后进入模式\n"
-    "kards diy save 字段=值 ...           保存并渲染 DIY 卡\n"
-    "kards diy show <ID>                  渲染并继续编辑已保存的 DIY 卡\n"
-    "kards diy load <卡名/ID>             读取本地卡表 JSON 与卡图，作为新 DIY 卡继续编辑\n"
-    "kards diy exit                       退出 DIY 模式；模式内也可单独发「退出」「exit」「结束」\n"
-    "kards bug <描述>                     提交 BUG 或反馈（管理员也可用 list/close/del）\n"
-    "kards bug list                       管理员：列出所有反馈\n"
-    "kards bug close <编号>               管理员：关闭反馈\n"
-    "kards bug del <编号>                 管理员：删除反馈\n"
-    "kards 刷新动态                       跳过缓存，重新拉取官方动态\n"
-    "卡牌筛选与字段编辑也可在插件页面「手动卡组」操作"
+    "KARDS 助手\n"
+    "动态 kards news｜视频 kards now 词\n"
+    "卡组码 kards deck 码\n"
+    "搜卡 kards s 词｜认图 发图+识图\n"
+    "别名 kards alias 卡名～别名\n"
+    "卡组 add/del/list/show/clear\n"
+    "DIY kards diy｜反馈 kards bug 描述\n"
+    "详情见插件页「手动卡组」"
 )
 
 DIY_HELP_TEXT = (
@@ -753,6 +731,28 @@ def _int_option(config, key, default, minimum=1):
         return max(minimum, int(value))
     except (TypeError, ValueError):
         return default
+
+
+_art_name_cache = {}
+
+
+def _art_name_to_id(webp_name: str) -> str:
+    """把缓存文件名（如 1005th_rifles.webp）映射回卡表导入 ID。"""
+    if not webp_name:
+        return ""
+    if webp_name in _art_name_cache:
+        return _art_name_cache[webp_name]
+    stem = re.sub(r"\.(webp|png|jpe?g)$", "", webp_name, flags=re.IGNORECASE)
+    key = stem.lower()
+    result = ""
+    for cid, info in deck_code.CARDS.items():
+        if not isinstance(info, list) or not info:
+            continue
+        if str(info[0]).lower() == key:
+            result = cid
+            break
+    _art_name_cache[webp_name] = result
+    return result
 
 
 def _chain_with_pics(text, paths):
@@ -1210,6 +1210,239 @@ class BiliKards(Star):
     async def ks_search(self, event: AstrMessageEvent, kw: GreedyStr):
         """独立搜卡指令：#ks 关键词，效果同 kards s。"""
         async for result in self._manual_search(event, (kw or "").strip()):
+            yield result
+        return
+
+    # ---------- 卡图对抗检索 ----------
+    @staticmethod
+    def _get_art_searcher():
+        """懒加载全库卡图特征检索器，进程内复用。"""
+        # 子模块可能因插件重载而残留旧代码，比对版本号后强制刷新
+        global cas
+        try:
+            import importlib
+
+            if getattr(cas, "CACHE_VERSION", None) != importlib.import_module(
+                f"{__package__}.card_adversarial_search"
+            ).CACHE_VERSION:
+                cas = importlib.reload(cas)
+        except Exception:
+            pass
+        searcher = _art_searcher.get("instance")
+        if searcher is None or getattr(
+            searcher, "cache_version", None
+        ) != getattr(cas, "CACHE_VERSION", None):
+            cache_dir = str(data_paths.CARD_CACHE_DIR)
+            if not os.path.isdir(cache_dir):
+                return None
+            try:
+                searcher = cas.CardSearcher(cache_dir)
+                searcher.cache_version = getattr(cas, "CACHE_VERSION", None)
+            except Exception as exc:
+                logger.warning("卡图检索器初始化失败: %s", exc)
+                return None
+            _art_searcher["instance"] = searcher
+        return searcher
+
+    @staticmethod
+    def _art_search_result_text(result) -> str:
+        """把检索结果格式化成一段中文说明。"""
+        best_name, best_sim = result["best"]
+        verdict = result["verdict"]
+        top = result.get("top") or []
+        if verdict == "reject" or not best_name:
+            return "傻福amiya"
+        import_id = _art_name_to_id(best_name)
+        lines = []
+        if verdict == "hit":
+            info = deck_code.CARDS.get(import_id) if import_id else None
+            title = info[1] if info and len(info) > 1 else import_id
+            lines.append(f"认出来了：{title}（{import_id}）")
+            lines.append(f"相似度 {best_sim:.1%}")
+        else:
+            # 候选区：图很可能就是某张卡，但变形太重或不在库里，给候选让人自己认
+            lines.append(f"拿不准，最像的几张（相似度 {best_sim:.1%}）")
+            for i, (name, sim) in enumerate(top, 1):
+                cid = _art_name_to_id(name)
+                info = deck_code.CARDS.get(cid) if cid else None
+                label = info[1] if info and len(info) > 1 else cid
+                lines.append(f"{i}. {label}（{cid}）{sim:.1%}")
+            lines.append("确认是哪张可以回复序号，或直接发卡名")
+        return "\n".join(lines)
+
+    async def _manual_art_search(self, event: AstrMessageEvent, payload: str):
+        """识别卡图：对收到的图片做对抗检索。
+
+        支持反色、裁剪、马赛克、模糊及其组合，纯本地相似度计算。
+        """
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        if not images:
+            # 没图时武装等待：60 秒内该用户发的下一张图会自动触发识别
+            key = self._art_key(event)
+            now = time.time()
+            for k in list(_art_awaiting_image):
+                if now - _art_awaiting_image[k] > ART_AWAIT_TTL:
+                    _art_awaiting_image.pop(k, None)
+            _art_awaiting_image[key] = time.time() + ART_AWAIT_TTL
+            yield event.plain_result(
+                "好，发图吧（60 秒内有效），收到就认"
+            )
+            return
+
+        searcher = self._get_art_searcher()
+        if searcher is None:
+            yield event.plain_result("卡图库还没准备好，稍后再试")
+            return
+
+        local_path = ""
+        try:
+            local_path = await images[0].convert_to_file_path()
+        except Exception as exc:
+            logger.warning("卡图下载失败: %s", exc)
+            yield event.plain_result("图片下载失败，重发一次试试")
+            return
+        self._forget_recent_art_image(event)
+        async for result in self._run_art_search(event, local_path):
+            yield result
+
+    # ---------- 识图辅助 ----------
+
+    @staticmethod
+    def _art_key(event: AstrMessageEvent) -> str:
+        return f"{event.get_session_id() or ''}|{event.get_sender_id() or ''}"
+
+    def _remember_art_image(self, event: AstrMessageEvent, local_path: str) -> None:
+        if not local_path:
+            return
+        now = time.time()
+        for key, (_, ts) in list(_art_recent_images.items()):
+            if now - ts > ART_RECENT_TTL:
+                _art_recent_images.pop(key, None)
+        _art_recent_images[self._art_key(event)] = (local_path, now)
+
+    def _take_recent_art_image(self, event: AstrMessageEvent) -> str:
+        key = self._art_key(event)
+        item = _art_recent_images.get(key)
+        if not item:
+            return ""
+        path, ts = item
+        if time.time() - ts > ART_RECENT_TTL:
+            _art_recent_images.pop(key, None)
+            return ""
+        if not Path(path).exists():
+            _art_recent_images.pop(key, None)
+            return ""
+        return path
+
+    def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
+        _art_recent_images.pop(self._art_key(event), None)
+
+    async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+        searcher = self._get_art_searcher()
+        if searcher is None:
+            yield event.plain_result("卡图库还没准备好，稍后再试")
+            return
+
+        try:
+            from PIL import Image as PILImage
+
+            with PILImage.open(local_path) as pil_img:
+                pil_img.load()
+                query = pil_img.convert("RGB").copy()
+        except Exception as exc:
+            logger.warning("卡图解析失败: %s", exc)
+            yield event.plain_result("这张图解析不了，换一张试试")
+            return
+
+        try:
+            result = await asyncio.to_thread(searcher.search, query)
+        except Exception as exc:
+            logger.warning("卡图检索异常: %s", exc)
+            yield event.plain_result("检索出错了，稍后再试")
+            return
+
+        logger.info(
+            "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+            os.path.basename(getattr(searcher, "cache_file", "") or ""),
+            searcher.grids[0].shape[1] if searcher.grids else "?",
+            result.get("best", ("", 0))[0],
+            result.get("best", ("", 0))[1],
+        )
+
+        text = self._art_search_result_text(result)
+        if result["verdict"] == "hit":
+            import_id = _art_name_to_id(result["best"][0])
+            state = SearchPage(
+                query=import_id or "",
+                ids=[import_id] if import_id else [],
+                page=1,
+                expires_at=time.time() + SEARCH_PAGE_TTL,
+            )
+            if import_id and import_id in deck_code.CARDS:
+                _search_pages[str(event.get_sender_id())] = state
+                async for chunk in self._send_single_card(event, state, 1, sole=True):
+                    yield chunk
+                return
+        yield event.plain_result(text)
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+        """Cache the newest image so a later text-only request can still find it.
+
+        Users often send the picture first and then type 「认卡」 separately.
+        Images are stored per session+sender for a few minutes.
+        """
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        if not images:
+            return
+        if _diy_mode_key(event) in _diy_mode:
+            return
+        # 本条消息自身带识图指令时交给指令处理，避免重复响应
+        text_now = event.get_message_str() or ""
+        if re.search(r"(^|[\s/#])art\b", text_now, re.IGNORECASE) or any(
+            word in text_now for word in MANUAL_ART_SEARCH_ALIASES
+        ):
+            return
+        try:
+            local_path = await images[-1].convert_to_file_path()
+        except Exception as exc:
+            self.logger.debug("暂存识图用图片失败: %s", exc)
+            return
+        # 框架给的可能是临时文件，复制一份到自己目录，避免过期被删
+        try:
+            cache_dir = Path(__file__).parent / "data" / "art_cache"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            for old in cache_dir.glob("*.jpg"):
+                if time.time() - old.stat().st_mtime > ART_RECENT_TTL:
+                    old.unlink(missing_ok=True)
+            target = cache_dir / f"art_{int(time.time() * 1000)}.jpg"
+            from PIL import Image as PILImage
+
+            with PILImage.open(local_path) as pil_img:
+                pil_img.convert("RGB").save(target, format="JPEG", quality=92)
+            local_path = str(target)
+        except Exception as exc:
+            self.logger.debug("复制识图图片失败，直接用原路径: %s", exc)
+        self._remember_art_image(event, local_path)
+        self.logger.debug("已暂存识图图片: %s", local_path)
+
+        # 若此前发过 art 并在等待窗口内，直接识别这张图
+        key = self._art_key(event)
+        expires_at = _art_awaiting_image.pop(key, 0.0)
+        if expires_at and time.time() <= expires_at:
+            async for result in self._run_art_search(event, local_path):
+                yield result
+            return
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    @filter.command("art")
+    async def art_search(self, event: AstrMessageEvent, kw: GreedyStr):
+        """独立识图指令：#art，配合图片识别卡牌。"""
+        async for result in self._manual_art_search(event, (kw or "").strip()):
             yield result
         return
 
@@ -2307,6 +2540,28 @@ class BiliKards(Star):
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
     )
+    async def art_search_message(self, event: AstrMessageEvent, *args, **kwargs):
+        """发图并带「识图/认卡/猜卡/art」等词时，自动做卡图对抗检索。"""
+        text = (event.get_message_str() or "").strip()
+        if not text:
+            return
+        # 命令形式由 kards art / #art 自己处理
+        if re.search(r"(^|\s)(kards|#?art)\b", text, re.IGNORECASE):
+            return
+        keywords = MANUAL_ART_SEARCH_ALIASES | {"art"}
+        if not any(k in text.lower() for k in keywords):
+            return
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        if not images:
+            return
+        if _diy_mode_key(event) in _diy_mode:
+            return
+        async for result in self._manual_art_search(event, text):
+            yield result
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
     async def diy_mode_message(self, event: AstrMessageEvent, *args, **kwargs):
         """Apply every message to the single card bound to this DIY session."""
         key = _diy_mode_key(event)
@@ -2508,6 +2763,11 @@ class BiliKards(Star):
             if not kw:
                 yield event.plain_result("用法：kards bug <反馈内容>\nkards bug undo 撤销自己刚提交的反馈（30 分钟内）\n管理员：kards bug list / kards bug close <编号> / kards bug del <编号>")
                 return
+
+        if sub in MANUAL_ART_SEARCH_ALIASES:
+            async for result in self._manual_art_search(event, kw):
+                yield result
+            return
 
         if sub in KB_ALIASES:
             async for result in self._kb_add(event, kw):
@@ -3199,6 +3459,52 @@ class BiliKards(Star):
         async for result in self._manual_search(event, query):
             results.append(result)
         return self._collect_tool_text(results) or "完成"
+
+    @llm_tool(name="kards_art_search")
+    async def tool_art_search(
+        self, event: AstrMessageEvent, image_path: str = "", hint: str = ""
+    ):
+        """识别一张卡图，找出是哪张 KARDS 卡。
+
+        纯本地相似度检索，抗反色、裁剪、马赛克、模糊及其组合。
+        用户发来卡牌插画、变形图或马赛克图想认卡时调用。
+        无法确定时会如实说明，不会硬猜。
+
+        Args:
+            image_path(string): 卡图在本地的绝对路径。请先把用户发的图片保存到工作区，再传这个路径；留空则用该用户最近发送的图片。
+            hint(string): 可选提示，如卡牌名的一部分、国家等；留空即可。
+        """
+        path = (image_path or "").strip().strip('"').strip("'")
+        if path:
+            if not Path(path).exists():
+                # 模型可能给了相对路径，尝试在插件目录下解析
+                alt = Path(__file__).parent / path
+                if alt.exists():
+                    path = str(alt)
+                else:
+                    return f"找不到这张图：{path}"
+            return await self._art_tool_reply(event, path)
+
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        if not images:
+            recent = self._take_recent_art_image(event)
+            if recent:
+                return await self._art_tool_reply(event, recent)
+            return "本条消息没有图片，请先把图保存到本地再把路径传进来，或让用户重新发图"
+
+        try:
+            local_path = await images[0].convert_to_file_path()
+        except Exception as exc:
+            logger.warning("卡图下载失败: %s", exc)
+            return "图片下载失败，让用户重发一次"
+        return await self._art_tool_reply(event, local_path)
+
+    async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:
+        """跑一次识图并把结果转成工具返回的纯文本。"""
+        results = []
+        async for result in self._run_art_search(event, local_path):
+            results.append(result)
+        return self._collect_tool_text(results) or "没认出来"
 
     @llm_tool(name="kards_alias_add")
     async def tool_alias_add(self, event: AstrMessageEvent, card: str, alias: str):

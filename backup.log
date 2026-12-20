@@ -29,3 +29,13 @@
 [2026-12-19 22:01:44] robocopy C:\Users\Administrator\Documents\默认项目\data\plugins -> 退出码 1
 [2026-12-19 22:01:44] robocopy C:\Users\Administrator\Documents\默认项目\data\config -> 退出码 1
 [2026-12-19 22:01:50] robocopy C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards -> 退出码 1
+[2026-12-19 22:02:16] 已提交: 自动备份 2026-12-19 22:02
+[2026-12-19 22:02:30] 推送成功
+[2026-12-19 22:02:30] === 备份结束 ===
+[2026-12-20 10:00:03] === 备份开始 2026-12-20 10:00:03 ===
+[2026-12-20 10:00:03] robocopy C:\Users\Administrator\Documents\默认项目\data\plugins -> 退出码 1
+[2026-12-20 10:00:03] robocopy C:\Users\Administrator\Documents\默认项目\data\config -> 退出码 0
+[2026-12-20 10:00:04] robocopy C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards -> 退出码 1
+[2026-12-20 10:00:31] 已提交: 自动备份 2026-12-20 10:00
+[2026-12-20 10:02:40] 推送失败: remote: warning: File opencode/context/opencode.db is 70.61 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB         remote: error: Trace: 674c6d14e040e013b5de1004c97b51c21063abcd7b396d22ed09466943aefe44         remote: error: See https://gh.io/lfs for more information.         remote: error: File astrbot/plugin_data/bilikards/deck_card_cache/_adv_feats_v5.npz is 109.06 MB; this exceeds GitHub's file size limit of 100.00 MB         remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.         remote: pre-receive hook declined To github.com:gjhud/keeplive.git  ! [remote rejected] main -> main (pre-receive hook declined) error: failed to push some refs to 'github.com:gjhud/keeplive.git'
+[2026-12-20 10:02:40] === 备份结束 ===

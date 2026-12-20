@@ -282,27 +282,8 @@ class WatchModePlugin(Star):
         result = event.get_result()
         if result is None or not self._components(result):
             return
-        # 与框架 t2i 同一判定口径：开头连续 Plain 的总字数。
-        # 超过阈值的长文本不接管，留给框架 t2i 渲染；
-        # 短文本手表模式合并白图直接发。
-        try:
-            threshold = int(
-                self.context.astrbot_config.get("t2i_word_threshold", 300) or 300
-            )
-        except BaseException:
-            threshold = 300
-        head_len = 0
-        head_parts = 0
-        for comp in self._components(result):
-            if isinstance(comp, Plain):
-                head_len += len(comp.text)
-                head_parts += 1
-            else:
-                break
-        # 框架 t2i 的 plain_str 每段前拼 "\n\n"，字数口径保持一致
-        head_len += head_parts * 2
-        if head_len >= threshold:
-            return
+        # 长文本也由手表模式接管渲染，否则框架 t2i 会渲染出空白图，
+        # 且可能把原文和图片重复发两遍。
         converted = self._to_image_chain(result)
         if converted is None or converted is result:
             return
