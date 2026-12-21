@@ -1,0 +1,6 @@
+16:26:06 last_log=16:25:54 gap=12s | [16:25:54.852] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retr
+16:26:16 last_log=16:26:14 gap=3s | [16:26:14.127] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� O
+16:26:26 last_log=16:26:14 gap=13s | [16:26:14.127] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� O
+16:26:36 last_log=16:26:14 gap=23s | [16:26:14.127] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� O
+16:26:46 last_log=16:26:14 gap=33s | [16:26:14.127] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� O
+IDLE_CONFIRMED

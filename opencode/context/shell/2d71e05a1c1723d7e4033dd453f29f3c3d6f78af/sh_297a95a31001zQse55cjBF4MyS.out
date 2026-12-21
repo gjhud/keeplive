@@ -1,0 +1,12 @@
+hits: 11
+core\config.py:79: "idle_extract_seconds": 120,
+memory\extractor.py:64: self.last_ok = False
+memory\extractor.py:68: async def extract(self, turns: list[dict[str, Any]]) -> list[MemoryDraft]:
+memory\extractor.py:69: self.last_ok = False
+memory\extractor.py:105: self.last_ok = isinstance(payload, list)
+memory\service.py:135: idle = self.config.int("memory.idle_extract_seconds", 120)
+memory\service.py:580: drafts = await self.extractor.extract(turns)
+memory\service.py:582: ok = bool(getattr(self.extractor, "last_ok", False))
+tests\run_diagnosis_regressions.py:225: self.mem.extractor.last_ok = True
+tests\test_round3_p3.py:413: self.mem.extractor.last_ok = True
+tests\test_round5_p5.py:413: async def extract(_):

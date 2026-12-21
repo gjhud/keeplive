@@ -1,0 +1,6 @@
+backup: data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_20261221_110611
+model block matches: 1
+compression matches: 0
+Traceback (most recent call last):
+  File "<stdin>", line 36, in <module>
+AssertionError

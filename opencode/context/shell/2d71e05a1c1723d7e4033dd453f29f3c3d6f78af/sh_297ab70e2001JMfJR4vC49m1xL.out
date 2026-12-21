@@ -1,0 +1,10 @@
+provider.py replacing lines 183 to 197
+provider.py OK, backup: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\provider.py.bak_pop_20261221_161525
+openai_responses_source.py OK, backup: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_responses_source.py.bak_pop_20261221_161525
+case1 roles: ['system', 'user', 'assistant', 'user']
+case2 roles: ['system', 'assistant', 'tool', 'assistant']
+case3 roles: ['user']
+case4 roles: ['system']
+pop_record smoke: ALL PASS
+sanitize out: [{'type': 'function_call', 'call_id': 'call_1', 'name': 't', 'arguments': '{}'}, {'type': 'function_call_output', 'call_id': 'call_1', 'output': 'ok'}]
+sanitize smoke: PASS

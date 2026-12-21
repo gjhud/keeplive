@@ -1,7 +1,0 @@
---- err log tail 120 ---
-[2026-12-14 16:30:13 +0800] [6196] [INFO] Running on http://0.0.0.0:6185 (CTRL + C to quit)
-Building prefix dict from the default dictionary ...
-Loading model from cache C:\Users\ADMINI~1\AppData\Local\Temp\jieba.cache
-Loading model cost 1.269 seconds.
-Prefix dict has been built successfully.
-

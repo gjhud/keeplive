@@ -1,0 +1,20 @@
+pid=12820 top=2426238
+id=3 type=0 style=0x48030000 cls=Button text=[] hwnd=1247108
+id=1 type=1 style=0x50010001 cls=Button text=[下一�?&N) >] hwnd=2425600
+id=2 type=0 style=0x50010000 cls=Button text=[取消(&C)] hwnd=3343310
+id=1018 type=4 style=0x40020004 cls=Static text=[] hwnd=9110352
+id=1044 type=4 style=0x40020004 cls=Static text=[] hwnd=3278184
+id=1035 type=0 style=0x50020010 cls=Static text=[] hwnd=1246634
+id=1036 type=0 style=0x50020010 cls=Static text=[] hwnd=656972
+id=1045 type=0 style=0x40020010 cls=Static text=[] hwnd=919304
+id=1256 type=0 style=0x50020000 cls=Static text=[WorkBuddy 5.13.2 ] hwnd=3933966
+id=1028 type=0 style=0x58020000 cls=Static text=[WorkBuddy 5.13.2] hwnd=853900
+id=1034 type=0 style=0x50020000 cls=Static text=[] hwnd=460686
+id=1037 type=0 style=0x50020000 cls=Static text=[安装选项] hwnd=1574832
+id=1038 type=0 style=0x50020000 cls=Static text=[为哪位用户安装该应用？] hwnd=1378238
+id=1039 type=3 style=0x50020003 cls=Static text=[] hwnd=985050
+id=0 type=12 style=0x5000044C cls=#32770 text=[] hwnd=526306
+id=1200 type=0 style=0x54000100 cls=Static text=[请选择为当前用户还是所有用户安装该软件] hwnd=657382
+id=1201 type=9 style=0x54002C09 cls=Button text=[为使用这台电脑的任何人安�?(所有用�?] hwnd=788490
+id=1202 type=9 style=0x54012C09 cls=Button text=[仅为我安�?(Administrator)] hwnd=1837316
+id=1203 type=0 style=0x54000100 cls=Static text=[仅为当前用户进行全新安装.] hwnd=919816

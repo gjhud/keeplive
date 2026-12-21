@@ -1,0 +1,28 @@
+provider_sources[0].provider = openai
+provider_sources[1].provider = openai
+provider_sources[2].provider = zhipu
+provider[0].model = Agents-A1
+provider[1].model = Sage-S2.1-Flash
+provider[2].model = deepseek-v4.1-flash-1017
+provider[3].model = sensenova-6.8-flash-lite
+provider[4].model = sensenova-6.8-flash
+provider[5].model = glm-5.3
+provider[6].provider = openai
+provider[7].model = glm-5.3
+provider[8].model = Atria-Dawn
+provider[9].model = glm-4.7-flash
+provider[10].model = glm-4-flash-250414
+provider[11].model = glm-z1-flash
+provider[12].model = glm-4.6v-flash
+provider[13].model = glm-4v-flash
+provider[14].model = glm-4.1v-thinking-flash
+provider[15].model = sensenova-u1.6-lite
+provider_settings.file_extract.provider = moonshotai
+agent_runner.config.model.provider_id = openai-responses/deepseek-v4.1-flash-1017
+agent_runner.config.model.request_max_retries = 2
+agent_runner.config.compression.provider_id = 
+provider_stt_settings.provider_id = 
+provider_tts_settings.provider_id = 
+========================================
+Agents-A1 occurrences: 2
+top-level key: provider_settings <class 'dict'>

@@ -1,0 +1,46 @@
+== .local/share/opencode subdirs ==
+     3.9 MB  log  2026/12/21 16:11:42
+     0.0 MB  repos  2026/11/20 13:12:22
+     1.4 MB  shell  2026/11/26 9:32:19
+     0.0 MB  tool-output  2026/12/7 15:20:51
+    70.6 MB  opencode.db  2026/12/21 16:57:40
+     0.0 MB  opencode.db-shm  2026/12/17 13:11:37
+     4.7 MB  opencode.db-wal  2026/12/21 16:57:40
+    70.6 MB  opencode.db.bak_20261210  2026/12/10 16:34:44
+     0.0 MB  opencode.db.bak_20261210-shm  2026/12/11 17:11:17
+    17.8 MB  opencode.db.bak_20261210-wal  2026/12/10 16:34:35
+    70.6 MB  opencode.db.bak_20261211_pre_fix  2026/12/11 14:49:35
+     0.0 MB  opencode.db.bak_20261211_pre_fix-shm  2026/12/19 20:23:10
+    14.4 MB  opencode.db.bak_20261211_pre_fix-wal  2026/12/11 16:44:54
+    70.6 MB  opencode.db.before_legacy  2026/12/10 16:47:26
+     0.0 MB  opencode.db.before_legacy-shm  2026/12/11 17:04:44
+     0.0 MB  opencode.db.before_legacy-wal  2026/12/11 16:01:08
+== prestage ==
+
+Name                   LastWriteTime     
+----                   -------------     
+i18n                   2026/12/21 0:22:45
+LICENSE                2026/12/21 0:22:45
+notification-icon.png  2026/12/21 0:22:45
+opencode-cli.exe       2026/12/21 0:22:48
+opencode-cli.version   2026/12/21 0:22:48
+opencode-desktop.dll   2026/12/21 0:22:50
+opencode-desktop.exe   2026/12/21 0:22:50
+THIRD_PARTY_NOTICES.md 2026/12/21 0:22:50
+
+
+== DISM analyze ==
+Windows 资源管理器报告的组件存储大小 : 8.20 GB
+
+组件存储的实际大小 : 8.09 GB
+
+    已与 Windows 共享 : 5.80 GB
+    备份和已禁用的功能 : 2.29 GB
+    缓存和临时数据 :  0 bytes
+
+上次清理的日期 : 2026-11-11 10:11:36
+
+可回收的程序包数 : 0
+推荐使用组件存储清理 : 是
+
+The operation completed successfully.

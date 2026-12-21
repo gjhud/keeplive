@@ -1,0 +1,117 @@
+
+Path                                                                 LineNumber Line                                   
+----                                                                 ---------- ----                                   
+C:\Users\Administrator\AppData\Roaming\                                       7     abconf_data = acm.abconf_data      
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                       9     if not isinstance(abconf_data, dict
+uv\tools\astrbot\Lib\site-packages\astr                                         ):                                     
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                      12             f"migrate_45_to_46: abconf_
+uv\tools\astrbot\Lib\site-packages\astr                                         data is not a dict (type={type(abconf_d
+bot\core\db\migration\migra_45_to_46.py                                         ata)}). Value: {abconf_data!r}",       
+C:\Users\Administrator\AppData\Roaming\                                      18     for conf_id, conf_info in abconf_da
+uv\tools\astrbot\Lib\site-packages\astr                                         ta.items():                            
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                      30     for conf_id, conf_info in abconf_da
+uv\tools\astrbot\Lib\site-packages\astr                                         ta.items():                            
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                      39     # update the abconf data           
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                      40     await sp.global_put("abconf_mapping
+uv\tools\astrbot\Lib\site-packages\astr                                         ", abconf_data)                        
+bot\core\db\migration\migra_45_to_46.py                                                                                
+C:\Users\Administrator\AppData\Roaming\                                      46         self.abconf_data: dict | None =
+uv\tools\astrbot\Lib\site-packages\astr                                          None                                  
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      47         self._abconf_lock = asyncio.Loc
+uv\tools\astrbot\Lib\site-packages\astr                                         k()                                    
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      51         self.abconf_data = await self._
+uv\tools\astrbot\Lib\site-packages\astr                                         load_abconf_mapping()                  
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      54     async def _load_abconf_mapping(self
+uv\tools\astrbot\Lib\site-packages\astr                                         ) -> dict:                             
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      60         abconf_data = await self.sp.glo
+uv\tools\astrbot\Lib\site-packages\astr                                         bal_get("abconf_mapping", {})          
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      61         return abconf_data if abconf_da
+uv\tools\astrbot\Lib\site-packages\astr                                         ta is not None else {}                 
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      63     async def _persist_abconf_mapping(s
+uv\tools\astrbot\Lib\site-packages\astr                                         elf, abconf_data: dict) -> None:       
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      67             abconf_data: Complete confi
+uv\tools\astrbot\Lib\site-packages\astr                                         guration profile metadata mapping.     
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      69         await self.sp.global_put("abcon
+uv\tools\astrbot\Lib\site-packages\astr                                         f_mapping", abconf_data)               
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      70         self.abconf_data = abconf_data 
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      72     def _get_abconf_data(self) -> dict:
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      81         if self.abconf_data is None:   
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      85         return self.abconf_data        
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      89         abconf_data = self._get_abconf_
+uv\tools\astrbot\Lib\site-packages\astr                                         data()                                 
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      90         self.abconf_data = abconf_data 
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                      91         for uuid_, meta in abconf_data.
+uv\tools\astrbot\Lib\site-packages\astr                                         items():                               
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     111         abconf_data = self._get_abconf_
+uv\tools\astrbot\Lib\site-packages\astr                                         data()                                 
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     123             meta = abconf_data.get(conf
+uv\tools\astrbot\Lib\site-packages\astr                                         _id)                                   
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     133         abconf_path: str,              
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     134         abconf_id: str,                
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     135         abconf_name: str | None = None,
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     140             abconf_path: Profile config
+uv\tools\astrbot\Lib\site-packages\astr                                         uration file name.                     
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     141             abconf_id: Generated profil
+uv\tools\astrbot\Lib\site-packages\astr                                         e ID.                                  
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     142             abconf_name: Optional profi
+uv\tools\astrbot\Lib\site-packages\astr                                         le display name.                       
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     144         abconf_data = await self._load_
+uv\tools\astrbot\Lib\site-packages\astr                                         abconf_mapping()                       
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     145         random_word = abconf_name or uu
+uv\tools\astrbot\Lib\site-packages\astr                                         id.uuid4().hex[:8]                     
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     146         abconf_data[abconf_id] = {     
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     147             "path": abconf_path,       
+uv\tools\astrbot\Lib\site-packages\astr                                                                                
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     150         await self._persist_abconf_mapp
+uv\tools\astrbot\Lib\site-packages\astr                                         ing(abconf_data)                       
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     182         abconf_mapping = self._get_abco
+uv\tools\astrbot\Lib\site-packages\astr                                         nf_data()                              
+bot\core\astrbot_config_mgr.py                                                                                         
+C:\Users\Administrator\AppData\Roaming\                                     183         for uuid_, meta in abconf_mappi
+uv\tools\astrbot\Lib\site-packages\astr                                         ng.items():                            
+bot\core\astrbot_config_mgr.py                                                                                         

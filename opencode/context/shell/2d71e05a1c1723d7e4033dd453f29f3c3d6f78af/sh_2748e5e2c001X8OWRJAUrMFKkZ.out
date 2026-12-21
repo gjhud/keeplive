@@ -1,9 +1,0 @@
-now ids: 7 ['openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/glm-5.3', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai_embedding']
-bak ids: 7 ['openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/glm-5.3', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai_embedding']
-added: []
-removed: []
-CHANGED: openai_embedding
-    embedding_dimensions now= 512 bak= 1024
-    embedding_model now= 'BAAI/bge-small-zh-v1.5' bak= 'piccolo-base-zh'
-    embedding_api_base now= 'http://127.0.0.1:8788/v1' bak= 'https://token.sensenova.cn/v1/'
-    embedding_api_key now= 'local' bak= 'sk-reDAbrIE79M3q9Vel8Tug19gK9FxlE12'

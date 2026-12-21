@@ -1,0 +1,5 @@
+[16:21:00.220] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/deepseek-v4.1-flash-1017 request error: Error code: 429 - quota exceeded
+[16:21:00.512] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/deepseek-v4.1-flash-1017 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[16:21:02.343] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[16:21:02.376] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[16:21:23.631] [astrbot_plugin_congling] [INFO] [humanize.delay:58]: [congling] ��ʱ�ظ����ر�

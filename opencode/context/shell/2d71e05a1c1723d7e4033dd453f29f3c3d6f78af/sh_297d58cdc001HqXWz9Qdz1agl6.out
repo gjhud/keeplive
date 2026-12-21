@@ -1,0 +1,27 @@
+files >15MB: 22 total MB: 2550.0
+   322.9 MB  默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v7.npz
+   322.9 MB  默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz
+   322.9 MB  keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v7.npz
+   322.9 MB  keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz
+   265.7 MB  默认项目\backup\kards_matches_261MB.json
+   109.1 MB  默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v5.npz
+   109.1 MB  keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v5.npz
+    90.4 MB  默认项目\local_embedding\models\models--Qdrant--bge-small-zh-v1.5\snapshots\46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59\model_optimized.onnx
+    90.4 MB  默认项目\local_embedding\models\models--Qdrant--bge-small-zh-v1.5\blobs\1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38
+    90.4 MB  默认项目\local_embedding\models\blobs\9e\9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076
+    70.6 MB  keeplive\opencode\context\opencode.db.before_legacy
+    70.6 MB  keeplive\opencode\context\opencode.db.bak_20261211_pre_fix
+    70.6 MB  keeplive\opencode\context\opencode.db.bak_20261210
+    70.6 MB  keeplive\opencode\context\opencode.db
+    42.0 MB  默认项目\astrbot-20261221-085233.log
+    38.3 MB  Tencent Files\nt_qq\global\nt_data\Emoji\emoji-resource\sysface_res.zip
+    33.5 MB  Tencent Files\3446648184\nt_qq\nt_data\Emoji\BaseEmojiSyastems\ThumbTemp\PullNormalEmoji_advance.zip
+    30.0 MB  Tencent Files\3446648184\nt_qq\nt_data\Emoji\BaseEmojiSyastems\ThumbTemp\PullSuperlEmoji_advance.zip
+    22.2 MB  默认项目\SnowCatQQ\packages\snowcat-native\napi2native\napi2native.linux.x64.node
+    22.2 MB  默认项目\SnowCatQQ\packages\snowcat-native\napi2native\napi2native.linux.arm64.node
+    17.8 MB  keeplive\opencode\context\opencode.db.bak_20261210-wal
+    15.1 MB  默认项目\data\data_v4.db-wal
+== same-size groups ==
+  DUP 322.9MB x4 hash=22f6bc0f912f: ['默认项目\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v7.npz', '默认项目\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v6.npz', 'keeplive\\astrbot\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v7.npz', 'keeplive\\astrbot\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v6.npz']
+  DUP 109.1MB x2 hash=ee1b8609e642: ['默认项目\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v5.npz', 'keeplive\\astrbot\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v5.npz']
+  DUP 90.4MB x3 hash=1294ea4b6331: ['默认项目\\local_embedding\\models\\models--Qdrant--bge-small-zh-v1.5\\snapshots\\46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59\\model_optimized.onnx', '默认项目\\local_embedding\\models\\models--Qdrant--bge-small-zh-v1.5\\blobs\\1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38', '默认项目\\local_embedding\\models\\blobs\\9e\\9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076']

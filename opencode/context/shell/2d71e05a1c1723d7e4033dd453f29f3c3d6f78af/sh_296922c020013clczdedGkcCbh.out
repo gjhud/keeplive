@@ -1,0 +1,20 @@
+total: 309
+17: class ConfInfo(TypedDict):
+32: class AstrBotConfigManager:
+33:     """A class to manage the system configuration of AstrBot, aka ACM"""
+35:     def __init__(
+49:     async def initialize(self) -> None:
+54:     async def _load_abconf_mapping(self) -> dict:
+63:     async def _persist_abconf_mapping(self, abconf_data: dict) -> None:
+72:     def _get_abconf_data(self) -> dict:
+87:     def _load_all_configs(self) -> None:
+103:     def _load_conf_mapping(self, umo: str | MessageSession) -> ConfInfo:
+131:     async def _save_conf_mapping(
+152:     def get_conf(self, umo: str | MessageSession | None) -> AstrBotConfig:
+168:     def default_conf(self) -> AstrBotConfig:
+172:     def get_conf_info(self, umo: str | MessageSession) -> ConfInfo:
+179:     def get_conf_list(self) -> list[ConfInfo]:
+191:     async def create_conf(
+219:     async def delete_conf(self, conf_id: str) -> bool:
+267:     async def update_conf_info(
+299:     def g(

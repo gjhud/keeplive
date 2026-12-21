@@ -1,0 +1,5 @@
+cmd_config OK: primary = openai-responses_1/sensenova-6.8-flash-lite | fallbacks = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+  backup: C:\Users\Administrator\Documents\默认项目\data\cmd_config.json.bak_litechain_20261221_162652
+abconf OK: primary = openai-responses_1/sensenova-6.8-flash-lite | fallbacks = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+  backup: C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_litechain_20261221_162652
+ALL DONE

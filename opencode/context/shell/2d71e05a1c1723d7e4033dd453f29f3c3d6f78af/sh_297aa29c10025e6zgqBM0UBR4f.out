@@ -1,0 +1,201 @@
+total: 484
+1: import abc
+2: import asyncio
+3: import os
+4: from collections.abc import AsyncGenerator, Mapping
+5: from typing import Literal, TypeAlias, Union
+6: 
+7: from astrbot.core.agent.message import ContentPart, Message, is_checkpoint_message
+8: from astrbot.core.agent.tool import ToolSet
+9: from astrbot.core.provider.entities import (
+10:     DecisionAnswer,
+11:     DecisionBooleanQuestion,
+12:     DecisionQuestion,
+13:     DecisionState,
+14:     LLMResponse,
+15:     ProviderMeta,
+16:     RerankResult,
+17:     ToolCallsResult,
+18: )
+19: from astrbot.core.provider.headers import build_provider_headers
+20: from astrbot.core.provider.register import provider_cls_map
+21: from astrbot.core.utils.astrbot_path import get_astrbot_path
+22: 
+23: Providers: TypeAlias = Union[
+24:     "Provider",
+25:     "STTProvider",
+26:     "TTSProvider",
+27:     "EmbeddingProvider",
+28:     "RerankProvider",
+29:     "DecisionProvider",
+30: ]
+31: 
+32: 
+33: class AbstractProvider(abc.ABC):
+34:     """Provider Abstract Class"""
+35: 
+36:     def __init__(self, provider_config: dict) -> None:
+37:         super().__init__()
+38:         self.model_name = ""
+39:         self.provider_config = provider_config
+40:         self.request_headers = build_provider_headers(
+41:             provider_config.get("custom_headers")
+42:         )
+43: 
+44:     def set_model(self, model_name: str) -> None:
+45:         """Set the current model name"""
+46:         self.model_name = model_name
+47: 
+48:     def get_model(self) -> str:
+49:         """Get the current model name"""
+50:         return self.model_name
+51: 
+52:     def meta(self) -> ProviderMeta:
+53:         """Get the provider metadata"""
+54:         provider_type_name = self.provider_config["type"]
+55:         meta_data = provider_cls_map.get(provider_type_name)
+56:         if not meta_data:
+57:             raise ValueError(f"Provider type {provider_type_name} not registered")
+58:         meta = ProviderMeta(
+59:             id=self.provider_config.get("id", "default"),
+60:             model=self.get_model(),
+61:             type=provider_type_name,
+62:             provider_type=meta_data.provider_type,
+63:         )
+64:         return meta
+65: 
+66:     async def test(self) -> None:
+67:         """test the provider is a
+68: 
+69:         raises:
+70:             Exception: if the provider is not available
+71:         """
+72:         ...
+73: 
+74: 
+75: class Provider(AbstractProvider):
+76:     """Chat Provider"""
+77: 
+78:     def __init__(
+79:         self,
+80:         provider_config: dict,
+81:         provider_settings: dict,
+82:     ) -> None:
+83:         super().__init__(provider_config)
+84:         self.provider_settings = provider_settings
+85: 
+86:     @abc.abstractmethod
+87:     def get_current_key(self) -> str:
+88:         raise NotImplementedError
+89: 
+90:     def get_keys(self) -> list[str]:
+91:         """获得提供�?Key"""
+92:         keys = self.provider_config.get("key", [""])
+93:         return keys or [""]
+94: 
+95:     @abc.abstractmethod
+96:     def set_key(self, key: str) -> None:
+97:         raise NotImplementedError
+98: 
+99:     @abc.abstractmethod
+100:     async def get_models(self) -> list[str]:
+101:         """获得支持的模型列�?""
+102:         raise NotImplementedError
+103: 
+104:     @abc.abstractmethod
+105:     async def text_chat(
+106:         self,
+107:         prompt: str | None = None,
+108:         session_id: str | None = None,
+109:         image_urls: list[str] | None = None,
+110:         audio_urls: list[str] | None = None,
+111:         func_tool: ToolSet | None = None,
+112:         contexts: list[Message] | list[dict] | None = None,
+113:         system_prompt: str | None = None,
+114:         tool_calls_result: ToolCallsResult | list[ToolCallsResult] | None = None,
+115:         model: str | None = None,
+116:         extra_user_content_parts: list[ContentPart] | None = None,
+117:         tool_choice: Literal["auto", "required"] = "auto",
+118:         request_max_retries: int | None = None,
+119:         **kwargs,
+120:     ) -> LLMResponse:
+121:         """获得 LLM 的文本对话结果。会使用当前的模型进行对话�?
+122: 
+123:         Args:
+124:             prompt: 提示词，�?contexts 二选一使用，如果都指定，则会将 prompt（以及可能的 image_urls�?作为最新的一条记录添加到 contexts �?
+125:             session_id: 会话 ID(此属性已经被废弃)
+126:             image_urls: 图片 URL 列表
+127:             audio_urls: 音频 URL 列表，也支持本地路径
+128:             tools: tool set
+129:             tool_choice: 工具调用策略，`auto` 表示由模型自行决定，`required` 表示要求模型必须调用工具
+130:             contexts: 上下文，�?prompt 二选一使用
+131:             tool_calls_result: 回传�?LLM 的工具调用结果。参�? https://platform.openai.com/docs/guides/function-calling
+132:             extra_user_content_parts: 额外的内容块列表，用于在用户消息后添加额外的文本块（如系统提醒、指令等�?
+133:             request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求�?
+134:             kwargs: 其他参数
+135: 
+136:         Notes:
+137:             - 如果传入�?image_urls，将会在对话时附上图片。如果模型不支持图片输入，将会抛出错误�?
+138:             - 如果传入�?audio_urls，将会在对话时附上音频。如果模型不支持音频输入，将会抛出错误或降级处理�?
+139:             - 如果传入�?tools，将会使�?tools 进行 Function-calling。如果模型不支持 Function-calling，将会抛出错误�?
+140: 
+141:         """
+142:         ...
+143: 
+144:     async def text_chat_stream(
+145:         self,
+146:         prompt: str | None = None,
+147:         session_id: str | None = None,
+148:         image_urls: list[str] | None = None,
+149:         audio_urls: list[str] | None = None,
+150:         func_tool: ToolSet | None = None,
+151:         contexts: list[Message] | list[dict] | None = None,
+152:         system_prompt: str | None = None,
+153:         tool_calls_result: ToolCallsResult | list[ToolCallsResult] | None = None,
+154:         model: str | None = None,
+155:         tool_choice: Literal["auto", "required"] = "auto",
+156:         request_max_retries: int | None = None,
+157:         **kwargs,
+158:     ) -> AsyncGenerator[LLMResponse, None]:
+159:         """获得 LLM 的流式文本对话结果。会使用当前的模型进行对话。在生成的最后会返回一次完整的结果�?
+160: 
+161:         Args:
+162:             prompt: 提示词，�?contexts 二选一使用，如果都指定，则会将 prompt（以及可能的 image_urls�?作为最新的一条记录添加到 contexts �?
+163:             session_id: 会话 ID(此属性已经被废弃)
+164:             image_urls: 图片 URL 列表
+165:             audio_urls: 音频 URL 列表，也支持本地路径
+166:             tools: tool set
+167:             tool_choice: 工具调用策略，`auto` 表示由模型自行决定，`required` 表示要求模型必须调用工具
+168:             contexts: 上下文，�?prompt 二选一使用
+169:             tool_calls_result: 回传�?LLM 的工具调用结果。参�? https://platform.openai.com/docs/guides/function-calling
+170:             request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求�?
+171:             kwargs: 其他参数
+172: 
+173:         Notes:
+174:             - 如果传入�?image_urls，将会在对话时附上图片。如果模型不支持图片输入，将会抛出错误�?
+175:             - 如果传入�?audio_urls，将会在对话时附上音频。如果模型不支持音频输入，将会抛出错误或降级处理�?
+176:             - 如果传入�?tools，将会使�?tools 进行 Function-calling。如果模型不支持 Function-calling，将会抛出错误�?
+177: 
+178:         """
+179:         if False:  # pragma: no cover - make this an async generator for typing
+180:             yield None  # type: ignore
+181:         raise NotImplementedError()
+182: 
+183:     async def pop_record(self, context: list) -> None:
+184:         """弹出 context 第一条非系统提示词对话记�?""
+185:         poped = 0
+186:         indexs_to_pop = []
+187:         for idx, record in enumerate(context):
+188:             if record["role"] == "system":
+189:                 continue
+190:             indexs_to_pop.append(idx)
+191:             poped += 1
+192:             if poped == 2:
+193:                 break
+194: 
+195:         for idx in reversed(indexs_to_pop):
+196:             context.pop(idx)
+197: 
+198:     def _ensure_message_to_dicts(
+199:         self,
+200:         messages: list[dict] | list[Message] | None,

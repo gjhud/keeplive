@@ -1,0 +1,17 @@
+== data\cmd_config.json
+provider_settings.default_image_caption_provider_id = openai-responses/deepseek-v4.1-flash-1017
+agent_runner.config.model.provider_id = openai-responses/deepseek-v4.1-flash-1017
+agent_runner.config.model.fallback_provider_ids[0] = openai-responses/Sage-S2.1-Flash
+agent_runner.config.model.fallback_provider_ids[1] = openai-responses_1/sensenova-6.8-flash-lite
+agent_runner.config.model.fallback_provider_ids[2] = zhipu/glm-4-flash-250414
+agent_runner.config.model.fallback_provider_ids[3] = zhipu/glm-z1-flash
+agent_runner.config.model.fallback_provider_ids[4] = zhipu/glm-4.7-flash
+== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash
+agent_runner.config.model.provider_id = openai-responses/deepseek-v4.1-flash-1017
+agent_runner.config.model.fallback_provider_ids[0] = openai-responses/Sage-S2.1-Flash
+agent_runner.config.model.fallback_provider_ids[1] = openai-responses_1/sensenova-6.8-flash-lite
+agent_runner.config.model.fallback_provider_ids[2] = zhipu/glm-4-flash-250414
+agent_runner.config.model.fallback_provider_ids[3] = zhipu/glm-z1-flash
+agent_runner.config.model.fallback_provider_ids[4] = openai-responses/Agents-A1
+agent_runner.config.compression.provider_id = openai-responses_1/sensenova-6.8-flash-lite

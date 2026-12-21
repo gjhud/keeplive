@@ -1,0 +1,122 @@
+top keys with congling:
+contains congling: data/config\astrbot_plugin_congling_config.json 11889
+contains congling: data/config\astrbot_plugin_life_config.json 259
+contains congling: data\plugins.json 3866092
+== grep congling provider in plugin code ==
+
+Path                                                                 LineNumber Line                                   
+----                                                                 ---------- ----                                   
+C:\Users\Administrator\Documents\默认项目\d                                      59 def _extract_json(text: str) -> dict[st
+ata\plugins\astrbot_plugin_congling\mem                                         r, Any] | None:                        
+ory\diary.py                                                                                                           
+C:\Users\Administrator\Documents\默认项目\d                                     285         data = _extract_json(text)     
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\diary.py                                                                                                           
+C:\Users\Administrator\Documents\默认项目\d                                      59 class MemoryExtractor:                 
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                      68     async def extract(self, turns: list
+ata\plugins\astrbot_plugin_congling\mem                                         [dict[str, Any]]) -> list[MemoryDraft]:
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                      78         provider = self._provider()    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                      79         if provider is None:           
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                      83             max_atoms = int(self.config
+ata\plugins\astrbot_plugin_congling\mem                                         .int("memory.max_atoms_per_extract", 10
+ory\extractor.py                                                                ))                                     
+C:\Users\Administrator\Documents\默认项目\d                                      97             resp = await provider.text_
+ata\plugins\astrbot_plugin_congling\mem                                         chat(prompt=prompt, contexts=[])       
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     159     def _provider(self) -> Any:        
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     160         provider_id = self.config.str("
+ata\plugins\astrbot_plugin_congling\mem                                         memory.llm_provider_id", "")           
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     162             if provider_id:            
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     163                 provider = self.plugin.
+ata\plugins\astrbot_plugin_congling\mem                                         context.get_provider_by_id(provider_id)
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     164                 if provider is not None
+ata\plugins\astrbot_plugin_congling\mem                                         :                                      
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     165                     return provider    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     166             return self.plugin.context.
+ata\plugins\astrbot_plugin_congling\mem                                         get_using_provider()                   
+ory\extractor.py                                                                                                       
+C:\Users\Administrator\Documents\默认项目\d                                     262 def extract_tag_hint(text: str) -> str:
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\grade.py                                                                                                           
+C:\Users\Administrator\Documents\默认项目\d                                     200         provider = self._provider()    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     201         if provider is None:           
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     225                 resp = await provider.t
+ata\plugins\astrbot_plugin_congling\mem                                         ext_chat(                              
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     317     def _provider(self) -> Any:        
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     318         provider_id = self.config.str("
+ata\plugins\astrbot_plugin_congling\mem                                         memory.llm_provider_id", "")           
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     320             if provider_id:            
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     321                 provider = self.plugin.
+ata\plugins\astrbot_plugin_congling\mem                                         context.get_provider_by_id(provider_id)
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     322                 if provider is not None
+ata\plugins\astrbot_plugin_congling\mem                                         :                                      
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     323                     return provider    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     324             return self.plugin.context.
+ata\plugins\astrbot_plugin_congling\mem                                         get_using_provider()                   
+ory\maintenance.py                                                                                                     
+C:\Users\Administrator\Documents\默认项目\d                                     259         provider = self._provider()    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     260         if provider is None:           
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     306             resp = await provider.text_
+ata\plugins\astrbot_plugin_congling\mem                                         chat(prompt=prompt, contexts=[])       
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     527     def _provider(self) -> Any:        
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     528         provider_id = self.config.str("
+ata\plugins\astrbot_plugin_congling\mem                                         memory.llm_provider_id", "")           
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     530             if provider_id:            
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     531                 provider = self.plugin.
+ata\plugins\astrbot_plugin_congling\mem                                         context.get_provider_by_id(provider_id)
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     532                 if provider is not None
+ata\plugins\astrbot_plugin_congling\mem                                         :                                      
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     533                     return provider    
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     534             return self.plugin.context.
+ata\plugins\astrbot_plugin_congling\mem                                         get_using_provider()                   
+ory\profile.py                                                                                                         
+C:\Users\Administrator\Documents\默认项目\d                                     377         provider = self._embedding_prov
+ata\plugins\astrbot_plugin_congling\mem                                         ider()                                 
+ory\retrieve.py                                                                                                        
+C:\Users\Administrator\Documents\默认项目\d                                     378         if provider is None:           
+ata\plugins\astrbot_plugin_congling\mem                                                                                
+ory\retrieve.py                                                                                                        

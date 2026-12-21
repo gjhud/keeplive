@@ -1,0 +1,9 @@
+[08:58:55.385] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses/deepseek-v4.1-flash-1017) as default chat model provider
+[08:59:02.110] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4390 LLMs from https://models.dev/api.json.
+[10:50:33.091] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': 'python -c "\nimport urllib.request, json\nfor p in (16799, 28894):\n    for path in (\'/\', \'/health\'
+16799 /v1/models                   HTTPError
+16799 /api/v1/models               HTTPError
+28894 /v1/models                   HTTP 200  <!doctype html> <html lang="en" style="background-color: var(--v2-background-bg-deep, #fafafa)">   <head>     <meta charset="utf-8" />     <meta       name="viewport"       co
+28894 /api/v1/models               HTTPError
+[10:56:03.691] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': 'python -c "\nimport json, urllib.request\nbase = \'http://127.0.0.1:56322/v1\'\nkey = \'75aa385a854894b
+GET /models -> (404, '{"error":{"code":"ROUTE_NOT_FOUND","message":"Model proxy route was not found"}}')

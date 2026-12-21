@@ -1,0 +1,60 @@
+[11:00:09.326] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+[11:00:09.359] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[11:00:09.891] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:10.896] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[11:00:10.921] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+[11:00:11.549] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+[11:00:12.569] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Error code: 429 - token plan entitlement exhausted
+[11:00:12.601] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[11:00:19.598] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:20.673] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:00:20.782] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:21.785] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:00:41.425] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:42.438] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:00:42.507] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:46.889] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:05.712] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:06.708] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:06.771] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:07.782] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:33.936] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:34.944] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:35.004] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:40.897] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:40.998] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:41.994] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:57.611] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:58.613] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:58.683] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:01:59.690] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:01:59.852] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:00.858] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:06.697] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc.
+[11:02:07.780] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=3
+[11:02:16.709] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/5): APITimeoutError: Request timed out.
+[11:02:16.918] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:20.850] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:20.933] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:21.934] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:37.084] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:38.072] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:38.131] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:39.801] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:55.128] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:56.232] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:02:56.362] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:02:57.360] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:03:12.570] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:03:15.343] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:03:15.615] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc  .
+[11:03:21.078] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:03:21.142] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+[11:03:22.075] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:03:36.481] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[11:03:38.424] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:03:39.490] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:03:39.595] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:03:44.941] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_file_write_tool��������{'content': '"""��ǧ�ʰ칫�������潨����ϵ�����ģ�� id ��̽ + ����"""\nimport json, time, urllib.request, urllib.error\n\nBASE = \'http://127.0
+[11:03:45.620] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:03:47.171] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0

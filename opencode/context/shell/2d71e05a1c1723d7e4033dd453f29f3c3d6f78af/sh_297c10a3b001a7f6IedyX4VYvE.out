@@ -1,0 +1,29 @@
+size: 469379968
+Nullsoft: 108332 yIdentity version="1.0.0.0" processorArchitecture="*" name="Nullsoft.NSIS.exehead" type="win32"/><description>Nullsoft Install System v3.11</description><dependency><dependentAssem
+NSIS: 108341  version="1.0.0.0" processorArchitecture="*" name="Nullsoft.NSIS.exehead" type="win32"/><description>Nullsoft Install System v3.11</description><dependency><dependentAssembly><asse
+Inno Setup: -1 
+Squirrel: -1 
+electron-builder: -1 
+workbuddy-updater: -1 
+7-Zip: -1 
+allusers: -1 
+allUsers: -1 
+perMachine: -1 
+elevate: -1 
+U16 allusers 0 []
+U16 currentUser 0 []
+U16 perMachine 0 []
+U16 InstallMode 0 []
+U16 WorkBuddy 2 ['gy (Shenzhen) Company Limited\x00\x8a1\x01FileDescription\x00\x00WorkBuddy Desktop - AI Agent Desktop Application\x00\x00.\x07\x01FileVersion\x00\x005.13.2\x00\x00¢?\x01LegalCopyright\x00Copyrigh', 'ology (Shenzhen) Company Limited\x00\x004 \x01ProductName\x00\x00WorkBuddy\x002\x07\x01ProductVersion\x005.13.2\x00\x00D\x00\x00VarFileInfo\x00\x00$\x04\x00Translation\x00\x00ЉҰ㼼浸\u206c敶獲潩㵮ㄢ〮•湥潣楤杮∽呕ⵆ∸猠慴摮污湯㵥礢獥㼢㰾獡敳']
+U16 silent 0 []
+U16 Cannot 0 []
+U16 error 4 ['py.  More information at: http://nsis.sf.net/NSIS_Error\x00Error launching installer\x00... %d%%\x00\x00SeShutdownPrivilege\x00~nsu%X.tmp\x00\x00 _?=\x00\x00TMP\x00TEMP\x00\x00Low\x00\\Temp\x00', 'ore information at: http://nsis.sf.net/NSIS_Error\x00Error launching installer\x00... %d%%\x00\x00SeShutdownPrivilege\x00~nsu%X.tmp\x00\x00 _?=\x00\x00TMP\x00TEMP\x00\x00Low\x00\\Temp\x00 /D=\x00\x00', 'X.tmp\x00\x00 _?=\x00\x00TMP\x00TEMP\x00\x00Low\x00\\Temp\x00 /D=\x00\x00NCRC\x00\x00NSIS Error\x00\x00\x00\x00Error writing temporary file. Make sure your temp folder is valid.\x00\x00\uffff\uffff䛰@侞@䨢@坶@䧛@_Nb\x00.exe\x00\x00o']
+== files in Temp modified last 10 min ==
+
+FullName                                                                                             Length LastWriteTi
+                                                                                                            me         
+--------                                                                                             ------ -----------
+C:\Users\Administrator\AppData\Local\Temp\2\opencode\WorkBuddy-win32-x64-user-5.13.2.46730741.exe 469379968 2026/12/...
+
+
+== app event log errors 16:37-16:39 ==

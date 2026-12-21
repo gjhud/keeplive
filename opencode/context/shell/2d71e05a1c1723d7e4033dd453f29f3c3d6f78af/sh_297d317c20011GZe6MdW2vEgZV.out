@@ -1,0 +1,10 @@
+C:\Users\Administrator\AppData\Local\uv\cache: deleted 1 files, freed 0.4 MB, failed 62
+  LOCKED: C:\Users\Administrator\AppData\Local\uv\cache\archive-v0\-uEPIST6nkQIDcDD\websockets\speedups.cp312-win_amd64.pyd PermissionError
+  LOCKED: C:\Users\Administrator\AppData\Local\uv\cache\archive-v0\2PBFEtOlduGZv5qt\greenlet\_greenlet.cp312-win_amd64.pyd PermissionError
+  LOCKED: C:\Users\Administrator\AppData\Local\uv\cache\archive-v0\5u1T6ASHwpZnjJ-j\yarl\_quoting_c.cp312-win_amd64.pyd PermissionError
+  LOCKED: C:\Users\Administrator\AppData\Local\uv\cache\archive-v0\5vN5YXiwHBroRv88\Crypto\Cipher\_raw_aes.pyd PermissionError
+  LOCKED: C:\Users\Administrator\AppData\Local\uv\cache\archive-v0\5vN5YXiwHBroRv88\Crypto\Cipher\_raw_aesni.pyd PermissionError
+C:\Users\Administrator\AppData\Local\Programs\.ai.opencode.desktop.prestage-2c7c321a43463a4a: deleted 133 files, freed 444.7 MB, failed 0
+old temp files removed: 3, freed 0.4 MB
+== C free now ==
+C free = 2024.7 MB

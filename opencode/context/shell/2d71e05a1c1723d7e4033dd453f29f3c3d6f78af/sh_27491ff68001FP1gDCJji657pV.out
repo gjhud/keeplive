@@ -1,4 +1,0 @@
-=== provider_sources ===
-Traceback (most recent call last):
-  File "<stdin>", line 5, in <module>
-TypeError: can only concatenate list (not "str") to list

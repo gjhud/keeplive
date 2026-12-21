@@ -1,0 +1,5 @@
+primary: openai-responses/deepseek-v4.1-flash-1017
+fallbacks: ['openai-responses/Sage-S2.1-Flash', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai-responses_1/glm-5.3', 'openai-responses/Agents-A1']
+retries: 2
+compression: openai-responses_1/sensenova-6.8-flash-lite
+json OK bytes: 8223

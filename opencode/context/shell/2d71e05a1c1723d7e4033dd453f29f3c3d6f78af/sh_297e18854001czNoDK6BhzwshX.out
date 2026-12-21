@@ -1,0 +1,100 @@
+C:\Users\Administrator\AppData\Local\Temp\2\opencode\compact_many.py:37: SyntaxWarning: invalid escape sequence '\.'
+  dn[:] = [d for d in dn if d not in SKIP_DIR_PARTS and d != "node_modules\.cache"]
+SCAN C:\Users\Administrator\AppData\Roaming\npm\node_modules: 14383 files, 266.5 MB
+SCAN C:\Users\Administrator\AppData\Roaming\uv: 30159 files, 262.3 MB
+SCAN C:\Users\Administrator\AppData\Local\Programs\QwenWorkCN: 7230 files, 626.8 MB
+SCAN C:\Users\Administrator\AppData\Local\Programs\ai.opencode.desktop: 22 files, 264.3 MB
+SCAN C:\Users\Administrator\Documents\Tencent Files: 429 files, 166.5 MB
+SCAN C:\Users\Administrator\Documents\默认项目: 70272 files, 748.3 MB
+SCAN C:\Users\Administrator\Documents\keeplive: 1213 files, 22.6 MB
+SCAN C:\Users\Administrator\.local\share\opencode: 1 files, 3.9 MB
+SCAN C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop: 54 files, 0.7 MB
+SCAN C:\Users\Administrator\AppData\Roaming\QwenWorkCN: 317 files, 32.4 MB
+TOTAL candidates: 124080 files 2394.3 MB
+free before = 3693.2 MB
+batch 40/124080 delta=+483.9 MB free=4177.0 MB rc=0
+batch 80/124080 delta=+57.2 MB free=4234.2 MB rc=0
+batch 120/124080 delta=+24.9 MB free=4259.1 MB rc=0
+batch 160/124080 delta=+21.0 MB free=4280.2 MB rc=0
+batch 200/124080 delta=+19.0 MB free=4299.2 MB rc=0
+batch 240/124080 delta=+15.3 MB free=4314.5 MB rc=0
+batch 280/124080 delta=+13.5 MB free=4327.9 MB rc=0
+batch 320/124080 delta=+12.2 MB free=4340.2 MB rc=0
+batch 360/124080 delta=+10.1 MB free=4350.3 MB rc=0
+batch 400/124080 delta=+10.5 MB free=4360.8 MB rc=0
+batch 440/124080 delta=+9.5 MB free=4370.3 MB rc=0
+batch 480/124080 delta=+8.5 MB free=4378.8 MB rc=0
+batch 520/124080 delta=+7.1 MB free=4386.0 MB rc=0
+batch 560/124080 delta=+6.3 MB free=4392.2 MB rc=0
+batch 600/124080 delta=+6.5 MB free=4398.7 MB rc=0
+batch 640/124080 delta=+6.5 MB free=4405.2 MB rc=0
+batch 680/124080 delta=+5.7 MB free=4410.9 MB rc=0
+batch 720/124080 delta=+4.8 MB free=4415.7 MB rc=0
+batch 760/124080 delta=+5.0 MB free=4420.7 MB rc=0
+batch 800/124080 delta=+5.4 MB free=4426.1 MB rc=0
+batch 840/124080 delta=+4.3 MB free=4430.4 MB rc=0
+batch 880/124080 delta=+8.2 MB free=4438.6 MB rc=0
+batch 920/124080 delta=+3.3 MB free=4441.9 MB rc=0
+batch 960/124080 delta=+3.8 MB free=4445.7 MB rc=0
+batch 1000/124080 delta=+3.6 MB free=4449.3 MB rc=0
+batch 1040/124080 delta=+3.3 MB free=4452.6 MB rc=0
+batch 1080/124080 delta=+3.7 MB free=4456.3 MB rc=0
+batch 1120/124080 delta=+3.8 MB free=4460.1 MB rc=0
+batch 1160/124080 delta=+3.3 MB free=4463.4 MB rc=0
+batch 1200/124080 delta=+2.9 MB free=4466.4 MB rc=0
+batch 1240/124080 delta=+2.9 MB free=4469.2 MB rc=0
+batch 1280/124080 delta=+3.1 MB free=4472.3 MB rc=0
+batch 1320/124080 delta=+3.0 MB free=4475.3 MB rc=0
+batch 1360/124080 delta=+2.7 MB free=4478.0 MB rc=0
+batch 1400/124080 delta=+2.6 MB free=4480.5 MB rc=0
+batch 1440/124080 delta=+2.6 MB free=4483.2 MB rc=0
+batch 1480/124080 delta=+2.4 MB free=4485.6 MB rc=0
+batch 1520/124080 delta=+2.3 MB free=4487.9 MB rc=0
+batch 1560/124080 delta=+2.1 MB free=4490.0 MB rc=0
+batch 1600/124080 delta=+2.4 MB free=4492.4 MB rc=0
+batch 1640/124080 delta=+2.1 MB free=4494.5 MB rc=0
+batch 1680/124080 delta=+2.2 MB free=4496.6 MB rc=0
+batch 1720/124080 delta=+2.1 MB free=4498.7 MB rc=0
+batch 1760/124080 delta=+2.1 MB free=4500.8 MB rc=0
+batch 1800/124080 delta=+9.5 MB free=4510.3 MB rc=0
+batch 1840/124080 delta=+1.9 MB free=4512.2 MB rc=0
+batch 1880/124080 delta=+1.9 MB free=4514.1 MB rc=0
+batch 1920/124080 delta=+1.8 MB free=4515.8 MB rc=0
+batch 1960/124080 delta=+1.8 MB free=4517.6 MB rc=0
+batch 2000/124080 delta=+1.6 MB free=4519.3 MB rc=0
+batch 2040/124080 delta=+1.6 MB free=4520.9 MB rc=0
+batch 2080/124080 delta=+1.5 MB free=4522.4 MB rc=0
+batch 2120/124080 delta=+1.5 MB free=4523.9 MB rc=0
+batch 2160/124080 delta=+1.5 MB free=4525.4 MB rc=0
+batch 2200/124080 delta=+1.5 MB free=4526.9 MB rc=0
+batch 2240/124080 delta=+1.4 MB free=4528.4 MB rc=0
+batch 2280/124080 delta=+1.6 MB free=4529.9 MB rc=0
+batch 2320/124080 delta=+1.2 MB free=4531.2 MB rc=0
+batch 2360/124080 delta=+1.3 MB free=4532.5 MB rc=0
+batch 2400/124080 delta=+1.3 MB free=4533.8 MB rc=0
+batch 2440/124080 delta=+1.4 MB free=4535.2 MB rc=0
+batch 2480/124080 delta=+1.3 MB free=4536.5 MB rc=0
+batch 2520/124080 delta=+1.4 MB free=4537.9 MB rc=0
+batch 2560/124080 delta=+1.1 MB free=4539.0 MB rc=0
+batch 2600/124080 delta=+1.3 MB free=4540.2 MB rc=0
+batch 2640/124080 delta=+1.1 MB free=4541.3 MB rc=0
+batch 2680/124080 delta=+1.2 MB free=4542.6 MB rc=0
+batch 2720/124080 delta=+1.3 MB free=4543.9 MB rc=0
+batch 2760/124080 delta=+5.1 MB free=4549.0 MB rc=0
+batch 2800/124080 delta=+1.1 MB free=4550.1 MB rc=0
+batch 2840/124080 delta=+1.2 MB free=4551.2 MB rc=0
+batch 2880/124080 delta=+1.1 MB free=4552.3 MB rc=0
+batch 2960/124080 delta=+1.1 MB free=4554.5 MB rc=0
+batch 3000/124080 delta=+1.0 MB free=4555.5 MB rc=0
+batch 3040/124080 delta=+1.1 MB free=4556.6 MB rc=0
+batch 3080/124080 delta=+1.0 MB free=4557.6 MB rc=0
+batch 3160/124080 delta=+1.1 MB free=4559.3 MB rc=0
+batch 3240/124080 delta=+0.9 MB free=4561.1 MB rc=0
+batch 3400/124080 delta=+1.1 MB free=4564.9 MB rc=0
+batch 3640/124080 delta=+0.7 MB free=4570.1 MB rc=0
+batch 4040/124080 delta=+0.8 MB free=4578.1 MB rc=0
+batch 4440/124080 delta=+0.7 MB free=4585.1 MB rc=0
+batch 4840/124080 delta=+0.7 MB free=4592.0 MB rc=0
+batch 5240/124080 delta=+0.6 MB free=4598.0 MB rc=0
+TARGET reached, stop
+FINAL free = 4600.5 MB, processed 5400 files

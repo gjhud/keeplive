@@ -1,0 +1,6 @@
+downloading...
+curl exit=0
+size=447.6 MB
+sha256=b0d42262b1c6f0bdc6a87ec09c2af24e4b792c8027da1dd281064292045c110b
+expect=b0d42262b1c6f0bdc6a87ec09c2af24e4b792c8027da1dd281064292045c110b
+match=True

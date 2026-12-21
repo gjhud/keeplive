@@ -1,0 +1,17 @@
+==== astr_main_agent.py
+  243: request_max_retries: int = 5
+  2023: request_max_retries=config.request_max_retries,
+==== provider\provider.py
+  118: request_max_retries: int | None = None,
+  133: request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+  156: request_max_retries: int | None = None,
+  170: request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+  460: request_max_retries: int = 0,
+  467: request_max_retries: Number of retries after the initial request.
+  483: request_max_retries=0,
+==== agent\runners\tool_loop_agent_runner.py
+  255: request_max_retries: int | None = None,
+  269: self.request_max_retries = request_max_retries
+  548: "request_max_retries": self.request_max_retries,
+  1631: request_max_retries=self.request_max_retries,
+  1663: request_max_retries=self.request_max_retries,

@@ -1,0 +1,76 @@
+521:         extra_body.pop("store", None)
+522:         payloads.pop("previous_response_id", None)
+523:         payloads.pop("conversation", None)
+524:         payloads["store"] = False
+525: 
+526:         stream = await retry_provider_request(
+527:             "OpenAI Responses",
+528:             lambda: self.client.responses.create(
+529:                 **payloads,
+530:                 stream=True,
+531:                 extra_body=extra_body,
+532:                 extra_headers=build_conversation_headers(conversation_id),
+533:             ),
+534:             max_attempts=request_max_retries,
+535:         )
+536: 
+537:         response_id: str | None = None
+538:         async for event in stream:
+539:             event_type = self._field(event, "type", "")
+540:             event_response = self._field(event, "response")
+541:             if event_response is not None:
+542:                 response_id = self._field(event_response, "id", response_id)
+543: 
+544:             if event_type == "error":
+545:                 code = self._field(event, "code", "stream_error")
+546:                 message = self._field(event, "message", "Responses stream failed")
+547:                 raise RuntimeError(
+548:                     f"Responses API stream failed: {code}: {message}. "
+549:                     f"response_id={response_id}"
+550:                 )
+551: 
+552:             if event_type in {
+553:                 "response.output_text.delta",
+554:                 "response.refusal.delta",
+555:             }:
+556:                 delta = self._field(event, "delta", "")
+557:                 if delta:
+558:                     yield LLMResponse(
+559:                         "assistant",
+560:                         result_chain=MessageChain(chain=[Comp.Plain(str(delta))]),
+561:                         is_chunk=True,
+562:                         id=response_id,
+563:                     )
+564:                 continue
+565: 
+566:             if event_type in {
+567:                 "response.reasoning_text.delta",
+568:                 "response.reasoning_summary_text.delta",
+569:             }:
+570:                 delta = self._field(event, "delta", "")
+571:                 if delta:
+572:                     yield LLMResponse(
+573:                         "assistant",
+574:                         reasoning_content=str(delta),
+575:                         is_chunk=True,
+576:                         id=response_id,
+577:                     )
+578:                 continue
+579: 
+580:             if event_type in {
+581:                 "response.completed",
+582:                 "response.incomplete",
+583:                 "response.failed",
+584:             }:
+585:                 if event_response is None:
+586:                     raise EmptyModelOutputError(
+587:                         f"Responses stream terminal event has no response: {event_type}"
+588:                     )
+589:                 yield await self._parse_response(event_response, tools)
+590:                 return
+591: 
+592:         raise EmptyModelOutputError(
+593:             f"Responses stream ended without a terminal event. response_id={response_id}"
+594:         )
+595: 
+596:     async def _parse_response(

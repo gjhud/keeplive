@@ -1,0 +1,16 @@
+now: 2026-12-21 16:25:10
+== provider_stats latest ==
+   ('2026-12-21 08:13:14.316472', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 11560, 1215)
+   ('2026-12-21 08:09:15.305082', 'error', 'openai-responses/Agents-A1', 'Agents-A1', 51080, 3231)
+   ('2026-12-21 07:57:12.153353', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 62975, 17569)
+   ('2026-12-21 07:35:42.252447', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 30035, 1477)
+log total: 871 lines since 16:24: 2
+  RateLimitError: 0
+  Chat Model: 0
+  All chat: 0
+  ERROR: 0
+  Traceback: 0
+  call_id: 0
+  Switched from: 0
+   [16:24:52.565] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --�����������ķ�flash-lite�ǱߵľͲ������ˣ�һ��429
+   [16:24:52.614] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode AstrBot ���𣨡�AqGMV����������һ����Ч���ظ��ճ����� [ͼƬ]

@@ -1,0 +1,8 @@
+STR: https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk
+STR: /console/feature-flag/api/feature-flags/check
+== try endpoints ==
+OK https://www.workbuddy.cn/v2/update?platform=workbuddy-win32-x64-user 200 {"version":"5.13.2.46730741","url":"https://download.codebuddy.cn/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.13.2.46730741-396a5079.exe","productVersion":"5.13.2.46730741","sha256hash":"b0d42262b1c6f0bdc6a87ec09c2af24e4b792c8027da1dd281064292045c110b","timestamp":1797453941,"hash":"","name":"","supportsFastUpdate":false}
+ERR https://www.workbuddy.cn/api/v2/update?platform=workbuddy-win32-x64-user 404 {"error_msg":"404 Route Not Found"}
+
+ERR https://www.workbuddy.cn/console/v2/update?platform=workbuddy-win32-x64-user 401 {"error_description":"session expired or invalid","error":"invalid_token","data":{"msg":"登录态已失效，请重新登录"}}
+EXC https://api.workbuddy.cn/v2/update?platform=workbuddy-win32-x64-user URLError <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>

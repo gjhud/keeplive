@@ -1,0 +1,8 @@
+group1: MISSING ['C:\\Users\\Administrator\\Documents\\????\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v7.npz', 'C:\\Users\\Administrator\\Documents\\????\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v6.npz']
+group2: MISSING ['C:\\Users\\Administrator\\Documents\\????\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v5.npz']
+group3: MISSING ['C:\\Users\\Administrator\\Documents\\????\\local_embedding\\models\\models--Qdrant--bge-small-zh-v1.5\\snapshots\\46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59\\model_optimized.onnx', 'C:\\Users\\Administrator\\Documents\\????\\local_embedding\\models\\models--Qdrant--bge-small-zh-v1.5\\blobs\\1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38', 'C:\\Users\\Administrator\\Documents\\????\\local_embedding\\models\\blobs\\9e\\9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076']
+free MB before=1640.2 after=1640.2 delta=+0.0
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+  File "<frozen genericpath>", line 62, in getsize
+OSError: [WinError 123] 文件名、目录名或卷标语法不正确。: 'C:\\Users\\Administrator\\Documents\\????\\data\\plugin_data\\bilikards\\deck_card_cache\\_adv_feats_v7.npz'

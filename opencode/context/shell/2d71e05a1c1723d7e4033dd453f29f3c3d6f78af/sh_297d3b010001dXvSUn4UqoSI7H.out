@@ -1,0 +1,7 @@
+cache cleanup attempted
+free before download: 2088.8 MB
+downloading... 16:59:23
+curl exit=0 17:00:30
+sha256 match = True
+size MB = 447.6
+free after download: 1640.6 MB

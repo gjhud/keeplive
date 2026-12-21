@@ -1,0 +1,13 @@
+ps exit=0
+== log ==
+
+19:10:57 start
+19:11:00 launched pid=4836
+19:11:07 page=[安装选项] click id=1 text=[下一步(&N) >] free=4331MB
+19:11:10 page=[选择安装位置] click id=1 text=[下一步(&N) >] free=4331MB
+19:13:24 uncheck run checkbox: 运行 WorkBuddy(&R)
+19:13:24 click FINISH
+19:13:27 installer exited
+19:13:27 loop end
+19:13:28 C free = 2491.3 MB
+19:13:28 install dir exists = True

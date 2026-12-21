@@ -1,7 +1,0 @@
-before: total= 1383
-plain user/assistant kept: 91
-final count: 30
-roles: ['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant']
-PUT history status: 200
-resp: {"status": "ok", "message": null, "data": {"message": "对话历史更新成功"}}
-token_usage reset rowcount: 1

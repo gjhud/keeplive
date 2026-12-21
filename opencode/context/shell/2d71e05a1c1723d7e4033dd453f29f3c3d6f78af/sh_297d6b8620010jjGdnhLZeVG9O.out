@@ -1,0 +1,38 @@
+  linked 默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz -> master (nlink now 2)
+  linked keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v7.npz -> master (nlink now 3)
+  linked keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz -> master (nlink now 4)
+group1: saved ~968.6 MB
+  linked keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v5.npz -> master (nlink now 2)
+group2: saved ~109.1 MB
+group3: master is symlink, skip
+free MB before=1640.1 after=2717.8 delta=+1077.7
+  verify g1: size=338551967 nlink=4 ...默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v7.npz
+  verify g1: size=338551967 nlink=4 ...默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz
+  verify g1: size=338551967 nlink=4 ...keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v7.npz
+  verify g1: size=338551967 nlink=4 ...keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v6.npz
+  verify g2: size=114357930 nlink=2 ...默认项目\data\plugin_data\bilikards\deck_card_cache\_adv_feats_v5.npz
+  verify g2: size=114357930 nlink=2 ...keeplive\astrbot\plugin_data\bilikards\deck_card_cache\_adv_feats_v5.npz
+  verify g3: size=94781076 nlink=1 ...默认项目\local_embedding\models\models--Qdrant--bge-small-zh-v1.5\snapshots\46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59\model_optimized.onnx
+  verify g3: size=94781076 nlink=1 ...默认项目\local_embedding\models\models--Qdrant--bge-small-zh-v1.5\blobs\1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38
+  verify g3: size=94781076 nlink=1 ...默认项目\local_embedding\models\blobs\9e\9eedf0673c9aa300264fe51ef8df7c22e09538e5512f8132f3c2b65ef8143076
+== Desktop backup folder ==
+     0.01 MB  abconf_c33aa626.json.bak_toolresult_20261215_073500
+     0.00 MB  api_init.py.bak_20261219
+     0.03 MB  astr_agent_run_util.py.bak_toolresult_20261215_080500
+     0.02 MB  astr_message_event.py.bak_20261219
+     0.04 MB  bilikards_deck_image.bak_20261213.py
+     0.04 MB  bilikards_deck_image.bak_20261213_1838.py
+     0.14 MB  bilikards_kb_20261216_092606.py
+     0.14 MB  bilikards_kb_20261216_092804.py
+     0.12 MB  bilikards_main.bak_20261213.py
+     0.12 MB  bilikards_main.bak_20261213_1838.py
+     0.12 MB  bilikards_main.bak_deckcode_20261213.py
+     0.12 MB  bilikards_main.bak_handlerfix.py
+total: 187 files 87.1 MB
+== format check ==
+  LogRotate任务定义备份.json -> b'\xef\xbb\xbf{\r\n    "TaskName":  "LogRotate-2GB-200MB",\r\n   '
+  abconf_c33aa626.json.bak_toolresult_20261215_073500 -> b'\xef\xbb\xbf{\r\n  "config_version": 5,\r\n  "platform_settings'
+  api_init.py.bak_20261219 -> b'import logging\nimport sys\n\nfrom astrbot.core impor'
+  astr_agent_run_util.py.bak_toolresult_20261215_080500 -> b'import asyncio\nimport re\nimport time\nimport traceb'
+  astr_message_event.py.bak_20261219 -> b'import abc\nimport asyncio\nimport hashlib\nimport os'
+  bilikards_deck_image.bak_20261213.py -> b'"""Render a decoded KARDS deck as a shareable deck'

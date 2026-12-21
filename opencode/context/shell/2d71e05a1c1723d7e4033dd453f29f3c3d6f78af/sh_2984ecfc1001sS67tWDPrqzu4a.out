@@ -1,0 +1,24 @@
+launched wrapper pid=1784 19:13:52
+== workbuddy procs ==
+
+   Id Name          MemMB MainWindowTitle
+   -- ----          ----- ---------------
+ 2076 WorkBuddy-app   216                
+ 2720 WorkBuddy-app   146                
+ 6000 WorkBuddy-app    52                
+ 9036 WorkBuddy-app    98                
+10012 WorkBuddy-app   283                
+13056 WorkBuddy-app   224 WorkBuddy      
+
+
+== astrbot ==
+
+   Id Name    MemMB
+   -- ----    -----
+16008 astrbot     4
+
+
+port 6185: 14316
+== closing workbuddy ==
+remaining workbuddy procs: 0
+C free = 2829.1 MB

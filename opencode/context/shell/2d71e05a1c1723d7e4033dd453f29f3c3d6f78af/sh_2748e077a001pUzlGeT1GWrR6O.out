@@ -1,9 +1,0 @@
-KEY: kb_agentic_mode
-  now : True
-  bak : False
-KEY: kb_names
-  now : '["¹£"]'
-  bak : '[]'
-KEY: provider
-  now : '[{"custom_extra_body": {"max_output_tokens": 16384}, "enable": true, "id": "openai-responses/Agents-A1", "max_context_tokens": 262000, "modalities": ["text", "image", "tool_use"], "model": "Agents-A1", "provider_source_id": "openai-responses"}, {"custom_extra_body": {"max_output_tokens": 16384}, "enable": true, "id": "openai-responses/Sage-S2.1-Flash", "max_context_tokens": 0, "modalities": ["tex
-  bak : '[{"custom_extra_body": {"max_output_tokens": 16384}, "enable": true, "id": "openai-responses/Agents-A1", "max_context_tokens": 262000, "modalities": ["text", "image", "tool_use"], "model": "Agents-A1", "provider_source_id": "openai-responses"}, {"custom_extra_body": {"max_output_tokens": 16384}, "enable": true, "id": "openai-responses/Sage-S2.1-Flash", "max_context_tokens": 0, "modalities": ["tex

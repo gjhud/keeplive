@@ -1,9 +1,0 @@
-provider_perf_chat_completion -> 200 {"status": "ok", "message": null, "data": {"message": "已删除 1 条 provider_perf_chat_completion 规则", "success_count": 1}}
-session_service_config -> 200 {"status": "ok", "message": null, "data": {"message": "已删除 1 条 session_service_config 规则", "success_count": 1}}
-friend now: has_rules= False chat_provider= None
---- db prefs ---
-sel_conv_id
-sel_conv_id
-sel_conv_id
-sel_conv_id
-total: 20

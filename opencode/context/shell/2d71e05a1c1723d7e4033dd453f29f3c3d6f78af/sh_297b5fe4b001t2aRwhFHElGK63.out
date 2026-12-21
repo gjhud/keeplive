@@ -1,0 +1,9 @@
+before: 16:26:56
+killing pid=11892
+SUCCESS: The process with PID 15584 (child process of PID 10756) has been terminated.
+SUCCESS: The process with PID 3904 (child process of PID 11892) has been terminated.
+SUCCESS: The process with PID 10756 (child process of PID 11892) has been terminated.
+SUCCESS: The process with PID 11892 (child process of PID 16348) has been terminated.
+
+port 6185 up at 16:27:39 pid=14316
+after: 16:27:39

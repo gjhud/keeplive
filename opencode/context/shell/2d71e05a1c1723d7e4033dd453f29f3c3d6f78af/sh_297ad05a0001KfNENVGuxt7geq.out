@@ -1,0 +1,33 @@
+now: 16:17:33
+port 6185 LISTEN pid=15584
+new log lines since restart: 178
+[16:16:45.177] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[16:16:45.177] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[16:16:45.225] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[16:16:45.225] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[16:16:47.493] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[16:16:47.493] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[16:16:47.493] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[16:16:47.493] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[16:16:53.364] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses/deepseek-v4.1-flash-1017) as default chat model provider
+[16:16:56.326] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[16:16:58.367] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+-- counts in new lines --
+  congling: 9
+  RateLimitError: 0
+  429: 0
+  Chat Model: 0
+  Switched from: 0
+  Prepare to send: 0
+  was not found: 8
+  context length: 0
+  call_id: 0
+-- tail 8 --
+[16:16:55.704] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[16:16:55.720] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[16:16:56.326] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[16:16:58.367] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\
+[16:16:58.367] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[16:16:58.371] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[16:16:59.076] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[16:17:02.055] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4400 LLMs from https://models.dev/api.json.

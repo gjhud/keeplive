@@ -1,0 +1,171 @@
+total: 1051
+521:         try:
+522:             await self.subjects.observe_names(msg.sender_id, msg.sender_name, msg.text)
+523:         except Exception as exc:
+524:             logger.warning(f"[congling] 自称索引写入失败: {exc_brief(exc)}")
+525:         # 所有被感知到的消息都进缓冲（按 session 分开），
+526:         # 不能只在 LLM 请求里缓冲，否则群聊闲聊永远抽不出记忆。
+527:         await self._buffer_user(msg)
+528:         try:
+529:             await self.store.execute(
+530:                 "INSERT INTO inject_cursor(persona_id, session_id, last_msg_row, last_atom_ids, updated_at) "
+531:                 "VALUES(?,?,?,?,?) ON CONFLICT(persona_id, session_id) DO UPDATE SET updated_at=excluded.updated_at",
+532:                 (self.config.persona_id, msg.session_id, 0, "[]", int(time.time())),
+533:             )
+534:         except Exception:
+535:             pass
+536: 
+537:     # ================================================================ 抽取
+538:     @memory_work
+539:     async def _extract_session(self, session_id: str, force: bool = False) -> None:
+540:         """消池：把该会话未消费的消息整批交给模型压成事实。
+541: 
+542:         顺序是「先抽、抽成功才推进水位」，失败不动水位，下轮自动重试。
+543:         """
+544:         if session_id in self._extracting:
+545:             return
+546:         try:
+547:             rows = await self._pending_rows(session_id)
+548:         except Exception as exc:
+549:             logger.warning(f"[congling] 读取消息池失败: {exc_brief(exc)}")
+550:             return
+551:         if not rows:
+552:             return
+553:         try:
+554:             min_turns = max(2, self.config.int("memory.min_extract_turns", 4))
+555:         except (TypeError, ValueError):
+556:             min_turns = 4
+557:         if not force and len(rows) < min_turns:
+558:             return
+559: 
+560:         self._extracting.add(session_id)
+561:         turns = [
+562:             {
+563:                 "role": "assistant" if (str(row.get("sender_id") or "") in {"bot", "__self__"}
+564:                                             or str(row.get("sender_id") or "").startswith("bot:")) else "user",
+565:                 "text": str(row.get("text") or ""),
+566:                 "ts": int(row.get("ts") or 0),
+567:                 "idx": index,
+568:                 "sender_id": str(row.get("sender_id") or ""),
+569:                 "sender_name": str(row.get("sender_name") or ""),
+570:                 "platform": str(row.get("platform") or ""),
+571:             }
+572:             for index, row in enumerate(rows)
+573:         ]
+574:         max_row = max(int(row["id"]) for row in rows)
+575:         try:
+576:             # 不依赖模型是否抽出事实；短短一句「叫我大猫」也要进入索引。
+577:             for row in rows:
+578:                 await self.subjects.observe_names(str(row.get("sender_id") or ""),
+579:                                                  str(row.get("sender_name") or ""), str(row.get("text") or ""))
+580:             drafts = await self.extractor.extract(turns)
+581:             # 默认 False：拿不到明确成功信号就不推水位，宁可下一轮重试
+582:             ok = bool(getattr(self.extractor, "last_ok", False))
+583:             try:
+584:                 await self.store.kv_set(
+585:                     "memory:last_extract",
+586:                     {
+587:                         "at": int(time.time()),
+588:                         "session": session_id,
+589:                         "turns": len(turns),
+590:                         "drafts": len(drafts),
+591:                         "ok": ok,
+592:                         "water": max_row,
+593:                     },
+594:                 )
+595:             except Exception:
+596:                 pass
+597:             if drafts:
+598:                 scope, subject = await self._scope_from_archive(session_id)
+599:                 kind, label = await self._label_of_session(session_id)
+600:                 for draft in drafts:
+601:                     draft.session_id = str(session_id or "")
+602:                     draft.session_kind = kind
+603:                     draft.session_label = label
+604:                 proposed = len(drafts)
+605:                 await self._prepare_drafts(drafts, rows)
+606:                 await self.store.kv_set("memory:last_extract_filter", {
+607:                     "at": int(time.time()), "proposed": proposed, "accepted": len(drafts),
+608:                     "dropped": proposed - len(drafts),
+609:                 })
+610:                 ids = await self.atoms.add_many(
+611:                     drafts, scope=scope, subject=subject, persona_id=self.config.persona_id
+612:                 )
+613:                 if ids:
+614:                     await self._link_subjects(drafts, ids)
+615:                     await self.plugin.bus.emit(self.plugin.bus.ON_MEMORY_WRITTEN, drafts)
+616:                     logger.debug(f"[congling] 写入 {len(ids)} 条记忆（{session_id}）")
+617:             # 只有解析成功才推水位：模型返回废话或调用失败，下一轮还要重试。
+618:             # 另外只推到「真的送进模型」的最后一行 —— 被 6000 字符截掉的尾巴
+619:             # 下一轮还得重新抽，不能让它们静默消失。
+620:             if ok:
+621:                 target = max_row
+622:                 used = getattr(self.extractor, "consumed_turns", None)
+623:                 if isinstance(used, list) and used and len(used) < len(rows):
+624:                     last_idx = max(used)
+625:                     if 0 <= last_idx < len(rows):
+626:                         target = int(rows[last_idx]["id"])
+627:                 if target > 0:
+628:                     await self._set_water(session_id, target)
+629:         except Exception as exc:
+630:             logger.warning(f"[congling] 记忆抽取失败: {exc_brief(exc)}")
+631:             try:
+632:                 await self.store.kv_set(
+633:                     "memory:last_error",
+634:                     {"at": int(time.time()), "session": session_id, "error": repr(exc)[:400]},
+635:                 )
+636:             except Exception:
+637:                 pass
+638:         finally:
+639:             self._extracting.discard(session_id)
+640: 
+641:     # ------------------------------------------------------------ 等级与主体
+642:     async def _prepare_drafts(self, drafts: list[MemoryDraft], rows: list[dict[str, Any]]) -> None:
+643:         """给每条草稿定主体、定等级。
+644: 
+645:         顺序不能反：先认出「这条说的是谁」，才知道该按谁的好感度去调等级。
+646:         主体必须对应有效证据中的唯一发言者，不能用最后一位发言人兜底。
+647:         """
+648:         # 逐条证据反查说话人。以前是"整批都用最后一个发言人"，于是群里
+649:         # A 说「B 昨天吵架了」也会记到 A 头上，主体就这么分裂出去的。
+650:         by_idx = {str(i): r for i, r in enumerate(rows)}
+651:         accepted = []
+652:         bot_name = await narrator_name(self.plugin)
+653:         # 核心关系人名单：永久记忆判据之一（好感度 ≥600，不足三位取排行榜前三）
+654:         # 一批只算一次，别在循环里反复查库
+655:         try:
+656:             core_people = await self.affinity.core_people()
+657:         except Exception as exc:
+658:             logger.debug(f"[congling] 核心关系人计算失败，永久档案退回纯标签判定: {exc_brief(exc)}")
+659:             core_people = {}
+660:         for draft in drafts:
+661:             try:
+662:                 hint = str(draft.subject or "").strip()
+663:                 evidence = [by_idx.get(str(token).lstrip("#").strip())
+664:                             for token in draft.evidence_msg_ids]
+665:                 if not evidence or any(r is None or not r.get("sender_id") or
+666:                                        str(r.get("sender_id")) in {"bot", "__self__"} or
+667:                                        str(r.get("sender_id")).startswith("bot:") or
+668:                                        not str(r.get("text") or "").strip() or
+669:                                        re.search(r"[？?]|[吗么呢][。！!]*$|^(如果|假如|听说|据说|要是)", str(r.get("text") or ""))
+670:                                        for r in evidence):
+671:                     continue
+672:                 speakers = {str(r["sender_id"]): str(r.get("sender_name") or r["sender_id"])
+673:                             for r in evidence}
+674:                 if hint == SELF_SUBJECT:
+675:                     # 人类的「我」不能成为 bot 的经历；须有明确点名的陈述。
+676:                     if not all(bot_name in str(r.get("text") or "") for r in evidence):
+677:                         continue
+678:                     key = SELF_SUBJECT
+679:                     if draft.text.startswith(bot_name):
+680:                         draft.text = "我" + draft.text[len(bot_name):]
+681:                 else:
+682:                     matches = [sid for sid, name in speakers.items() if hint in (sid, name)]
+683:                     alias_key = await self.subjects.identify(subject_text=hint) if hint not in GENERIC_SUBJECTS else ""
+684:                     if alias_key in speakers and alias_key not in matches:
+685:                         matches.append(alias_key)
+686:                     if hint in GENERIC_SUBJECTS and len(speakers) == 1:
+687:                         matches = list(speakers)
+688:                     if len(matches) != 1:
+689:                         continue
+690:                     sid = matches[0]

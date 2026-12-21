@@ -1,0 +1,21 @@
+{
+  "provider_id": "openai-responses_1/glm-5.3",
+  "fallback_provider_ids": [
+    "openai-responses/glm-5.3",
+    "openai-responses/Agents-A1",
+    "openai-responses/Sage-S2.1-Flash",
+    "openai-responses_1/sensenova-6.8-flash",
+    "openai-responses_1/sensenova-6.8-flash-lite"
+  ],
+  "request_max_retries": 5
+}
+---- compression ----
+{
+  "max_turns": -1,
+  "trim_turns": 1,
+  "overflow_strategy": "llm_compress",
+  "instruction": "",
+  "keep_recent_ratio": 0.15,
+  "provider_id": "openai-responses/Agents-A1",
+  "fallback_max_tokens": 128000
+}

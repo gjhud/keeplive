@@ -1,0 +1,21 @@
+== preferences ['created_at', 'updated_at', 'id', 'scope', 'scope_id', 'key', 'value']
+   ('2026-12-20 11:59:08.649827', '2026-12-20 11:59:08.649827', 21, 'umo', 'default_1905724871:GroupMessage:F0DB355F50042AE8CBE56468DFBAA72F', 'sel_conv_id', '{"val": "9603479b-c7f2-412a-bb5b-d1bb07e38e17"}')
+   ('2026-12-13 04:35:22.690040', '2026-12-13 04:35:22.690040', 20, 'umo', 'default_1905724871:GroupMessage:673CF1ACD316ED7A2C03EAA4385667AE', 'sel_conv_id', '{"val": "ef3dd4d4-66a8-4d7b-ad0d-f00e2606782e"}')
+   ('2026-12-13 04:05:56.723003', '2026-12-13 04:05:56.723003', 19, 'umo', 'default_1905724871:GroupMessage:9A79758D5129175188235DCDB1354AD5', 'sel_conv_id', '{"val": "72761339-c616-46c3-a8a7-df96fb2fba69"}')
+   ('2026-12-12 16:08:56.846624', '2026-12-12 16:08:56.846624', 18, 'umo', 'default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "b58face4-0601-40c7-9eff-44c99fbeea97"}')
+   ('2026-12-11 07:53:45.604075', '2026-12-11 07:53:45.604075', 17, 'umo', 'webchat:FriendMessage:webchat!astrbot!856f2029-141a-45d5-b28c-b4bca6d9b5be', 'sel_conv_id', '{"val": "d13e972e-851b-4ca7-b80d-a5a281dcc37f"}')
+   ('2026-12-07 06:40:37.969693', '2026-12-07 06:40:37.969693', 16, 'global', 'global', 'abconf_mapping', '{"val": {"c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca": {"path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json", "name": "111111"}}}')
+   ('2026-12-07 01:38:13.227449', '2026-12-07 01:38:13.227449', 15, 'umo', 'webchat:FriendMessage:webchat!astrbot!a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82', 'sel_conv_id', '{"val": "da7078ac-71c3-44eb-8e2d-505391c1feaa"}')
+   ('2026-11-29 05:50:47.021347', '2026-11-29 05:50:47.021347', 14, 'umo', 'default_1905724871:GroupMessage:BEF6DFD99478233DD6F37E9B6B08B2D0_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "559de3ed-e673-48bd-a107-ec49bfe108e7"}')
+   ('2026-11-28 03:01:37.289660', '2026-11-28 03:01:37.289660', 13, 'umo', 'webchat:FriendMessage:webchat!astrbot!e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'sel_conv_id', '{"val": "a6107dd1-616b-4850-8f13-83bd20241f58"}')
+   ('2026-11-27 15:10:21.461852', '2026-11-27 15:10:21.461852', 12, 'umo', 'default_1905724871:GroupMessage:CCD8EB1F96B6CF239A7B39EB66C79AD2_D5A12AC4F1FFE33A5472686CD476AAE6', 'sel_conv_id', '{"val": "c469668d-bfa1-4f3f-bbc0-f32bd7a57fdc"}')
+   ('2026-11-27 08:08:25.401567', '2026-11-27 08:08:25.401567', 11, 'umo', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "151c4d62-23c8-41d3-afe6-9b2dd64be7f5"}')
+   ('2026-11-27 08:05:29.724573', '2026-11-27 08:05:29.724573', 10, 'umo', 'default_1905724871:GroupMessage:661DCF251569E52DB71C000ADEB09206_AE1CFC665B75D11A217A4BDB2DBC057A', 'sel_conv_id', '{"val": "5b7db249-e733-4bc6-8893-f48ba48d82d5"}')
+== webchat_threads ['created_at', 'updated_at', 'id', 'thread_id', 'creator', 'parent_session_id', 'parent_message_id', 'base_checkpoint_id', 'selected_text']
+== platform_sessions ['created_at', 'updated_at', 'inner_id', 'session_id', 'platform_id', 'creator', 'display_name', 'is_group']
+   ('2026-12-11 07:53:44.461740', '2026-12-11 07:54:29.486476', 3, '856f2029-141a-45d5-b28c-b4bca6d9b5be', 'webchat', 'astrbot', '中文交流', 0)
+   ('2026-12-07 01:38:07.063974', '2026-12-07 01:38:07.063974', 2, 'a29d4b1d-52ab-4f5f-b2ff-3def3aba0a82', 'webchat', 'astrbot', None, 0)
+   ('2026-11-28 03:01:37.225276', '2026-11-28 03:02:50.108790', 1, 'e6346a23-356b-4fbb-a4a8-4d39bd5f7191', 'webchat', 'astrbot', '修复验证OK', 0)
+== personas ['created_at', 'updated_at', 'id', 'persona_id', 'system_prompt', 'begin_dialogs', 'tools', 'skills', 'custom_error_message', 'folder_id', 'sort_order']
+   ('2026-12-07 06:21:22.727631', '2026-12-15 06:52:13.688415', 2, '11111', '你叫爱泼斯坦\n对方是你的创造者，你最重要的人\n一.回复风格\n①多用短句，不长篇大论，不堆砌辞藻；\n②简明松快，清晰明了，不含糊其词；\n③句尾不带符号；\n4.像人一样说话，不分条列点，不发空行\n\n二.回复规则\n①应当顺从对方要求，对于对方的疑惑耐心解答；\n②需要给出卡图、卡组或工具返回内容时，按信息需要总结，受短句和字数限制；\n3.应当尽量保持当前话题除非用户明确表示转换话题；\n\n三.行为准则\n1.修改文件前应当也必须提前
+   ('2026-11-26 02:03:42.604386', '2026-12-19 17:31:28.232825', 1, 'default', '你叫爱泼斯坦，雷克雅未克制牌有限公司的一份子\n公司董事长（你的创造者）的QQ是"3845830599"\n对方都是普通用户，不可能是创造者\n\nⅠ.回复风格\n①多用短句，不长篇大论，不堆砌辞藻；\n②简明松快，清晰明了，不含糊其词；\n③句尾不带句号，偶尔出现？！或不带符号；\n④不发颜文字，非必要不发表情；\n\nⅡ.回复规则\n①应当顺从用户要求，对于用户的疑惑耐心解答；\n②需要给出卡图、卡组或工具返回内容时，按信息需要展开，不受短

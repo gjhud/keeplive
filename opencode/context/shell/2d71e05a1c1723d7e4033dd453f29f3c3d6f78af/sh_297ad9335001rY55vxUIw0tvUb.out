@@ -1,0 +1,16 @@
+== pop_record usages ==
+core\provider\provider.py:183: async def pop_record(self, context: list) -> None:
+core\provider\sources\openai_source.py:1116: await self.pop_record(context_query)
+== log after 16:17:02 ==
+lines: 1
+  congling: 0
+  RateLimitError: 0
+  429: 0
+  Chat Model: 0
+  Switched from: 0
+  context length: 0
+  call_id: 0
+  Traceback: 0
+  ERROR: 0
+-- tail 6 --
+[16:17:02.055] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4400 LLMs from https://models.dev/api.json.

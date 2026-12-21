@@ -1,4 +1,0 @@
-[14:37:46.110] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
-
-default show_tool_use_status = False show_tool_call_result = False
-111111  show_tool_use_status = True show_tool_call_result = True

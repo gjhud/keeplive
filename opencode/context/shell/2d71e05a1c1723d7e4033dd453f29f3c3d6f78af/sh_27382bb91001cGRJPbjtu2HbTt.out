@@ -1,6 +1,0 @@
-health: {'status': 'ok', 'model': 'BAAI/bge-small-zh-v1.5', 'dimensions': 512, 'loaded': True}
-models: {'object': 'list', 'data': [{'id': 'BAAI/bge-small-zh-v1.5', 'object': 'model', 'created': 1797234278, 'owned_by': 'local'}]}
-count: 2 dim: 512
-first5: [0.00559, 0.03784, -0.01753, 0.07577, 0.01174]
-cosine: 0.24376
-

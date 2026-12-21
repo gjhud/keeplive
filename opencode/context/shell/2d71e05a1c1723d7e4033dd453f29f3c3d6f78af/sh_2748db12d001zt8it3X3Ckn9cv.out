@@ -1,4 +1,0 @@
-rows:
-('default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'provider_perf_chat_completion', '{"val": "openai-responses/Agents-A1"}', '2026-12-14 12:36:07.936910')
-('default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'session_service_config', '{"val": {"llm_enabled": true, "tts_enabled": true, "session_enabled": true}}', '2026-12-14 12:36:08.654672')
-total prefs: 22

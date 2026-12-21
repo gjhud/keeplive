@@ -27,6 +27,32 @@ from PIL import Image, ImageOps
 GRIDS = [(6, 9), (8, 11), (12, 17), (16, 22)]
 CACHE_VERSION = 7
 
+# ── 分位签名通道（抗重排攻击） ──────────────────────────────────
+# 像素重排只动位置不动多重集，因此任何「对像素集合置换不变」的函数
+# 在查询图与真卡上的取值完全相同，无需恢复块网格。
+# J：全部像素按亮度排序等分 K 份，每份取 RGB 均值（保留通道间相关性）
+# M：三通道各自排序后取 K 个分位点（无限细 bins 的经验分布逆函数）
+QK = 256
+
+
+def _quantile_sig(img: Image.Image):
+    """像素分位签名，返回 (J, M)，形状各 (QK, 3) float32。
+
+    对块重排、非标准裁剪后重排完全不变（多重集守恒）。
+    """
+    a = np.asarray(img.convert("RGB"), dtype=np.float32).reshape(-1, 3)
+    n = len(a)
+    lum = a.mean(axis=1)
+    s = a[np.argsort(lum, kind="stable")]
+    edges = (np.arange(QK + 1) * n) // QK
+    cnt = np.diff(edges).astype(np.float32)
+    cnt[cnt == 0] = 1
+    csum = np.vstack([np.zeros((1, 3), np.float32), np.cumsum(s, axis=0)])
+    J = (csum[edges[1:]] - csum[edges[:-1]]) / cnt[:, None]
+    M = np.stack([np.sort(a[:, c]) for c in range(3)], axis=1)
+    M = M[(np.arange(QK) * n) // QK]
+    return J, M.astype(np.float32)
+
 def _norm(a: np.ndarray) -> np.ndarray:
     a = a.astype(np.float64)
     return (a - a.mean()) / (a.std() + 1e-9)
@@ -406,7 +432,7 @@ class CardSearcher:
         sim = np.einsum("ki,mji->mkj", q, L) / q.shape[1]
         return np.abs(sim).max(axis=(1, 2))
 
-    def search(self, qimg: Image.Image, topk: int = 5, refine: bool = True):
+    def _search_legacy(self, qimg: Image.Image, topk: int = 5, refine: bool = True):
         """粗筛全库 → 对候选卡做密集窗口精修。
 
         马赛克图走独立通道：is_mosaic 判定后直接用双向块距离全库排序，
@@ -547,6 +573,110 @@ class CardSearcher:
             "verdict": verdict,
             "grid": best_grid,
             "rot": win,
+        }
+
+    def search(self, qimg: Image.Image, topk: int = 5, refine: bool = True):
+        """对外入口：分位签名通道 + 传统通道融合。
+
+        每次查询都算一份分位签名（成本约 0.1 秒，不依赖 is_mosaic 门控），
+        与 _search_legacy 并行打分。两通道口径不同源：
+          传统通道是相似度（越高越好），分位通道是距离（越低越好），
+        因此不跨通道取最大值，而是规定「分位通道判 hit 时优先采用」。
+
+        分位通道对未攻击的干净图同样能命中（像素多重集相同），
+        对反色/裁剪/马赛克攻击图距离明显变大，自然落在 candidate，
+        此时回落到 _search_legacy 的既有判决，原有行为不受影响。
+        """
+        if not self.names:
+            return {"best": ("", 0.0), "top": [], "verdict": "reject", "grid": None}
+
+        qres = self._search_quantile(qimg, topk)
+        if qres["verdict"] == "hit":
+            out = dict(qres)
+            out["grid"] = None
+            out["channel"] = "quantile"
+            return out
+
+        res = self._search_legacy(qimg, topk, refine)
+        # 传统通道已判 hit 时以其为准，分位通道只作旁证附在结果里
+        if res.get("verdict") == "hit":
+            res["quantile"] = qres.get("quantile")
+            res["channel"] = "legacy"
+            return res
+        # 两通道都没判 hit：分数高的传统通道结果作为 candidate 输出
+        res["quantile"] = qres.get("quantile")
+        res["quantile_top"] = qres["top"]
+        res["channel"] = "fused"
+        return res
+
+    def _load_quantile_sigs(self) -> dict:
+        """分位签名库缓存。存整卡与插画区两份，键 FJ/FM/AJ/AM，各 (N, QK, 3)。
+
+        查询侧只算整卡签名，与两份各比一次取最小，
+        因此攻击者整卡打乱或先裁插画区再打乱都能精确对上，
+        查询侧不做任何裁剪。
+        """
+        if hasattr(self, "_qsigs"):
+            return self._qsigs
+        path = os.path.join(
+            self.cache_dir, f"_quantile_sig_v{CACHE_VERSION}.npz"
+        )
+        if os.path.exists(path):
+            try:
+                d = np.load(path, allow_pickle=False)
+                self._qsigs = {k: d[k] for k in d.files if k in
+                                ("FJ", "FM", "AJ", "AM")}
+                return self._qsigs
+            except Exception:
+                pass
+        N = len(self.names)
+        FJ = np.zeros((N, QK, 3), np.float32)
+        FM = np.zeros_like(FJ)
+        AJ = np.zeros_like(FJ)
+        AM = np.zeros_like(FJ)
+        for i, name in enumerate(self.names):
+            try:
+                img = Image.open(os.path.join(self.cache_dir, name)).convert("RGB")
+                FJ[i], FM[i] = _quantile_sig(img)
+                AJ[i], AM[i] = _quantile_sig(_art_region(img))
+            except Exception:
+                continue
+        self._qsigs = {"FJ": FJ, "FM": FM, "AJ": AJ, "AM": AM}
+        try:
+            np.savez_compressed(path, **self._qsigs)
+        except Exception:
+            pass
+        return self._qsigs
+
+    def _search_quantile(self, qimg: Image.Image, topk: int = 5):
+        """分位签名通道：像素多重集距离全库排序。
+
+        距离 = J 与 M 的平均绝对差之和，越小越像。
+        判决沿用马赛克通道的相对断档思路：d1 < 0.8*d2 判 hit，否则 candidate。
+        不用绝对阈值：JPEG+缩放下真卡距可到 5.2，与干扰卡下限有重叠。
+        本通道对未攻击的干净图同样能命中（多重集相同），
+        对反色/裁剪/马赛克图距离明显变大，自然不会误判 hit。
+        """
+        s = self._load_quantile_sigs()
+        qJ, qM = _quantile_sig(qimg)
+        distJ = np.minimum(np.abs(s["FJ"] - qJ[None]).mean(axis=(1, 2)),
+                          np.abs(s["AJ"] - qJ[None]).mean(axis=(1, 2)))
+        distM = np.minimum(np.abs(s["FM"] - qM[None]).mean(axis=(1, 2)),
+                          np.abs(s["AM"] - qM[None]).mean(axis=(1, 2)))
+        dists = distJ + distM
+        order = np.argsort(dists)[:topk]
+        ranked = [(self.names[i], float(1.0 - dists[i] / 20.0)) for i in order]
+        if not ranked:
+            return {"best": ("", 0.0), "top": [], "verdict": "reject", "grid": None}
+        d1 = float(dists[order[0]])
+        d2 = float(dists[order[1]]) if len(order) >= 2 else float("inf")
+        verdict = "hit" if d1 < d2 * 0.8 else "candidate"
+        return {
+            "best": (ranked[0][0], max(0.0, min(1.0, ranked[0][1]))),
+            "top": [(n, max(0.0, min(1.0, v))) for n, v in ranked],
+            "verdict": verdict,
+            "grid": None,
+            "quantile": {"d1": d1, "d2": d2, "ratio": (d1 / d2) if d2 else 1.0},
         }
 
     def _load_mosaic_pools(self) -> dict:

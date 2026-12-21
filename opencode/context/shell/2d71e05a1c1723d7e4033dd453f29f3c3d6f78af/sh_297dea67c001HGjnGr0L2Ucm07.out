@@ -1,0 +1,53 @@
+
+start 17:03:11
+launched pid=7628
+page='安装选项' click NEXT/INSTALL id=1 at 17:03:25 (C free=2777MB)
+  ...17:03:28 installer alive, C free=2777MB
+page='选择安装位置' click NEXT/INSTALL id=1 at 17:03:28 (C free=2777MB)
+  ...17:03:38 installer alive, C free=2777MB
+  ...17:03:49 installer alive, C free=2777MB
+  ...17:04:00 installer alive, C free=2777MB
+  ...17:04:10 installer alive, C free=2777MB
+  ...17:04:21 installer alive, C free=2777MB
+  ...17:04:32 installer alive, C free=2777MB
+  ...17:04:42 installer alive, C free=2777MB
+  ...17:04:53 installer alive, C free=2777MB
+  ...17:05:04 installer alive, C free=2777MB
+  ...17:05:15 installer alive, C free=2777MB
+  ...17:05:26 installer alive, C free=2777MB
+  ...17:05:36 installer alive, C free=2777MB
+  ...17:05:47 installer alive, C free=2777MB
+  ...17:05:58 installer alive, C free=2777MB
+  ...17:06:08 installer alive, C free=2777MB
+  ...17:06:19 installer alive, C free=2777MB
+  ...17:06:30 installer alive, C free=2777MB
+  ...17:06:41 installer alive, C free=2776MB
+  ...17:06:51 installer alive, C free=2776MB
+  ...17:07:02 installer alive, C free=2776MB
+  ...17:07:13 installer alive, C free=2776MB
+  ...17:07:23 installer alive, C free=2776MB
+  ...17:07:34 installer alive, C free=2776MB
+  ...17:07:45 installer alive, C free=2776MB
+  ...17:07:55 installer alive, C free=2776MB
+  ...17:08:06 installer alive, C free=2777MB
+  ...17:08:17 installer alive, C free=2777MB
+  ...17:08:28 installer alive, C free=2777MB
+  ...17:08:38 installer alive, C free=2777MB
+  ...17:08:49 installer alive, C free=2777MB
+  ...17:09:00 installer alive, C free=2777MB
+  ...17:09:11 installer alive, C free=2776MB
+  ...17:09:21 installer alive, C free=2776MB
+  ...17:09:32 installer alive, C free=2776MB
+  ...17:09:43 installer alive, C free=2776MB
+  ...17:09:53 installer alive, C free=2776MB
+  ...17:10:04 installer alive, C free=2776MB
+  ...17:10:15 installer alive, C free=2776MB
+  ...17:10:25 installer alive, C free=2775MB
+  ...17:10:36 installer alive, C free=2775MB
+  ...17:10:47 installer alive, C free=2771MB
+  ...17:10:57 installer alive, C free=2771MB
+  ...17:11:08 installer alive, C free=2771MB
+loop done 17:11:17
+C free after = 2771.1 MB
+install dir exists = False
+proc: 7628 WorkBuddy-setup C:\Users\Administrator\AppData\Local\Temp\2\opencode\WorkBuddy-setup.exe

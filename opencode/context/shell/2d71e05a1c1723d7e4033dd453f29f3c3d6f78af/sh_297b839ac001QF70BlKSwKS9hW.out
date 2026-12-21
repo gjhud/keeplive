@@ -1,0 +1,40 @@
+now: 2026-12-21 16:29:23
+port 6185 LISTEN pid=14316
+
+ProcessId CreationDate       
+--------- ------------       
+    16008 2026/12/21 16:27:06
+
+
+== codebuddy help (first 18) ==
+Usage: codebuddy|cbc [options] [command] [prompt]
+
+CodeBuddy Code - starts an interactive session by default, use -p/--print for
+non-interactive output
+
+Arguments:
+  prompt                                           Your prompt
+
+Options:
+  -V, --version                                    output the version number
+  -d, --debug [filter]                             Enable debug mode with optional category filtering (e.g., "api,hooks" or "!statsig,!file") (default: false)
+  --verbose                                        Override verbose mode setting from config (default: false)
+  --prepare-offline                                Prepare product-declared built-in plugins and their dependencies for offline use (default: false)
+  --only <pluginIds...>                            With --prepare-offline, prepare only the listed built-in plugin ids (name@marketplace)
+  -p, --print                                      Print response and exit (useful for pipes) (default: false)
+  --output-format <format>                         Output format for --print: "text" (default), "json" (one final result) or "stream-json" (streamed in real time) (default: "text")
+  --input-format <format>                          Input format, used only with --print: "text" (the default) or "stream-json" for streaming input in real time (choices: "text", "stream-json") (default: "text")
+  --json-schema <schema>                           Validate structured output against this JSON Schema. Example: {"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}
+== astrbot after 16:28: lines 1 ==
+  RateLimitError: 0
+  request error: 0
+  Chat Model: 0
+  Switched from: 0
+  All chat: 0
+  Traceback: 0
+  ERROR: 0
+  call_id: 0
+== provider_stats latest ==
+   ('2026-12-21 08:26:20.225618', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+   ('2026-12-21 08:13:14.316472', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+   ('2026-12-21 08:09:15.305082', 'error', 'openai-responses/Agents-A1', 'Agents-A1')

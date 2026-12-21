@@ -1,0 +1,46 @@
+FILE: \provider.py line 183
+  183:     async def pop_record(self, context: list) -> None:
+  184:         """弹出 context 第一条非系统提示词对话记录"""
+  185:         poped = 0
+  186:         indexs_to_pop = []
+  187:         for idx, record in enumerate(context):
+  188:             if record["role"] == "system":
+  189:                 continue
+  190:             indexs_to_pop.append(idx)
+  191:             poped += 1
+  192:             if poped == 2:
+  193:                 break
+  194: 
+  195:         for idx in reversed(indexs_to_pop):
+  196:             context.pop(idx)
+  197: 
+  198:     def _ensure_message_to_dicts(
+  199:         self,
+  200:         messages: list[dict] | list[Message] | None,
+  201:     ) -> list[dict]:
+  202:         """Convert a list of Message objects to a list of dictionaries."""
+  203:         if not messages:
+  204:             return []
+  205:         dicts: list[dict] = []
+  206:         for message in messages:
+  207:             if is_checkpoint_message(message):
+  208:                 continue
+  209:             if isinstance(message, Message):
+  210:                 dicts.append(message.model_dump())
+  211:             else:
+  212:                 dicts.append(message)
+  213: 
+  214:         return dicts
+  215: 
+  216:     async def test(self, timeout: float = 45.0) -> None:
+  217:         await asyncio.wait_for(
+  218:             self.text_chat(prompt="REPLY `PONG` ONLY"),
+  219:             timeout=timeout,
+  220:         )
+  221: 
+  222: 
+  223: class STTProvider(AbstractProvider):
+  224:     def __init__(self, provider_config: dict, provider_settings: dict) -> None:
+  225:         super().__init__(provider_config)
+  226:         self.provider_config = provider_config
+  227:         self.provider_settings = provider_settings

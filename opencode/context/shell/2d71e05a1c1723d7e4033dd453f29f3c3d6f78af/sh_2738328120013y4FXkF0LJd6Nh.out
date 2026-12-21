@@ -1,9 +1,0 @@
-
-Select-Object : 无法对参数“Skip”执行参数验证。参数 -1 小于允许的最小范围 0。请提供一个大于或等于 0 的参数，然后重试此命令
-。
-所在位置 行:1 字符: 444
-+ ... t 1).LineNumber; Get-Content $f | Select-Object -Skip ($ln-1) -First  ...
-+                                                           ~~~~~~~
-    + CategoryInfo          : InvalidData: (:) [Select-Object]，ParameterBindingValidationException
-    + FullyQualifiedErrorId : ParameterArgumentValidationError,Microsoft.PowerShell.Commands.SelectObjectCommand
- 

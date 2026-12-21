@@ -1,0 +1,345 @@
+== npm search workbubby/workbuddy ==
+node.exe : npm error code E404
+����λ�� C:\Program Files\nodejs\npm.ps1:29 �ַ�: 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm error code E404:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm error 404 Not Found - GET https://registry.npmjs.org/workbubby - Not found
+npm error 404
+npm error 404  'workbubby@*' is not in this registry.
+npm error 404
+npm error 404 Note that you can also install from a
+node.exe : npm error code E404
+����λ�� C:\Program Files\nodejs\npm.ps1:29 �ַ�: 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm error code E404:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm error 404 Not Found - GET https://registry.npmjs.org/workbuddy - Not found
+npm error 404
+npm error 404  'workbuddy@*' is not in this registry.
+npm error 404
+npm error 404 Note that you can also install from a
+ConvertFrom-Json : ����Ķ�����Ч��ӦΪ��:����}���� (4273): [
+{"name":"@magpie-community/opencode-workbuddy-auth","version":"0.2.79","_rev":"6206026-6abd303c065946e09d23b588","scope
+":"magpie-community","keywords":["opencode","opencode-plugin","workbuddy","codebuddy"],"versions":["0.1.1","0.1.10","0.
+1.11","0.1.12","0.1.13","0.1.14","0.1.15","0.1.16","0.1.17","0.1.18","0.1.19","0.1.2","0.1.20","0.1.21","0.1.22","0.1.2
+3","0.1.24","0.1.25","0.1.26","0.1.27","0.1.28","0.1.29","0.1.3","0.1.30","0.1.31","0.1.33","0.1.34","0.1.35","0.1.36",
+"0.1.37","0.1.38","0.1.39","0.1.4","0.1.40","0.1.41","0.1.42","0.1.43","0.1.44","0.1.45","0.1.46","0.1.47","0.1.48","0.
+1.5","0.1.6","0.1.7","0.1.8","0.1.9","0.2.0","0.2.1","0.2.10","0.2.11","0.2.12","0.2.13","0.2.14","0.2.15","0.2.16","0.
+2.17","0.2.18","0.2.19","0.2.2","0.2.20","0.2.21","0.2.22","0.2.23","0.2.24","0.2.25","0.2.26","0.2.27","0.2.28","0.2.2
+9","0.2.3","0.2.30","0.2.31","0.2.32","0.2.33","0.2.34","0.2.35","0.2.36","0.2.37","0.2.38","0.2.39","0.2.4","0.2.40","
+0.2.41","0.2.42","0.2.43","0.2.44","0.2.45","0.2.46","0.2.47","0.2.48","0.2.49","0.2.5","0.2.50","0.2.51","0.2.52","0.2
+.53","0.2.54","0.2.55","0.2.56","0.2.57","0.2.58","0.2.59","0.2.6","0.2.60","0.2.61","0.2.62","0.2.63","0.2.64","0.2.65
+","0.2.66","0.2.67","0.2.68","0.2.69","0.2.7","0.2.70","0.2.71","0.2.72","0.2.73","0.2.74","0.2.75","0.2.76","0.2.77","
+0.2.78","0.2.79","0.2.8","0.2.9"],"description":"OpenCode provider plugins for WorkBuddy's plans: WorkBuddy (CodeBuddy,
+ copilot.tencent.com) and WorkBuddy AI (www.workbuddy.ai)","license":"MIT","maintainers":[{"username":"yetone","name":"
+yetone","email":"yetoneful@gmail.com"}],"dist-tags":{"latest":"0.2.79"},"date":"2026-12-20T15:16:29.780Z","created":"20
+26-09-30T15:52:28.477Z","modified":"2026-12-20T15:16:57.855Z","_source_registry_name":"default","_npmUser":{"name":"Git
+Hub Actions","email":"npm-oidc-no-reply@github.com","trustedPublisher":{"id":"github","oidcConfigId":"98637819-0c11-4e4
+4-9b4a-be98039a4136"}},"publish_time":1797779789780,"publisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply
+@github.com"}}
+,
+{"name":"dsh-connect-workbuddy","version":"5.42.0","_rev":"6108343-6a93e6f0502472aa63e6cf56","scope":"unscoped","keywor
+ds":["dsh-plugin","deepseek-harness","workbuddy","codebuddy","model-provider","credits"],"versions":["1.0.0","1.0.1","1
+.1.0","1.1.1","1.1.2","1.1.3","1.2.0","1.3.0","1.4.0","2.0.0","2.0.1","2.0.10","2.0.11","2.0.12","2.0.13","2.0.14","2.0
+.15","2.0.2","2.0.3","2.0.4","2.0.5","2.0.6","2.1.0","2.1.1","2.1.2","2.2.0","2.2.1","2.3.0","2.3.1","3.0.0","3.0.1","3
+.0.2","3.1.0","3.3.0","3.4.0","3.4.1","3.4.2","3.4.3","3.4.4","3.4.5","3.5.0","3.6.0","4.0.0","4.10.0","4.10.1","4.11.0
+","4.12.0","4.13.0","4.13.1","4.13.2","4.14.0","4.14.1","4.15.1","4.2.0","4.3.0","4.3.1","4.3.2","4.3.3","4.3.4","4.4.1
+","4.4.2","4.4.3","4.4.4","4.4.5","4.4.6","4.5.0","4.5.1","4.5.2","4.6.0","4.6.1","4.6.2","4.6.3","4.6.4","4.6.5","4.6.
+6","4.6.7","4.7.0","4.8.0","4.8.1","4.8.2","4.9.0","4.9.1","4.9.2","4.9.3","4.9.4","5.0.0","5.0.1","5.10.0","5.11.0","5
+.12.0","5.12.1","5.12.2","5.12.3","5.12.4","5.13.0","5.13.1","5.14.0","5.14.1","5.15.0","5.15.1","5.15.2","5.16.0","5.1
+7.0","5.18.1","5.18.2","5.18.3","5.19.0","5.19.1","5.2.1","5.2.2","5.2.3","5.20.0","5.20.2","5.20.32","5.21.0","5.21.2"
+,"5.21.3","5.21.4","5.22.0","5.23.0","5.23.1","5.24.1","5.24.10","5.24.11","5.24.13","5.24.14","5.24.15","5.24.16","5.2
+4.17","5.24.2","5.24.4","5.24.5","5.24.6","5.24.7","5.24.8","5.24.9","5.25.1","5.25.2","5.29.1","5.3.0","5.3.1","5.30.0
+","5.31.0","5.31.1","5.31.2","5.31.3","5.31.4","5.31.5","5.31.6","5.31.7","5.31.8","5.32.0","5.32.1","5.32.2","5.32.3",
+"5.33.0","5.34.0","5.34.1","5.34.2","5.34.3","5.35.0","5.35.1","5.35.2","5.36.0","5.36.1","5.37.0","5.38.0","5.38.1","5
+.38.10","5.38.11","5.38.12","5.38.13","5.38.14","5.38.15","5.38.16","5.38.17","5.38.2","5.38.3","5.38.4","5.38.5","5.38
+.6","5.38.7","5.38.8","5.38.9","5.39.0","5.39.1","5.4.0","5.40.0","5.40.1","5.40.2","5.40.3","5.41.0","5.41.2","5.42.0"
+,"5.5.0","5.5.1","5.5.2","5.6.0","5.6.1","5.6.2","5.6.3","5.7.0","5.8.0","5.8.1","5.8.2","5.8.3","5.8.4","5.8.5","5.9.0
+"],"description":"把本机登录的 WorkBuddy 模型（国内版与国际版）接�?DeepSeek Harness：每次刷新按上游目录自动读取每个模型的积分倍率，支持逐模型�
+��片输入开关、多账号切换与账号池自动换号，并提供每日签到、卡片与输入框里的胶囊积分读数等只读积分概览�?,"license":"MIT","maintainers":[{"username
+":"dmh2002","name":"dmh2002","email":"122054933@qq.com"}],"author":{"name":"dingminhua"},"dist-tags":{"latest":"5.42.0"
+},"date":"2026-12-20T16:03:23.973Z","created":"2026-08-30T08:16:48.123Z","modified":"2026-12-20T16:03:33.706Z","_source
+_registry_name":"default","_npmUser":{"name":"dmh2002","email":"122054933@qq.com"},"publish_time":1797782603973,"publis
+her":{"username":"dmh2002","email":"122054933@qq.com"}}
+,
+{"name":"@tencent-ai/workbuddy-cloud-sdk","version":"0.1.4","_rev":"6076762-6a86b92551edcc44355414b0","scope":"tencent-
+ai","keywords":["workbuddy","cloud","baas","sdk"],"versions":["0.1.0-dev.bb3f1dd.202609071252","0.1.0-dev.bb3f1dd.20260
+9072021","0.1.0-dev.bb3f1dd.202609080048","0.1.0-dev.bc6bd2a.202608212343","0.1.0-dev.dee063d.202608201621","0.1.1-dev.
+111acaf.202609102031","0.1.1-dev.2eb913e.202609082341","0.1.1-dev.520de95.202609090209","0.1.1-dev.71747b6.202609082205
+","0.1.2-dev.1b37f73.202609222026","0.1.3","0.1.3-dev.05a12d5.202610152129","0.1.3-dev.64076a7.202610042309","0.1.3-dev
+.c090db7.202610050023","0.1.4","0.1.4-dev.5fb1ada.202612071131","0.1.4-dev.71e5d1e.202611161655","0.1.4-dev.7a7e653.202
+612091055","0.1.4-dev.ba663f1.202612071108","0.1.4-dev.ca27990.202610161713"],"description":"WorkBuddy Cloud SDK �?auth
+ / database / storage / llm modules for generated applications.","license":"MIT","maintainers":[{"username":"muxiangqiu
+","name":"muxiangqiu","email":"muxiangqiu@gmail.com"},{"username":"code_faker","name":"code_faker","email":"1239746898@
+qq.com"}],"dist-tags":{"dev":"0.1.4-dev.7a7e653.202612091055","latest":"0.1.4"},"date":"2026-10-16T09:06:25.539Z","crea
+ted":"2026-08-20T08:21:57.094Z","modified":"2026-12-09T02:57:33.627Z","_source_registry_name":"default","_npmUser":{"na
+me":"muxiangqiu","email":"muxiangqiu@gmail.com"},"publish_time":1792141585539,"publisher":{"username":"muxiangqiu","ema
+il":"muxiangqiu@gmail.com"}}
+,
+{"name":"dsh-workbuddy-connect","version":"0.7.9","_rev":"6083781-6a8985c93a5fff7d61af99a6","scope":"unscoped","keyword
+s":["dsh-plugin","deepseek-harness","deepseek","workbuddy","model-provider"],"versions":["0.2.1","0.2.2","0.2.3","0.2.4
+","0.2.5","0.2.6","0.3.0","0.3.1","0.3.2","0.4.0","0.5.0","0.5.1","0.5.2","0.5.3","0.5.4","0.6.0","0.6.1","0.6.2","0.6.
+3","0.6.4","0.6.5","0.7.0","0.7.1","0.7.2","0.7.3","0.7.3-rc.1","0.7.4","0.7.5","0.7.6","0.7.7","0.7.8","0.7.9"],"descr
+iption":"�?WorkBuddy 桌面 App 包含的模型自动接�?DeepSeek Harness �?bring WorkBuddy desktop app models into DeepSeek Harness 
+with zero configuration.","license":"MIT","maintainers":[{"username":"corrinehu","name":"corrinehu","email":"core_hh@ou
+tlook.com"}],"author":{"name":"corrinehu"},"dist-tags":{"latest":"0.7.9","next":"0.7.3-rc.1"},"date":"2026-10-19T17:57:
+55.027Z","created":"2026-08-22T11:19:37.399Z","modified":"2026-10-19T17:58:13.215Z","_source_registry_name":"default","
+_npmUser":{"name":"corrinehu","email":"core_hh@outlook.com"},"publish_time":1792432675027,"publisher":{"username":"corr
+inehu","email":"core_hh@outlook.com"}}
+,
+{"name":"dsh-workbuddy-bridge","version":"0.6.0","_rev":"6191145-6ab6ce0d058d3b6018f98926","scope":"unscoped","keywords
+":["dsh","deepseek-harness","dsh-plugin","workbuddy","models","llm","bridge","model-provider","gateway"],"versions":["0
+.1.0","0.2.0","0.3.0","0.3.1","0.4.0","0.5.0","0.5.1","0.5.10","0.5.11","0.5.12","0.5.2","0.5.3","0.5.4","0.5.5","0.5.6
+","0.5.7","0.5.8","0.5.9","0.6.0"],"description":"�?WorkBuddy 桌面 App 包含的模型自动接�?DeepSeek Harness �?bring WorkBuddy 
+desktop app models into DeepSeek Harness with zero configuration.","license":"MIT","maintainers":[{"username":"zayninnp
+m","name":"zayninnpm","email":"speaklzy@sina.com"}],"author":{"name":"zlZayn"},"dist-tags":{"latest":"0.6.0"},"date":"2
+026-12-12T19:16:39.908Z","created":"2026-09-25T19:39:57.648Z","modified":"2026-12-12T19:16:58.623Z","_source_registry_n
+ame":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@github.com","trustedPublisher":{"id":"git
+hub","oidcConfigId":"83dd9144-c9a4-4cde-85b4-1659d8dae87f"}},"publish_time":1797102999908,"publisher":{"username":"GitH
+ub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"@axiaohungry/dsh-llm-workbuddy","version":"1.5.2","_rev":"6120489-6a993a1df3fb8b229782fbeb","scope":"axiaohung
+ry","keywords":["deepseek-harness","dsh","workbuddy","llm","provider"],"versions":["1.3.10","1.3.11","1.3.12","1.3.13",
+"1.3.14","1.3.15","1.3.16","1.3.17","1.3.18","1.3.19","1.3.20","1.3.21","1.3.22","1.3.23","1.3.25","1.3.27","1.4.0","1.
+4.1","1.5.0","1.5.1","1.5.2"],"description":"通过 WorkBuddy API Key �?WorkBuddy 登录令牌�?DeepSeek Harness 接入 WorkBuddy �
+�型","license":"MIT","maintainers":[{"username":"axiaohungry","name":"axiaohungry","email":"1434159985@qq.com"}],"author
+":{"name":"Axiaohungry"},"dist-tags":{"latest":"1.5.2"},"date":"2026-12-14T02:32:29.235Z","created":"2026-09-03T09:13:0
+1.394Z","modified":"2026-12-14T02:32:48.956Z","_source_registry_name":"default","_npmUser":{"name":"axiaohungry","email
+":"1434159985@qq.com"},"publish_time":1797215549235,"publisher":{"username":"axiaohungry","email":"1434159985@qq.com"}}
+,
+{"name":"@huai_xin/dsh-workbuddy","version":"0.9.0","_rev":"6284648-6ad9cf766deabab3c9b5dd97","scope":"huai_xin","keywo
+rds":["dsh","dsh-plugin","llm-provider","workbuddy"],"versions":["0.0.0-stage","0.1.0","0.1.1","0.1.10","0.1.11","0.1.1
+2","0.1.13","0.1.14","0.1.15","0.1.16","0.1.17","0.1.18","0.1.19","0.1.2","0.1.20","0.1.21","0.1.22","0.1.23","0.1.24",
+"0.1.3","0.1.4","0.1.5","0.1.6","0.1.7","0.1.8","0.1.9","0.2.0","0.3.0","0.3.1","0.3.2","0.4.0","0.4.1","0.4.2","0.4.3"
+,"0.4.4","0.4.5","0.4.6","0.5.0","0.5.1","0.6.0","0.6.1","0.6.2","0.6.3","0.7.0","0.7.1","0.7.2","0.7.3","0.7.4","0.8.0
+","0.8.1","0.8.2","0.8.3","0.8.4","0.8.5","0.8.6","0.8.7","0.8.8","0.9.0"],"description":"WorkBuddy model provider for 
+DeepSeek Harness (international + China deployments)","license":"MIT","maintainers":[{"username":"huai_xin","name":"hua
+i_xin","email":"2424830124@qq.com"}],"dist-tags":{"latest":"0.9.0"},"date":"2026-12-18T19:41:43.552Z","created":"2026-1
+0-22T08:55:18.803Z","modified":"2026-12-18T19:41:57.715Z","_source_registry_name":"default","_npmUser":{"name":"huai_xi
+n","email":"2424830124@qq.com"},"publish_time":1797622903552,"publisher":{"username":"huai_xin","email":"2424830124@qq.
+com"}}
+,
+{"name":"@workbuddy/piece-workbuddy-vnext","version":"1.0.213","_rev":"5604222-69aa75a730335f7407ab8de0","scope":"workb
+uddy","keywords":[],"versions":["1.0.0","1.0.1","1.0.10","1.0.100","1.0.101","1.0.102","1.0.103","1.0.104","1.0.105","1
+.0.106","1.0.107","1.0.108","1.0.109","1.0.11","1.0.110","1.0.111","1.0.112","1.0.113","1.0.114","1.0.115","1.0.116","1
+.0.117","1.0.118","1.0.119","1.0.12","1.0.120","1.0.121","1.0.122","1.0.123","1.0.124","1.0.125","1.0.126","1.0.127","1
+.0.128","1.0.129","1.0.13","1.0.130","1.0.131","1.0.132","1.0.133","1.0.134","1.0.135","1.0.136","1.0.137","1.0.138","1
+.0.139","1.0.14","1.0.140","1.0.141","1.0.142","1.0.143","1.0.144","1.0.145","1.0.146","1.0.147","1.0.148","1.0.149","1
+.0.15","1.0.150","1.0.151","1.0.152","1.0.153","1.0.154","1.0.155","1.0.156","1.0.157","1.0.158","1.0.159","1.0.16","1.
+0.160","1.0.161","1.0.162","1.0.163","1.0.164","1.0.165","1.0.166","1.0.167","1.0.168","1.0.169","1.0.17","1.0.170","1.
+0.171","1.0.172","1.0.173","1.0.174","1.0.175","1.0.176","1.0.177","1.0.178","1.0.179","1.0.18","1.0.180","1.0.181","1.
+0.182","1.0.183","1.0.184","1.0.185","1.0.186","1.0.187","1.0.188","1.0.189","1.0.19","1.0.190","1.0.191","1.0.192","1.
+0.193","1.0.194","1.0.195","1.0.196","1.0.197","1.0.198","1.0.199","1.0.2","1.0.20","1.0.200","1.0.201","1.0.202","1.0.
+203","1.0.204","1.0.205","1.0.206","1.0.207","1.0.208","1.0.209","1.0.21","1.0.210","1.0.211","1.0.212","1.0.213","1.0.
+22","1.0.23","1.0.24","1.0.25","1.0.26","1.0.27","1.0.28","1.0.29","1.0.3","1.0.30","1.0.31","1.0.32","1.0.33","1.0.34"
+,"1.0.35","1.0.36","1.0.37","1.0.38","1.0.39","1.0.4","1.0.40","1.0.41","1.0.42","1.0.43","1.0.44","1.0.45","1.0.46","1
+.0.47","1.0.48","1.0.49","1.0.5","1.0.50","1.0.51","1.0.52","1.0.53","1.0.54","1.0.55","1.0.56","1.0.57","1.0.58","1.0.
+59","1.0.6","1.0.60","1.0.61","1.0.62","1.0.63","1.0.64","1.0.65","1.0.66","1.0.67","1.0.68","1.0.69","1.0.7","1.0.70",
+"1.0.71","1.0.72","1.0.73","1.0.74","1.0.75","1.0.76","1.0.77","1.0.78","1.0.79","1.0.8","1.0.80","1.0.81","1.0.82","1.
+0.83","1.0.84","1.0.85","1.0.86","1.0.87","1.0.88","1.0.89","1.0.9","1.0.90","1.0.91","1.0.92","1.0.93","1.0.94","1.0.9
+5","1.0.96","1.0.97","1.0.98","1.0.99"],"description":"WorkBuddy piece for Activepieces - Manage jobs, stages, resource
+s, and more","maintainers":[{"username":"workbuddy_developer","name":"workbuddy_developer","email":"developer@workbuddy
+.com"}],"dist-tags":{"latest":"1.0.213","vnext":"1.0.4"},"date":"2026-12-20T11:18:30.110Z","created":"2026-03-06T06:35:
+19.811Z","modified":"2026-12-20T11:18:49.909Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","e
+mail":"npm-oidc-no-reply@github.com","trustedPublisher":{"id":"github","oidcConfigId":"7a3eedd0-72fc-4583-8321-c0dec175
+233b"}},"publish_time":1797765510110,"publisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"workbuddy-switch","version":"0.1.62","_rev":"6061673-6a815ad1a1893803bc9e3e26","scope":"unscoped","keywords":[
+"workbuddy","codebuddy","account","switch","cli"],"versions":["0.1.0","0.1.1","0.1.10","0.1.11","0.1.12","0.1.13","0.1.
+14","0.1.16","0.1.17","0.1.18","0.1.2","0.1.20","0.1.21","0.1.22","0.1.23","0.1.24","0.1.25","0.1.26","0.1.27","0.1.28"
+,"0.1.29","0.1.3","0.1.30","0.1.31","0.1.33","0.1.34","0.1.35","0.1.36","0.1.37","0.1.39","0.1.4","0.1.40","0.1.42","0.
+1.43","0.1.44","0.1.45","0.1.46","0.1.47","0.1.5","0.1.50","0.1.51","0.1.52","0.1.53","0.1.54","0.1.55","0.1.56","0.1.5
+7","0.1.58","0.1.59","0.1.6","0.1.60","0.1.61","0.1.62","0.1.7","0.1.8","0.1.9"],"description":"WorkBuddy 账号切换工具：本�
+?webui（浏览器操作�? 桌面 App（安装后运行 workbuddy-switch�?,"license":"MIT","maintainers":[{"username":"xiaobaicaihaha","name
+":"xiaobaicaihaha","email":"zhangjia1991@qq.com"}],"dist-tags":{"latest":"0.1.62"},"date":"2026-10-12T16:14:47.643Z","c
+reated":"2026-08-16T06:38:09.763Z","modified":"2026-10-12T16:14:58.742Z","_source_registry_name":"default","_npmUser":{
+"name":"xiaobaicaihaha","email":"zhangjia1991@qq.com"},"publish_time":1791821687643,"publisher":{"username":"xiaobaicai
+haha","email":"zhangjia1991@qq.com"}}
+,
+{"name":"@workbuddy/n8n-nodes-workbuddy-vnext","version":"1.0.213","_rev":"5604223-69aa75ade5e4e94ea5ac7094","scope":"w
+orkbuddy","keywords":["n8n-community-node-package"],"versions":["1.0.0","1.0.1","1.0.10","1.0.100","1.0.101","1.0.102",
+"1.0.103","1.0.104","1.0.105","1.0.106","1.0.107","1.0.108","1.0.109","1.0.11","1.0.110","1.0.111","1.0.112","1.0.113",
+"1.0.114","1.0.115","1.0.116","1.0.117","1.0.118","1.0.119","1.0.12","1.0.120","1.0.121","1.0.122","1.0.123","1.0.124",
+"1.0.125","1.0.126","1.0.127","1.0.128","1.0.129","1.0.13","1.0.130","1.0.131","1.0.132","1.0.133","1.0.134","1.0.135",
+"1.0.136","1.0.137","1.0.138","1.0.139","1.0.14","1.0.140","1.0.141","1.0.142","1.0.143","1.0.144","1.0.145","1.0.146",
+"1.0.147","1.0.148","1.0.149","1.0.15","1.0.150","1.0.151","1.0.152","1.0.153","1.0.154","1.0.155","1.0.156","1.0.157",
+"1.0.158","1.0.159","1.0.16","1.0.160","1.0.161","1.0.162","1.0.163","1.0.164","1.0.165","1.0.166","1.0.167","1.0.168",
+"1.0.169","1.0.17","1.0.170","1.0.171","1.0.172","1.0.173","1.0.174","1.0.175","1.0.176","1.0.177","1.0.178","1.0.179",
+"1.0.18","1.0.180","1.0.181","1.0.182","1.0.183","1.0.184","1.0.185","1.0.186","1.0.187","1.0.188","1.0.189","1.0.19","
+1.0.190","1.0.191","1.0.192","1.0.193","1.0.194","1.0.195","1.0.196","1.0.197","1.0.198","1.0.199","1.0.2","1.0.20","1.
+0.200","1.0.201","1.0.202","1.0.203","1.0.204","1.0.205","1.0.206","1.0.207","1.0.208","1.0.209","1.0.21","1.0.210","1.
+0.211","1.0.212","1.0.213","1.0.22","1.0.23","1.0.24","1.0.25","1.0.26","1.0.27","1.0.28","1.0.29","1.0.3","1.0.30","1.
+0.31","1.0.32","1.0.33","1.0.34","1.0.35","1.0.36","1.0.37","1.0.38","1.0.39","1.0.4","1.0.40","1.0.41","1.0.42","1.0.4
+3","1.0.44","1.0.45","1.0.46","1.0.47","1.0.48","1.0.49","1.0.5","1.0.50","1.0.51","1.0.52","1.0.53","1.0.54","1.0.55",
+"1.0.56","1.0.57","1.0.58","1.0.59","1.0.6","1.0.60","1.0.61","1.0.62","1.0.63","1.0.64","1.0.65","1.0.66","1.0.67","1.
+0.68","1.0.69","1.0.7","1.0.70","1.0.71","1.0.72","1.0.73","1.0.74","1.0.75","1.0.76","1.0.77","1.0.78","1.0.79","1.0.8
+","1.0.80","1.0.81","1.0.82","1.0.83","1.0.84","1.0.85","1.0.86","1.0.87","1.0.88","1.0.89","1.0.9","1.0.90","1.0.91","
+1.0.92","1.0.93","1.0.94","1.0.95","1.0.96","1.0.97","1.0.98","1.0.99"],"description":"n8n nodes for WorkBuddy - Field 
+service management","license":"MIT","maintainers":[{"username":"workbuddy_developer","name":"workbuddy_developer","emai
+l":"developer@workbuddy.com"}],"author":{"name":"WorkBuddy","email":"support@workbuddy.com"},"dist-tags":{"latest":"1.0
+.213","vnext":"1.0.4"},"date":"2026-12-20T11:17:12.335Z","created":"2026-03-06T06:35:25.450Z","modified":"2026-12-20T11
+:17:27.071Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@github.co
+m","trustedPublisher":{"id":"github","oidcConfigId":"20bbc295-0261-49b3-9327-54aa0c69c364"}},"publish_time":17977654323
+35,"publisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"@workbuddy/cli-vnext","version":"1.0.209","_rev":"5663954-69c5fcf690ac6444d9609879","scope":"workbuddy","keywo
+rds":[],"versions":["1.0.0","1.0.1","1.0.10","1.0.100","1.0.101","1.0.102","1.0.103","1.0.104","1.0.105","1.0.106","1.0
+.107","1.0.108","1.0.109","1.0.11","1.0.110","1.0.111","1.0.112","1.0.113","1.0.114","1.0.115","1.0.116","1.0.117","1.0
+.118","1.0.119","1.0.12","1.0.120","1.0.121","1.0.122","1.0.123","1.0.124","1.0.125","1.0.126","1.0.127","1.0.128","1.0
+.129","1.0.13","1.0.130","1.0.131","1.0.132","1.0.133","1.0.134","1.0.135","1.0.136","1.0.137","1.0.138","1.0.139","1.0
+.14","1.0.140","1.0.141","1.0.142","1.0.143","1.0.144","1.0.145","1.0.146","1.0.147","1.0.148","1.0.149","1.0.15","1.0.
+150","1.0.151","1.0.152","1.0.153","1.0.154","1.0.155","1.0.156","1.0.157","1.0.158","1.0.159","1.0.16","1.0.160","1.0.
+161","1.0.162","1.0.163","1.0.164","1.0.165","1.0.166","1.0.167","1.0.168","1.0.169","1.0.17","1.0.170","1.0.171","1.0.
+172","1.0.173","1.0.174","1.0.175","1.0.176","1.0.177","1.0.178","1.0.179","1.0.18","1.0.180","1.0.181","1.0.182","1.0.
+183","1.0.184","1.0.185","1.0.186","1.0.187","1.0.188","1.0.189","1.0.19","1.0.190","1.0.191","1.0.192","1.0.193","1.0.
+194","1.0.195","1.0.196","1.0.197","1.0.198","1.0.199","1.0.2","1.0.20","1.0.200","1.0.201","1.0.202","1.0.203","1.0.20
+4","1.0.205","1.0.206","1.0.207","1.0.208","1.0.209","1.0.21","1.0.22","1.0.23","1.0.24","1.0.25","1.0.26","1.0.27","1.
+0.28","1.0.29","1.0.3","1.0.30","1.0.31","1.0.32","1.0.33","1.0.34","1.0.35","1.0.36","1.0.37","1.0.38","1.0.39","1.0.4
+","1.0.40","1.0.41","1.0.42","1.0.43","1.0.44","1.0.45","1.0.46","1.0.47","1.0.48","1.0.49","1.0.5","1.0.50","1.0.51","
+1.0.52","1.0.53","1.0.54","1.0.55","1.0.56","1.0.57","1.0.58","1.0.59","1.0.6","1.0.60","1.0.61","1.0.62","1.0.63","1.0
+.64","1.0.65","1.0.66","1.0.67","1.0.68","1.0.69","1.0.7","1.0.70","1.0.71","1.0.72","1.0.73","1.0.74","1.0.75","1.0.76
+","1.0.77","1.0.78","1.0.79","1.0.8","1.0.80","1.0.81","1.0.82","1.0.83","1.0.84","1.0.85","1.0.86","1.0.87","1.0.88","
+1.0.89","1.0.9","1.0.90","1.0.91","1.0.92","1.0.93","1.0.94","1.0.95","1.0.96","1.0.97","1.0.98","1.0.99"],"description
+":"WorkBuddy command line interface","license":"MIT","maintainers":[{"username":"workbuddy_developer","name":"workbuddy
+_developer","email":"developer@workbuddy.com"}],"dist-tags":{"latest":"1.0.209"},"date":"2026-12-20T11:19:08.261Z","cre
+ated":"2026-03-27T03:43:50.349Z","modified":"2026-12-20T11:19:30.342Z","_source_registry_name":"default","_npmUser":{"n
+ame":"GitHub Actions","email":"npm-oidc-no-reply@github.com","trustedPublisher":{"id":"github","oidcConfigId":"95b02ba3
+-47e0-4199-b3a9-5697fc8f040e"}},"publish_time":1797765548261,"publisher":{"username":"GitHub Actions","email":"npm-oidc
+-no-reply@github.com"}}
+,
+{"name":"@tencent-ai/workbuddy-analytics","version":"0.1.3","_rev":"6324276-6ae874d9e7f9879145e67df6","scope":"tencent-
+ai","keywords":[],"versions":["0.0.0-stage","0.1.0","0.1.1","0.1.2","0.1.3"],"description":"WorkBuddy generated-applica
+tion PV/UV analytics for Genie BaaS websites and native WeChat Mini Programs.","license":"MIT","maintainers":[{"usernam
+e":"eldenzhang","name":"eldenzhang","email":"zhangyunhao116@gmail.com"},{"username":"ninoyi","name":"ninoyi","email":"n
+inoyi@tencent.com"},{"username":"chuanxuduan","name":"chuanxuduan","email":"chuanxuduan@tencent.com"}],"dist-tags":{"la
+test":"0.1.3"},"date":"2026-12-15T09:22:12.686Z","created":"2026-11-02T11:32:41.813Z","modified":"2026-12-15T09:22:27.7
+83Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@github.com","trus
+tedPublisher":{"id":"github","oidcConfigId":"0b83269f-2784-471d-8795-c68cf93d50be"}},"publish_time":1797326532686,"publ
+isher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"magpie-workbuddy-plus","version":"0.8.55","_rev":"6449038-6b118e71f7f7e92759e3d64f","scope":"unscoped","keywor
+ds":["magpie","opencode","opencode-plugin","workbuddy","tools"],"versions":["0.0.0-stage","0.8.27","0.8.28","0.8.29","0
+.8.30","0.8.31","0.8.32","0.8.33","0.8.35","0.8.36","0.8.37","0.8.38","0.8.39","0.8.40","0.8.41","0.8.42","0.8.43","0.8
+.45","0.8.46","0.8.47","0.8.48","0.8.49","0.8.50","0.8.51","0.8.52","0.8.53","0.8.54","0.8.55"],"description":"Unoffici
+al Magpie companion for WorkBuddy China and WorkBuddy AI growth tasks, streak rewards, Buddy travel and schedules; Magp
+ie handles daily check-in for both versions","license":"MIT","maintainers":[{"username":"sabercomo","name":"sabercomo",
+"email":"343324248@qq.com"}],"dist-tags":{"latest":"0.8.55","pending":"0.8.55"},"date":"2026-12-20T13:45:54.509Z","crea
+ted":"2026-12-03T15:44:49.288Z","modified":"2026-12-20T13:48:04.328Z","_source_registry_name":"default","_npmUser":{"na
+me":"GitHub Actions","email":"npm-oidc-no-reply@github.com","trustedPublisher":{"id":"github","oidcConfigId":"da5b8d89-
+b75d-4018-a79f-8b1e9eb372dd"}},"publish_time":1797774354509,"publisher":{"username":"GitHub Actions","email":"npm-oidc-
+no-reply@github.com"}}
+,
+{"name":"dsh-workbuddy-xdpool","version":"2.0.1","_rev":"6158794-6aaa0c882811c2d41926dbe5","scope":"unscoped","keywords
+":["dsh-plugin","deepseek-harness","workbuddy","codebuddy","model-provider","multi-account","failover"],"versions":["0.
+2.0","0.3.0","0.4.0","0.4.1","0.4.2","0.4.5","1.0.0","1.0.1","1.1.0","1.2.0","1.3.0","1.4.0","1.4.1","1.5.2","1.6.1","1
+.7.0","1.7.1","1.7.2","1.7.3","1.7.4","1.7.5","1.7.6","1.7.7","1.7.8","1.7.9","1.8.0","1.8.1","1.8.2","1.8.3","1.8.4","
+2.0.0","2.0.1"],"description":"Merge every locally signed-in WorkBuddy account into DeepSeek Harness as one auto-failin
+g-over model pool (multi-account rotation, live credits, daily check-in and model catalog).","license":"MIT","maintaine
+rs":[{"username":"aosi0526","name":"aosi0526","email":"1319898978@qq.com"}],"author":{"name":"XDTrees"},"dist-tags":{"l
+atest":"2.0.1"},"date":"2026-10-16T01:04:40.684Z","created":"2026-09-16T03:27:04.109Z","modified":"2026-10-16T01:04:52.
+250Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@github.com","tru
+stedPublisher":{"id":"github","oidcConfigId":"7c5b84f1-8a94-49ed-8842-067d32c390ff"}},"publish_time":1792112680684,"pub
+lisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"dsh-go-workbuddy","version":"1.9.22","_rev":"6455689-6b13c154cf3045f2d86686b0","scope":"unscoped","keywords":[
+"dsh-plugin","dsh-go","workbuddy","codebuddy","credits","checkin"],"versions":["0.0.0-stage","1.0.0","1.0.1","1.0.2","1
+.0.3","1.1.0","1.1.1","1.1.2","1.1.3","1.1.4","1.8.0","1.8.1","1.8.2","1.8.3","1.8.4","1.8.5","1.8.6","1.8.7","1.8.8","
+1.8.9","1.9.22","1.9.4","1.9.5","1.9.6","1.9.7","1.9.9"],"description":"WorkBuddy 积分、每日签到与登录，连同完�?provider 打包在�
+��个自包含插件里：dsh-go 原生胶囊与面板，加上网页版设置卡，不依赖任何上游包�?,"license":"MIT","maintainers":[{"username":"aploses","name
+":"aploses","email":"hynhyt@qq.com"}],"author":{"name":"aploses"},"dist-tags":{"latest":"1.9.22"},"date":"2026-12-15T09
+:25:09.279Z","created":"2026-12-05T07:46:28.193Z","modified":"2026-12-15T09:25:28.932Z","_source_registry_name":"defaul
+t","_npmUser":{"name":"aploses","email":"hynhyt@qq.com"},"publish_time":1797326709279,"publisher":{"username":"aploses"
+,"email":"hynhyt@qq.com"}}
+,
+{"name":"@sixzjd/dsh-workbuddy-connect","version":"0.3.19","_rev":"6368566-6af83675031b8516232405a4","scope":"sixzjd","
+keywords":["dsh-plugin","deepseek-harness","workbuddy","workbuddy-ai","codebuddy","model-provider"],"versions":["0.0.0-
+stage","0.3.0","0.3.1","0.3.10","0.3.11","0.3.12","0.3.13","0.3.14","0.3.15","0.3.16","0.3.17","0.3.18","0.3.19","0.3.2
+","0.3.3","0.3.4","0.3.5","0.3.6","0.3.7","0.3.8","0.3.9"],"description":"�?WorkBuddy（国际版 / 国内版）的模型接�?DeepSeek Ha
+rness �?bring WorkBuddy (Global & CN) models into DeepSeek Harness.","license":"MIT","maintainers":[{"username":"sixzjd
+","name":"sixzjd","email":"25373236@buaa.edu.cn"}],"author":{"name":"sunzhengnan"},"dist-tags":{"latest":"0.3.19"},"dat
+e":"2026-12-21T04:35:20.427Z","created":"2026-11-14T10:22:45.025Z","modified":"2026-12-21T04:35:32.072Z","_source_regis
+try_name":"default","_npmUser":{"name":"sixzjd","email":"25373236@buaa.edu.cn"},"publish_time":1797827720427,"publisher
+":{"username":"sixzjd","email":"25373236@buaa.edu.cn"}}
+,
+{"name":"@workbuddy/sdk-js-vnext","version":"1.0.203","_rev":"5845835-6a23b373eb423ad3e12d582e","scope":"workbuddy","ke
+ywords":[],"versions":["1.0.0","1.0.1","1.0.10","1.0.100","1.0.101","1.0.102","1.0.103","1.0.104","1.0.105","1.0.106","
+1.0.107","1.0.108","1.0.109","1.0.11","1.0.110","1.0.111","1.0.112","1.0.113","1.0.114","1.0.115","1.0.116","1.0.117","
+1.0.118","1.0.119","1.0.12","1.0.120","1.0.121","1.0.122","1.0.123","1.0.124","1.0.125","1.0.126","1.0.127","1.0.128","
+1.0.129","1.0.13","1.0.130","1.0.131","1.0.132","1.0.133","1.0.134","1.0.135","1.0.136","1.0.137","1.0.138","1.0.139","
+1.0.14","1.0.140","1.0.141","1.0.142","1.0.143","1.0.144","1.0.145","1.0.146","1.0.147","1.0.148","1.0.149","1.0.15","1
+.0.150","1.0.151","1.0.152","1.0.153","1.0.154","1.0.155","1.0.156","1.0.157","1.0.158","1.0.159","1.0.16","1.0.160","1
+.0.161","1.0.162","1.0.163","1.0.164","1.0.165","1.0.166","1.0.167","1.0.168","1.0.169","1.0.17","1.0.170","1.0.171","1
+.0.172","1.0.173","1.0.174","1.0.175","1.0.176","1.0.177","1.0.178","1.0.179","1.0.18","1.0.180","1.0.181","1.0.182","1
+.0.183","1.0.184","1.0.185","1.0.186","1.0.187","1.0.188","1.0.189","1.0.19","1.0.190","1.0.191","1.0.192","1.0.193","1
+.0.194","1.0.195","1.0.196","1.0.197","1.0.198","1.0.199","1.0.2","1.0.20","1.0.200","1.0.201","1.0.202","1.0.203","1.0
+.21","1.0.22","1.0.23","1.0.24","1.0.25","1.0.26","1.0.27","1.0.28","1.0.29","1.0.3","1.0.30","1.0.31","1.0.32","1.0.33
+","1.0.34","1.0.35","1.0.36","1.0.37","1.0.38","1.0.39","1.0.4","1.0.40","1.0.41","1.0.42","1.0.43","1.0.44","1.0.45","
+1.0.46","1.0.47","1.0.48","1.0.49","1.0.5","1.0.50","1.0.51","1.0.52","1.0.53","1.0.54","1.0.55","1.0.56","1.0.57","1.0
+.58","1.0.59","1.0.6","1.0.60","1.0.61","1.0.62","1.0.63","1.0.64","1.0.65","1.0.66","1.0.67","1.0.68","1.0.69","1.0.7"
+,"1.0.70","1.0.71","1.0.72","1.0.73","1.0.74","1.0.75","1.0.76","1.0.77","1.0.78","1.0.79","1.0.8","1.0.80","1.0.81","1
+.0.82","1.0.83","1.0.84","1.0.85","1.0.86","1.0.87","1.0.88","1.0.89","1.0.9","1.0.90","1.0.91","1.0.92","1.0.93","1.0.
+94","1.0.95","1.0.96","1.0.97","1.0.98","1.0.99"],"description":"WorkBuddy Public API JavaScript client","license":"MIT
+","maintainers":[{"username":"workbuddy_developer","name":"workbuddy_developer","email":"developer@workbuddy.com"}],"di
+st-tags":{"latest":"1.0.203"},"date":"2026-12-20T11:17:42.006Z","created":"2026-06-06T05:43:15.239Z","modified":"2026-1
+2-20T11:17:56.378Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@gi
+thub.com","trustedPublisher":{"id":"github","oidcConfigId":"af480b86-de55-4df3-8658-e06e64d671aa"}},"publish_time":1797
+765462006,"publisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+,
+{"name":"dsh-workbuddy-connect-community","version":"0.1.31","_rev":"6331818-6aeb19d935d50bea2a7cba92","scope":"unscope
+d","keywords":["dsh-plugin","deepseek-harness","deepseek","workbuddy","model-provider"],"versions":["0.0.0-stage","0.1.
+10","0.1.11","0.1.12","0.1.13","0.1.14","0.1.15","0.1.16","0.1.17","0.1.17-rc5.3","0.1.20","0.1.21","0.1.22","0.1.23","
+0.1.24","0.1.25","0.1.26","0.1.27","0.1.28","0.1.29","0.1.30","0.1.31","0.1.7-rc5.2","0.1.8","0.1.9"],"description":"Co
+mmunity-maintained WorkBuddy / WorkBuddy AI provider for DeepSeek Harness.","license":"MIT","maintainers":[{"username":
+"tangyixiao","name":"tangyixiao","email":"tangyixiao0730@gmail.com"}],"author":{"url":"maintained fork of Corrine Hu's 
+dsh-workbuddy-connect","name":"Tang Yixiao"},"dist-tags":{"latest":"0.1.31","next":"0.1.17-rc5.3"},"date":"2026-12-19T0
+9:32:05.846Z","created":"2026-11-04T11:41:13.159Z","modified":"2026-12-19T09:32:23.448Z","_source_registry_name":"defau
+lt","_npmUser":{"name":"tangyixiao","email":"tangyixiao0730@gmail.com"},"publish_time":1797672725846,"publisher":{"user
+name":"tangyixiao","email":"tangyixiao0730@gmail.com"}}
+,
+{"name":"workbuddy-shift","version":"0.10.8","_rev":"6388638-6afe07432d75390d54680ebe","scope":"unscoped","keywords":["
+workbuddy","codebuddy","account","switch","cli"],"versions":["0.0.0-stage","0.10.0","0.10.1","0.10.2","0.10.3","0.10.4"
+,"0.10.5","0.10.6","0.10.7","0.10.8","0.2.0","0.2.1","0.2.1-rc.1","0.2.2","0.2.3","0.2.4","0.2.5","0.2.6","0.3.0","0.3.
+0-rc.1","0.3.1","0.3.2","0.3.3","0.4.0","0.4.1","0.4.2","0.4.3","0.4.4","0.5.0","0.5.2","0.5.3","0.5.4","0.6.0","0.6.1"
+,"0.6.2","0.6.3","0.7.0","0.7.1","0.7.2","0.7.3","0.7.4","0.8.0","0.8.2","0.9.0"],"description":"WorkBuddy 账号切换工具：本
+�?webui（浏览器操作�? 桌面 App（安装后运行 workbuddy-shift�?,"license":"MIT","maintainers":[{"username":"magicapple123","name"
+:"magicapple123","email":"1540796514@qq.com"}],"author":{"name":"WorkBuddy Shift contributors"},"dist-tags":{"latest":"
+0.10.8","next":"0.3.0-rc.1"},"date":"2026-12-11T16:01:37.144Z","created":"2026-11-18T20:14:59.271Z","modified":"2026-12
+-11T16:01:49.427Z","_source_registry_name":"default","_npmUser":{"name":"magicapple123","email":"1540796514@qq.com"},"p
+ublish_time":1797004897144,"publisher":{"username":"magicapple123","email":"1540796514@qq.com"}}
+,
+{"name":"dsh-workbuddy-theme","version":"2.5.0","_rev":"6356659-6af413915d1e500d10af3bcf","scope":"unscoped","keywords"
+:["dsh","dsh-plugin","theme","workbuddy","deepseek-harness"],"versions":["0.0.0-stage","0.1.1","0.1.2","0.10.0","0.3.0"
+,"0.3.1","0.3.2","0.4.0","0.4.1","0.4.2","0.5.0","0.5.1","0.6.0","0.7.0","0.8.0","0.9.0","1.0.0","1.1.0","1.1.1","1.2.0
+","1.3.0","1.4.0","1.4.1","1.5.0","2.0.0","2.0.1","2.0.2","2.1.0","2.2.0","2.3.0","2.3.1","2.3.2","2.4.0","2.4.2","2.4.
+3","2.4.4","2.5.0"],"description":"WorkBuddy 主题 for DSH Web GUI �?薄荷绿品牌色、灰阶侧栏�?4px 输入框、无框助手消�?,"license":"M
+IT","maintainers":[{"username":"yxzpro","name":"yxzpro","email":"568935016@qq.com"}],"author":{"name":"elegant01"},"dis
+t-tags":{"latest":"2.5.0"},"date":"2026-12-17T10:04:36.893Z","created":"2026-11-11T07:04:49.089Z","modified":"2026-12-1
+7T10:04:54.597Z","_source_registry_name":"default","_npmUser":{"name":"GitHub Actions","email":"npm-oidc-no-reply@githu
+b.com","trustedPublisher":{"id":"github","oidcConfigId":"88a7455f-6bc6-48d3-819a-dcf145d98d9e"}},"publish_time":1797501
+876893,"publisher":{"username":"GitHub Actions","email":"npm-oidc-no-reply@github.com"}}
+]
+����λ�� ��:1 �ַ�: 249
++ ... rst 6; npm search workbuddy --json 2>$null | ConvertFrom-Json | Selec ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [ConvertFrom-Json], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.ConvertFromJsonCommand
+ 
+== installed codebuddy ==
+2.191.3
+== ~/.codebuddy ==
+
+Name                          Length LastWriteTime      
+----                          ------ -------------      
+.settings.json.workbuddy.lock        2026/12/21 16:29:31
+channels                             2026/12/21 16:29:29
+diagnostics                          2026/12/21 16:29:28
+local_storage                        2026/12/21 16:29:30
+logs                                 2026/12/21 16:29:31
+projects                             2026/12/21 16:29:29
+
+

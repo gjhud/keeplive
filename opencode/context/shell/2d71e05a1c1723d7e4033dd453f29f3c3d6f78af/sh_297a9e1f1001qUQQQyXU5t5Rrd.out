@@ -1,0 +1,46 @@
+total: 798
+37:     def __init__(self, provider_config: dict, provider_settings: dict) -> None:
+52:     def _read_bool_setting(self, key: str, default: bool) -> bool:
+71:     def _field(value: Any, name: str, default: Any = None) -> Any:
+86:     def _apply_output_token_cap(self, extra_body: dict[str, Any]) -> None:
+100:     def _convert_chat_messages_to_response_input(
+132:             role = message.get("role")
+133:             if role == "tool":
+134:                 tool_call_id = message.get("tool_call_id")
+135:                 if not tool_call_id:
+142:                         "type": "function_call_output",
+143:                         "call_id": tool_call_id,
+149:             if role not in {"user", "assistant", "system", "developer"}:
+203:                         if role == "assistant":
+208:                     if part_type == "image_url" and role != "assistant":
+227:                         if role == "assistant":
+234:                 if role == "assistant":
+250:                         "role": role,
+255:             if role == "assistant":
+256:                 tool_calls = message.get("tool_calls")
+257:                 if isinstance(tool_calls, list):
+258:                     for tool_call in tool_calls:
+259:                         if not isinstance(tool_call, dict):
+261:                         function = tool_call.get("function")
+262:                         call_id = tool_call.get("id")
+274:                                 "type": "function_call",
+283:     async def _prepare_chat_payload(
+290:         tool_calls_result: ToolCallsResult | list[ToolCallsResult] | None = None,
+303:             tool_calls_result: Function calls and their returned outputs.
+326:         if tool_calls_result:
+327:             if isinstance(tool_calls_result, ToolCallsResult):
+328:                 context_query.extend(tool_calls_result.to_openai_messages())
+330:                 for result in tool_calls_result:
+348:     def _sanitize_input_call_ids(response_input: list[dict]) -> list[dict]:
+349:         """Rewrite call_ids of function_call / function_call_output items.
+362:         def new_call_id(old: str) -> str:
+372:         # First pass: copy function_call items and assign fresh call_ids.
+376:             if item.get("type") == "function_call":
+389:             if isinstance(item, dict) and item.get("type") == "function_call_output":
+401:     async def _query(
+473:     async def _query_stream(
+596:     async def _parse_response(
+670:             if item_type == "function_call" and tools is not None:
+702:             llm_response.role = "tool"
+729:     async def _handle_api_error(
+759:         result = await super()._handle_api_error(

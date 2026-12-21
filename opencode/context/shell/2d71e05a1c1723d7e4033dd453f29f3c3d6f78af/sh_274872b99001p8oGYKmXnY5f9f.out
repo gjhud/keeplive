@@ -1,9 +1,0 @@
---- bak_20261214_002006
-+++ current
-@@ -256,5 +256,5 @@
-       "shipyard_ttl": 3600
-     },
--    "show_tool_call_result": false,
-+    "show_tool_call_result": true,
-     "show_tool_use_status": true,
-     "streaming_response": false,

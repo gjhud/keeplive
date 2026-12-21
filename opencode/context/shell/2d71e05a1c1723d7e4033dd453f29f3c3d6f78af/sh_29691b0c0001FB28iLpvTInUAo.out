@@ -1,0 +1,25 @@
+deepseek occurrences: 2
+  ... _key": [], |     "websearch_exa_key": [], |     "websearch_anysearch_key": [], |     "websearch_deepseek_key": [], |     "websearch_serpapi_key": [], |     "web
+  ... type": "local", |     "config": { |       "model": { |         "provider_id": "openai-responses/deepseek-v4.1-flash-1017", |         "fallback_provider_ids": 
+not-found lines: 3
+----
+[11:07:04.770] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by ��ˮ & ��ɽ: �����԰桿�ٷ�Ⱥ 577084969 / 951213204����籿�ʼ�����ѡ������졹�������ˡ����˻�������־���ࡢ��ּ��ᵭ���ĳ��ڼ��䣨��������
+[11:07:04.771] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[11:07:04.782] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[11:07:04.878] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+[11:07:05.166] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:05.213] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+----
+[11:07:04.771] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[11:07:04.782] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[11:07:04.878] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+[11:07:05.166] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:05.213] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:05.217] [astrbot_plugin_congling] [INFO] [night.state:81]: [congling] ��ҹ����δ����
+----
+[11:07:05.295] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:162]: [congling] ���������˸�=AstrBot ��ǰ�˸� ģʽ=auto | �ⲿ������ޣ���λ����
+[11:07:05.296] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_life ...
+[11:07:10.821] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_life (0.4.0) by Codex: �����԰桿�������ѡ��ɻָ���ǣ�ҡ��ճ���������䡣Ĭ����ͣ����������ͼ�� 96 �ţ�
+[11:07:10.822] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_life log level: INFO.
+[11:07:10.826] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:11.038] [astrbot_plugin_life] [INFO] [astrbot_plugin_life.api:1420]: [life] ���ӿ���ע�� 55/55 ��

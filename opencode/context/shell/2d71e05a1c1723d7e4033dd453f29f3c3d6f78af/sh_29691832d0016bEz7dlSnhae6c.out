@@ -1,0 +1,23 @@
+lines since restart: 156
+[11:07:05.166] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:05.213] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:10.826] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses/deepseek-v4.1-flash-1017 was not found. Its provider or model ID may have been changed.
+[11:07:16.011] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+[11:07:16.012] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses/deepseek-v4.1-flash-1017) as default chat model provider
+[11:07:16.015] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+[11:07:16.175] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/glm-5.3) ...
+[11:07:18.918] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[11:07:20.956] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+--- tail 8 ---
+[11:07:21.860] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[11:07:23.591] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4390 LLMs from https://models.dev/api.json.
+[11:07:26.141] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:07:27.135] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:07:27.193] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:07:28.196] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[11:07:28.246] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:07:29.242] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+--- keepalive.log tail ---
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+OSError: [Errno 22] Invalid argument: 'C:\\Users\\Administrator\\Documents\\????\\keepalive.log'

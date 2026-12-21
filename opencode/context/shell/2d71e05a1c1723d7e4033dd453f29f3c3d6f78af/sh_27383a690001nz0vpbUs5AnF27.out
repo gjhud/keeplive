@@ -1,8 +1,0 @@
-runtime-file {'embedding_api_base': 'https://token.sensenova.cn/v1/', 'embedding_model': 'piccolo-base-zh', 'embedding_dimensions': 1024, 'enable': True}
-
-
-LastWriteTime : 2026/12/14 15:45:32
-Length        : 12238
-
-
-

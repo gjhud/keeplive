@@ -1,0 +1,27 @@
+==== 16:08:50 - 16:09:15 ====
+[16:08:52.395] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[16:08:52.395] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[16:08:52.395] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+[16:08:52.395] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\python.exe'\n
+[16:08:54.151] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.52s).
+[16:08:55.868] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:08:56.945] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:08:58.035] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:08:59.090] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:09:01.454] [Core] [WARN] [v4.29.4] [sources.openai_source:1113]: �����ĳ��ȳ������ơ����Ե�������ļ�¼Ȼ�����ԡ���ǰ��¼����: 565
+[16:09:02.121] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 400 - call_id does not match a previous function_call
+[16:09:02.160] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[16:09:03.042] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:09:04.057] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[16:09:04.094] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[16:09:08.287] [Core] [WARN] [v4.29.4] [sources.openai_source:1113]: �����ĳ��ȳ������ơ����Ե�������ļ�¼Ȼ�����ԡ���ǰ��¼����: 565
+[16:09:08.928] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 400 - call_id does not match a previous function_call
+[16:09:08.953] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses_1/glm-5.3
+[16:09:09.966] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-reDAbrIE7
+[16:09:10.967] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+[16:09:10.998] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+[16:09:11.835] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:09:12.832] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+[16:09:12.878] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM ��Ӧ����: All chat models failed: RateLimitError: Error code: 429 - quota exceeded [ͼƬ]
+[16:09:14.295] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:09:15.155] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9

@@ -1,0 +1,311 @@
+---- 128-148 ----
+128:         for message in messages:
+129:             if not isinstance(message, dict):
+130:                 continue
+131: 
+132:             role = message.get("role")
+133:             if role == "tool":
+134:                 tool_call_id = message.get("tool_call_id")
+135:                 if not tool_call_id:
+136:                     continue
+137:                 output = message.get("content", "")
+138:                 if not isinstance(output, str):
+139:                     output = json.dumps(output, ensure_ascii=False, default=str)
+140:                 response_input.append(
+141:                     {
+142:                         "type": "function_call_output",
+143:                         "call_id": tool_call_id,
+144:                         "output": output,
+145:                     }
+146:                 )
+147:                 continue
+148: 
+---- 255-282 ----
+255:             if role == "assistant":
+256:                 tool_calls = message.get("tool_calls")
+257:                 if isinstance(tool_calls, list):
+258:                     for tool_call in tool_calls:
+259:                         if not isinstance(tool_call, dict):
+260:                             continue
+261:                         function = tool_call.get("function")
+262:                         call_id = tool_call.get("id")
+263:                         if not isinstance(function, dict) or not call_id:
+264:                             continue
+265:                         arguments = function.get("arguments", "{}")
+266:                         if not isinstance(arguments, str):
+267:                             arguments = json.dumps(
+268:                                 arguments,
+269:                                 ensure_ascii=False,
+270:                                 default=str,
+271:                             )
+272:                         response_input.append(
+273:                             {
+274:                                 "type": "function_call",
+275:                                 "call_id": call_id,
+276:                                 "name": function.get("name", ""),
+277:                                 "arguments": arguments,
+278:                             }
+279:                         )
+280: 
+281:         return response_input
+282: 
+---- 283-470 ----
+283:     async def _prepare_chat_payload(
+284:         self,
+285:         prompt: str | None,
+286:         image_urls: list[str] | None = None,
+287:         audio_urls: list[str] | None = None,
+288:         contexts: list[dict] | list[Message] | None = None,
+289:         system_prompt: str | None = None,
+290:         tool_calls_result: ToolCallsResult | list[ToolCallsResult] | None = None,
+291:         model: str | None = None,
+292:         extra_user_content_parts: list[ContentPart] | None = None,
+293:         **kwargs: Any,
+294:     ) -> tuple[dict, list[dict]]:
+295:         """Build a stateless Responses API payload and replayable context.
+296: 
+297:         Args:
+298:             prompt: Current user prompt.
+299:             image_urls: Image references attached to the prompt.
+300:             audio_urls: Audio references attached to the prompt.
+301:             contexts: Existing AstrBot conversation history.
+302:             system_prompt: System-level instructions for this request.
+303:             tool_calls_result: Function calls and their returned outputs.
+304:             model: Optional per-request model override.
+305:             extra_user_content_parts: Additional user content blocks.
+306:             **kwargs: Reserved provider request arguments.
+307: 
+308:         Returns:
+309:             The Responses payload and its chat-format source context.
+310:         """
+311:         context_query = copy.deepcopy(self._ensure_message_to_dicts(contexts))
+312:         if prompt is not None:
+313:             context_query.append(
+314:                 await self.assemble_context(
+315:                     prompt or "",
+316:                     image_urls,
+317:                     audio_urls,
+318:                     extra_user_content_parts,
+319:                 )
+320:             )
+321: 
+322:         for message in context_query:
+323:             if isinstance(message, dict):
+324:                 message.pop("_no_save", None)
+325: 
+326:         if tool_calls_result:
+327:             if isinstance(tool_calls_result, ToolCallsResult):
+328:                 context_query.extend(tool_calls_result.to_openai_messages())
+329:             else:
+330:                 for result in tool_calls_result:
+331:                     context_query.extend(result.to_openai_messages())
+332: 
+333:         if self._context_contains_image(context_query):
+334:             context_query = await self._materialize_context_image_parts(context_query)
+335: 
+336:         payloads: dict[str, Any] = {
+337:             "input": self._convert_chat_messages_to_response_input(context_query),
+338:             "model": model or self.get_model(),
+339:             "store": False,
+340:         }
+341:         payloads["input"] = self._sanitize_input_call_ids(payloads["input"])
+342:         if system_prompt:
+343:             payloads["instructions"] = system_prompt
+344: 
+345:         return payloads, context_query
+346: 
+347:     @staticmethod
+348:     def _sanitize_input_call_ids(response_input: list[dict]) -> list[dict]:
+349:         """Rewrite call_ids of function_call / function_call_output items.
+350: 
+351:         Some Responses API backends (e.g. sensenova) enforce strict uniqueness
+352:         and non-emptiness on call_id even for stateless, replayed histories.
+353:         Replayed contexts may carry duplicate or blank call_ids, causing the
+354:         whole request to be rejected with 400. This helper re-numbers every
+355:         call pair deterministically and drops orphan outputs so the payload
+356:         always satisfies the constraint.
+357:         """
+358:         sanitized: list[dict] = []
+359:         remap: dict[str, str] = {}
+360:         counter = 0
+361: 
+362:         def new_call_id(old: str) -> str:
+363:             nonlocal counter
+364:             counter += 1
+365:             candidate = f"call_{counter}"
+366:             while candidate in remap.values():
+367:                 counter += 1
+368:                 candidate = f"call_{counter}"
+369:             remap[old] = candidate
+370:             return candidate
+371: 
+372:         # First pass: copy function_call items and assign fresh call_ids.
+373:         for item in response_input:
+374:             if not isinstance(item, dict):
+375:                 continue
+376:             if item.get("type") == "function_call":
+377:                 copied = dict(item)
+378:                 old = str(copied.get("call_id") or "")
+379:                 if not old:
+380:                     old = f"__blank__{counter}__{id(item)}"
+381:                 copied["call_id"] = new_call_id(old)
+382:                 sanitized.append(copied)
+383:             else:
+384:                 sanitized.append(item)
+385: 
+386:         # Second pass: rewrite outputs that match a known call, drop orphans.
+387:         result: list[dict] = []
+388:         for item in sanitized:
+389:             if isinstance(item, dict) and item.get("type") == "function_call_output":
+390:                 old = str(item.get("call_id") or "")
+391:                 if old in remap:
+392:                     copied = dict(item)
+393:                     copied["call_id"] = remap[old]
+394:                     result.append(copied)
+395:                 # orphan output (its call was dropped/absent) -> discard
+396:                 continue
+397:             result.append(item)
+398: 
+399:         return result
+400: 
+401:     async def _query(
+402:         self,
+403:         payloads: dict,
+404:         tools: ToolSet | None,
+405:         *,
+406:         request_max_retries: int | None = None,
+407:         conversation_id: str | None = None,
+408:     ) -> LLMResponse:
+409:         """Send a non-streaming Responses API request.
+410: 
+411:         Args:
+412:             payloads: Prepared Responses API payload.
+413:             tools: Functions available to the model.
+414:             request_max_retries: Maximum transport-level request attempts.
+415: 
+416:         Returns:
+417:             Normalized AstrBot LLM response.
+418: 
+419:         Raises:
+420:             TypeError: If the SDK returns an unexpected response type.
+421:         """
+422:         if tools:
+423:             response_tools = []
+424:             for tool in tools.openai_schema():
+425:                 function = tool.get("function", {})
+426:                 response_tools.append({"type": "function", **function})
+427:             if response_tools:
+428:                 payloads["tools"] = response_tools
+429:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+430: 
+431:         extra_body: dict[str, Any] = {}
+432:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+433:         if isinstance(custom_extra_body, dict):
+434:             extra_body.update(custom_extra_body)
+435: 
+436:         for key in list(payloads):
+437:             if key not in self.default_params:
+438:                 extra_body[key] = payloads.pop(key)
+439: 
+440:         max_tokens = extra_body.pop("max_tokens", None)
+441:         if max_tokens is not None and "max_output_tokens" not in extra_body:
+442:             extra_body["max_output_tokens"] = max_tokens
+443:         self._apply_output_token_cap(extra_body)
+444:         reasoning_effort = extra_body.pop("reasoning_effort", None)
+445:         if reasoning_effort is not None and "reasoning" not in extra_body:
+446:             extra_body["reasoning"] = {"effort": reasoning_effort}
+447:         extra_body.pop("previous_response_id", None)
+448:         extra_body.pop("conversation", None)
+449:         extra_body.pop("store", None)
+450:         payloads.pop("previous_response_id", None)
+451:         payloads.pop("conversation", None)
+452:         payloads["store"] = False
+453: 
+454:         response = await retry_provider_request(
+455:             "OpenAI Responses",
+456:             lambda: self.client.responses.create(
+457:                 **payloads,
+458:                 stream=False,
+459:                 extra_body=extra_body,
+460:                 extra_headers=build_conversation_headers(conversation_id),
+461:             ),
+462:             max_attempts=request_max_retries,
+463:         )
+464:         if not isinstance(response, Response):
+465:             raise TypeError(
+466:                 f"Responses API returned an unexpected type: {type(response)}: "
+467:                 f"{response}."
+468:             )
+469: 
+470:         logger.debug("response: %s", response)
+---- 729-798 ----
+729:     async def _handle_api_error(
+730:         self,
+731:         error: Exception,
+732:         payloads: dict,
+733:         context_query: list,
+734:         func_tool: ToolSet | None,
+735:         chosen_key: str,
+736:         available_api_keys: list[str],
+737:         retry_cnt: int,
+738:         max_retries: int,
+739:         image_fallback_used: bool = False,
+740:     ) -> tuple:
+741:         """Reuse common recovery behavior with chat-format source history.
+742: 
+743:         Args:
+744:             error: Provider request error.
+745:             payloads: Current Responses payload.
+746:             context_query: Chat-format source history used to build ``input``.
+747:             func_tool: Functions currently available to the model.
+748:             chosen_key: API key used for the failed request.
+749:             available_api_keys: Remaining API keys available for rotation.
+750:             retry_cnt: Current retry index.
+751:             max_retries: Maximum provider-level retries.
+752:             image_fallback_used: Whether image fallback already ran.
+753: 
+754:         Returns:
+755:             The common retry state tuple with a rebuilt Responses input payload.
+756:         """
+757:         compatibility_payloads = dict(payloads)
+758:         compatibility_payloads["messages"] = context_query
+759:         result = await super()._handle_api_error(
+760:             error,
+761:             compatibility_payloads,
+762:             context_query,
+763:             func_tool,
+764:             chosen_key,
+765:             available_api_keys,
+766:             retry_cnt,
+767:             max_retries,
+768:             image_fallback_used=image_fallback_used,
+769:         )
+770: 
+771:         (
+772:             success,
+773:             chosen_key,
+774:             available_api_keys,
+775:             retry_payloads,
+776:             context_query,
+777:             func_tool,
+778:             image_fallback_used,
+779:         ) = result
+780:         retry_payloads.pop("messages", None)
+781:         omit_reasoning = (
+782:             "Unsupported Responses input item type" in str(error)
+783:             and "reasoning" in str(error)
+784:         )
+785:         retry_payloads["input"] = self._convert_chat_messages_to_response_input(
+786:             context_query,
+787:             include_reasoning=False if omit_reasoning else None,
+788:         )
+789:         retry_payloads["store"] = False
+790:         return (
+791:             success,
+792:             chosen_key,
+793:             available_api_keys,
+794:             retry_payloads,
+795:             context_query,
+796:             func_tool,
+797:             image_fallback_used,
+798:         )

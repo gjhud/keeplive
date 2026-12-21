@@ -1,0 +1,48 @@
+before: C free = 475.4 MB
+Del : Windows PowerShell 处于非交互模式。朗读和提示功能不可用。
+所在位置 行:1 字符: 408
++ ... p-x64.exe"; Del "C:\Users\Administrator\AppData\Local\@opencodedeskto ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Remove-Item]，PSInvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.RemoveItemCommand
+ 
+Del : Windows PowerShell 处于非交互模式。朗读和提示功能不可用。
+所在位置 行:1 字符: 485
++ ... r\pending"; Del "C:\Users\Administrator\AppData\Local\uv\cache"; Del  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Remove-Item]，PSInvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.RemoveItemCommand
+ 
+Del : Windows PowerShell 处于非交互模式。朗读和提示功能不可用。
+所在位置 行:1 字符: 538
++ ... \uv\cache"; Del "C:\Users\Administrator\AppData\Local\pip\cache"; Del ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Remove-Item]，PSInvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.RemoveItemCommand
+ 
+Del : Windows PowerShell 处于非交互模式。朗读和提示功能不可用。
+所在位置 行:1 字符: 592
++ ... pip\cache"; Del "C:\Users\Administrator\AppData\Local\Programs\WorkBu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Remove-Item]，PSInvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.RemoveItemCommand
+ 
+Del : Windows PowerShell 处于非交互模式。朗读和提示功能不可用。
+所在位置 行:1 字符: 655
++ ... ms\WorkBuddy"; Del "C:\Windows\SoftwareDistribution\Download"; "clean ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Remove-Item]，PSInvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.RemoveItemCommand
+ 
+clean npm cache:
+node.exe : npm warn using --force Recommended protections disabled.
+所在位置 C:\Program Files\nodejs\npm.ps1:29 字符: 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn using ...tions disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+== after 1 ==
+C free = 1394.2 MB
+== recycle bin ==
+recycle bin MB = 0

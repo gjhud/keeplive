@@ -1,0 +1,24 @@
+== ProgramData Microsoft subdirs ==
+ 1,304.3 MB  C:\ProgramData\Microsoft\Windows Defender
+== ProgramData aliyun ==
+   220.2 MB  assist
+    18.9 MB  vminit
+== WER / dumps / logs ==
+     0.1 MB  C:\ProgramData\Microsoft\Windows\WER
+     0.0 MB  C:\Windows\LiveKernelReports
+    15.7 MB  C:\Windows\Logs
+     5.1 MB  C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization
+== Temp big files (>5MB) ==
+
+FullName                                                                           MB LastWriteTime      
+--------                                                                           -- -------------      
+C:\Users\Administrator\AppData\Local\Temp\2\qwenwork\lib_sig.npz                 20.5 2026/12/21 11:02:28
+C:\Users\Administrator\AppData\Local\Temp\2\.bun-3859825750-b40495bfee7752e2.dll  8.9 2026/12/14 14:36:41
+C:\Users\Administrator\AppData\Local\Temp\jieba.cache                             8.8 2026/12/21 8:57:01 
+C:\Users\Administrator\AppData\Local\Temp\2\jieba.cache                           8.8 2026/12/21 11:22:36
+
+
+== uv cache leftover ==
+uv cache remaining MB = 177.9
+== RAM ==
+TotalRAM GB = 3.9 FreeRAM GB = 0.2

@@ -1,0 +1,71 @@
+selected lines: 507
+[15:45:39.872] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[15:45:58.367] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: per-file �Ƕλ����þɱ����������ļ���д���ɾ��� [ͼƬ]
+[15:46:17.948] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[15:46:17.949] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[15:46:17.953] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:46:31.959] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���ļ�ץ�� 694 �����������Ǹ� 1337KB �ļ�һ����ûƥ�䡪��д����ͬ�������Ľṹ [ͼƬ]
+[15:46:43.171] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ֻ�к������壬ע��д����ͬ���������� [ͼƬ]
+[15:46:55.273] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �� ALL_BATCHES_REMAINING ��ñ�����ֵд���������ҵ�����©�ˡ������Ķ��� [ͼƬ]
+[15:47:12.560] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��������ϵģ���֮ǰ������©�����������ļ����������θ�ʽ������ [ͼƬ]
+[15:47:27.663] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: BATCH ���ⲿ�ļ�����һ�� [ͼƬ]
+[15:47:30.045] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:48:21.031] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ҵľ�̬������©�ˡ���BATCH_32 �ǿ� dict ���� ��ע���ں�����ġ���������������ȫû���Կ�ף�VANILLA_BATCH����Ч�������� SKIPPED_BATCH
+[15:48:48.047] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[15:48:48.047] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[15:48:48.049] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:49:35.443] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��Ҫ���֣�ʣ������ʵ��ע�� **0** �ţ�����ȷ����ȴ�� 1354 �š���������ĵ�д�� 508 ����ȫ�Բ��ϡ������ű�ȷ�� [ͼƬ]
+[15:49:36.943] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_file_write_tool��������{'content': '# -*- coding: utf-8 -*-\n"""��ʵע����ȣ�ִ������ģ��ȡ������������"""\nimport io, sys, os, json, importlib
+[15:49:52.281] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[15:49:52.282] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[15:49:52.285] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:50:57.273] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 136 ������**ȫ���ǿ� dict**�������������⣬�����ҵĽű����⡣��̽����ʵ���ݽṹ [ͼƬ]
+[15:50:59.840] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '$py = \'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\py
+[15:52:24.816] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����ؼ���ʵ�����ˣ�`m2.BATCH_32` ���� 3��`m.BATCH_32` ���� 0����ͬ�������������ļ��� remaining �����������������ҵĺϲ��߼�©�
+[15:54:12.539] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��λ����ˣ�`BATCH_32` �� remaining ����**������**���������� `per_card_effects.py` ����� 3�������� remaining ��ע�ắ��ʵ��
+[15:54:56.702] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[15:54:56.702] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[15:54:56.702] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:55:07.619] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �������ޣ����� [ͼƬ]
+[15:55:10.430] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[15:56:04.516] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ���ļ������β�����ע�ᡣ�Ұ�ͳ�Ƹĸɾ�����ֻ�� `BATCH_*`���ų� dunder ���� [ͼƬ]
+[15:56:43.106] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ͳ�ƽű��ĺ��ˣ������հ� [ͼƬ]
+[15:56:45.716] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[16:03:24.410] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �����޸�Ǳ������
+[16:03:29.083] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/deepseek-v4.1-flash-1017 request error: Error code: 429 - quota exceeded
+[16:03:29.322] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/deepseek-v4.1-flash-1017 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[16:03:31.285] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[16:03:31.317] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[16:03:40.165] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����workbubby
+[16:03:40.188] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=8
+[16:04:18.744] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[16:04:23.142] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '$ts = Get-Date -Format "yyyyMMdd_HHmmss"\n$base = \'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\kards_
+[16:04:23.610] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+[16:04:51.980] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �յ���workbubby ��ȷ����Դ�ٶ�����ͬʱ���������� ��˵�����Ҳ���ֱ��������·�����Ķ������Ȳ�����ɶ���ٷ��������� [ͼƬ]
+[16:04:55.946] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "winget search --name workbubby 2>&1 | Out-String -Width 140\nWrite-Output '--- scoop ---'\nif (Get-Comm
+[16:05:16.185] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[16:05:16.185] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[16:06:53.801] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �����������ˡ������ĺ�����**ͬ�����ο�ģ���ǲ�ͬ����**��˭����˭��Ĭ���ǡ���ȷ�������д������ [ͼƬ]
+[16:07:04.537] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[16:07:04.537] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[16:08:26.100] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: `setdefault(key,[]).extend()` ��**׷��**���� �����Ǹ��ǡ��������������ͬһ�ſ�����������ע�ᣬЧ����ִ�����顪��˫���˺���˫�����ơ���
+[16:08:52.395] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+[16:08:52.395] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+[16:08:52.395] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "$py = 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\pyt
+[16:09:02.121] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 400 - call_id does not match a previous function_call
+[16:09:02.160] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[16:09:04.057] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[16:09:04.094] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[16:09:08.928] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 400 - call_id does not match a previous function_call
+[16:09:08.953] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses_1/glm-5.3
+[16:09:10.967] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+[16:09:10.998] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+[16:09:12.832] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+[16:09:12.878] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM ��Ӧ����: All chat models failed: RateLimitError: Error code: 429 - quota exceeded [ͼƬ]
+[16:09:58.468] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �ҵĽ���:ÿ�ſ���Ч�������������ļ������򼯳ɵ�һ���ļ������ܲ�̫�������㿴�Ų���
+[16:10:01.083] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/deepseek-v4.1-flash-1017 request error: Error code: 429 - quota exceeded
+[16:10:01.115] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/deepseek-v4.1-flash-1017 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[16:10:03.017] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[16:10:03.054] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Sage-S2.1-Flash to fallback chat provider: openai-responses_1/sensenova-6.8-flash-lite
+[16:11:10.788] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ���ˣ�astr�����ֳ�������
+[16:11:10.836] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]

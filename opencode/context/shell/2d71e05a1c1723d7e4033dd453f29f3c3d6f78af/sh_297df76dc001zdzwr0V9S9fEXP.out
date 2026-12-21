@@ -1,0 +1,45 @@
+DIR  C:\Users\Administrator\Documents\Tencent Files
+     delta=-0.2 MB  free=3218.1 MB  rc=0
+       1 files within 94791 directories were compressed.
+       0 total bytes of data are stored in 0 bytes.
+       The compression ratio is 1.0 to 1.
+DIR  C:\Users\Administrator\Documents\默认项目\backup
+     delta=-1.0 MB  free=3217.1 MB  rc=0
+       1 files within 92905 directories were compressed.
+       0 total bytes of data are stored in 0 bytes.
+       The compression ratio is 1.0 to 1.
+DIR  C:\Users\Administrator\AppData\Roaming\npm\node_modules
+     delta=+0.0 MB  free=3217.1 MB  rc=0
+       6 files within 1120 directories were compressed.
+       0 total bytes of data are stored in 0 bytes.
+       The compression ratio is 1.0 to 1.
+DIR  C:\Users\Administrator\AppData\Roaming\uv
+     delta=+0.0 MB  free=3217.1 MB  rc=0
+       1 files within 6180 directories were compressed.
+       0 total bytes of data are stored in 0 bytes.
+       The compression ratio is 1.0 to 1.
+DIR  C:\Users\Administrator\AppData\Local\Programs\QwenWorkCN
+     delta=+0.0 MB  free=3217.1 MB  rc=0
+       1 files within 1810 directories were compressed.
+       0 total bytes of data are stored in 0 bytes.
+       The compression ratio is 1.0 to 1.
+FILES x18 delta=+263.9 MB  free=3481.1 MB  rc=0
+    70.60546875 MB Documents\keeplive\opencode\context\opencode.db.bak_20261210
+    0.03125 MB Documents\keeplive\opencode\context\opencode.db.bak_20261210-shm
+    17.76366424560547 MB Documents\keeplive\opencode\context\opencode.db.bak_20261210-wal
+    70.60546875 MB Documents\keeplive\opencode\context\opencode.db.bak_20261211_pre_fix
+    0.03125 MB Documents\keeplive\opencode\context\opencode.db.bak_20261211_pre_fix-shm
+    14.353172302246094 MB Documents\keeplive\opencode\context\opencode.db.bak_20261211_pre_fix-wal
+    70.60546875 MB Documents\keeplive\opencode\context\opencode.db.before_legacy
+    0.03125 MB Documents\keeplive\opencode\context\opencode.db.before_legacy-shm
+    0.0 MB Documents\keeplive\opencode\context\opencode.db.before_legacy-wal
+    70.60546875 MB .local\share\opencode\opencode.db.bak_20261210
+    0.03125 MB .local\share\opencode\opencode.db.bak_20261210-shm
+    17.76366424560547 MB .local\share\opencode\opencode.db.bak_20261210-wal
+    70.60546875 MB .local\share\opencode\opencode.db.bak_20261211_pre_fix
+    0.03125 MB .local\share\opencode\opencode.db.bak_20261211_pre_fix-shm
+    14.353172302246094 MB .local\share\opencode\opencode.db.bak_20261211_pre_fix-wal
+    70.60546875 MB .local\share\opencode\opencode.db.before_legacy
+    0.03125 MB .local\share\opencode\opencode.db.before_legacy-shm
+    0.0 MB .local\share\opencode\opencode.db.before_legacy-wal
+FINAL free MB = 3481.1

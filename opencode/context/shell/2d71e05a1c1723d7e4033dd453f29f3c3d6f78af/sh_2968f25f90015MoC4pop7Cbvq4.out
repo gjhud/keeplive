@@ -1,0 +1,11 @@
+non-sel_conv_id preferences: 6
+1 global global migration_done_token_usage_1 {"val": true}
+2 global global inactivated_llm_tools_plugin_state_migrated_v1 {"val": true}
+3 unknown unknown session_groups {"val": {}}
+4 global global umop_config_routing {"val": {"default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5": "c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca"}}
+6 global global plugin_install_sources {"val": {"bilikards": {"schema_version": 1, "root_dir_name": "bilikards", "install_method": "market", "registry_url": null, "registry_name": "Default", "repo": 
+16 global global abconf_mapping {"val": {"c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca": {"path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json", "name": "111111"}}}
+---- conversations (friend) ----
+(1, 'd3617f2a-7f43-4c51-9bcb-4bce58b88c34', 'default_1905724871', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', None, '11111', '2026-12-21 03:04:33.983353')
+(3, 'bd9f21e8-051f-4ff3-b8b3-7255001ea7b8', 'default_1905724871', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5', None, None, '2026-12-06 15:45:47.197407')
+(6, '151c4d62-23c8-41d3-afe6-9b2dd64be7f5', 'default_1905724871', 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A', None, None, '2026-11-27 14:20:49.279906')

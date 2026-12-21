@@ -1,0 +1,2 @@
+956:     async def _prepare_chat_payload(
+1116:             await self.pop_record(context_query)

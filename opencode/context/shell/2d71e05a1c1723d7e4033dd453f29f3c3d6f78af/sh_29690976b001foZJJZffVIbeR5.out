@@ -1,0 +1,8 @@
+before: 11:06:28
+killing pid=12216
+SUCCESS: The process with PID 12940 (child process of PID 14480) has been terminated.
+SUCCESS: The process with PID 15780 (child process of PID 12216) has been terminated.
+SUCCESS: The process with PID 14480 (child process of PID 12216) has been terminated.
+SUCCESS: The process with PID 12216 (child process of PID 13528) has been terminated.
+
+port 6185 up at 11:07:22 pid=2460

@@ -1,0 +1,1610 @@
+== install dir ==
+
+Name                           MB LastWriteTime      
+----                           -- -------------      
+Assets                        0.4 2026/12/16 21:14:14
+share-target                 88.7 2026/12/16 21:14:14
+versions                   1276.7 2026/12/16 21:14:14
+activation.record               0 2026/12/21 19:13:17
+Newtonsoft.Json.dll           0.7 2026/12/16 21:14:14
+RepairApp.exe                 0.3 2026/12/16 21:14:14
+RepairApp.exe.config            0 2026/12/16 21:14:14
+System.ValueTuple.dll         0.1 2026/12/16 21:14:14
+Uninstall WorkBuddy.exe       0.4 2026/12/16 21:14:32
+WorkBuddy.exe                 0.6 2026/12/16 21:14:14
+WorkBuddyShareTarget.msix     0.4 2026/12/16 21:14:14
+WorkBuddyUpdateService.exe    0.3 2026/12/16 21:14:14
+
+
+files=7858 totalMB=1368.5
+== exe ==
+
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\RepairApp.exe
+Ver      : 1.0.0+396a5079cb16c7d9d49ab5d5883f41eebff8c92c
+Desc     : RepairApp
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\Uninstall WorkBuddy.exe
+Ver      : 5.13.2
+Desc     : WorkBuddy Desktop - AI Agent Desktop Application
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\WorkBuddy.exe
+Ver      : 5.13.2.0
+Desc     : WorkBuddy
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\WorkBuddyUpdateService.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\share-target\WorkBuddyShareTarget.exe
+Ver      : 5.13.2.0+396a5079cb16c7d9d49ab5d5883f41eebff8c92c
+Desc     : WorkBuddyShareTarget
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\WorkBuddy-app.exe
+Ver      : 5.13.2.0
+Desc     : WorkBuddy
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\workbuddy-editor-sdk-super
+           visor.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\node
+           _modules\@lydell\node-pty-win32-x64\prebuilds\win32-x64\conpty\OpenConsole.exe
+Ver      : 1.25.260303002-preview
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\genie-trash\win32-x64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\ripgrep\x64-win32\rg.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\sandbox\5.13.15\betterleaks.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\sandbox\5.13.15\sandbox-center.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\sandbox\5.13.15\sandbox-cli.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\sandbox\5.13.15\tsbx_console_host.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vend
+           or\wecom-cli\wecom-cli.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\@genie\agent-harness\cli\vendor\genie-trash\win32-x64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\@genie\agent-harness\cli\vendor\ripgrep\x64-win32\rg.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\@lydell\node-pty-win32-arm64\prebuilds\win32-arm64\conpty\OpenConsole.exe
+Ver      : 1.25.260303002-preview
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\@lydell\node-pty-win32-x64\prebuilds\win32-x64\conpty\OpenConsole.exe
+Ver      : 1.25.260303002-preview
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\@tencent\tencent-docs-ai-engine\bin\win32-x64\editor_sdk.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\build\Release\conpty\OpenConsole.exe
+Ver      : 1.23.251008001
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\prebuilds\win32-arm64\winpty-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\prebuilds\win32-arm64\conpty\OpenConsole.exe
+Ver      : 1.23.251008001
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\prebuilds\win32-x64\winpty-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\prebuilds\win32-x64\conpty\OpenConsole.exe
+Ver      : 1.23.251008001
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\third_party\conpty\1.23.251008001\win10-arm64\OpenConsole.exe
+Ver      : 1.23.251008001
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\node_mod
+           ules\node-pty\third_party\conpty\1.23.251008001\win10-x64\OpenConsole.exe
+Ver      : 1.23.251008001
+Desc     : Console Window and PTY Host (Open Source)
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\resource
+           s\extensions\workbuddy-baas-v2\node_modules\@esbuild\win32-x64\esbuild.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\resource
+           s\plugins\workbuddy-builtin\builtin-plugins\weixinpay\prebuilds\win32-x64\wechatpay-cli.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\resource
+           s\plugins\workbuddy-builtin\mcps\agently-cli\bin\agently-cli.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\qm\qm-helper.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\genie-trash\win32-x
+           64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\bin\bas
+           h.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\cmd\git
+           -receive-pack.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\cmd\git
+           -upload-pack.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\cmd\git
+           .exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\cmd\sca
+           lar.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\cmd\tig
+           .exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\blocked-file-util.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\brotli.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-askpass.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-askyesno.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-credential-helper-selector.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-credential-manager.exe
+Ver      : 2.9.0+194ba290ce533465310d50f811684ab180536ae7
+Desc     : git-credential-manager
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-credential-wincred.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-http-fetch.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-http-push.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-receive-pack.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-remote-http.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-remote-https.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-sh-i18n--envsubst.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git-upload-pack.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\git.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\headless-git.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\proxy-lookup.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\psl.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \bin\scalar.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \share\git\edit-git-bash.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\mingw64
+           \share\git\git-wrapper.exe
+Ver      : 2.55.0.windows.3
+Desc     : Git for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \arch.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \awk.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \b2sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \base32.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \base64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \basename.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \basenc.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \bash.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \bunzip2.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \bzcat.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \bzip2.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \bzip2recover.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \captoinfo.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cat.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chattr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chcon.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chgrp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chmod.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chown.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \chroot.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cksum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \clear.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cmp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \column.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \comm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \csplit.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cut.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cygcheck.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cygpath.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \cygwin-console-helper.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \d2u.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dash.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \date.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \df.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \diff.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \diff3.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dir.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dircolors.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dirmngr-client.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dirmngr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dirname.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dos2unix.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \du.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \dumpsexp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \echo.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \env.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \expand.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \expr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \factor.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \false.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \find.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \fmt.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \fold.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \funzip.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gawk-5.4.0.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gawk.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gdbmtool.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gdbm_dump.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gdbm_load.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gencat.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \getconf.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \getfacl.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \getopt.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gkill.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gmondump.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-card.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-connect-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-error.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-mail-tube.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-wks-client.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg-wks-server.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpg.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgconf.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgparsemail.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgscm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgsm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgsplit.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgtar.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gpgv.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \grep.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \groups.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \gzip.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \head.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \hmac256.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \hostid.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \hostname.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \iconv.exe
+Ver      : 1.19
+Desc     : GPLed iconv for Windows
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \id.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \infocmp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \infotocap.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \install.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \join.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \kbxutil.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \kill.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ldd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ldh.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \less.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \lesskey.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \link.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ln.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \locale.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \locate.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \logname.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ls.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \lsattr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mac2unix.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \md5sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \minidumper.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mintty.exe
+Ver      : 3.8.3
+Desc     : Terminal
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mkdir.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mkfifo.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mkgroup.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mknod.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mkpasswd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mktemp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mount.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mpicalc.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \mv.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nano.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nettle-hash.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nettle-lfib-stream.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nettle-pbkdf2.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \newgrp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nice.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nl.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nohup.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \nproc.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \numfmt.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \od.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \openssl.exe
+Ver      : 3.5.7
+Desc     : OpenSSL application
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \p11-kit.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \passwd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \paste.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \patch.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pathchk.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \perl5.42.2.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pinentry-w32.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pinentry.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pinky.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pkcs1-conv.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pldd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pluginviewer.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \printenv.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \printf.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \profiler.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ps.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \psl.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ptx.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \pwd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \readlink.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \realpath.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \rebase.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \regtool.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \reset.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \rm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \rmdir.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \rnano.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \runcon.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \scp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sdiff.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sed.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \seq.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \setfacl.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \setmetamode.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sexp-conv.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sftp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sh.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sha1sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sha224sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sha256sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sha384sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sha512sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \shred.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \shuf.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sleep.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sort.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \split.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh-add.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh-keygen.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh-keyscan.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh-pageant.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssh.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \ssp.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \stat.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \stdbuf.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \strace.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \stty.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sum.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \sync.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tabs.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tac.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tail.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tar.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tee.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \test.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tic.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tig.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \timeout.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \toe.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \touch.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tput.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tr.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \true.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \truncate.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \trust.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tset.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tsort.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tty.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \tzset.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \u2d.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \umount.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \uname.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unexpand.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \uniq.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unix2dos.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unix2mac.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unlink.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unzip.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \unzipsfx.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \users.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \vdir.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \watchgnupg.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \wc.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \which.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \who.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \whoami.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \winpty-agent.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \winpty-debugserver.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \winpty.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \xargs.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \xxd.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \yat2m.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \yes.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \zipinfo.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\bin
+           \[.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\lib
+           \ssh\ssh-keysign.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\lib
+           \ssh\ssh-pkcs11-helper.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\lib
+           \ssh\ssh-sk-helper.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\lib
+           exec\getprocaddr32.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\PortableGit\usr\lib
+           exec\getprocaddr64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\python.exe
+Ver      : 3.13.14
+Desc     : Python
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\python3.exe
+Ver      : 3.13.14
+Desc     : Python
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\pythonw.exe
+Ver      : 3.13.14
+Desc     : Python
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\t32.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\t64-arm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\t64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\w32.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\w64-arm.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\site-pac
+           kages\pip\_vendor\distlib\w64.exe
+Ver      : 
+Desc     : 
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\venv\scr
+           ipts\nt\venvlauncher.exe
+Ver      : 3.13.14
+Desc     : Python
+
+FullName : C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\vendor\python\Lib\venv\scr
+           ipts\nt\venvwlauncher.exe
+Ver      : 3.13.14
+Desc     : Python
+
+
+
+== registry ==
+
+
+DisplayName     : WorkBuddy 5.13.2
+DisplayVersion  : 5.13.2
+InstallLocation : 
+UninstallString : "C:\Users\Administrator\AppData\Local\Programs\WorkBuddy\Uninstall WorkBuddy.exe" /currentuser
+
+
+
+== shortcuts ==
+
+FullName                                                                                   LastWriteTime      
+--------                                                                                   -------------      
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\WorkBuddy.lnk 2026/12/21 19:13:17
+C:\Users\Administrator\Desktop\WorkBuddy.lnk                                               2026/12/21 19:13:17
+
+
+== running procs ==
+removed setup exe
+C free = 2943.6 MB

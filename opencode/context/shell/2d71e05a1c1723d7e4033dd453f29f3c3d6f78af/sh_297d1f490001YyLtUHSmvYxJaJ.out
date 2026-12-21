@@ -1,0 +1,20 @@
+before: 1394.1 MB
+deleted C:\Users\Administrator\AppData\Local\@opencodedesktop-updater\pending
+FAILED C:\Users\Administrator\AppData\Local\uv\cache : 对路径“speedups.cp312-win_amd64.pyd”的访问被拒绝。
+deleted C:\Users\Administrator\AppData\Local\pip\cache
+deleted C:\Users\Administrator\AppData\Local\Programs\WorkBuddy
+cleared Windows Update download cache
+after: 1580.1 MB
+== Programs subdirs ==
+   444.7 MB  C:\Users\Administrator\AppData\Local\Programs\.ai.opencode.desktop.prestage-2c7c321a43463a4a
+   878.8 MB  C:\Users\Administrator\AppData\Local\Programs\ai.opencode.desktop
+     0.0 MB  C:\Users\Administrator\AppData\Local\Programs\Cua
+ 1,555.9 MB  C:\Users\Administrator\AppData\Local\Programs\QwenWorkCN
+== .local/share ==
+   324.6 MB  C:\Users\Administrator\.local\share\opencode
+== ms-playwright contents ==
+     0.0 MB  .links
+   426.7 MB  chromium-1234
+   270.7 MB  chromium_headless_shell-1234
+     3.4 MB  ffmpeg-1011
+     0.2 MB  winldd-1007

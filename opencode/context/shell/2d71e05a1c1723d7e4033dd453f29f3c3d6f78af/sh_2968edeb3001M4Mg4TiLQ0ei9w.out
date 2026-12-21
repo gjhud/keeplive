@@ -1,0 +1,49 @@
+Agents-A1 lines: 25
+============
+                 ��    ��       ��        ��            ��                  �� openai.AsyncStream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, o...
+                 ��    ��       ��        ��            �� False
+                 ��    ��       ��        �� FinalRequestOptions(method='post', url='/responses', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4c51-9bc...
+                 ��    ��       �� <class 'openai.types.responses.response.Response'>
+                 ��    �� <function AsyncAPIClient.request at 0x000002ABCD1D4FE0>
+                 �� <openai.AsyncOpenAI object at 0x000002ABD725DBE0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1870, in request
+    raise self._make_status_error_from_response(err.response) from None
+          ��    �� <function BaseClient._make_status_error_from_response at 0x000002ABCD1C5120>
+          �� <openai.AsyncOpenAI object at 0x000002ABD725DBE0>
+
+openai.RateLimitError: Error code: 429 - quota exceeded
+[11:00:06.759] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+[11:00:07.315] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:09.326] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+============
+                 ��    ��       ��        �� FinalRequestOptions(method='post', url='/responses', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4c51-9bc...
+                 ��    ��       �� <class 'openai.types.responses.response.Response'>
+                 ��    �� <function AsyncAPIClient.request at 0x000002ABCD1D4FE0>
+                 �� <openai.AsyncOpenAI object at 0x000002ABD725DBE0>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1870, in request
+    raise self._make_status_error_from_response(err.response) from None
+          ��    �� <function BaseClient._make_status_error_from_response at 0x000002ABCD1C5120>
+          �� <openai.AsyncOpenAI object at 0x000002ABD725DBE0>
+
+openai.RateLimitError: Error code: 429 - quota exceeded
+[11:00:06.759] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/glm-5.3 to fallback chat provider: openai-responses/Agents-A1
+[11:00:07.315] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:09.326] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+Traceback (most recent call last):
+
+============
+                 ��    ��       ��        ��            ��                  �� openai.AsyncStream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, o...
+                 ��    ��       ��        ��            �� False
+                 ��    ��       ��        �� FinalRequestOptions(method='post', url='/responses', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4c51-9bc...
+                 ��    ��       �� <class 'openai.types.responses.response.Response'>
+                 ��    �� <function AsyncAPIClient.request at 0x000002ABCD1D4FE0>
+                 �� <openai.AsyncOpenAI object at 0x000002ABD5F5E810>
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1870, in request
+    raise self._make_status_error_from_response(err.response) from None
+          ��    �� <function BaseClient._make_status_error_from_response at 0x000002ABCD1C5120>
+          �� <openai.AsyncOpenAI object at 0x000002ABD5F5E810>
+
+openai.RateLimitError: Error code: 429 - quota exceeded
+[11:00:09.359] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses/Agents-A1 to fallback chat provider: openai-responses/Sage-S2.1-Flash
+[11:00:09.891] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[11:00:10.896] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded

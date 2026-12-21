@@ -1,0 +1,14 @@
+now: 16:53:11
+kill 12944 WorkBuddy-win32-x64-user-5.13.2.46730741
+removing installer 447.6 MB
+install dir files=1
+== drives ==
+
+Name FreeGB UsedGB Root
+---- ------ ------ ----
+C      0.46  39.44 C:\ 
+
+
+== C: free now ==
+C free = 475.9 MB
+== large recent files in Temp (last 60 min, >20MB) ==

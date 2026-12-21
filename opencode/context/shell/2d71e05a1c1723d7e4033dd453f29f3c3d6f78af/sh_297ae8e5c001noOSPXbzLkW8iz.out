@@ -1,0 +1,27 @@
+now: 2026-12-21 16:18:49
+port 6185 LISTEN pid=15584
+
+ProcessId CreationDate       
+--------- ------------       
+    11892 2026/12/21 16:16:29
+
+
+log total lines: 191
+lines after 16:17: 3
+  RateLimitError: 0
+  429: 2
+  Chat Model: 0
+  Switched from: 0
+  context length: 0
+  call_id: 0
+  Traceback: 0
+  ERROR: 0
+  Prepare to send: 1
+  event_bus:155: 1
+   [16:17:02.055] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4400 LLMs from https://models.dev/api.json.
+   [16:18:33.604] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --so what are you doing?
+   [16:18:33.637] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ѳ廰�� OpenCode AstrBot ���𣨡�AqGMV����������һ����Ч���ظ��ճ����� [ͼƬ]
+provider_stats latest:
+   ('2026-12-21 08:13:14.316472', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+   ('2026-12-21 08:09:15.305082', 'error', 'openai-responses/Agents-A1', 'Agents-A1')
+   ('2026-12-21 07:57:12.153353', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')

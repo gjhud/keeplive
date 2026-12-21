@@ -1,0 +1,12 @@
+congling config OK, memory.llm_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+  backup: C:\Users\Administrator\Documents\默认项目\data\config\astrbot_plugin_congling_config.json.bak_memprovider_20261221_161612
+cmd_config primary: openai-responses/deepseek-v4.1-flash-1017
+cmd_config fallbacks: ['openai-responses/Sage-S2.1-Flash', 'openai-responses_1/sensenova-6.8-flash-lite', 'zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash', 'zhipu/glm-4.7-flash']
+cmd_config retries: 2
+  backup: C:\Users\Administrator\Documents\默认项目\data\cmd_config.json.bak_chain_20261221_161612
+abconf primary: openai-responses/deepseek-v4.1-flash-1017
+abconf fallbacks: ['openai-responses/Sage-S2.1-Flash', 'openai-responses_1/sensenova-6.8-flash-lite', 'zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash', 'openai-responses/Agents-A1']
+abconf retries: 2
+abconf compression: openai-responses_1/sensenova-6.8-flash-lite
+  backup: C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_chain_20261221_161612
+ALL CONFIG PATCHES OK

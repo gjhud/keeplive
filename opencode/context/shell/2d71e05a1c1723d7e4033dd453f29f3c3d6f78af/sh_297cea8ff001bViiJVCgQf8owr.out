@@ -1,0 +1,23 @@
+now: 16:53:53
+C free = 475.9 MB
+== root big files ==
+
+Name                GB
+----                --
+DumpStack.log.tmp    0
+pagefile.sys      6.74
+
+
+== top-level dirs sizes ==
+   16.67 GB  C:\Users
+   14.97 GB  C:\Windows
+    2.02 GB  C:\Program Files
+    3.93 GB  C:\Program Files (x86)
+    1.64 GB  C:\ProgramData
+== user profile subdirs ==
+    0.35 GB  C:\Users\Administrator\.local
+    0.44 GB  C:\Users\Administrator\.qwenworkcn
+   10.10 GB  C:\Users\Administrator\AppData
+    0.65 GB  C:\Users\Administrator\Desktop
+    4.50 GB  C:\Users\Administrator\Documents
+    0.38 GB  C:\Users\Administrator\Downloads

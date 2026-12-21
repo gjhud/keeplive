@@ -1,0 +1,30 @@
+== AppData big subdirs (>80MB) ==
+   160.9 MB  C:\Users\Administrator\AppData\Local\@opencodedesktop-updater
+ 2,468.0 MB  C:\Users\Administrator\AppData\Local\camoufox
+   176.6 MB  C:\Users\Administrator\AppData\Local\Microsoft
+   701.0 MB  C:\Users\Administrator\AppData\Local\ms-playwright
+   140.4 MB  C:\Users\Administrator\AppData\Local\npm-cache
+ 2,879.4 MB  C:\Users\Administrator\AppData\Local\Programs
+   389.1 MB  C:\Users\Administrator\AppData\Local\qwen-work-cn-updater
+   177.9 MB  C:\Users\Administrator\AppData\Local\uv
+   359.7 MB  C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop
+ 1,518.3 MB  C:\Users\Administrator\AppData\Roaming\npm
+   229.2 MB  C:\Users\Administrator\AppData\Roaming\QwenWorkCN
+   932.4 MB  C:\Users\Administrator\AppData\Roaming\uv
+== Windows big subdirs (>300MB) ==
+    0.94 GB  C:\Windows\assembly
+    0.45 GB  C:\Windows\Fonts
+    0.64 GB  C:\Windows\Microsoft.NET
+    3.16 GB  C:\Windows\System32
+    0.95 GB  C:\Windows\SysWOW64
+    7.64 GB  C:\Windows\WinSxS
+== ProgramData big (>150MB) ==
+   239.2 MB  C:\ProgramData\aliyun
+ 1,345.2 MB  C:\ProgramData\Microsoft
+== Downloads ==
+
+Name                                       MB LastWriteTime      
+----                                       -- -------------      
+qwenworkcn-adnpwz1dk4xe1g_setup-x64.exe 389.1 2026/12/20 19:46:12
+
+

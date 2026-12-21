@@ -1,0 +1,31 @@
+now: 2026-12-21 16:22:28
+port 6185 LISTEN pid=15584
+
+ProcessId CreationDate       
+--------- ------------       
+    11892 2026/12/21 16:16:29
+
+
+log total lines: 773
+lines since 16:18: 25
+   [16:21:26.431] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_grep_tool��������{'path': 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\kards_engine\\kards_engine.py', 'pattern': 'class Effec
+   [16:21:26.436] [Core] [INFO] [computer.computer_client:694]: [Computer] Windows local runtime shell: powershell.exe
+   [16:21:27.723] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_grep_tool` Result: 83:class EffectOp(str, Enum):
+   [16:22:09.817] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �Ȱ�֮ǰ���������⴦���ɾ�
+   [16:22:09.833] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+   [16:22:17.424] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ӿ������`Effect` �� dataclass��`register_card_effects(card_id,eff ects)` ���� Effect �� dict���ȱ��ݣ�ͬʱ��ȫ E
+   [16:22:17.878] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ok
+   [16:22:17.894] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+   [16:22:18.911] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+   [16:22:18.911] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': 'New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\\Desktop\\����" | Out-Null\n$ts =
+   [16:22:19.572] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+   [16:22:20.946] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.66s).
+  RateLimitError since 16:18: 0
+  Chat Model since 16:18: 2
+  Switched from since 16:18: 2
+  Traceback since 16:18: 0
+  ERROR since 16:18: 0
+provider_stats latest:
+   ('2026-12-21 08:13:14.316472', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 11560, 1215)
+   ('2026-12-21 08:09:15.305082', 'error', 'openai-responses/Agents-A1', 'Agents-A1', 51080, 3231)
+   ('2026-12-21 07:57:12.153353', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 62975, 17569)

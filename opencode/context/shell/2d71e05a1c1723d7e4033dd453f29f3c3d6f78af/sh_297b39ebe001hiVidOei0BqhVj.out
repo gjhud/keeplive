@@ -1,0 +1,22 @@
+now: 2026-12-21 16:24:21
+== provider_stats latest ==
+   ('2026-12-21 08:13:14.316472', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 11560, 1215)
+   ('2026-12-21 08:09:15.305082', 'error', 'openai-responses/Agents-A1', 'Agents-A1', 51080, 3231)
+   ('2026-12-21 07:57:12.153353', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 62975, 17569)
+   ('2026-12-21 07:35:42.252447', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite', 30035, 1477)
+log total lines: 869
+lines since 16:22: 17
+  RateLimitError: 0
+  Chat Model: 0
+  Switched from: 0
+  All chat: 0
+  ERROR: 0
+  Traceback: 0
+== last 10 (filtered) ==
+   [16:22:17.878] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ok
+   [16:22:17.894] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+   [16:22:20.946] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.66s).
+   [16:22:56.520] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ������ɡ���˵��������������������ͳ�Ʊ�¶��������������������Щ������װ���� �ȿ� `per_card_effects_remaining.py` �ĵ�����������������ǿտǵ
+   [16:22:59.396] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: # -*- coding: utf-8 -*-
+   [16:23:10.647] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ؼ��ṹ�����ˡ��� engine_bridge ��ʵ�ʵ�������ȷ�� remaining ���׽�û���� [ͼƬ]
+   [16:23:13.046] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: 

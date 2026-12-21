@@ -1,0 +1,28 @@
+== backup dir ==
+
+Name                               MB
+----                               --
+board_render.py                     0
+engine_bridge.py                    0
+kards_engine.py                   0.1
+kards_matches_261MB.json        265.7
+kards_matches_before_clear.json   0.7
+main.py                             0
+qq_kards_adapter.py                 0
+qq_kards_adapter.py.bak             0
+
+
+== attr before ==
+Archive
+free before=3480.1
+
+ Compressing files in C:\Users\Administrator\Documents\默认项目\backup\
+
+kards_matches_261MB.json 278647509 :  54980608 = 5.1 to 1 [OK]
+
+1 files within 1 directories were compressed.
+278,647,509 total bytes of data are stored in 54,980,608 bytes.
+The compression ratio is 5.1 to 1.
+free after=3693.4 delta=213.3
+== attr after ==
+Archive, Compressed

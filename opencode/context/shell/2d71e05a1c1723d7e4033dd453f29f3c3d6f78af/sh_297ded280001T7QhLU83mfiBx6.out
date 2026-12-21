@@ -1,0 +1,33 @@
+WIN class=#32770 enabled=True title=[WorkBuddy 安装]
+   id=2 type=1 en=True chk=-1 cls=Button text=[确定]
+   id=20 type=3 en=True chk=0 cls=Static text=[]
+   id=65535 type=0 en=True chk=-1 cls=Static text=[磁盘空间不足，无法完�?WorkBuddy 安装�?
+
+安装位置：C:\Users\Administrator\AppData\Local\Programs\WorkBuddy
+当前可用�?776 MB
+需要至少：4104 MB
+
+请清理磁盘空间，或选择其他磁盘后重试。]
+WIN class=#32770 enabled=False title=[WorkBuddy 安装]
+   id=3 type=0 en=True chk=-1 cls=Button text=[< 上一�?&P)]
+   id=1 type=0 en=True chk=-1 cls=Button text=[安装(&I)]
+   id=2 type=0 en=True chk=-1 cls=Button text=[取消(&C)]
+   id=1018 type=4 en=True chk=-1 cls=Static text=[]
+   id=1044 type=4 en=True chk=-1 cls=Static text=[]
+   id=1035 type=0 en=True chk=-1 cls=Static text=[]
+   id=1036 type=0 en=True chk=-1 cls=Static text=[]
+   id=1045 type=0 en=True chk=-1 cls=Static text=[]
+   id=1256 type=0 en=True chk=-1 cls=Static text=[WorkBuddy 5.13.2 ]
+   id=1028 type=0 en=False chk=-1 cls=Static text=[WorkBuddy 5.13.2]
+   id=1034 type=0 en=True chk=-1 cls=Static text=[]
+   id=1037 type=0 en=True chk=-1 cls=Static text=[选择安装位置]
+   id=1038 type=0 en=True chk=-1 cls=Static text=[选择 WorkBuddy 的安装文件夹。]
+   id=1039 type=3 en=True chk=0 cls=Static text=[]
+   id=0 type=4 en=True chk=-1 cls=#32770 text=[]
+   id=1019 type=0 en=True chk=-1 cls=Edit text=[]
+   id=1001 type=0 en=True chk=-1 cls=Button text=[浏览(&B)...]
+   id=1024 type=12 en=True chk=-1 cls=Static text=[可用空间: 2.7 GB]
+   id=1008 type=3 en=True chk=0 cls=Button text=[]
+   id=1023 type=12 en=True chk=-1 cls=Static text=[所需空间: 1.3 GB]
+   id=1006 type=0 en=True chk=-1 cls=Static text=[安装程序将把 WorkBuddy 安装到以下目录。要安装到另一个目录，请点�?[浏览(B)...] 并选择其他的文件夹�?点击 [下一�?N)] 继续。]
+   id=1020 type=7 en=True chk=-1 cls=Button text=[安装目录]

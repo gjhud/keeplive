@@ -1,0 +1,14 @@
+[16:27:27.121] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_congling ...
+[16:27:27.330] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by ��ˮ & ��ɽ: �����԰桿�ٷ�Ⱥ 577084969 / 951213204����籿�ʼ�����ѡ������졹�������ˡ����˻�������־���ࡢ��ּ��ᵭ���ĳ��ڼ��䣨�������� / �øж� / 
+[16:27:27.333] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[16:27:27.336] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[16:27:27.395] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+[16:27:27.673] [astrbot_plugin_congling] [INFO] [night.state:81]: [congling] ��ҹ����δ����
+[16:27:27.673] [astrbot_plugin_congling] [INFO] [capability.registry:46]: [congling] ����ע����ɣ�12 ��
+[16:27:27.693] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:317]: [congling] Ⱥ�ܾ��������� / ���� / ��Ⱥ��ӭ / ���
+[16:27:27.738] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:162]: [congling] ���������˸�=AstrBot ��ǰ�˸� ģʽ=auto | �ⲿ������ޣ���λ����
+[16:27:34.429] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+== node/npm ==
+v22.12.0
+10.9.0
+== existing workbuddy? ==

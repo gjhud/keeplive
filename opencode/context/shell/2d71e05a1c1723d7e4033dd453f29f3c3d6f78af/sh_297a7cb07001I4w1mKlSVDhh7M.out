@@ -1,0 +1,52 @@
+now: 2026-12-21 16:11:26
+== procs ==
+
+ProcessId ParentProcessId Name           CreationDate       
+--------- --------------- ----           ------------       
+    16348           16340 powershell.exe 2026/12/21 9:00:48 
+    18116           16348 astrbot.exe    2026/12/21 11:06:38
+    12424           18116 python.exe     2026/12/21 11:06:38
+     2460           12424 python.exe     2026/12/21 11:06:38
+
+
+port 6185 LISTEN pid=2460
+webui HTTP 200
+== keepalive.log last 12 ==
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=7100
+[2026-12-21 08:58:33] [WARN] AstrBot 二次拉起，PID=12216
+[2026-12-21 09:00:50] [ERROR] 注册自重启任务失败：任务 XML 包含格式不正确或超出范围的值。
+
+(7,27):Interval:PT30S
+[2026-12-21 09:00:53] [INFO] 后台心跳作业已启动
+[2026-12-21 09:00:53] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-21 09:00:53] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-21 09:00:55] [INFO] 启动时检测到 AstrBot 正在运行，跳过自动拉起
+[2026-12-21 11:06:37] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-21 11:06:38] [INFO] 已拉起 AstrBot，PID=18116
+[2026-12-21 11:07:21] [INFO] AstrBot 启动成功，WebUI 端口可用
+== astrbot.log last non-stack 25 ==
+[16:10:33.323] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:33.371] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:34.384] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:34.448] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:35.464] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:50.579] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:51.582] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:51.648] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:52.643] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:52.709] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:53.707] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:10:53.754] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:10:54.754] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:11:09.859] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:11:10.788] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ���ˣ�astr�����ֳ�������
+[16:11:10.836] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+[16:11:10.854] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:11:10.910] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:11:11.930] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:11:11.977] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:11:12.561] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:11:12.972] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:11:13.021] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[16:11:13.568] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[16:11:14.021] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError

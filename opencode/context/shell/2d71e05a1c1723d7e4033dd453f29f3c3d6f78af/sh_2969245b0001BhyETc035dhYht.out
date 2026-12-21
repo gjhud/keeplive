@@ -1,0 +1,18 @@
+now: 11:08:18
+
+ProcessId ParentProcessId Name           CreationDate       
+--------- --------------- ----           ------------       
+    16348           16340 powershell.exe 2026/12/21 9:00:48 
+    18116           16348 astrbot.exe    2026/12/21 11:06:38
+
+
+port 6185 LISTEN pid=2460
+webui HTTP 200
+was-not-found after 11:07:16: 0
+last line: [11:08:20.868] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+--- keepalive last 5 ---
+[2026-12-21 09:00:53] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-21 09:00:55] [INFO] 启动时检测到 AstrBot 正在运行，跳过自动拉起
+[2026-12-21 11:06:37] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-21 11:06:38] [INFO] 已拉起 AstrBot，PID=18116
+[2026-12-21 11:07:21] [INFO] AstrBot 启动成功，WebUI 端口可用

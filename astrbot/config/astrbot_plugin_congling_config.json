@@ -1,4 +1,4 @@
-{
+﻿{
     "basic": {
         "enabled": true,
         "enable_private": true,
@@ -76,7 +76,7 @@
         "enabled": true,
         "tier": "auto",
         "embedding_provider_id": "",
-        "llm_provider_id": "",
+        "llm_provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
         "idle_extract_seconds": 90,
         "batch_extract_size": 30,
         "min_extract_turns": 4,

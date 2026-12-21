@@ -1,0 +1,22 @@
+size: 18213 CRLF: False BOM: b'imp'
+decodes as utf-8
+fails gb18030 'gb18030' codec can't decode byte 0x86 in position 2530: illegal multibyte seque
+fails gbk 'gbk' codec can't decode byte 0x86 in position 2530: illegal multibyte sequence
+181 '        raise NotImplementedError()'
+182 ''
+183 '    async def pop_record(self, context: list) -> None:'
+184 '        """弹出 context 第一条非系统提示词对话记录"""'
+185 '        poped = 0'
+186 '        indexs_to_pop = []'
+187 '        for idx, record in enumerate(context):'
+188 '            if record["role"] == "system":'
+189 '                continue'
+190 '            indexs_to_pop.append(idx)'
+191 '            poped += 1'
+192 '            if poped == 2:'
+193 '                break'
+194 ''
+195 '        for idx in reversed(indexs_to_pop):'
+196 '            context.pop(idx)'
+197 ''
+198 '    def _ensure_message_to_dicts('

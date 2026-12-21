@@ -1,0 +1,164 @@
+===== invite-B6q4LrnN.js 15302
+  CTX: {SASS_ENDPOINT:ee}};var g=(e=>(e.Standard="standard",e.Enterprise="enterprise",e.EnterprisePrivate="enterprisePrivate",e))(g||{});const re={BASE_URL:"/",DEV:!1,MODE:"production",PROD:!0,SSR:!1,VITE_BUILD_ENV:"production"},ie=()=>{if(typeof window>"u")return"prod";const{hostname:e}=window.location;return window.RUN_EN
+
+  CTX: eturn window.RUN_ENV==="prod"?"prod":window.RUN_ENV==="staging"?"staging":["copilot.tencent.com","www.codebuddy.cn","www.codebuddy.ai","www.workbuddy.cn","www.workbuddy.ai",D.release.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||e.includes(R.prod)?"prod":["staging-copilot.tencent.com","staging.codebuddy.cn","staging.w
+
+  CTX: V==="prod"?"prod":window.RUN_ENV==="staging"?"staging":["copilot.tencent.com","www.codebuddy.cn","www.codebuddy.ai","www.workbuddy.cn","www.workbuddy.ai",D.release.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||e.includes(R.prod)?"prod":["staging-copilot.tencent.com","staging.codebuddy.cn","staging.workbuddy.cn","stagi
+
+  CTX: ease.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||e.includes(R.prod)?"prod":["staging-copilot.tencent.com","staging.codebuddy.cn","staging.workbuddy.cn","staging.codebuddy.ai","staging.workbuddy.ai","staging-codebuddy.tencent.com","test.codebuddy.cn",D.beta.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||/(?:^|\.)(?:te
+
+  CTX: o))||e.includes(R.prod)?"prod":["staging-copilot.tencent.com","staging.codebuddy.cn","staging.workbuddy.cn","staging.codebuddy.ai","staging.workbuddy.ai","staging-codebuddy.tencent.com","test.codebuddy.cn",D.beta.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||/(?:^|\.)(?:test|staging)(\d+)?(?:-sso)?\.(?:codebuddy|workb
+
+  CTX: encent.com","test.codebuddy.cn",D.beta.SASS_ENDPOINT].some(o=>e===o||e.includes(o))||/(?:^|\.)(?:test|staging)(\d+)?(?:-sso)?\.(?:codebuddy|workbuddy)\.cn/.test(e)||e.includes(R.staging)?"staging":"prod"},ae=()=>{if(typeof window>"u")return"release";const e=window.RUN_ENV==="staging";return[D.beta.SASS_ENDPOINT,D.beta
+
+  CTX: _ARM64="ide-darwin-arm64",e.WIN_X64_USER="ide-win32-x64-user",e.LINUX_X64="ide-linux-x64",e.LINUX_ARM64="ide-linux-arm64",e.WORK_MAC_INTER="workbuddy-darwin-x64",e.WORK_MAC_ARM64="workbuddy-darwin-arm64",e.WORK_WIN_X64_USER="workbuddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM=
+
+  CTX: ="ide-win32-x64-user",e.LINUX_X64="ide-linux-x64",e.LINUX_ARM64="ide-linux-arm64",e.WORK_MAC_INTER="workbuddy-darwin-x64",e.WORK_MAC_ARM64="workbuddy-darwin-arm64",e.WORK_WIN_X64_USER="workbuddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_A
+
+  CTX: x64",e.LINUX_ARM64="ide-linux-arm64",e.WORK_MAC_INTER="workbuddy-darwin-x64",e.WORK_MAC_ARM64="workbuddy-darwin-arm64",e.WORK_WIN_X64_USER="workbuddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_ARM64_DEB="workbuddy-linux-arm64-deb",e.WORK_L
+
+  CTX: INTER="workbuddy-darwin-x64",e.WORK_MAC_ARM64="workbuddy-darwin-arm64",e.WORK_WIN_X64_USER="workbuddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_ARM64_DEB="workbuddy-linux-arm64-deb",e.WORK_LINUX_ARM64_RPM="workbuddy-linux-arm64-rpm",e))(D
+
+  CTX: workbuddy-darwin-arm64",e.WORK_WIN_X64_USER="workbuddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_ARM64_DEB="workbuddy-linux-arm64-deb",e.WORK_LINUX_ARM64_RPM="workbuddy-linux-arm64-rpm",e))(De||{});const Ae={ide:{MAC_ARM64:"ide-darwin-arm
+
+  CTX: buddy-win32-x64-user",e.WORK_LINUX_X64_DEB="workbuddy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_ARM64_DEB="workbuddy-linux-arm64-deb",e.WORK_LINUX_ARM64_RPM="workbuddy-linux-arm64-rpm",e))(De||{});const Ae={ide:{MAC_ARM64:"ide-darwin-arm64",MAC_INTER:"ide-darwin-x64",WIN_X64_USER:"ide-
+
+  CTX: dy-linux-x64-deb",e.WORK_LINUX_X64_RPM="workbuddy-linux-x64-rpm",e.WORK_LINUX_ARM64_DEB="workbuddy-linux-arm64-deb",e.WORK_LINUX_ARM64_RPM="workbuddy-linux-arm64-rpm",e))(De||{});const Ae={ide:{MAC_ARM64:"ide-darwin-arm64",MAC_INTER:"ide-darwin-x64",WIN_X64_USER:"ide-win32-x64-user",LINUX_X64:"ide-linux-x64",LINUX_ARM
+
+  CTX: 64:"ide-darwin-arm64",MAC_INTER:"ide-darwin-x64",WIN_X64_USER:"ide-win32-x64-user",LINUX_X64:"ide-linux-x64",LINUX_ARM64:"ide-linux-arm64"},workbuddy:{MAC_ARM64:"workbuddy-darwin-arm64",MAC_INTER:"workbuddy-darwin-x64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb
+
+  CTX: MAC_INTER:"ide-darwin-x64",WIN_X64_USER:"ide-win32-x64-user",LINUX_X64:"ide-linux-x64",LINUX_ARM64:"ide-linux-arm64"},workbuddy:{MAC_ARM64:"workbuddy-darwin-arm64",MAC_INTER:"workbuddy-darwin-x64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-d
+
+  CTX: USER:"ide-win32-x64-user",LINUX_X64:"ide-linux-x64",LINUX_ARM64:"ide-linux-arm64"},workbuddy:{MAC_ARM64:"workbuddy-darwin-arm64",MAC_INTER:"workbuddy-darwin-x64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-deb",platform:"workbuddy-linux-arm64
+
+  CTX: "ide-linux-x64",LINUX_ARM64:"ide-linux-arm64"},workbuddy:{MAC_ARM64:"workbuddy-darwin-arm64",MAC_INTER:"workbuddy-darwin-x64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-deb",platform:"workbuddy-linux-arm64-deb"}],be={ide:"/#download-section"
+
+  CTX: RM64:"workbuddy-darwin-arm64",MAC_INTER:"workbuddy-darwin-x64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-deb",platform:"workbuddy-linux-arm64-deb"}],be={ide:"/#download-section",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com
+
+  CTX: 64",WIN_X64_USER:"workbuddy-win32-x64-user"}},Ke=[{key:"linux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-deb",platform:"workbuddy-linux-arm64-deb"}],be={ide:"/#download-section",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.c
+
+  CTX: nux-x64-deb",platform:"workbuddy-linux-x64-deb"},{key:"linux-arm64-deb",platform:"workbuddy-linux-arm64-deb"}],be={ide:"/#download-section",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={deskto
+
+  CTX: ",platform:"workbuddy-linux-arm64-deb"}],be={ide:"/#download-section",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",
+
+  CTX: be={ide:"/#download-section",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",mobile:"https://appgallery.huawei.com/app/detail?i
+
+  CTX: n",workbuddy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",mobile:"https://appgallery.huawei.com/app/detail?id=com.tencent.wor
+
+  CTX: dy:"/#download-section"},P={ios:"https://apps.apple.com/cn/app/workbuddy/id6761374913",android:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",mobile:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddyohos
+
+  CTX: oid:"https://download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk"},G={desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",mobile:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddyohos"};function X(e=typeof navigator>"u"?"":navigator.userAgent){return/HarmonyOS|OpenHarmony|A
+
+  CTX: desktop:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddy",mobile:"https://appgallery.huawei.com/app/detail?id=com.tencent.workbuddyohos"};function X(e=typeof navigator>"u"?"":navigator.userAgent){return/HarmonyOS|OpenHarmony|ArkWeb/i.test(e)}function H(e=typeof navigator>"u"?"":navigator.userAgent){r
+
+  CTX: S"}function Re(){return $(navigator.userAgent||"")?.system==="Windows"}function F(e,n){return We()||n?.includes("darwin")?e.replace(".zip",".dmg"):Re()||n?.includes("win32")?e.replace(".zip",".exe"):e}function ve(e){try{const{pathname:n}=new URL(e,window.location.origin);return n.split("/").filter(Boolean).pop()|
+
+  CTX: system==="Windows"}function F(e,n){return We()||n?.includes("darwin")?e.replace(".zip",".dmg"):Re()||n?.includes("win32")?e.replace(".zip",".exe"):e}function ve(e){try{const{pathname:n}=new URL(e,window.location.origin);return n.split("/").filter(Boolean).pop()||"WorkBuddy-installer"}catch{return"WorkBuddy-instal
+
+  CTX: replace(".zip",".exe"):e}function ve(e){try{const{pathname:n}=new URL(e,window.location.origin);return n.split("/").filter(Boolean).pop()||"WorkBuddy-installer"}catch{return"WorkBuddy-installer"}}function U(e){if(e)try{const n=document.createElement("a");n.href=e,n.download=ve(e),n.rel="noopener",n.style.display="none
+
+  CTX: ve(e){try{const{pathname:n}=new URL(e,window.location.origin);return n.split("/").filter(Boolean).pop()||"WorkBuddy-installer"}catch{return"WorkBuddy-installer"}}function U(e){if(e)try{const n=document.createElement("a");n.href=e,n.download=ve(e),n.rel="noopener",n.style.display="none",document.body.appendChild(n),n.c
+
+  CTX: dPlatform 决策 = Windows",{app:e,picked:r,fallbackReason:r?void 0:`APP_PLATFORM_MAP.${e}.WIN_X64_USER 未配置`}),r}if(n.system==="Linux"){if(e==="workbuddy")return a("[WB Download] getSuggestedPlatform 决策 = Linux（workbuddy 走 UI 二级下拉，返回空串）",{app:e,linuxArch:n.architecture}),"";const r=n.architecture==="arm"?t.LINUX_ARM64||""
+
+  CTX: P_PLATFORM_MAP.${e}.WIN_X64_USER 未配置`}),r}if(n.system==="Linux"){if(e==="workbuddy")return a("[WB Download] getSuggestedPlatform 决策 = Linux（workbuddy 走 UI 二级下拉，返回空串）",{app:e,linuxArch:n.architecture}),"";const r=n.architecture==="arm"?t.LINUX_ARM64||"":t.LINUX_X64||"";return a("[WB Download] getSuggestedPlatform 决策 = 
+
+  CTX: ,p(i)}catch(t){throw console.error("Download failed:",t),t}},m={};function Me(e,n){return n?`${e}:${n}`:e}const Be=async(e="ide")=>{if(e==="workbuddy"){const i=Se();if(i)return a("[WB Download] getDownloadUrl 移动端分流",{app:e,mobileDownloadUrl:i}),i}const n=await Y(e);if(!n)return a("[WB Download] getDownloadUrl 未识别到平台，返
+
+  CTX: :d}),p(m[r])}catch(i){return console.warn("[WB Download] Failed to get download URL:",i),""}},z=/\d+\.\d+\.\d+\.\d+-[a-f0-9]+/,Le=new Set(["workbuddy-darwin-x64","workbuddy-darwin-arm64","workbuddy-win32-x64-user"]),q=async e=>{if(!e||!Le.has(e))return"";const n=new URLSearchParams(window.location.search).get("version
+
+  CTX: eturn console.warn("[WB Download] Failed to get download URL:",i),""}},z=/\d+\.\d+\.\d+\.\d+-[a-f0-9]+/,Le=new Set(["workbuddy-darwin-x64","workbuddy-darwin-arm64","workbuddy-win32-x64-user"]),q=async e=>{if(!e||!Le.has(e))return"";const n=new URLSearchParams(window.location.search).get("version")||"";if(!n||!!!window
+
+  CTX: ownload] Failed to get download URL:",i),""}},z=/\d+\.\d+\.\d+\.\d+-[a-f0-9]+/,Le=new Set(["workbuddy-darwin-x64","workbuddy-darwin-arm64","workbuddy-win32-x64-user"]),q=async e=>{if(!e||!Le.has(e))return"";const n=new URLSearchParams(window.location.search).get("version")||"";if(!n||!!!window.sessionStorage.getItem("
+
+  CTX: ion.search).get("version")||"";if(!n||!!!window.sessionStorage.getItem("website-userId"))return"";try{if((await J.get("/console/feature-flag/api/feature-flags/check",{params:{ename:"limited_release_kol"}}))?.data?.data?.hit)return n}catch{}return""},ke=new Set(["workbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","
+
+  CTX: sole/feature-flag/api/feature-flags/check",{params:{ename:"limited_release_kol"}}))?.data?.data?.hit)return n}catch{}return""},ke=new Set(["workbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","workbuddy-linux-arm64-deb","workbuddy-linux-arm64-rpm"]);function O(e="ide",n){return e!=="workbuddy"||n&&!ke.has(n)||!Ne()?!1:
+
+  CTX: ure-flags/check",{params:{ename:"limited_release_kol"}}))?.data?.data?.hit)return n}catch{}return""},ke=new Set(["workbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","workbuddy-linux-arm64-deb","workbuddy-linux-arm64-rpm"]);function O(e="ide",n){return e!=="workbuddy"||n&&!ke.has(n)||!Ne()?!1:(L.info(B.t("common.linuxA
+
+  CTX: ename:"limited_release_kol"}}))?.data?.data?.hit)return n}catch{}return""},ke=new Set(["workbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","workbuddy-linux-arm64-deb","workbuddy-linux-arm64-rpm"]);function O(e="ide",n){return e!=="workbuddy"||n&&!ke.has(n)||!Ne()?!1:(L.info(B.t("common.linuxAppStoreRedirect")),!0)}con
+
+  CTX: }))?.data?.data?.hit)return n}catch{}return""},ke=new Set(["workbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","workbuddy-linux-arm64-deb","workbuddy-linux-arm64-rpm"]);function O(e="ide",n){return e!=="workbuddy"||n&&!ke.has(n)||!Ne()?!1:(L.info(B.t("common.linuxAppStoreRedirect")),!0)}const ze=()=>{const e=W.debounc
+
+  CTX: kbuddy-linux-x64-deb","workbuddy-linux-x64-rpm","workbuddy-linux-arm64-deb","workbuddy-linux-arm64-rpm"]);function O(e="ide",n){return e!=="workbuddy"||n&&!ke.has(n)||!Ne()?!1:(L.info(B.t("common.linuxAppStoreRedirect")),!0)}const ze=()=>{const e=W.debounce(async(t="ide")=>{if(O(t))return;const o=Ue(be[t]);try{const r
+
+  CTX: st n=e.replace(" ","T"),t=new Date(n).getTime();if(!Number.isNaN(t))return t;const o=/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2}):(\d{2})$/.exec(e);if(!o)return NaN;const[,r,i,d,c,I,_]=o;return new Date(Number(r),Number(i)-1,Number(d),Number(c),Number(I),Number(_)).getTime()},je={id:"invite-2026",label:"活动",navH
+
+===== index-BX_2xiRg.js 44954
+  CTX: WecomUserBadgeInner-CAQxS4lE.css")])))=>i.map(i=>d[i]); import{r as c,j as e,R as Fe}from"./vendor-react-CHGANCB_.js";import{w as ge}from"./workbuddy-logo-aN2mCdqr.js";import{L as ve}from"./index-C_z3Yb8v.js";import{L as N}from"./index-Bwn9Npm-.js";import{W as je,m as Ze,n as Ge}from"./intl-subscribe-analytics-D6R4rYw
+
+  CTX: ner-card-education-D67sFnpJ.webp"),Ms=""+window.__toCdnUrl("assets/partner-card-openplatform-Sp83tvTI.png"),Rs=""+window.__toCdnUrl("assets/workbuddy-DpjgTAHk.png"),Ds=""+window.__toCdnUrl("assets/platform-android-lPvq5CCz.svg"),Ss=""+window.__toCdnUrl("assets/platform-harmony-mobile-vIVJI1Ol.svg"),Ts=""+window.__toCd
+
+  CTX: "harmonyMobile"):s===X.ios?a("ios"):s===X.android?a("android"):Ne(j)?a("harmonyDesktop"):Gs(j)&&a("linux"),(async()=>{try{const _=await ze("workbuddy");if(f)return;_===P.WORK_MAC_ARM64||_===P.WORK_MAC_INTER?(l(_),a(C=>C??"mac"),g(!os())):_===P.WORK_WIN_X64_USER&&(a(C=>C??"windows"),g(!0))}finally{f||x(!0)}})(),()=>{f=
+
+  CTX: ??"windows"),g(!0))}finally{f||x(!0)}})(),()=>{f=!0}},[]);const L=c.useCallback(async(f,j)=>{if(!Q.current){Q.current=f,k(f);try{await r(j,"workbuddy")}catch{us.error(ls.t("common.downloadFailed"))}finally{Q.current=null,k(null)}}},[r]),M=c.useCallback(f=>{window.open(f,"_blank","noopener,noreferrer")},[]),E=c.useCall
+
+  CTX: )=>{const f=typeof navigator>"u"?"":navigator.userAgent,j=_e(f);if(j){window.location.href=j;return}const s=Ne(f);if(s){M(s);return}if(!Xe("workbuddy")){if(n==="windows"){L("primary",P.WORK_WIN_X64_USER);return}if(n==="mac"&&i){L("primary",m);return}E()}},[i,n,m,M,L,E]),R=[...Te];return{currentPlatform:n,macPlatform:m
+
+  CTX: ("");return}let x=!0;return dr(a).then(b=>{x&&p(b)}).catch(()=>{x&&p("")}),()=>{x=!1}},[r,m,a,l,i]),g}const Me="/hardware",Re="https://open.workbuddy.cn/",De="/education",oe="/stories",le="/academy",te=[0,150],ie=1200,ce={modifiers:[{name:"preventOverflow",options:{padding:12}}]},hr=({className:r="",showDownload:n=!0,
+
+  CTX: tion.href=ws();return}_(fs())},xe=async()=>{try{await is(),window.location.reload()}catch(t){console.error("Logout failed:",t)}},be=()=>{I("workbuddy")};return c.useEffect(()=>{_(bs())},[_]),c.useEffect(()=>{const t=window.lenis;return i?(document.documentElement.classList.add("lock-scroll"),document.body.classList.ad
+
+  CTX: ,e.jsx("span",{className:"nav-brand-title",children:l.title})]}):e.jsx("a",{href:"/",className:"nav-logo",children:e.jsx("img",{src:ge,alt:"WorkBuddy",className:"nav-logo-img"})}),!a&&!l&&!m&&e.jsxs("ul",{className:"nav-menu desktop-menu",children:[e.jsx("li",{className:`letter-up nav-item underline-hover${w==="/"?" a
+
+  CTX: tle",children:s("header.docsProductUsage")}),e.jsx("div",{className:"resource-mega-divider",style:{display:"none"}}),e.jsx("a",{href:"/docs/workbuddy/Overview",className:"resource-mega-item",target:"_blank",rel:"noopener noreferrer",children:e.jsx("span",{className:"resource-mega-item-title",children:s("header.docsInt
+
+  CTX: "noopener noreferrer",children:e.jsx("span",{className:"resource-mega-item-title",children:s("header.docsIntro")})}),e.jsx("a",{href:"/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-One",className:"resource-mega-item",target:"_blank",rel:"noopener noreferrer",children:e.jsx("span",{className:"res
+
+  CTX: ",onClick:()=>Q(!1),children:e.jsx("span",{className:"resource-mega-item-title",children:s("header.docsAcademy")})}),e.jsx("a",{href:"/docs/workbuddy/From-Beginner-to-Expert-Guide/FAQ",className:"resource-mega-item",target:"_blank",rel:"noopener noreferrer",children:e.jsx("span",{className:"resource-mega-item-title",c
+
+  CTX: rce-mega-section-title",children:s("header.resourcesPartners")}),e.jsx("div",{className:"resource-mega-divider"}),e.jsx("a",{href:re("/docs/workbuddy/hardware/"),className:"resource-mega-item",children:e.jsx("span",{className:"resource-mega-item-title",children:s("header.resourcesHardwareZone")})}),e.jsxs("div",{style
+
+  CTX: rce-mega-section-title",children:s("header.resourcesInsights")}),e.jsx("div",{className:"resource-mega-divider"}),e.jsx("a",{href:re("/docs/workbuddy/whitepaper/"),className:"resource-mega-item",children:e.jsxs("span",{className:"resource-mega-item-title",children:["WorkBuddy ",s("header.resourcesWhiteraper")]})})]})]
+
+  CTX: ef:re("/docs/workbuddy/whitepaper/"),className:"resource-mega-item",children:e.jsxs("span",{className:"resource-mega-item-title",children:["WorkBuddy ",s("header.resourcesWhiteraper")]})})]})]})]}),e.jsxs("div",{className:"resource-mega-cards",style:{display:"none"},children:[e.jsxs("a",{href:"https://www.workbuddy.li
+
+  CTX: rcesWhiteraper")]})})]})]})]}),e.jsxs("div",{className:"resource-mega-cards",style:{display:"none"},children:[e.jsxs("a",{href:"https://www.workbuddy.link/p/FVCdAodl3HBHMMPypCogBi",className:"resource-mega-wp-card",target:"_blank",rel:"noopener noreferrer",children:[e.jsx("div",{className:"resource-mega-wp-thumb resou
+
+  CTX: ection-title",children:s("header.docsSolutions")}),e.jsxs("div",{className:"resource-insight-cards",children:[e.jsxs("a",{href:"https://www.workbuddy.link/p/FVCdAodl3HBHMMPypCogBi",className:"resource-promo-card",target:"_blank",rel:"noopener noreferrer",children:[e.jsx("div",{className:"resource-promo-card-thumb",chi
+
+  CTX: 2916 4.495 0.505L6.495 2.505Z",fill:"currentColor",fillRule:"evenodd",transform:"translate(3 3)"})})]})]})]}),e.jsxs("a",{href:"https://www.workbuddy.link/p/JVM0gKdRyl8k9EgElw5TxA",className:"resource-promo-card",target:"_blank",rel:"noopener noreferrer",children:[e.jsx("div",{className:"resource-promo-card-thumb",chi
+
+  CTX: :e.jsx(N,{children:t.label})})},t.id)),!h&&e.jsx("li",{className:"letter-up nav-item underline-hover",children:e.jsx("a",{href:"https://www.workbuddy.link/p/UwbtGL8b2n5sjvH25zN9KJ",className:"nav-link",target:"_blank",rel:"noopener noreferrer",children:e.jsx(N,{children:s("header.novaAmbassador")})})})]}),e.jsxs("div"
+
+  CTX: g",{src:l.logo,alt:"",className:"nav-brand-logo"}),e.jsx("span",{className:"nav-brand-title",children:l.title})]}):e.jsx("img",{src:ge,alt:"WorkBuddy",className:"nav-logo-img"})}),e.jsx("button",{className:"mobile-menu-close",onClick:u,children:e.jsx("span",{children:"×"})})]}),e.jsxs("ul",{className:"mobile-nav-menu"
+
+  CTX: n:"round"})})]}),e.jsxs("ul",{className:"mobile-sub-menu",children:[e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"/docs/workbuddy/Overview",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.docsIntro")})}),e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"/docs/
+
+  CTX: :"noopener noreferrer",onClick:u,children:s("header.docsIntro")})}),e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-One",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.docsPracticeCases")})}),e.jsx("li",{cla
+
+  CTX: er noreferrer",onClick:u,children:s("header.docsPracticeCases")})}),e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"/docs/workbuddy/From-Beginner-to-Expert-Guide/FAQ",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.docsFaq")})}),Ie&&e.jsx("li",{className:"mobile-sub-item",child
+
+  CTX: x("a",{href:le,onClick:u,children:s("header.docsAcademy")})}),e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"https://www.workbuddy.link/p/FVCdAodl3HBHMMPypCogBi",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.docsOpcWhitepaper")})}),e.jsx("li",{className:"mobile-sub-item",chi
+
+  CTX: eferrer",onClick:u,children:s("header.docsOpcWhitepaper")})}),e.jsx("li",{className:"mobile-sub-item",children:e.jsx("a",{href:"https://www.workbuddy.link/p/JVM0gKdRyl8k9EgElw5TxA",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.resourcesHardwareCard")})})]})]}),!h&&e.jsx("li",{className:"mobile
+
+  CTX: r noreferrer":void 0,onClick:u,children:t.label})},t.id)),!h&&e.jsx("li",{className:"mobile-nav-item",children:e.jsx("a",{href:"https://www.workbuddy.link/p/UwbtGL8b2n5sjvH25zN9KJ",className:"mobile-nav-link",target:"_blank",rel:"noopener noreferrer",onClick:u,children:s("header.novaAmbassador")})})]}),e.jsxs("div",{c
+
+  CTX: ,{className:"btn btn-primary",onClick:()=>{be(),u()},children:[e.jsx("div",{className:"hover-bg"}),e.jsx("span",{children:s("common.downloadWorkBuddy")})]})]})]})]})]})})},Er=Object.freeze(Object.defineProperty({__proto__:null,default:hr},Symbol.toStringTag,{value:"Module"}));export{Ir as D,hr as H,Ar as I,Vs as M,nr 
+
+===== const-DJsdnJqH.js 902
+  CTX: tials="same-origin",t}function n(e){if(e.ep)return;e.ep=!0;const t=s(e);fetch(e.href,t)}})();const d=typeof window<"u"&&!!window.location&&/workbuddy\.ai|tencentcloud\.com/i.test(window.location.hostname),c=["esoikz80kd8g","etahzsqej0n4"],u=i=>c.includes(i??"");export{d as I,u as i}; 
+
+===== common-Clu1eRku.js 63813
+  CTX: regexpUnescape,safeValue:y=>pe(y)},{regex:this.regexp,safeValue:y=>this.escapeValue?pe(this.escape(y)):pe(y)}].forEach(y=>{for(c=0;r=y.regex.exec(e);){const g=r[1].trim();if(o=a(g),o===void 0)if(typeof d=="function"){const L=d(e,r,i);o=m(L)?L:""}else if(i&&Object.prototype.hasOwnProperty.call(i,g))o="";else if(h)
+
+  CTX:  key ${l}`,w),`${l}${d}${p}`}return o.defaultValue&&o.defaultValue.includes(this.prefix)&&delete o.defaultValue,l};for(;i=this.nestingRegexp.exec(e);){let l=[];o={...s},o=o.replace&&!m(o.replace)?o.replace:o,o.applyPostProcessor=!1,delete o.defaultValue;const a=/{.*}/.test(i[1])?i[1].lastIndexOf("}")+1:i[1].index
+
+  CTX: }function Pt(n,e){const t={};for(const[s,i]of Object.entries(n))t[s]=typeof i=="function"?(...r)=>I(()=>(e(),i(...r))):i;return t}const Fe="workbuddy.website.auth.observation.v1";let oe,ue=!1;function te(){return oe||(oe=Nt({owner:"website.account",read:()=>{const n=window.sessionStorage.getItem(Fe);return ue=n===null
+
+  CTX: gent),ls=()=>/iPhone/i.test(navigator.userAgent),us=()=>{const{hostname:n}=window.location,e=["copilot.tencent.com","www.codebuddy.cn","www.workbuddy.cn","www.workbuddy.ai","www.codebuddy.ai"];if(window.RUN_ENV==="prod"||e.some(s=>n.includes(s)))return"prod";const t=["staging-copilot.tencent.com","staging.codebuddy.cn
+
+  CTX: e/i.test(navigator.userAgent),us=()=>{const{hostname:n}=window.location,e=["copilot.tencent.com","www.codebuddy.cn","www.workbuddy.cn","www.workbuddy.ai","www.codebuddy.ai"];if(window.RUN_ENV==="prod"||e.some(s=>n.includes(s)))return"prod";const t=["staging-copilot.tencent.com","staging.codebuddy.cn","test1.codebuddy.
+
+  CTX: =="prod"||e.some(s=>n.includes(s)))return"prod";const t=["staging-copilot.tencent.com","staging.codebuddy.cn","test1.codebuddy.cn","staging.workbuddy.ai","staging-codebuddy.tencent.com"];return window.RUN_ENV==="staging"||t.some(s=>n.includes(s))||/(?:^|\.)testdev\d*(?:-sso)?\.(?:workbuddy|codebuddy)\.cn/.test(n)?"sta
+
+  CTX: orkbuddy.ai","staging-codebuddy.tencent.com"];return window.RUN_ENV==="staging"||t.some(s=>n.includes(s))||/(?:^|\.)testdev\d*(?:-sso)?\.(?:workbuddy|codebuddy)\.cn/.test(n)?"staging":"prod"},ds=n=>{if(!we)return n.startsWith("/")?n:`/${n}`;if(R.language?.startsWith("zh")){const s=n.startsWith("/")?n:`/${n}`;return s.
+
+  CTX: n.startsWith("/")?n:`/${n}`;return s.includes("/zh/")?s:s.replace("/docs/","/docs/zh/")}return n.startsWith("/")?n:`/${n}`},Ut="https://www.workbuddy.cn/docs/workbuddy/Contact",Vt="https://www.tencentcloud.com/contact-us",fs=()=>we?Vt:Ut,Mt="https://www.tencentcloud.com/document/product/1316/84560?lang=en&pg=",Ht="htt
+
+  CTX: n:`/${n}`;return s.includes("/zh/")?s:s.replace("/docs/","/docs/zh/")}return n.startsWith("/")?n:`/${n}`},Ut="https://www.workbuddy.cn/docs/workbuddy/Contact",Vt="https://www.tencentcloud.com/contact-us",fs=()=>we?Vt:Ut,Mt="https://www.tencentcloud.com/document/product/1316/84560?lang=en&pg=",Ht="https://www.tencentcl
+
+  CTX: pg=",Ht="https://www.tencentcloud.com/zh/document/product/1316/84560?lang=zh&pg=",hs=()=>R.language?.startsWith("zh")?Ht:Mt,ps="https://www.workbuddy.cn/andonq?from=wb_web";export{ze as A,Gt as B,fs as C,is as D,Xt as E,rs as O,ps as S,W as a,ss as b,us as c,R as d,jt as e,hs as f,Qt as g,Lt as h,cs as i,es as j,Y as 
+

@@ -1,0 +1,54 @@
+223: llm_compress_provider_id: str = ""
+242: fallback_provider_ids: list[str] = field(default_factory=list)
+285: sel_provider = event.get_extra("selected_provider")
+287: provider = plugin_context.get_provider_by_id(sel_provider)
+738: provider_id: str,
+747: provider_id: Caption provider ID.
+759: prov = plugin_context.get_provider_by_id(provider_id)
+762: f"Cannot get image caption because provider `{provider_id}` is not exist.",
+766: f"Cannot get image caption because provider `{provider_id}` is not a valid Provider, it is {type(prov)}.",
+782: logger.debug("Processing image caption with provider: %s", provider_id)
+962: prov = plugin_context.get_provider_by_id(img_cap_prov_id)
+1065: img_cap_prov_id: str = cfg.get("default_image_caption_provider_id") or ""
+1294: provider = prov_settings.get("websearch_provider", "tavily")
+1295: if provider == "tavily":
+1298: elif provider == "bocha":
+1300: elif provider == "brave":
+1302: elif provider == "firecrawl":
+1305: elif provider == "baidu_ai_search":
+1307: elif provider == "exa":
+1310: elif provider == "anysearch":
+1312: elif provider == "deepseek":
+1315: elif provider == "serpapi":
+1357: if config.llm_compress_provider_id:
+1358: provider = plugin_context.get_provider_by_id(config.llm_compress_provider_id)
+1363: config.llm_compress_provider_id,
+1381: "Agent Runner fallback_provider_ids is not a list, skip fallback providers."
+1385: provider_id = str(provider.provider_config.get("id", ""))
+1386: seen_provider_ids: set[str] = {provider_id} if provider_id else set()
+1392: if fallback_id in seen_provider_ids:
+1394: fallback_provider = plugin_context.get_provider_by_id(fallback_id)
+1395: if fallback_provider is None:
+1398: if not isinstance(fallback_provider, Provider):
+1402: type(fallback_provider),
+1405: fallbacks.append(fallback_provider)
+1406: seen_provider_ids.add(fallback_id)
+1420: fallback_providers: list[Provider],
+1425: provider_id = provider.provider_config.get("id", "<unknown>")
+1426: for fallback_provider in fallback_providers:
+1427: if not _provider_supports_modality(fallback_provider, "image"):
+1429: fallback_id = fallback_provider.provider_config.get("id", "<unknown>")
+1432: provider_id,
+1435: return fallback_provider
+1439: provider_id,
+1759: provider = provider or await _select_provider(event, plugin_context)
+1795: caption_provider_id = cfg.get("default_image_caption_provider_id") or ""
+1798: or not caption_provider_id
+1852: cfg.get("default_image_caption_provider_id") or "",
+1938: fallback_providers = _get_fallback_chat_providers(
+1939: provider, plugin_context, config.fallback_provider_ids
+1941: selected_provider = _select_image_chat_provider(provider, req, fallback_providers)
+1942: if selected_provider is not provider:
+1943: provider = selected_provider
+1946: fallback_providers = [p for p in fallback_providers if p is not provider]
+2022: fallback_providers=fallback_providers,

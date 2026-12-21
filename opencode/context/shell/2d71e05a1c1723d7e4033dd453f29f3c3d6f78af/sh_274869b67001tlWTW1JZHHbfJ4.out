@@ -1,8 +1,0 @@
-provider_perf_chat_completion hits: 0 []
-provider_perf hits: 0 []
-session_service_config hits: 0 []
-session_plugin_config hits: 0 []
-kb_config hits: 8 [9877489, 9878219, 9881851, 9882468, 9899537, 11520373, 11535455, 11536072]
-sel_conv_id hits: 8 [91786, 92008, 92207, 92429, 92651, 92873, 93095, 93317]
-umop_config_routing hits: 4 [93828, 98138, 2130108, 13434033]
-db size 14950400

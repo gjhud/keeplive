@@ -1,0 +1,7 @@
+== openai_source.py
+  1078: async def _handle_api_error(
+  1254: ) = await self._handle_api_error(
+  1336: ) = await self._handle_api_error(
+== openai_responses_source.py
+  729: async def _handle_api_error(
+  759: result = await super()._handle_api_error(

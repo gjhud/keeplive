@@ -1,0 +1,13 @@
+now: 2026-12-21 16:28:04
+new log lines after restart: 169
+   [16:27:32.353] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+   [16:27:34.429] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+   [16:27:36.465] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+  RateLimitError: 0
+  request error: 0
+  429: 1
+  Chat Model: 0
+  Traceback: 0
+  ERROR: 0
+  was not found: 0
+  congling: 9

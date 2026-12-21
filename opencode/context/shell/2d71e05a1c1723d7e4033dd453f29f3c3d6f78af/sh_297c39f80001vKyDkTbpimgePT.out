@@ -1,0 +1,110 @@
+launched pid=6788 at 16:41:50
+--- t=2s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:
+   WIN vis=False class=IME title=Default IME
+--- t=4s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=6s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=8s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=10s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=12s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=14s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+--- t=16s procs: 6788:WorkBuddy-win32-x64-user-5.13.2.46730741:WorkBuddy 安装 
+   WIN vis=True class=#32770 title=WorkBuddy 安装 
+      CHILD class=Button text=下一步(&N) >
+      CHILD class=Button text=取消(&C)
+      CHILD class=Static text=WorkBuddy 5.13.2 
+      CHILD class=Static text=WorkBuddy 5.13.2
+      CHILD class=Static text=安装选项
+      CHILD class=Static text=为哪位用户安装该应用？
+      CHILD class=Static text=请选择为当前用户还是所有用户安装该软件
+      CHILD class=Button text=为使用这台电脑的任何人安装 (所有用户)
+      CHILD class=Button text=仅为我安装 (Administrator)
+      CHILD class=Static text=仅为当前用户进行全新安装.
+   WIN vis=False class=MSCTFIME UI title=MSCTFIME UI
+   WIN vis=False class=IME title=Default IME
+   WIN vis=False class=IME title=Default IME
+== cleanup ==
+kill 6788 WorkBuddy-win32-x64-user-5.13.2.46730741

@@ -1,0 +1,84 @@
+== plugin dirs ==
+
+Name                           
+----                           
+astrbot_plugin_computer_use    
+astrbot_plugin_congling        
+astrbot_plugin_life            
+astrbot_plugin_playwright_tools
+astrbot_plugin_vote            
+bilikards                      
+data                           
+kards_match                    
+opencode_bridge                
+qwenwork_bridge                
+watchmode                      
+web_access                     
+
+
+== congling files ==
+
+Name              Length LastWriteTime      
+----              ------ -------------      
+admin                    2026/12/15 17:00:49
+backups                  2026/12/15 19:00:20
+capability               2026/12/15 17:00:49
+commands                 2026/12/15 17:00:49
+core                     2026/12/15 17:00:49
+docs                     2026/12/15 16:59:23
+humanize                 2026/12/15 17:00:49
+memory                   2026/12/15 17:00:49
+night                    2026/12/15 17:00:49
+pages                    2026/12/15 16:59:23
+page_api                 2026/12/15 17:00:50
+perception               2026/12/15 17:00:49
+qqext                    2026/12/15 17:00:49
+tests                    2026/12/15 16:59:23
+tools                    2026/12/15 16:59:23
+__pycache__              2026/12/20 21:35:25
+.gitignore        504    2026/12/15 16:59:23
+CHANGELOG.md      62467  2026/12/15 16:59:23
+congling.sqlite   0      2026/12/17 22:42:46
+DIAGNOSIS.md      19578  2026/12/15 16:59:23
+logo.png          43893  2026/12/15 16:59:23
+main.py           56336  2026/12/20 21:25:05
+metadata.yaml     971    2026/12/15 16:59:23
+night_selftest.py 14914  2026/12/15 16:59:23
+README.md         42959  2026/12/15 16:59:23
+requirements.txt  481    2026/12/15 16:59:23
+v6_说明.md          3022   2026/12/15 16:59:23
+_conf_schema.json 67773  2026/12/15 16:59:23
+__init__.py       80     2026/12/15 16:59:23
+插件介绍.md           23298  2026/12/15 16:59:23
+更新日志-1.4.5.md     17280  2026/12/15 16:59:23
+更新日志.md           17317  2026/12/15 16:59:23
+测试版说明.txt         831    2026/12/15 16:59:23
+移动端说明.md          1772   2026/12/15 16:59:23
+
+
+== plugin_data congling ==
+
+Name                           
+----                           
+astrbot_plugin_congling        
+astrbot_plugin_life            
+astrbot_plugin_playwright_tools
+astrbot_plugin_vote            
+bilikards                      
+kards_match                    
+opencode_bridge                
+qwenwork_bridge                
+watchmode                      
+watch_mode                     
+
+
+
+Name            Length  LastWriteTime      
+----            ------  -------------      
+avatar                  2026/12/15 18:51:20
+backups                 2026/12/21 0:52:35 
+congling.db     3690496 2026/12/21 15:44:28
+congling.db-shm 32768   2026/12/21 15:17:21
+congling.db-wal 4120032 2026/12/21 15:44:30
+
+

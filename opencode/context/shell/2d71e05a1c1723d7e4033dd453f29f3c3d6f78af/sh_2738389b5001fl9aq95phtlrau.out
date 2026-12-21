@@ -1,6 +1,0 @@
-backup: data\cmd_config.json.bak_localemb_20261214_154530
-before: {"embedding_api_base": "https://token.sensenova.cn/v1/", "embedding_api_key": "sk-reDAbrIE79M3q9Vel8Tug19gK9FxlE12", "embedding_model": "piccolo-base-zh", "embedding_dimensions": 1024}
-after : {"embedding_api_base": "http://127.0.0.1:8788/v1", "embedding_api_key": "local", "embedding_model": "BAAI/bge-small-zh-v1.5", "embedding_dimensions": 512}
-save: ok ±£´æ³É¹¦~
-runtime: {"embedding_api_base": "https://token.sensenova.cn/v1/", "embedding_api_key": "sk-reDAbrIE79M3q9Vel8Tug19gK9FxlE12", "embedding_model": "piccolo-base-zh", "embedding_dimensions": 1024}
-

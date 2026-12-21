@@ -1,0 +1,54 @@
+== OS ==
+Caption     : Microsoft Windows Server 2022 Datacenter
+Version     : 10.0.20348
+BuildNumber : 20348
+== recent dirs in LOCALAPPDATA/APPDATA ==
+
+FullName                                                LastWriteTime      
+--------                                                -------------      
+C:\Users\Administrator\AppData\Local\CodeBuddyExtension 2026/12/21 16:29:29
+C:\Users\Administrator\AppData\Local\npm-cache          2026/12/21 16:28:28
+C:\Users\Administrator\AppData\Roaming\npm              2026/12/21 16:29:15
+C:\Users\Administrator\AppData\Roaming\QwenWorkCN       2026/12/21 16:35:40
+
+
+== recent temp files (top 20) ==
+
+FullName                                                                   Length LastWriteTime      
+--------                                                                   ------ -------------      
+C:\Users\Administrator\AppData\Local\Temp\2                                       2026/12/21 16:38:30
+C:\Users\Administrator\AppData\Local\Temp\2\opencode                              2026/12/21 16:36:45
+C:\Users\Administrator\AppData\Local\Temp\2\node-compile-cache                    2026/12/21 16:29:15
+C:\Users\Administrator\AppData\Local\Temp\2\x0bdn5jg                              2026/12/21 16:26:34
+C:\Users\Administrator\AppData\Local\Temp\2\.astrbot                              2026/12/21 16:16:20
+C:\Users\Administrator\AppData\Local\Temp\2\fwywctrv                              2026/12/21 15:49:14
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-ysosd6uo                   2026/12/21 15:46:27
+C:\Users\Administrator\AppData\Local\Temp\2\pip-metadata-w2rse3xh                 2026/12/21 15:46:27
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-dx1y3kys                   2026/12/21 15:46:26
+C:\Users\Administrator\AppData\Local\Temp\2\pip-metadata-m460lrl0                 2026/12/21 15:46:24
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-3x45o_0x                   2026/12/21 15:46:24
+C:\Users\Administrator\AppData\Local\Temp\2\dook0vna                              2026/12/21 15:45:57
+C:\Users\Administrator\AppData\Local\Temp\2\pip-metadata-qmkq1lwi                 2026/12/21 15:45:43
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-z3adl4wk                   2026/12/21 15:45:42
+C:\Users\Administrator\AppData\Local\Temp\2\pip-metadata-9s73nbki                 2026/12/21 15:45:39
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-8ampz00b                   2026/12/21 15:45:39
+C:\Users\Administrator\AppData\Local\Temp\2\pip-metadata-nu95yuwm                 2026/12/21 15:45:30
+C:\Users\Administrator\AppData\Local\Temp\2\pip-unpack-zguyx7qq                   2026/12/21 15:45:29
+C:\Users\Administrator\AppData\Local\Temp\2\pip-ephem-wheel-cache-ao9igqgc        2026/12/21 15:45:28
+C:\Users\Administrator\AppData\Local\Temp\2\pip-install-njvey4qy                  2026/12/21 15:45:28
+
+
+== installer signature ==
+
+
+Status        : Valid
+StatusMessage : 签名已通过验证。
+Signer        : CN=Tencent Technology (Shenzhen) Company Limited, O=Tencent Technology (Shenzhen) Company Limited, L=Sh
+                enzhen, S=Guangdong Province, C=CN, SERIALNUMBER=9144030071526726XG, OID.2.5.4.15=Private Organization,
+                 OID.1.3.6.1.4.1.311.60.2.1.1=Shenzhen, OID.1.3.6.1.4.1.311.60.2.1.2=Guangdong Province, OID.1.3.6.1.4.
+                1.311.60.2.1.3=CN
+
+
+
+magic=MZ
+== registry anything workbuddy ==

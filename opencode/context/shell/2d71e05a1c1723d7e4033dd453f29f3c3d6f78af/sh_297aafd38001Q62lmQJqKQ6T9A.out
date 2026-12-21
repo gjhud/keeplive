@@ -1,0 +1,8 @@
+CLASS: class ProviderOpenAIResponses(ProviderOpenAIOfficial):
+CONGLING: 'tier": "auto",\n        "embedding_provider_id": "",\n        "llm_provider_id": "",\n        "idle_extract_seconds": 90,\n        "batch_extrac'
+CONGLING: ' "backfill": true,\n        "feel_in_prompt": false,\n        "llm_provider_id": ""\n    },\n    "proactive": {\n        "enabled": false,\n      '
+CONGLING: '     "length": 40,\n        "platform": "aiocqhttp",\n        "llm_provider_id": ""\n    },\n    "close": {\n        "enabled": true,\n        "tr'
+--- abconf model ---
+'"model": {\n        "provider_id": "openai-responses/deepseek-v4.1-flash-1017",\n        "fallback_provider_ids": [\n          "openai-responses/Sage-S2.1-Flash",\n          "openai-responses_1/sensenova-6.8-flash-lite",\n          "openai-responses_1/glm-5.3",\n          "openai-responses/Agents-A1"\n        ],\n        "request_max_retries": 2\n      },\n      "persona": {\n        "persona_id": "11111",\n        "safety_mode": true,\n  '
+--- cmd_config model ---
+'"model": {\n        "provider_id": "openai-responses/deepseek-v4.1-flash-1017",\n        "fallback_provider_ids": [\n          "openai-responses/Sage-S2.1-Flash",\n          "openai-responses_1/sensenova-6.8-flash-lite",\n          "zhipu/glm-4.7-flash",\n          "zhipu/glm-z1-flash",\n          "zhipu/glm-4-flash-250414"\n        ],\n        "request_max_retries": 2\n      },\n      "persona": {\n        "persona_id": "default",\n      '

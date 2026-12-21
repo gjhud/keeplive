@@ -1,0 +1,30 @@
+now: 2026-12-21 16:25:23
+port 6185 LISTEN pid=15584
+== data\cmd_config.json
+  model: {"provider_id": "openai-responses/deepseek-v4.1-flash-1017", "fallback_provider_ids": ["openai-responses/Sage-S2.1-Flash", "openai-responses_1/sensenova-6.8-flash-lite", "zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash", "zhipu/glm-4.7-flash"], "request_max_retries": 2}
+  compression: {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "", "fallback_max_tokens": 128000}
+  provider_settings.notify: None
+   ref: openai-responses/Agents-A1 1
+   ref: openai-responses/Atria-Dawn 1
+   ref: openai-responses/Sage-S2.1-Flash 2
+   ref: openai-responses/deepseek-v4.1-flash-1017 3
+   ref: openai-responses/glm-5.3 1
+   ref: openai-responses_1/glm-5.3 1
+   ref: openai-responses_1/sensenova-6.8-flash 3
+   ref: openai-responses_1/sensenova-6.8-flash-lite 2
+   ref: openai-responses_1/sensenova-u1.6-lite 1
+== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+  model: {"provider_id": "openai-responses/deepseek-v4.1-flash-1017", "fallback_provider_ids": ["openai-responses/Sage-S2.1-Flash", "openai-responses_1/sensenova-6.8-flash-lite", "zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash", "openai-responses/Agents-A1"], "request_max_retries": 2}
+  compression: {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_max_tokens": 128000}
+  provider_settings.notify: None
+   ref: openai-responses/Agents-A1 1
+   ref: openai-responses/Sage-S2.1-Flash 1
+   ref: openai-responses/deepseek-v4.1-flash-1017 1
+   ref: openai-responses_1/sensenova-6.8-flash 3
+   ref: openai-responses_1/sensenova-6.8-flash-lite 2
+== tail 5 ==
+                        priority=e.priority, order=e.order, explicit_order=e.explicit_order,
+                        condition=dict(e.condition))
+                   for e in effects
+               ])
+   
