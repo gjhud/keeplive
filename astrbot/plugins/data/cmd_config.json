@@ -1,4 +1,4 @@
-﻿{
+{
   "config_version": 5,
   "platform_settings": {
     "unique_session": false,
@@ -222,8 +222,8 @@
   "dashboard": {
     "enable": true,
     "username": "astrbot",
-    "password": "4485f452035b55ac67d566ae5a5e8fac",
-    "pbkdf2_password": "pbkdf2_sha256$600000$e1c84543c11e0666546b95856487a0cc$99945d710e8947adaf81522a5ff5187b95a44cc99e9db808e045ad2ca78480ea",
+    "password": "<REDACTED>",
+    "pbkdf2_password": "<REDACTED>",
     "password_storage_upgraded": true,
     "password_change_required": true,
     "jwt_secret": "",

@@ -6,7 +6,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://discovery-api.intern-ai.org.cn/v1",
-        "apiKey": "{file:C:/Users/Administrator/.config/opencode/duanyan.key}"
+        "apiKey": "<REDACTED>"
       },
       "models": {
         "Agents-A1": {
@@ -56,7 +56,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://token.sensenova.cn/v1",
-        "apiKey": "{file:C:/Users/Administrator/.config/opencode/sensenova.key}"
+        "apiKey": "<REDACTED>"
       },
       "models": {
         "sensenova-6.8-flash-lite": {
@@ -104,7 +104,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://token.sensenova.cn/v1",
-        "apiKey": "{file:C:/Users/Administrator/.config/opencode/sensenova.key}"
+        "apiKey": "<REDACTED>"
       },
       "models": {
         "sensenova-u1.5-lite": {
