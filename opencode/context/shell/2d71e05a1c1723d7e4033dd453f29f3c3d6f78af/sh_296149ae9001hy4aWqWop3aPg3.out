@@ -1,0 +1,23 @@
+== zhipu: 6 ==
+   [20:07:31.824] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+   [20:07:31.829] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+   [20:07:31.829] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+   [20:07:31.829] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+== glm-4.7: 1 ==
+   [20:07:31.791] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.7-flash) ...
+== glm-z1: 1 ==
+   [20:07:31.824] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+== glm-4-flash: 1 ==
+   [20:07:31.824] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4-flash-250414) ...
+== 401: 490 ==
+     File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+     File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+     File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+     File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+== 403: 59 ==
+   [07:45:29.391] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'poll', 'session_id': 'sh_7220395d2c3c4033', 'yield_time_ms': 300000}
+   [07:45:30.759] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_7220395d2c3c4033", "pid": 12788, "status": "running", "stdout": "  ԭ����ͼ(�߸�)               -> 
+   [07:45:37.373] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'terminate', 'session_id': 'sh_7220395d2c3c4033'}
+   [07:45:38.641] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_7220395d2c3c4033", "pid": 12788, "status": "terminated", "stdout": "  ��ѯ���ٵ� FIND_EDGES       
+== invalid api key: 0 ==
+== AuthenticationError: 0 ==

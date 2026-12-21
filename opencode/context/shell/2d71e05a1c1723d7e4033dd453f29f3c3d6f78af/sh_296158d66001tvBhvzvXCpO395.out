@@ -1,0 +1,42 @@
+backup: 15481
+"model": "Agents-A1",
+      "modalities": [
+        "text",
+        "image",
+        "tool_use"
+      ],
+      "custom_extra_body": {
+        "max_output_tokens": 16384
+      },
+      "max_context_tokens": 128000
+    },
+    {
+      "id": "openai-responses/Sage-S2.1-Flash",
+      "enable": true,
+      "provider_source_id": "openai-responses",
+      "model": "Sage-S2.1-Flash",
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "tool_use"
+      ],
+      "custom_extra_body": {
+        "max_output_tokens": 16384
+      },
+      "max_context_tokens": 128000
+    },
+    {
+      "id": "openai-responses/deepseek-v4.1-flash-1017",
+      "enable": true,
+      "provider_source
+========================================
+reload script exists: False
+Get-Content : 找不到路径“C:\Users\Administrator\AppData\Local\Temp\2\opencode\reload_named.py”，因为该路径不存在。
+所在位置 行:9 字符: 84
++ ... thon.exe -; Get-Content "C:\Users\Administrator\AppData\Local\Temp\2\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Admini...reload_named.py:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 

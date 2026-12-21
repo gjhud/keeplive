@@ -1,0 +1,13 @@
+now: 09:00:21
+
+ProcessId ParentProcessId CreationDate      
+--------- --------------- ------------      
+    12216           13528 2026/12/21 8:58:33
+
+
+port 6185 LISTEN pid=12940
+[2026-12-21 08:58:27] [WARN] 警告：AstrBot 启动后 WebUI 端口仍不可用，强制重启
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=17292
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=1416
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=7100
+[2026-12-21 08:58:33] [WARN] AstrBot 二次拉起，PID=12216

@@ -1,0 +1,7 @@
+before: 08:57:51
+killing tree pid=196
+SUCCESS: The process with PID 1980 (child process of PID 17240) has been terminated.
+SUCCESS: The process with PID 8548 (child process of PID 196) has been terminated.
+SUCCESS: The process with PID 17240 (child process of PID 196) has been terminated.
+SUCCESS: The process with PID 196 (child process of PID 13528) has been terminated.
+

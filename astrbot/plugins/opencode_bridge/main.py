@@ -279,8 +279,18 @@ class OpenCodeBridge(Star):
                             try:
                                 return await self._oc_request(method, path, fallback_payload, timeout, force_model="fallback", use_fallback=False, check_per_sentence=check_per_sentence)
                             except Exception as fallback_exc:
-                                raise RuntimeError(f"OpenCode 服务限流（429），备用模型也失败：{fallback_exc}")
-                        raise RuntimeError(f"OpenCode 服务限流（429）。请稍后重试，或检查服务状态：{text[:300]}")
+                                # 备用模型也失败（常见：同样 429），不抛异常，
+                                # 回退为「本次无新输出」，让上层按无结果继续，避免整条流程被限流卡死
+                                self.logger.warning(
+                                    "OpenCode 服务限流（429），备用模型同样失败，回退跳过本次请求: %s",
+                                    fallback_exc,
+                                )
+                                return None
+                        # 已经在备用模型上仍是 429：同样回退，不抛
+                        self.logger.warning(
+                            "OpenCode 服务限流（429），备用模型仍限流，回退跳过本次请求"
+                        )
+                        return None
                     raise RuntimeError(f"OpenCode {resp.status}: {text[:300]}")
                 return json.loads(text) if text else None
         except aiohttp.ClientError as exc:

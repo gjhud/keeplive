@@ -1,0 +1,94 @@
+162: function Get-AllKeepAlivePids {
+163:     try {
+164:         $pids = @()
+165:         Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID } | ForEach-Object {
+166:             $cl = $_.CommandLine
+167:             # 只认真实以 -File 方式加载本脚本的实例，避免把命令行里提到脚本名的其他进程算成重复
+168:             if ($cl -and $cl -match '-File\s+"?[^"]*keepalive_astrbot\.ps1') {
+169:                 $pids += $_.ProcessId
+170:             }
+171:         }
+172:         return $pids
+173:     } catch { return @() }
+174: }
+175: 
+176: function Register-SelfRestart {
+177:     try {
+178:         $taskName = 'astrbot_keepalive_self'
+179:         if (-not (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue)) {
+180:             $taskAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+181:             $taskTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Seconds 30)
+182:             $taskSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+183:             $user = [Environment]::UserName
+184:             $pass = $null
+185:             Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Settings $taskSettings -User $user -Force -ErrorAction Stop | Out-Null
+186:             Write-KeepAliveLog "自重启任务已注册：$taskName" 'INFO'
+187:         }
+188:     } catch {
+189:         Write-KeepAliveLog "注册自重启任务失败：$($_.Exception.Message)" 'ERROR'
+190:     }
+191: }
+192: 
+193: function Start-HeartbeatJob {
+194:     try {
+195:         $jobName = "astrbot_heartbeat_" + $PID
+196:         Start-Job -ScriptBlock {
+197:             param($file, $interval)
+198:             while ($true) {
+199:                 try {
+200:                     Set-Content -Path $file -Value "heartbeat=$(Get-Date -Format 'o') pid=$PID" -Encoding UTF8 -ErrorAction SilentlyContinue
+201:                     Start-Sleep -Seconds $interval
+202:                 } catch {
+203:                     Start-Sleep -Seconds 5
+204:                 }
+205:             }
+206:         } -ArgumentList $HeartbeatFile, $HeartbeatInterval -Name $jobName -ErrorAction SilentlyContinue
+207:         Write-KeepAliveLog "后台心跳作业已启动" 'INFO'
+208:         return $true
+209:     } catch {
+210:         Write-KeepAliveLog "后台心跳作业启动失败：$($_.Exception.Message)" 'WARN'
+211:         return $false
+212:     }
+213: }
+214: 
+215: function Stop-HeartbeatJob {
+216:     $jobs = Get-Job -Name "astrbot_heartbeat_*" -ErrorAction SilentlyContinue
+217:     if ($jobs) {
+218:         Stop-Job $jobs -ErrorAction SilentlyContinue
+219:         Remove-Job $jobs -Force -ErrorAction SilentlyContinue
+220:         Write-KeepAliveLog "已停止心跳作业" 'INFO'
+221:     }
+222: }
+223: 
+224: # 清理处理
+225: $originalExitHandler = $NULL
+226: $originalExitHandler = LastExitCode
+227: Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action {
+228:     Stop-HeartbeatJob
+229:     Write-KeepAliveLog "保活脚本退出" 'INFO'
+230: } -ErrorAction SilentlyContinue
+231: 
+232: # 主程序入口
+233: Write-Host "AstrBot 保活脚本启动 (PID=$PID) ..." -ForegroundColor Green
+234: 
+235: # 检查重复实例
+236: $existing = Get-AllKeepAlivePids | Where-Object { $_ -ne $PID }
+237: if ($existing) {
+238:     Write-KeepAliveLog "检测到保活脚本已运行 (PID=$existing)" 'WARN'
+239:     exit 1
+240: }
+241: 
+242: # 注册自重启
+== current state ==
+08:59:15
+
+ProcessId ParentProcessId Name           CreationDate       
+--------- --------------- ----           ------------       
+    13528            1472 powershell.exe 2026/12/18 22:52:36
+    12216           13528 astrbot.exe    2026/12/21 8:58:33 
+    14480           12216 python.exe     2026/12/21 8:58:33 
+    12940           14480 python.exe     2026/12/21 8:58:33 
+    13264            5380 powershell.exe 2026/12/21 8:59:15 
+
+
+port 6185 LISTEN pid=12940

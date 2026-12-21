@@ -1,0 +1,46 @@
+--- openai_responses_source 448-465 ---
+448:         extra_body.pop("conversation", None)
+449:         extra_body.pop("store", None)
+450:         payloads.pop("previous_response_id", None)
+451:         payloads.pop("conversation", None)
+452:         payloads["store"] = False
+453: 
+454:         response = await retry_provider_request(
+455:             "OpenAI Responses",
+456:             lambda: self.client.responses.create(
+457:                 **payloads,
+458:                 stream=False,
+459:                 extra_body=extra_body,
+460:                 extra_headers=build_conversation_headers(conversation_id),
+461:             ),
+462:             max_attempts=request_max_retries,
+463:         )
+464:         if not isinstance(response, Response):
+465:             raise TypeError(
+466:                 f"Responses API returned an unexpected type: {type(response)}: "
+--- 520-540 ---
+520:         extra_body.pop("conversation", None)
+521:         extra_body.pop("store", None)
+522:         payloads.pop("previous_response_id", None)
+523:         payloads.pop("conversation", None)
+524:         payloads["store"] = False
+525: 
+526:         stream = await retry_provider_request(
+527:             "OpenAI Responses",
+528:             lambda: self.client.responses.create(
+529:                 **payloads,
+530:                 stream=True,
+531:                 extra_body=extra_body,
+532:                 extra_headers=build_conversation_headers(conversation_id),
+533:             ),
+534:             max_attempts=request_max_retries,
+535:         )
+536: 
+537:         response_id: str | None = None
+538:         async for event in stream:
+539:             event_type = self._field(event, "type", "")
+540:             event_response = self._field(event, "response")
+541:             if event_response is not None:
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\runners\\tool_loop_agent_runner.py'

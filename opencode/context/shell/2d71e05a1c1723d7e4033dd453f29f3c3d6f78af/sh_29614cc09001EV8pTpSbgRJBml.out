@@ -1,0 +1,6 @@
+zhipu key prefix: 75971a6d
+zhipu/glm-4.7-flash: HTTP 429 -> {"error":{"code":"1305","message":"该模型当前访问量过大，请您稍后再试"}}
+sensenova key prefix: sk-reDAb
+sensenova-6.8-flash-lite: HTTP 200 OK -> {"id":"eb70a798c0964e079523ec48c6f42c23","created":1797814276,"model":"sensenova-6.8-flash-lite","object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","reasoning":"用户输入\"ping\"，这是一个非常简"},"finish_
+discovery key prefix: sk-b35b0
+discovery/deepseek-v4.1-flash-1017: HTTP 200 OK -> {"choices":[{"index":0,"message":{"role":"assistant","content":null,"reasoning_content":"The user just said \"ping\". This"},"finish_reason":"length"}],"created":1797814277,"id":"chatcmpl-req_065c8b49-d191-4039-8c7c-2cee

@@ -1,0 +1,12 @@
+backup: keepalive_astrbot.ps1.bak_20261221_085942
+Traceback (most recent call last):
+  File "<stdin>", line 38, in <module>
+AssertionError: 0
+PowerShell syntax OK
+schtasks : ERROR: The system cannot find the file specified.
+所在位置 行:43 字符: 366
++ ... .Message } }; schtasks /Query /TN astrbot_keepalive_self 2>&1 | Selec ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: The syst...file specified.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

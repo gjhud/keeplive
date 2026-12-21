@@ -1,0 +1,44 @@
+decoded with utf-8-sig
+1: # AstrBot 保活脚本（最终版）：进程消失或 WebUI 端口假死时自动拉起
+9: $HeartbeatFile = Join-Path $Root '.keepalive_heartbeat'
+12: $CheckInterval = 10   # 检查间隔（秒）
+13: $UnhealthyMax  = 3    # 进程在但端口连续不监听多少次后强制重启
+14: $HeartbeatInterval = 15
+22: $script:UnhealthyCount = 0
+40: function Get-AstrbotProcesses {
+56: function Test-PortListening {
+81:                         while ($true) {
+108:     foreach ($p in (Get-AstrbotProcesses)) {
+116:     Start-Sleep -Seconds 3
+136:         $proc = Start-Process -FilePath $AstrbotExe -ArgumentList 'run' `
+141:         Start-Sleep -Seconds 5
+142:         if (Test-PortListening) {
+143:             Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
+146:             Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口仍不可用，强制重启" 'WARN'
+148:             Start-Sleep -Seconds 3
+149:             $proc2 = Start-Process -FilePath $AstrbotExe -ArgumentList 'run' `
+185:             Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Settings $taskSettings -User $user -Force -ErrorAction Stop | 
+193: function Start-HeartbeatJob {
+196:         Start-Job -ScriptBlock {
+198:             while ($true) {
+201:                     Start-Sleep -Seconds $interval
+203:                     Start-Sleep -Seconds 5
+206:         } -ArgumentList $HeartbeatFile, $HeartbeatInterval -Name $jobName -ErrorAction SilentlyContinue
+215: function Stop-HeartbeatJob {
+228:     Stop-HeartbeatJob
+246: Start-HeartbeatJob
+248: Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s"
+253: if (Test-PortListening) {
+255:     $script:UnhealthyCount = 0
+265: while ($true) {
+277:         $procs = Get-AstrbotProcesses
+281:             $script:UnhealthyCount = 0
+282:             Start-Sleep -Seconds 15
+283:         } elseif (-not (Test-PortListening)) {
+284:             $script:UnhealthyCount++
+285:             if ($script:UnhealthyCount -ge $UnhealthyMax) {
+286:                 Write-KeepAliveLog "WebUI 端口 6185 连续 $UnhealthyMax 次无响应，强制重启..." 'WARN'
+289:                 $script:UnhealthyCount = 0
+290:                 Start-Sleep -Seconds 15
+293:             $script:UnhealthyCount = 0
+300:     Start-Sleep -Seconds $CheckInterval

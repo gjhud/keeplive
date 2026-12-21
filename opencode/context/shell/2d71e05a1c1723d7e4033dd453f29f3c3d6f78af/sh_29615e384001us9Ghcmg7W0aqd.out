@@ -1,0 +1,29 @@
+== keepalive ==
+
+
+ProcessId   : 13528
+Name        : powershell.exe
+CommandLine : "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Doc
+              uments\Ä¬ÈÏÏîÄ¿\keepalive_astrbot.ps1"
+
+ProcessId   : 12180
+Name        : powershell.exe
+CommandLine : "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "
+              chcp 65001 > $null; $ErrorActionPreference='SilentlyContinue'; \"== keepalive ==\"; Get-CimInstance Win32
+              _Process | Where-Object { $_.CommandLine -like '*keepalive_astrbot.ps1*' } | Select-Object ProcessId,Name
+              ,CommandLine | Format-List; \"== astrbot procs ==\"; Get-CimInstance Win32_Process | Where-Object { $_.Co
+              mmandLine -like '*astrbot.exe*' } | Select-Object ProcessId,ParentProcessId,Name | Format-Table -AutoSize
+              "
+
+
+
+== astrbot procs ==
+
+ProcessId ParentProcessId Name          
+--------- --------------- ----          
+    11200           13528 astrbot.exe   
+    11004           11200 python.exe    
+     8016           11004 python.exe    
+    12180            5380 powershell.exe
+
+

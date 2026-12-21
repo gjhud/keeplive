@@ -1,0 +1,5 @@
+sensenova-lite /responses: HTTP 200 OK -> {"id":"chatcmpl-737545606e1a4a48830223c087c0072a","object":"response","created_at":1797814288,"status":"incomplete","error":null,"incomplete_details":{"reason":"max_output_tokens"},"instructions":null
+sensenova-flash /responses: HTTP 429 -> {"error":{"message":"token plan entitlement exhausted","type":"quota_exceeded_error","code":"8"}}
+
+discovery-deepseek /responses: HTTP 200 OK -> {"background":false,"created_at":1797814288,"frequency_penalty":0.0,"id":"resp_978527cda591596d","incomplete_details":{"reason":"max_output_tokens"},"instructions":null,"max_output_tokens":16,"metadat
+discovery-Sage /responses: HTTP 200 OK -> {"background":false,"created_at":1797814289,"id":"resp_sr9rRnQhwcoAJcsmReL2uw","incomplete_details":{"reason":"max_output_tokens"},"max_output_tokens":16,"model":"Sage-S2.1-Flash","object":"response",

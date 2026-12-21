@@ -1,0 +1,18 @@
+total lines: 1783
+254:         fallback_providers: list[Provider] | None = None,
+290:         self.fallback_providers: list[Provider] = []
+292:         for fallback_provider in fallback_providers or []:
+293:             fallback_id = str(fallback_provider.provider_config.get("id", ""))
+294:             if fallback_provider is provider:
+296:             if fallback_id and fallback_id in seen_provider_ids:
+298:             self.fallback_providers.append(fallback_provider)
+299:             if fallback_id:
+300:                 seen_provider_ids.add(fallback_id)
+571:     async def _iter_llm_responses_with_fallback(
+574:         """Wrap _iter_llm_responses with provider fallback handling."""
+586:         candidates = [self.provider, *self.fallback_providers]
+598:                     "Switched from %s to fallback chat provider: %s",
+636:                                         "Chat Model %s returns error response, trying fallback to next provider.",
+666:                     "Chat Model %s request error: %s",
+871:         async for llm_response in self._iter_llm_responses_with_fallback():
+1028:                         "skills_like tool re-query returned no tool calls; fallback to assistant response."

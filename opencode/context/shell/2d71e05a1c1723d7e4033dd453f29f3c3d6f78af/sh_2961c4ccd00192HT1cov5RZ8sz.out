@@ -1,0 +1,10 @@
+[08:58:55.385] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses/deepseek-v4.1-flash-1017) as default chat model provider
+[08:58:58.402] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[08:59:00.434] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[08:59:01.239] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+--- tail 5 ---
+[08:59:02.110] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4390 LLMs from https://models.dev/api.json.
+[08:59:04.358] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[08:59:05.361] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError
+[08:59:20.474] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API ���ù���Ƶ��������ʹ������ Key ���ԡ���ǰ Key: sk-b35b0d5d9
+[08:59:21.503] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: RateLimitError

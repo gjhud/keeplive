@@ -1,0 +1,130 @@
+571:     async def _iter_llm_responses_with_fallback(
+572:         self,
+573:     ) -> T.AsyncGenerator[LLMResponse, None]:
+574:         """Wrap _iter_llm_responses with provider fallback handling."""
+575:         if not self.run_context.messages:
+576:             logger.warning(
+577:                 "Skipping LLM request because no messages remain after agent/request "
+578:                 "hooks and context processing."
+579:             )
+580:             yield LLMResponse(
+581:                 role="err",
+582:                 completion_text="No messages remain for the LLM request.",
+583:             )
+584:             return
+585: 
+586:         candidates = [self.provider, *self.fallback_providers]
+587:         total_candidates = len(candidates)
+588:         last_exception: Exception | None = None
+589:         last_err_response: LLMResponse | None = None
+590: 
+591:         for idx, candidate in enumerate(candidates):
+592:             if self._is_stop_requested():
+593:                 return
+594:             candidate_id = candidate.provider_config.get("id", "<unknown>")
+595:             is_last_candidate = idx == total_candidates - 1
+596:             if idx > 0:
+597:                 logger.warning(
+598:                     "Switched from %s to fallback chat provider: %s",
+599:                     self.provider.provider_config.get("id", "<unknown>"),
+600:                     candidate_id,
+601:                 )
+602:             self.provider = candidate
+603:             try:
+604:                 retrying = AsyncRetrying(
+605:                     retry=retry_if_exception_type(EmptyModelOutputError),
+606:                     stop=stop_after_attempt(self.EMPTY_OUTPUT_RETRY_ATTEMPTS),
+607:                     wait=wait_exponential(
+608:                         multiplier=1,
+609:                         min=self.EMPTY_OUTPUT_RETRY_WAIT_MIN_S,
+610:                         max=self.EMPTY_OUTPUT_RETRY_WAIT_MAX_S,
+611:                     ),
+612:                     reraise=True,
+613:                 )
+614: 
+615:                 async for attempt in retrying:
+616:                     if self._is_stop_requested():
+617:                         return
+618:                     has_stream_output = False
+619:                     with attempt:
+620:                         try:
+621:                             async for resp in self._iter_llm_responses(
+622:                                 include_model=idx == 0
+623:                             ):
+624:                                 if resp.is_chunk:
+625:                                     has_stream_output = True
+626:                                     yield resp
+627:                                     continue
+628: 
+629:                                 if (
+630:                                     resp.role == "err"
+631:                                     and not has_stream_output
+632:                                     and (not is_last_candidate)
+633:                                 ):
+634:                                     last_err_response = resp
+635:                                     logger.warning(
+636:                                         "Chat Model %s returns error response, trying fallback to next provider.",
+637:                                         candidate_id,
+638:                                     )
+639:                                     break
+640: 
+641:                                 self._sanitize_malformed_tool_calls(resp)
+642:                                 yield resp
+643:                                 return
+644: 
+645:                             if has_stream_output:
+646:                                 return
+647:                         except EmptyModelOutputError:
+648:                             if has_stream_output:
+649:                                 logger.warning(
+650:                                     "Chat Model %s returned empty output after streaming started; skipping empty-output retry.",
+651:                                     candidate_id,
+652:                                 )
+653:                             else:
+654:                                 logger.warning(
+655:                                     "Chat Model %s returned empty output on attempt %s/%s.",
+656:                                     candidate_id,
+657:                                     attempt.retry_state.attempt_number,
+658:                                     self.EMPTY_OUTPUT_RETRY_ATTEMPTS,
+659:                                 )
+660:                             raise
+661:                     if self._is_stop_requested():
+662:                         return
+663:             except Exception as exc:  # noqa: BLE001
+664:                 last_exception = exc
+665:                 logger.warning(
+666:                     "Chat Model %s request error: %s",
+667:                     candidate_id,
+668:                     exc,
+669:                     exc_info=True,
+670:                 )
+671:                 continue
+672: 
+673:         if last_err_response:
+674:             yield last_err_response
+675:             return
+676:         if last_exception:
+677:             yield LLMResponse(
+678:                 role="err",
+679:                 completion_text=(
+680:                     "All chat models failed: "
+681:                     f"{type(last_exception).__name__}: {last_exception}"
+682:                 ),
+683:             )
+684:             return
+685:         yield LLMResponse(
+686:             role="err",
+687:             completion_text="All available chat models are unavailable.",
+688:         )
+689: 
+690:     def _sanitize_contexts_for_provider(
+691:         self,
+692:         contexts: list[Message] | list[dict[str, T.Any]],
+693:     ) -> list[Message] | list[dict[str, T.Any]]:
+694:         modalities = self.provider.provider_config.get("modalities", None)
+695:         if (
+696:             not modalities
+697:         ):  # Unconfigured (None or empty list) defaults to support all modalities
+698:             return contexts
+699:         sanitized_contexts, stats = sanitize_contexts_by_modalities(
+700:             contexts,

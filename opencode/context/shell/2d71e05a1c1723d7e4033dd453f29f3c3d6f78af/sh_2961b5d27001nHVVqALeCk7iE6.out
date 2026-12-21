@@ -1,0 +1,18 @@
+now: 08:58:25
+
+ProcessId ParentProcessId Name           CreationDate      
+--------- --------------- ----           ------------      
+    17292           13528 astrbot.exe    2026/12/21 8:58:21
+     1416           17292 python.exe     2026/12/21 8:58:21
+     7100            1416 python.exe     2026/12/21 8:58:21
+     9548            5380 powershell.exe 2026/12/21 8:58:25
+
+
+port 6185 DOWN
+webui ERR: 无法连接到远程服务器
+[2026-12-21 08:58:18] [INFO] 已停止 AstrBot 进程 PID=15628
+[2026-12-21 08:58:21] [INFO] 已拉起 AstrBot，PID=17292
+[2026-12-21 08:58:27] [WARN] 警告：AstrBot 启动后 WebUI 端口仍不可用，强制重启
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=17292
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=1416
+[2026-12-21 08:58:27] [INFO] 已停止 AstrBot 进程 PID=7100

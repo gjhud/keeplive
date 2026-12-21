@@ -138,21 +138,17 @@ function Start-Astrbot {
             -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
             -WindowStyle Hidden -PassThru
         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
-        Start-Sleep -Seconds 5
-        if (Test-PortListening) {
-            Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
-            return $true
-        } else {
-            Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口仍不可用，强制重启" 'WARN'
-            Stop-AstrbotProcesses
-            Start-Sleep -Seconds 3
-            $proc2 = Start-Process -FilePath $AstrbotExe -ArgumentList 'run' `
-                -WorkingDirectory $Root `
-                -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
-                -WindowStyle Hidden -PassThru
-            Write-KeepAliveLog "AstrBot 二次拉起，PID=$($proc2.Id)" 'WARN'
-            return $false
+        $deadline = (Get-Date).AddSeconds(120)
+        while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 2
+            if (Test-PortListening) {
+                Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
+                return $true
+            }
+            try { if ($proc.HasExited) { break } } catch {}
         }
+        Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理" 'WARN'
+        return $false
     } catch {
         Write-KeepAliveLog "拉起 AstrBot 失败：$($_.Exception.Message)" 'ERROR'
         return $false

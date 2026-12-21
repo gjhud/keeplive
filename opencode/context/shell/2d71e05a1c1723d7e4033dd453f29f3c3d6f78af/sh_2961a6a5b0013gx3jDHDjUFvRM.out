@@ -1,0 +1,6 @@
+py_compile OK
+429 retryable? False
+500 retryable? True
+429 attempts: 1 (expect 1)
+[08:57:41.461] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [smoke] Request failed with retryable error; retrying (2/2): E500: srv
+500 attempts: 2 (expect 2)

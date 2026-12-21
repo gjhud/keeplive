@@ -1,0 +1,78 @@
+lines after restart: 147
+[08:53:11.849] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+[08:53:11.849] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+[08:53:11.865] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+[08:53:21.009] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [astrbot_plugin_playwright_tools.main:171]: [PlaywrightTool] ��ǰ�����ԴΪ AstrBot �ٷ��г�Դ, ��Ϊ�ٷ�����г��ڲ����˹����ж���ԭ���޸������ĵķ�ʽ���
+[08:53:21.147] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_new
+[08:53:21.162] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_add_option
+[08:53:21.167] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_start
+[08:53:21.179] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_cast
+[08:53:21.188] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_status
+[08:53:21.195] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_end
+[08:53:21.202] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_close
+[08:53:21.211] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_list
+[08:53:22.335] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[08:53:22.335] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[08:53:22.335] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[08:53:22.351] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[08:53:22.351] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[08:53:22.377] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[08:53:22.383] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[08:53:22.383] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[08:53:22.402] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[08:53:22.402] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[08:53:22.415] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[08:53:22.431] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[08:53:22.447] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[08:53:22.454] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[08:53:22.463] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[08:53:22.463] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[08:53:22.479] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[08:53:22.479] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[08:53:22.494] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[08:53:22.504] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[08:53:22.511] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[08:53:22.511] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[08:53:22.530] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[08:53:22.530] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[08:53:22.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[08:53:22.556] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[08:53:22.559] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[08:53:22.572] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[08:53:22.582] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[08:53:22.582] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[08:53:22.592] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[08:53:22.602] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[08:53:22.610] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[08:53:22.610] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[08:53:22.623] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[08:53:22.640] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[08:53:22.640] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+[08:53:22.839] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[08:53:22.913] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_status
+[08:53:22.917] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_sessions
+[08:53:22.929] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_switch
+[08:53:22.942] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_result
+[08:53:22.945] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+[08:53:22.954] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+[08:53:22.962] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+[08:53:22.973] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+[08:53:22.978] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_interject
+[08:53:23.058] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+[08:53:23.075] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+[08:53:23.075] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+[08:53:23.090] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+[08:53:23.097] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+--- last 12 lines ---
+[08:53:24.308] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+[08:53:24.308] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+[08:53:24.378] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\Ĭ����Ŀ\data\knowledge_base\kb.db
+[08:53:26.496] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[08:53:26.496] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[08:53:26.512] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[08:53:27.109] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[08:53:29.217] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\
+[08:53:29.217] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[08:53:29.229] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[08:53:30.100] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[08:53:31.787] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4390 LLMs from https://models.dev/api.json.

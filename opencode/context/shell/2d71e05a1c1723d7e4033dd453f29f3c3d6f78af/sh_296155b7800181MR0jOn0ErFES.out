@@ -1,0 +1,29 @@
+now: 2026-12-21 08:51:53
+--- last 25 non-stack lines ---
+11004 python           0.2      0 C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe                     
+15332 python           3.1      0 C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe                     
+15528 python          23.1    0.2 C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe
+
+
+
+
+
+[SYSTEM NOTICE] User sent follow-up messages while tool execution was in progress. Prioritize these follow-up instructions in your next actions. In your very next action, briefly acknowledge to the user that their follow-up messag
+1. ��?
+[08:51:18.784] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+
+�������ˣ����ѣ����ӻ�ת�������� ��ʲôҪŪ�ģ�
+[08:51:33.352] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �յ�����ȷ���ĸ� python �� AstrBot �����̣������ɱ [ͼƬ]
+[08:51:34.675] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+[08:51:34.691] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': 'Get-CimInstance Win32_Process -Filter "Name=\'python.exe\' OR Name=\'astrbot.exe\'" | Select-Object ProcessId, Na
+[08:51:36.614] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.78s).
+Output:
+
+ProcessId Name        Cmd                                                                                                                     
+--------- ----        ---                                                                                                                     
+
+
+
+
+== webui ==
+HTTP 200 length=3884

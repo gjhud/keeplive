@@ -1,0 +1,22 @@
+patched OK bytes: 12282
+PowerShell syntax OK
+139:             -WindowStyle Hidden -PassThru
+140:         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
+141:         $deadline = (Get-Date).AddSeconds(120)
+142:         while ((Get-Date) -lt $deadline) {
+143:             Start-Sleep -Seconds 2
+144:             if (Test-PortListening) {
+145:                 Write-KeepAliveLog "AstrBot ?????WebUI ????" 'INFO'
+146:                 return $true
+147:             }
+148:             try { if ($proc.HasExited) { break } } catch {}
+149:         }
+150:         Write-KeepAliveLog "???AstrBot ??? WebUI ????????????????" 'WARN'
+151:         return $false
+152:     } catch {
+153:         Write-KeepAliveLog "拉起 AstrBot 失败：$($_.Exception.Message)" 'ERROR'
+154:         return $false
+155:     }
+156: }
+157: 
+158: function Get-AllKeepAlivePids {

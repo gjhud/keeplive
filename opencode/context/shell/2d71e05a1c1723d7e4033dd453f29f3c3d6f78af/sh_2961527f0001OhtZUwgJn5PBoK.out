@@ -1,0 +1,27 @@
+cmd_config mtime: 2026-12-20 00:08:09
+--- startup window ---
+[20:07:24.670] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+[20:07:24.683] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+[20:07:24.695] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+[20:07:29.515] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_new
+[20:07:29.527] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_add_option
+[20:07:29.534] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_start
+[20:07:29.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_cast
+[20:07:29.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_status
+[20:07:29.559] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_end
+[20:07:29.566] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_close
+[20:07:29.575] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_list
+[20:07:30.079] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[20:07:30.079] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[20:07:30.089] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[20:07:30.089] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[20:07:30.105] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[20:07:30.121] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[20:07:30.121] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+--- recent Chat Model lines ---
+[08:48:46.947] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Request timed out.
+[08:49:10.078] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
+[08:49:27.938] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/glm-5.3 request error: Error code: 429 - quota exceeded
+[08:49:45.801] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Agents-A1 request error: Error code: 429 - quota exceeded
+[08:50:03.767] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses/Sage-S2.1-Flash request error: Error code: 429 - quota exceeded
+[08:50:21.702] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Error code: 429 - token plan entitlement exhausted

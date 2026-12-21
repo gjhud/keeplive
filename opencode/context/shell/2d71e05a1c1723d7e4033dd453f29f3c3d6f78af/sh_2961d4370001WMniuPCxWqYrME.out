@@ -1,0 +1,38 @@
+BOM: True CRLF: True bytes: 12344
+140:         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
+141:         $deadline = (Get-Date).AddSeconds(120)
+142:         while ((Get-Date) -lt $deadline) {
+143:             Start-Sleep -Seconds 2
+144:             if (Test-PortListening) {
+145:                 Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
+146:                 return $true
+147:             }
+148:             try { if ($proc.HasExited) { break } } catch {}
+149:         }
+150:         Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理" 'WARN'
+151:         return $false
+152:     } catch {
+153:         Write-KeepAliveLog "拉起 AstrBot 失败：$($_.Exception.Message)" 'ERROR'
+154:         return $false
+155:     }
+156: }
+question-mark runs in file: 0
+PowerShell syntax OK
+== keepalive process ==
+
+
+ProcessId    : 13528
+CreationDate : 2026/12/18 22:52:36
+CommandLine  : "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Do
+               cuments\Ĭ����Ŀ\keepalive_astrbot.ps1"
+
+
+
+== scheduled ==
+schtasks : ERROR: The system cannot find the file specified.
+����λ�� ��:10 �ַ�: 604
++ ... cheduled =="; schtasks /Query /TN astrbot_keepalive_self 2>&1 | Selec ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: The syst...file specified.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

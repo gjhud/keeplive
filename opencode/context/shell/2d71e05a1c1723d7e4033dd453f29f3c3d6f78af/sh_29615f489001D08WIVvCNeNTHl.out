@@ -1,0 +1,16 @@
+before: 08:52:31
+SUCCESS: The process with PID 8016 (child process of PID 11004) has been terminated.
+SUCCESS: The process with PID 15828 (child process of PID 11200) has been terminated.
+SUCCESS: The process with PID 11004 (child process of PID 11200) has been terminated.
+SUCCESS: The process with PID 11200 (child process of PID 13528) has been terminated.
+
+port 6185 up at 08:53:33 pid=1980
+
+ProcessId ParentProcessId Name           CreationDate      
+--------- --------------- ----           ------------      
+    17096            5380 powershell.exe 2026/12/21 8:52:31
+      196           13528 astrbot.exe    2026/12/21 8:52:44
+    17240             196 python.exe     2026/12/21 8:52:44
+     1980           17240 python.exe     2026/12/21 8:52:44
+
+

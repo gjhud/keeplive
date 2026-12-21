@@ -21,7 +21,7 @@
 """
 import os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 # 四档网格，覆盖从极粗到较细的马赛克
 GRIDS = [(6, 9), (8, 11), (12, 17), (16, 22)]
@@ -55,9 +55,20 @@ def is_mosaic(img: Image.Image) -> bool:
 
     依据：8x8 小窗灰度标准差，平坦窗占比超过 0.3 即视为马赛克。
     实测：马赛克攻击图 0.69，正常卡图与反色攻击图都在 0.02 以下。
+
+    加一道极值占比门槛（灰度 <20 或 >236 的像素占比）排除线稿：
+    FIND_EDGES 输出的线稿是"大片极黑背景 + 细亮线"，直方图极度双峰，
+    极值占比 0.69~0.87；正常卡图与真马赛克都在 0.02 以下。
+    不加分槛时 compromise 的 edge 图平坦占比 0.35 会误入马赛克通道，
+    走 _search_mosaic 的块距离打分，分数口径完全不同源，
+    出现 0.3632 却判 hit 的错乱。
     """
     a = np.asarray(img.convert("RGB").resize((175, 175), Image.BOX), dtype=np.float64)
     g = a.mean(axis=2)
+    # 极值占比：线稿 0.69+，正常图/真马赛克 ≤0.02
+    extreme = float(((g < 20) | (g > 236)).mean())
+    if extreme > 0.2:
+        return False
     intra = [
         g[i : i + 8, j : j + 8].std()
         for i in range(0, g.shape[0] - 8 + 1, 8)
@@ -117,10 +128,55 @@ def _bidir_block_dist(qb: np.ndarray, pool: np.ndarray) -> float:
     return forward + 0.3 * backward
 
 
+def _is_greyscale(img: Image.Image) -> bool:
+    """判定是不是黑白图（无彩色信息）。
+
+    用平均饱和度：彩色图通常远高于 0.02，
+    灰度图（含灰度反色）稳定在 0.0 附近。
+    攻击图被灰化或本来就是灰度印刷时也走这条路，
+    这类图色彩调制只会引入噪声，应纯灰度出分。
+    """
+    a = np.asarray(img.convert("RGB").resize((64, 64), Image.BOX), dtype=np.float64)
+    mx = a.max(axis=2)
+    mn = a.min(axis=2)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-9), 0.0)
+    return float(sat.mean()) < 0.02
+
+
 def _art_region(img: Image.Image) -> Image.Image:
     """标准卡面插画区：x∈[2.5%,97.5%], y∈[0,64%]"""
     w, h = img.size
     return img.crop((int(w * 0.025), 0, int(w * 0.975), int(h * 0.64)))
+
+
+# 库卡插画区宽高比（标准卡 400×562：380 / 359.68）
+_ART_ASPECT = (0.95 * 400.0) / (0.64 * 562.0)
+# 归一后的目标尺寸，与库侧变体尺寸量级一致
+_ART_NORM_SIZE = (380, 360)
+
+
+def _normalize_shape(img: Image.Image) -> Image.Image:
+    """把任意形状的图裁成库卡插画区宽高比。
+
+    攻击图形状完全随机（正方、竖长、横长都有），
+    而库卡插画区宽高比固定。比例不一致时逐块相关会错位。
+    居中裁到目标比例，不做 padding——纯色边会让低细节卡凑出假分。
+    """
+    w, h = img.size
+    if h <= 0 or w <= 0:
+        return img
+    ratio = w / float(h)
+    if ratio < _ART_ASPECT:
+        nh = max(1, int(round(w / _ART_ASPECT)))
+        y0 = (h - nh) // 2
+        crop = img.crop((0, y0, w, y0 + nh))
+    elif ratio > _ART_ASPECT:
+        nw = max(1, int(round(h * _ART_ASPECT)))
+        x0 = (w - nw) // 2
+        crop = img.crop((x0, 0, x0 + nw, h))
+    else:
+        crop = img
+    return crop.resize(_ART_NORM_SIZE, Image.BOX)
 
 
 def _variants(img: Image.Image) -> list:
@@ -259,6 +315,11 @@ class CardSearcher:
     CANDIDATE = 0.80
     # 粗筛后进入密集窗口精修的候选数
     REFINE_TOP = 20
+    # 选角平局容差：两朝向头部分数差小于此值视为平局，改看断档裁决。
+    # 取值依据：kv85/sharpen 真朝向 k=0 头分 0.9760 vs 错朝向 k=2 头分 0.9701，
+    # 差 0.0059，EPS 取 0.01 会被误判平局然后被断档带偏，取 0.003 则正确选 k=0。
+    # 断档单独用不可信（119/sharpen 错朝向断档反而更大），只做平局裁决。
+    HEAD_EPS = 0.003
 
     def __init__(self, cache_dir: str, cache_file: str = None):
         self.cache_dir = cache_dir
@@ -360,46 +421,82 @@ class CardSearcher:
             return self._search_mosaic(qimg, topk)
 
         # 旋转攻击：查询图被转过任意角度，库卡都是标准朝向。
-        # 非正方图不旋转（宽高比本身就是朝向信息，转了就全错），
-        # 只有正方图（如攻击时切出的 175x175）需要四向扫描。
-        #
-        # 不做细角度扫描：PIL rotate 加 expand 会给正方图周围垫一圈纯色边，
+        # 不做细角度扫描：PIL rotate 加 expand 会垫一圈纯色边，
         # 中间角度会命中低细节卡的纯色块，分数虚高到 0.96，比真角度还高，不可用。
-        # 正交四向不垫边（正方图尺寸不变），是最小的可信扫描集。
+        # 正交四向是最小的可信扫描集。
+        #
+        # 朝向四项全试（0/90/180/270），不看宽高比。
+        # 非正方图 rotate 加 expand 会改变尺寸，但宽高比本身会带出假分，
+        # 靠下面的断档选角把它压掉。
         #
         # 选角用粗筛断档（top1/top2），不能用 top1 绝对分：
         # 错朝向下会有卡凑出更高的假分（ISU152 案例 0° 下 mikura 得 0.8623，
         # 压过真卡 180° 的 0.8355），但错朝向的头部是虚高扎堆、断档极小。
-        # 关键：refine 必须用选中标胜的那个朝向，不能四个朝向各自 refine 自己的池，
-        # 否则真朝向的候选可能没进池，永远得不到精修。
-        w, h = qimg.size
-        square = abs(w / h - 1.0) < 0.03
+        # 关键：refine 必须用选中标胜的那个版本，不能各版本各自 refine 自己的池，
+        # 否则真版本的候选可能没进池，永远得不到精修。
+        # ── 朝向四向 + 原版/镜像 共 8 版本全试 ──
+        #
+        # 库侧打分用 np.abs(sim)，极性翻转被 abs 抹平，
+        # 所以反色攻击实际不改变粗筛分（实测 8e_marocains 原版 0.7176、
+        # 反色版 0.7163，几乎重合），真正生效的只有镜像。
+        # 因此查询侧只试原版和左右镜像，反色版不单独算（浪费算力且分数相同）。
+        # 反色攻击由色彩通道的正/反色偏移兜底（_color_feat 存两份偏移取 max）。
+        #
+        # 镜像版必须算：查询图被镜像后逐块位置全反，真卡从 1.0000 掉到 0.7176
+        # 排 578 位；镜像版单独算一遍就能拿回 1.0000。
+        #
+        # 关键：pool 只取标胜版本自己的候选。
+        # 不能各版本各自 refine 自己的池，否则真版本的候选可能没进池。
+        # 关键：选版本用头部分数最高者，原版/镜像的差距（1.0 vs 0.72）
+        # 远大于朝向之间的差距，头分排序天然能分出来。
+        # 断档不可信：119/sharpen 错朝向断档 1.0016 反而大于真朝向 1.0002。
         pool_n = max(topk, self.REFINE_TOP) if refine else topk
-        gaps = []
-        cands: dict = {}
-        for k in range(4 if square else 1):
-            cand = qimg if k == 0 else qimg.rotate(-k * 90, expand=True)
-            qf = extract_query_feats(cand)
-            bs = None
-            for gi in range(len(GRIDS)):
-                sc = self._score_one_grid(qf[gi], self.grids[gi])
-                bs = sc if bs is None else np.maximum(bs, sc)
-            sv = np.sort(bs)[::-1]
-            gap = float(sv[0] / sv[1]) if sv[1] > 1e-6 else 9.0
-            gaps.append((k, gap))
-            for ci in np.argsort(-bs)[:pool_n]:
-                ci = int(ci)
-                if ci not in cands or bs[ci] > cands[ci][0]:
-                    cands[ci] = (float(bs[ci]), k)
-        gaps.sort(key=lambda x: -x[1])
-        win = gaps[0][0]
+        scan_rotations = 4
 
+        # 版本号 v = k + 4*var：k 朝向(0-3)，var 变体(0 原版 / 1 左右镜像)。
+        cands: dict = {}
+        version_top: dict = {}   # v -> 该版本粗筛头部分数
+        for k in range(scan_rotations):
+            base = qimg if k == 0 else qimg.rotate(-k * 90, expand=True)
+            for var in (0, 1):
+                cand = base if var == 0 else ImageOps.mirror(base)
+                v = k + 4 * var
+                qf = extract_query_feats(cand)
+                bs = None
+                for gi in range(len(GRIDS)):
+                    sc = self._score_one_grid(qf[gi], self.grids[gi])
+                    bs = sc if bs is None else np.maximum(bs, sc)
+                version_top[v] = float(bs.max())
+                for ci in np.argsort(-bs)[:pool_n]:
+                    ci = int(ci)
+                    if ci not in cands or bs[ci] > cands[ci][0]:
+                        cands[ci] = (float(bs[ci]), v)
+
+        # 选版本：头部分数最高者胜出，只用于精修时的查询图朝向/镜像
+        win = max(version_top, key=lambda v: version_top[v])
+
+        # 候选池：跨全部 8 版本合并，每张卡取它在各版本里的最高粗筛分。
+        # 必须跨版本合并，不能只取标胜版本的候选：
+        # 粗筛是逐卡 max（同档 K 个变体、多档网格），某张卡可能在非标胜版本下
+        # 拿到它的最高分。只取标胜版本会把真卡挤出池子。
+        # 实测 junkers/blur15：原版真卡排第 26 位（0.9352），
+        # 若池子只含标胜 v3 的候选，真卡永远进不了前 20。
         pool = [
-            (i, v) for i, (v, kk) in cands.items() if kk == win
+            (i, v) for i, (v, _kk) in sorted(
+                cands.items(), key=lambda kv: -kv[1][0])
         ][:pool_n]
         best_grid = None
         if refine and pool:
-            qcand = qimg if win == 0 else qimg.rotate(-win * 90, expand=True)
+            # 反解版本号：v = k + 4*var，k 朝向(0-3)，var 镜像位(0 原版 / 1 左右镜像)
+            # 必须是 mirror 而不是 invert：库侧打分用 abs(sim)，
+            # 反色不改变粗筛分，标胜版本里的镜像位对应的是左右翻转。
+            # 旧代码写 ImageOps.invert 是把「反色版」的语义残留带过来的，
+            # 会让镜像版精修时拿反色图去比对，分数虚低。
+            var_w = 1 if (win >> 2) & 1 else 0
+            k_w = win & 3
+            qcand = qimg if k_w == 0 else qimg.rotate(-k_w * 90, expand=True)
+            if var_w:
+                qcand = ImageOps.mirror(qcand)
             qcache = {}
             refined = []
             for idx, coarse in pool:
