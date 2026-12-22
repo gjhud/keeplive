@@ -30,7 +30,7 @@ U.FindWindowExW.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
                            ctypes.c_wchar_p, ctypes.c_wchar_p]
 U.FindWindowExW.restype = ctypes.c_void_p
 U.EnumWindows.restype = ctypes.c_int
-U.EnumWindows.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+# EnumWindows 不声明 argtypes，否则 ctypes 会拒绝 WINFUNCTYPE 回调
 U.GetWindowTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
 U.GetWindowTextW.restype = ctypes.c_int
 U.GetWindowTextLengthW.argtypes = [ctypes.c_void_p]
@@ -41,17 +41,21 @@ U.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
 U.ShowWindow.restype = ctypes.c_int
 U.SetForegroundWindow.argtypes = [ctypes.c_void_p]
 U.SetForegroundWindow.restype = ctypes.c_int
+U.GetForegroundWindow.argtypes = []
 U.GetForegroundWindow.restype = ctypes.c_void_p
 U.AttachThreadInput.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
                                ctypes.c_int]
 U.AttachThreadInput.restype = ctypes.c_int
-U.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p]
-U.GetWindowThreadProcessId.restype = ctypes.c_void_p
+U.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p,
+                                       ctypes.POINTER(ctypes.c_ulong)]
+U.GetWindowThreadProcessId.restype = ctypes.c_ulong
 U.mouse_event.argtypes = [ctypes.c_uint, ctypes.c_uint, ctypes.c_uint,
                          ctypes.c_uint, ctypes.c_size_t]
 U.mouse_event.restype = None
 U.GetClassNameW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
 U.GetClassNameW.restype = ctypes.c_int
+# EnumWindows 不能声明 argtypes，否则 WINFUNCTYPE 回调会被 argtypes 拦掉
+# SendInput 同样不声明，ctypes 自动推断
 
 SW_RESTORE = 9
 MOUSEEVENTF_MOVE = 0x0001
@@ -198,13 +202,14 @@ def type_text(text, interval=0.02):
 
 
 def _enum_all_visible():
-    """枚举所有可见窗口，返回 [(hwnd, title), ...]"""
+    """枚举所有可见窗口，返回 [(hwnd, title), ...]
+
+    注意：EnumWindows 不能声明 argtypes，否则 ctypes 无法把 WINFUNCTYPE 回调转换进去。
+    回调对象必须放在外层变量里防止被 GC。
+    """
     res = []
 
-    cb = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)
-    proc = cb(lambda hwnd, _l: _collect(hwnd, res))
-
-    def _collect(hwnd, res):
+    def _collect(hwnd, _lparam):
         if U.IsWindowVisible(hwnd):
             n = U.GetWindowTextLengthW(hwnd)
             buf = ctypes.create_unicode_buffer(n + 1)
@@ -213,7 +218,9 @@ def _enum_all_visible():
                 res.append((hwnd, buf.value))
         return 1
 
-    U.EnumWindows(cb, 0)
+    CB = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)
+    proc = CB(_collect)
+    U.EnumWindows(proc, 0)
     return res
 
 
@@ -232,35 +239,49 @@ def find_window(title=None, class_name=None):
     return out
 
 
+def _tid_pid(hwnd):
+    """返回 (thread_id, process_id)。
+    GetWindowThreadProcessId 的返回值是线程 id，第二个参数槽里写进的是进程 id。"""
+    pid_slot = ctypes.c_ulong()
+    tid = U.GetWindowThreadProcessId(hwnd, ctypes.byref(pid_slot))
+    return int(tid or 0), int(pid_slot.value or 0)
+
+
+def _process_of(hwnd):
+    """取窗口所属进程 pid"""
+    return _tid_pid(hwnd)[1]
+
+
 def activate(hwnd):
     """激活窗口并带到前台"""
-    ftid = U.GetWindowThreadProcessId(U.GetForegroundWindow(), 0)
-    tid = U.GetWindowThreadProcessId(hwnd, 0)
+    ftid, _ = _tid_pid(U.GetForegroundWindow())
+    tid, _ = _tid_pid(hwnd)
     attached = False
-    if ftid != tid:
+    if ftid and tid and ftid != tid:
         if U.AttachThreadInput(ftid, tid, True):
             attached = True
     U.ShowWindow(hwnd, SW_RESTORE)
     U.SetForegroundWindow(hwnd)
-    time.sleep(0.15)
+    time.sleep(0.2)
     if attached:
         U.AttachThreadInput(ftid, tid, False)
     return True, "activated"
 
 
+def foreground_hwnd():
+    h = U.GetForegroundWindow()
+    return int(h) if h else 0
+
+
 def foreground_title():
     """当前前台窗口标题"""
-    hwnd = U.GetForegroundWindow()
+    hwnd = foreground_hwnd()
     if not hwnd:
         return ""
     n = U.GetWindowTextLengthW(hwnd)
     buf = ctypes.create_unicode_buffer(n + 1)
     U.GetWindowTextW(hwnd, buf, n + 1)
     return buf.value
-
-
-def foreground_hwnd():
-    return U.GetForegroundWindow()
 
 
 def hotkey(combo):
@@ -300,21 +321,17 @@ def bring_process_front(proc_name):
         out = ""
     pid = None
     for ln in out.splitlines():
-        if ln.strip():
-            pid = ln.strip().split(",")[0].strip('"')
+        if not ln.strip():
+            continue
+        # tasklist CSV: "Image Name","PID","Session Name","Session#","Mem Usage"
+        cols = [c.strip().strip('"') for c in ln.split(",")]
+        if len(cols) >= 2 and cols[1].isdigit():
+            pid = cols[1]
             break
     if not pid:
-        return False, "未找到进程 %s" % proc_name
+        return False, "tasklist 没解析出 PID（原始: %r）" % out[:80]
 
-    allw = _enum_all_visible()
-    tid = ctypes.c_void_p()
-    for hwnd, _t in allw:
-        pidout = ctypes.c_void_p()
-        U.GetWindowThreadProcessId.restype = ctypes.c_void_p
-        pid2 = ctypes.c_uint()
-        U.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p,
-                                              ctypes.POINTER(ctypes.c_uint)]
-        U.GetWindowThreadProcessId(hwnd, ctypes.byref(pid2))
-        if pid2.value == int(pid):
+    for hwnd, _t in _enum_all_visible():
+        if _process_of(hwnd) == int(pid):
             return activate(hwnd)
     return False, "进程在但没找到可见窗口"
