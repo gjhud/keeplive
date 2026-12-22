@@ -1,0 +1,4 @@
+rc 1
+Desktop screenshot failed: This PC's desktop isn't on screen: its Remote Desktop session is disconnected, so Windows stopped drawing it. Reconnect, or sign in at the PC itself. To leave a remote PC reachable, end Remote Desktop with `tscon %sessionname% /dest:console` (as administrator) instead of closing the window. (BitBlt: 句柄无效。 (0x80070006))
+
+STDERR 

@@ -1,0 +1,88 @@
+== log window 14:37:35+ ==
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+
+[14:37:53.986] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[14:37:53.986] [bilikards] [INFO] [bilikards.web_api:1207]: Manual deck Web API routes registered
+[14:37:53.986] [Core] [INFO] [star.star_manager:1131]: Loading plugin kards_match ...
+[14:37:54.065] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[14:37:54.065] [Core] [INFO] [star.star_manager:1215]: Plugin kards_match (0.1.0) by OpenCode: ���� QQ ģ�� KARDS �Ծֲ����
+��ǰΪ simplified ˫��״̬�������Զ�ִ������ KARDS ����Ч����
+��ú��ٲ��� bilikards��
+
+[14:37:54.065] [Core] [INFO] [star.base:44]: Plugin kards_match log level: INFO.
+[14:37:54.065] [Core] [INFO] [star.star_manager:1131]: Loading plugin opencode_bridge ...
+[14:37:54.085] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_status
+[14:37:54.097] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_sessions
+[14:37:54.113] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_switch
+[14:37:54.129] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_result
+[14:37:54.136] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+[14:37:54.145] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+[14:37:54.162] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+[14:37:54.162] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+[14:37:54.177] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_interject
+[14:37:54.177] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.7.0) by OpenCode: �� QQ ��Ϣת������ OpenCode ���֣��ң������ͻظ������
+[14:37:54.177] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
+[14:37:54.194] [Core] [INFO] [star.star_manager:1131]: Loading plugin qwenwork_bridge ...
+[14:37:54.226] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_status
+[14:37:54.226] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_sessions
+[14:37:54.239] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+[14:37:54.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_result
+[14:37:54.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_new
+[14:37:54.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_stop
+[14:37:54.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+[14:37:54.274] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+[14:37:54.291] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+[14:37:54.291] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+[14:37:54.291] [Core] [INFO] [star.star_manager:1215]: Plugin qwenwork_bridge (v1.0.0) by ǧ���Ž�: �� AstrBot �� QQ ��Ϣ���뱾��ǧ�ʰ칫��QwenWork�����ֵĶ����Ự�����ѻظ�������ƻ� QQ
+[14:37:54.291] [Core] [INFO] [star.base:44]: Plugin qwenwork_bridge log level: INFO.
+[14:37:54.291] [Core] [INFO] [star.star_manager:1131]: Loading plugin watchmode ...
+[14:37:54.316] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+[14:37:54.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+[14:37:54.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+[14:37:54.342] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+[14:37:54.342] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+[14:37:54.354] [Core] [INFO] [star.star_manager:1215]: Plugin watchmode (1.0.0) by OpenCode: �ֱ�ģʽ�����������ػ����˼�������͵Ĵ��ı���Ϣ����ͬһ���ı��ϲ���Ⱦ��һ��
+���� 1:5 �׵�ͼƬ����:�� = 1:5�����͡�ʹ�� /watch ���أ�/watch status �鿴״̬��
+
+[14:37:54.354] [Core] [INFO] [star.base:44]: Plugin watchmode log level: INFO.
+[14:37:54.532] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot ...
+[14:37:54.549] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot (4.4.0) by AstrBot Team: AstrBot's internal plugin, providing some basic capabilities.
+[14:37:54.549] [Core] [INFO] [star.star_manager:1131]: Loading plugin builtin_commands ...
+[14:37:54.580] [Core] [INFO] [star.star_manager:1215]: Plugin builtin_commands (0.0.1) by Soulter: AstrBot's internal plugin, providing all built-in commands such as /reset.
+[14:37:54.580] [astrbot_plugin_vote] [INFO] [astrbot_plugin_vote.main:107]: [vote] ��ʱ�㲥��������sessions=['default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A'] times=['08:30', '16:30', '21:30']
+[14:37:54.600] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Agents-A1) ...
+[14:37:54.987] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Sage-S2.1-Flash) ...
+[14:37:54.987] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+[14:37:54.987] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+[14:37:54.999] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+[14:37:54.999] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+[14:37:54.999] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+[14:37:54.999] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+[14:37:54.999] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: http://127.0.0.1:8788/v1
+[14:37:55.145] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/glm-5.3) ...
+[14:37:55.145] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Atria-Dawn) ...
+[14:37:55.145] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.7-flash) ...
+[14:37:55.145] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4-flash-250414) ...
+[14:37:55.145] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+[14:37:55.159] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+[14:37:55.159] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+[14:37:55.159] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+[14:37:55.159] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+[14:37:55.203] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\Ĭ����Ŀ\data\knowledge_base\kb.db
+[14:37:57.262] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[14:37:57.262] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[14:37:57.291] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[14:37:57.918] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[14:37:59.955] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\Ĭ����Ŀ\data\logs\event_loop_watchdog.log (rotates at 1048576 bytes).
+[14:37:59.955] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[14:37:59.960] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[14:38:00.733] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[14:38:02.286] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4447 LLMs from https://models.dev/api.json.
+[14:38:18.897] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+== provider_stats recent ==
+  ('2026-12-22 05:44:16.953434', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+  ('2026-12-22 04:19:31.479993', 'completed', 'zhipu/glm-4-flash-250414')
+  ('2026-12-22 04:11:57.500222', 'completed', 'zhipu/glm-4-flash-250414')
+  ('2026-12-22 03:53:39.164715', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+  ('2026-12-22 03:53:04.808007', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+  ('2026-12-22 03:51:32.108241', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')

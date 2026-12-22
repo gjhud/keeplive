@@ -1,0 +1,51 @@
+== wbwork scripts ==
+
+Name                       Length LastWriteTime      
+----                       ------ -------------      
+verify_after_restart2.py     2154 2026/12/22 14:49:22
+restart_now.py               3052 2026/12/22 14:48:38
+check_after_reload.py         734 2026/12/22 14:48:18
+check_recent_log.py           954 2026/12/22 14:48:07
+patch_memprovider_zhipu.py    719 2026/12/22 14:47:53
+test_zhipu_prompt.py         2164 2026/12/22 14:47:03
+repro_prompt.txt            10322 2026/12/22 14:45:53
+repro_real.py                5737 2026/12/22 14:45:51
+read_congling_cfg.py         1078 2026/12/22 14:44:47
+read_all_kv.py                722 2026/12/22 14:44:08
+read_last_error3.py          1029 2026/12/22 14:43:59
+congling_copy                     2026/12/22 14:43:43
+read_last_error2.py          1315 2026/12/22 14:43:42
+read_last_error.py           1124 2026/12/22 14:43:32
+repro_provider.py            2112 2026/12/22 14:41:47
+test_real_prompt.py          2260 2026/12/22 14:41:00
+test_responses.py            1918 2026/12/22 14:39:43
+check_congling_hist.py        861 2026/12/22 14:39:22
+inspect_clicker.py           1064 2026/12/22 14:38:35
+dump_restart_log.py           810 2026/12/22 14:38:25
+restart_watch.log             612 2026/12/22 14:38:07
+restart_watch.py             2554 2026/12/22 13:27:32
+restart_astrbot.py           2508 2026/12/22 13:17:21
+verify_sources.py             692 2026/12/22 13:17:07
+patch_timeout.py             1332 2026/12/22 13:17:01
+test_lite.py                 1467 2026/12/22 13:16:45
+find_provider_deep.py         938 2026/12/22 13:16:29
+find_provider_cfg.py         2132 2026/12/22 13:16:20
+dump_cfg_keys.py              829 2026/12/22 13:16:09
+check_chain.py               1454 2026/12/22 13:16:01
+wb_install3.log               394 2026/12/21 19:13:28
+wb_install3.ps1              5683 2026/12/21 19:10:54
+compact_many.py              2772 2026/12/21 18:53:57
+
+
+== opencode temp dir ==
+== opencode_bridge plugin files ==
+
+Name              Length
+----              ------
+__pycache__             
+main.py           63894 
+README.md         5261  
+_conf_schema.json 4494  
+__init__.py       42    
+
+

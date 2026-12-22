@@ -1,0 +1,16 @@
+py_compile exit: 0
+[21:55:34.261] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+== tool_clicker(action='shot', arg='QQ') ==
+[21:55:34.261] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  type=str
+  保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215534_261.png
+  窗口: QQ (853x580, 非黑 99.8%, 19113 色, 129 ms)
+== tool_clicker(action='shot', arg='') ==
+  保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215534_403.png
+  窗口: QQ (853x580, 非黑 99.8%, 19113 色, 86 ms；当前无前台窗口，改抓最上层可见窗口)
+paths distinct: True C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215534_403.png
+== command /clicker shot QQ ==
+   text 截图 QQ (853x580, 非黑 99.8%, 19113 色, 68 ms)
+保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215534_490.png
+   image 
+ALL OK

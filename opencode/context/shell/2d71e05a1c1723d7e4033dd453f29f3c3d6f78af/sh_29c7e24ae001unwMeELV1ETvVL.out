@@ -1,0 +1,13 @@
+size before connect: 4296704
+quick_check: ('ok',)
+tables: ['msg_archive', 'sqlite_sequence', 'forward_cache', 'mem_atom', 'mem_episode', 'mem_entity', 'mem_edge', 'persona_state', 'decision_log', 'kv', 'mem_subject', 'mem_atom_tag', 'mem_profile', 'affinity', 'qq_avatar_pool', 'mem_diary', 'proactive_log', 'mem_relation', 'mem_profile_section', 'life_note', 'migration_journal', 'inject_cursor', 'event_ledger', 'night_dream_plan']
+  table persona_state ['persona_id', 'scope', 'subject_id', 'intimacy', 'mood', 'energy', 'busy', 'agenda_json', 'last_active']
+  table kv ['k', 'v', 'updated_at']
+      ('memory:started_at', '1797921465', 1797921465)
+      ('life_memory:state', '{"installed": true, "enabled": true, "supported": true, "pulled": 0, "at": 1797921831, "added": 0, "updated": 0, "withdrawn": 0}', 1797921831)
+      ('memory:tick', '{"at": 1797921831, "pool": {"9409958429924D11CEF91CC938C59FE5": 1, "AE1CFC665B75D11A217A4BDB2DBC057A": 93, "D5A12AC4F1FFE33A5472686CD476AAE6": 3, "F0DB355F50042AE8CBE56468DFBAA72F": 2}}', 1797921831)
+      ('life_memory:watermark:v2:6edc4994bf6342e89a2f65534b00960a:default', '{"cursor": 4, "seq": 8, "generation": 0}', 1797921831)
+      ('memory:last_raw', '{"at": 1797921498, "raw_len": 4, "items": 0, "head": "\\n\\n[]"}', 1797921498)
+      ('memory:last_extract', '{"at": 1797921831, "session": "AE1CFC665B75D11A217A4BDB2DBC057A", "turns": 93, "drafts": 0, "ok": false, "water": 3364}', 1797921831)
+      ('memory:last_extract_filter', '{"at": 1797912520, "proposed": 3, "accepted": 0, "dropped": 3}', 1797912520)
+      ('diag:timing', '[{"path": "/health", "ms": 0.3, "at": 1797384919}, {"path": "/persona", "ms": 3.0, "at": 1797384919}, {"path": "/affinity", "ms": 3.4, "at": 1797384920}, {"path": "/night/state", "ms": 0.2, "at": 1797384920}, {"path": "/memory/m3/overview", "ms": 58.3, "at": 1797384920}, {"path": "/persona", "ms": 1.0, "at": 1797384921}]', 1797384921)

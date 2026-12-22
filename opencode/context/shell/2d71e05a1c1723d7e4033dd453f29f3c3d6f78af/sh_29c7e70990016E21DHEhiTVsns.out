@@ -1,0 +1,42 @@
+ 560:         self._extracting.add(session_id)
+ 561:         turns = [
+ 562:             {
+ 563:                 "role": "assistant" if (str(row.get("sender_id") or "") in {"bot", "__self__"}
+ 564:                                             or str(row.get("sender_id") or "").startswith("bot:")) else "user",
+ 565:                 "text": str(row.get("text") or ""),
+ 566:                 "ts": int(row.get("ts") or 0),
+ 567:                 "idx": index,
+ 568:                 "sender_id": str(row.get("sender_id") or ""),
+ 569:                 "sender_name": str(row.get("sender_name") or ""),
+ 570:                 "platform": str(row.get("platform") or ""),
+ 571:             }
+ 572:             for index, row in enumerate(rows)
+ 573:         ]
+ 574:         max_row = max(int(row["id"]) for row in rows)
+ 575:         try:
+ 576:             # 不依赖模型是否抽出事实；短短一句「叫我大猫」也要进入索引。
+ 577:             for row in rows:
+ 578:                 await self.subjects.observe_names(str(row.get("sender_id") or ""),
+ 579:                                                  str(row.get("sender_name") or ""), str(row.get("text") or ""))
+ 580:             drafts = await self.extractor.extract(turns)
+ 581:             # 默认 False：拿不到明确成功信号就不推水位，宁可下一轮重试
+ 582:             ok = bool(getattr(self.extractor, "last_ok", False))
+ 583:             try:
+ 584:                 await self.store.kv_set(
+ 585:                     "memory:last_extract",
+ 586:                     {
+ 587:                         "at": int(time.time()),
+ 588:                         "session": session_id,
+ 589:                         "turns": len(turns),
+ 590:                         "drafts": len(drafts),
+ 591:                         "ok": ok,
+ 592:                         "water": max_row,
+ 593:                     },
+ 594:                 )
+ 595:             except Exception:
+ 596:                 pass
+ 597:             if drafts:
+ 598:                 scope, subject = await self._scope_from_archive(session_id)
+ 599:                 kind, label = await self._label_of_session(session_id)
+ 600:                 for draft in drafts:
+ 601:                     draft.session_id = str(session_id or "")

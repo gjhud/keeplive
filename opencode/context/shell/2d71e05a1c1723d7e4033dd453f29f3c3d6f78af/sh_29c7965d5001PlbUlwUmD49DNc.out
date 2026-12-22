@@ -1,0 +1,22 @@
+func_tool_manager.py:253: # @filter.llm_tool decorated tools have a handler attribute, which is the actual callable.
+func_tool_manager.py:986: @deprecated(reason="Use deactivate_llm_tool_async() instead.")
+func_tool_manager.py:987: def deactivate_llm_tool(self, name: str) -> bool:
+func_tool_manager.py:998: inactivated_llm_tools: list = sp.get(
+func_tool_manager.py:999: "inactivated_llm_tools",
+func_tool_manager.py:1004: if name not in inactivated_llm_tools:
+func_tool_manager.py:1005: inactivated_llm_tools.append(name)
+func_tool_manager.py:1007: "inactivated_llm_tools",
+func_tool_manager.py:1008: inactivated_llm_tools,
+func_tool_manager.py:1016: async def deactivate_llm_tool_async(self, name: str) -> bool:
+func_tool_manager.py:1029: inactivated_llm_tools: list = await sp.get_async(
+func_tool_manager.py:1032: "inactivated_llm_tools",
+func_tool_manager.py:1035: if name not in inactivated_llm_tools:
+func_tool_manager.py:1036: inactivated_llm_tools.append(name)
+func_tool_manager.py:1040: "inactivated_llm_tools",
+func_tool_manager.py:1041: inactivated_llm_tools,
+func_tool_manager.py:1048: @deprecated(reason="Use activate_llm_tool_async() instead.")
+func_tool_manager.py:1049: def activate_llm_tool(self, name: str, star_map: dict) -> bool:
+func_tool_manager.py:1060: inactivated_llm_tools: list = sp.get(
+func_tool_manager.py:1061: "inactivated_llm_tools",
+== find def llm_tool ==
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\register\star_handler.py:713

@@ -1,0 +1,88 @@
+1192:     async def text_chat(
+1193:         self,
+1194:         prompt=None,
+1195:         session_id=None,
+1196:         image_urls=None,
+1197:         audio_urls=None,
+1198:         func_tool=None,
+1199:         contexts=None,
+1200:         system_prompt=None,
+1201:         tool_calls_result=None,
+1202:         model=None,
+1203:         extra_user_content_parts=None,
+1204:         tool_choice: Literal["auto", "required"] = "auto",
+1205:         request_max_retries: int | None = None,
+1206:         **kwargs,
+1207:     ) -> LLMResponse:
+1208:         conversation_id = kwargs.pop("conversation_id", None)
+1209:         payloads, context_query = await self._prepare_chat_payload(
+1210:             prompt,
+1211:             image_urls,
+1212:             audio_urls,
+1213:             contexts,
+1214:             system_prompt,
+1215:             tool_calls_result,
+1216:             model=model,
+1217:             extra_user_content_parts=extra_user_content_parts,
+1218:             **kwargs,
+1219:         )
+1220:         if func_tool and not func_tool.empty():
+1221:             payloads["tool_choice"] = tool_choice
+1222: 
+1223:         llm_response = None
+1224:         max_retries = 10
+1225:         available_api_keys = self.api_keys.copy()
+1226:         chosen_key = random.choice(available_api_keys)
+1227:         image_fallback_used = False
+1228: 
+1229:         last_exception = None
+1230:         retry_cnt = 0
+1231:         for retry_cnt in range(max_retries):
+1232:             try:
+1233:                 self.client.api_key = chosen_key
+1234:                 query_kwargs = {}
+1235:                 if conversation_id:
+1236:                     query_kwargs["conversation_id"] = conversation_id
+1237:                 llm_response = await self._query(
+1238:                     payloads,
+1239:                     func_tool,
+1240:                     request_max_retries=request_max_retries,
+1241:                     **query_kwargs,
+1242:                 )
+1243:                 break
+1244:             except Exception as e:
+1245:                 last_exception = e
+1246:                 (
+1247:                     success,
+1248:                     chosen_key,
+1249:                     available_api_keys,
+1250:                     payloads,
+1251:                     context_query,
+1252:                     func_tool,
+1253:                     image_fallback_used,
+1254:                 ) = await self._handle_api_error(
+1255:                     e,
+1256:                     payloads,
+1257:                     context_query,
+1258:                     func_tool,
+1259:                     chosen_key,
+1260:                     available_api_keys,
+1261:                     retry_cnt,
+1262:                     max_retries,
+1263:                     image_fallback_used=image_fallback_used,
+1264:                 )
+1265:                 if success:
+1266:                     break
+1267: 
+1268:         if retry_cnt == max_retries - 1 or llm_response is None:
+1269:             logger.error(f"API 调用失败，重试 {max_retries} 次仍然失败。")
+1270:             if last_exception is None:
+1271:                 raise Exception("未知错误")
+1272:             raise last_exception
+1273:         return llm_response
+1274: 
+1275:     async def text_chat_stream(
+1276:         self,
+1277:         prompt=None,
+1278:         session_id=None,
+1279:         image_urls=None,

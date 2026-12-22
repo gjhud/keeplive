@@ -1,0 +1,27 @@
+== 400 details in log ==
+[14:38:18.897] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:38:34.035] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:38:49.166] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:39:04.297] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:39:19.406] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:39:34.537] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:39:49.688] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:40:04.825] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:40:19.958] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+[14:40:35.104] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError
+== count º«“‰≥È»° by minute ==
+
+Name     Count
+----     -----
+14:38:18     1
+14:38:34     1
+14:38:49     1
+14:39:04     1
+14:39:19     1
+14:39:34     1
+14:39:49     1
+14:40:04     1
+14:40:19     1
+14:40:35     1
+
+

@@ -1,0 +1,31 @@
+  69: def _b64url(raw: bytes) -> str:
+  70:     return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+  71: 
+  72: 
+  73: def _sign_jwt(secret: str, username: str, ttl: int = 3600) -> str:
+  74:     header = _b64url(
+  75:         json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()
+  76:     )
+  77:     payload = _b64url(
+  78:         json.dumps(
+  79:             {"username": username, "exp": int(time.time()) + ttl},
+  80:             separators=(",", ":"),
+  81:         ).encode()
+  82:     )
+  83:     signing_input = f"{header}.{payload}".encode("ascii")
+  84:     signature = _b64url(
+  85:         hmac.new(secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
+  86:     )
+  87:     return f"{header}.{payload}.{signature}"
+  88: 
+  89: 
+  90: def _duration(seconds: float) -> str:
+  91:     seconds = max(0, int(seconds))
+  92:     minutes, sec = divmod(seconds, 60)
+  93:     return f"{minutes}分{sec}秒" if minutes else f"{sec}秒"
+  94: 
+  95: 
+  96: def _as_bool(value, default=False) -> bool:
+  97:     if value is None:
+  98:         return default
+  99:     return value not in (False, 0, "false", "False", "0", "")

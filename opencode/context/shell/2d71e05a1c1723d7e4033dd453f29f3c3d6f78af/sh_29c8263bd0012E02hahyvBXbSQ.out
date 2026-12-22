@@ -1,0 +1,54 @@
+Usage: astrbot [OPTIONS] COMMAND [ARGS]...
+
+  The AstrBot CLI
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  conf      Configuration management commands
+  help      Display help information for commands
+  init      Initialize AstrBot.
+  password  Change the AstrBot dashboard password.
+  plug      Plugin management
+  run       Run AstrBot
+pids: ['16672']
+port 6185 owner after kill: 
+started pid 12616 at 14:48:43
+port 6185 listening after 22 s
+port ok = True
+== key lines since restart ==
+  [14:48:56.848] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_congling ...
+  [14:48:56.998] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by 洛水 & 望山: 【测试版】官方群 577084969 / 951213204。从绫开始——把「会聊天」做到像人。拟人化表达与分句节奏、会分级会淡忘的长期记忆（遗忘曲线 / 好感度 / 用户画像 / 人物关系）、特殊消息解析（合并转发/引用/卡片
+  [14:48:56.998] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+  [14:48:57.126] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_life ...
+  [14:48:57.532] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_life (0.4.0) by Codex: 【测试版】独处唤醒、可恢复的牵挂、日程与生活记忆。默认暂停。（含完整图册 96 张）
+  [14:48:57.544] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_life log level: INFO.
+  [14:48:57.687] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_playwright_tools ...
+  [14:48:59.103] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_playwright_tools (v1.6.1) by SmileYik: 给大模型用的网页浏览器插件。支持打开网页、阅读文章与点击填表。采用元素编号避免乱点并减少 Token 消耗，支持双水位线工具历史消减与副 AI 压缩，自带防网站拦截与后台管理控制台。
+  [14:48:59.103] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_playwright_tools log level: INFO.
+  [14:48:59.153] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_vote ...
+  [14:48:59.216] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_vote (1.0.0) by AstrBot: 群聊投票插件。发起人用 /vote new <标题> 创建投票，用 /vote add <选项> 逐个添加
+  [14:48:59.216] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_vote log level: INFO.
+  [14:48:59.232] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+  [14:48:59.937] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+  [14:48:59.937] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+  [14:48:59.937] [Core] [INFO] [star.star_manager:1131]: Loading plugin kards_match ...
+  [14:48:59.985] [Core] [INFO] [star.star_manager:1215]: Plugin kards_match (0.1.0) by OpenCode: 独立 QQ 模拟 KARDS 对局插件。
+  [14:48:59.985] [Core] [INFO] [star.base:44]: Plugin kards_match log level: INFO.
+  [14:48:59.985] [Core] [INFO] [star.star_manager:1131]: Loading plugin opencode_bridge ...
+  [14:49:00.065] [Core] [INFO] [star.star_manager:1215]: Plugin opencode_bridge (v1.7.0) by OpenCode: 把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度
+  [14:49:00.065] [Core] [INFO] [star.base:44]: Plugin opencode_bridge log level: INFO.
+  [14:49:00.065] [Core] [INFO] [star.star_manager:1131]: Loading plugin qwenwork_bridge ...
+  [14:49:00.168] [Core] [INFO] [star.star_manager:1215]: Plugin qwenwork_bridge (v1.0.0) by 千问桥接: 让 AstrBot 的 QQ 消息进入本机千问办公（QwenWork）助手的独立会话，并把回复与进度推回 QQ
+  [14:49:00.168] [Core] [INFO] [star.base:44]: Plugin qwenwork_bridge log level: INFO.
+  [14:49:00.168] [Core] [INFO] [star.star_manager:1131]: Loading plugin watchmode ...
+  [14:49:00.226] [Core] [INFO] [star.star_manager:1215]: Plugin watchmode (1.0.0) by OpenCode: 手表模式：开启后拦截机器人及插件发送的纯文本消息，把同一批文本合并渲染成一张
+  [14:49:00.226] [Core] [INFO] [star.base:44]: Plugin watchmode log level: INFO.
+  [14:49:00.324] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot ...
+  [14:49:00.338] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot (4.4.0) by AstrBot Team: AstrBot's internal plugin, providing some basic capabilities.
+  [14:49:00.338] [Core] [INFO] [star.star_manager:1131]: Loading plugin builtin_commands ...
+  [14:49:00.355] [Core] [INFO] [star.star_manager:1215]: Plugin builtin_commands (0.0.1) by Soulter: AstrBot's internal plugin, providing all built-in commands such as /reset.
+  [14:49:00.581] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+  [14:49:04.092] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.

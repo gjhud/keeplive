@@ -1,0 +1,10 @@
+QQ was iconic (minimized): True
+ShowWindow SW_RESTORE: True
+IsIconic now: False
+rect=(1,1,854,581) size=853x580
+PrintWindow flag=2 ok=True err=5
+[qq_restored_pw_2] 853x580 mean=235.41 max=255 nonblack=99.77% colors=19113 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\qq_restored_pw_2.png
+PrintWindow flag=0 ok=True err=5
+[qq_restored_pw_0] 853x580 mean=225.25 max=255 nonblack=99.39% colors=18588 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\qq_restored_pw_0.png
+re-minimize SW_MINIMIZE(6): True
+IsIconic after: True

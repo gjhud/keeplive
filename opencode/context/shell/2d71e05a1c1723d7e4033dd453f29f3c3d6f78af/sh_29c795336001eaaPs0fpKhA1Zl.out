@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+IndexError: list index out of range
+ 195:                                               self._ok(ok, "已激活 " + hits[0][1][:40])):
+ 196:                         yield r
+ 197: 
+ 198:         elif sub == "proc":
+ 199:             if not rest:
+ 200:                 async for r in self._reply(event, "进程名？"):
+ 201:                     yield r
+ 202:             else:
+ 203:                 ok, d = winui.bring_process_front(rest[0])
+ 204:                 async for r in self._reply(event, self._ok(ok, d)):
+ 205:                     yield r
+ 206: 
+ 207:         else:
+ 208:             async for r in self._reply(event, "未知子命令 %r，用 /clicker help" % sub):
+ 209:                 yield r
+ 210: 
+ 211:     # ---------- LLM 工具 ----------
+ 212: 
+ 213:     @llm_tool(name="clicker")
+ 214:     async def tool_clicker(self, event: AstrMessageEvent, action: str, arg: str = ""):
+ 215:         """控制本机鼠标键盘与窗口。
+ 216: 
+ 217:         Args:
+ 218:             action: pos/size/move/click/dbl/type/key/hotkey/wheel/windows/find/front/focus/proc
+ 219:             arg: 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题
+ 220:         """
+ 221:         async for r in self.clicker_cmd(event, arg="%s %s" % (action, arg)):
+ 222:             yield r

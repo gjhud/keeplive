@@ -1,0 +1,11 @@
+GetCursorPos ok: 0 err: 5 pt: 0 0
+current process session id: 2
+os.getpid: 14788
+foreground hwnd: None
+== qwinsta ==
+ SESSIONNAME       USERNAME                 ID  STATE   TYPE        DEVICE 
+ services                                    0  Disc                        
+ console                                     1  Conn                        
+>                  Administrator             2  Disc                        
+ rdp-tcp                                 65536  Listen                      
+

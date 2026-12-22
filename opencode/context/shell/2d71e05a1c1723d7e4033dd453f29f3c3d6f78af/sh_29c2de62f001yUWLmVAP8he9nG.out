@@ -1,0 +1,36 @@
+== grep json for provider id keys ==
+  HIT data\cmd_config.json
+  HIT data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+  HIT data\plugins\astrbot_plugin_congling\tests\data\cmd_config.json
+  HIT data\plugins\data\cmd_config.json
+== lite provider entry ==
+{
+  "id": "openai-responses_1/sensenova-6.8-flash-lite",
+  "enable": true,
+  "provider_source_id": "openai-responses_1",
+  "model": "sensenova-6.8-flash-lite",
+  "modalities": [
+    "text",
+    "image",
+    "tool_use"
+  ],
+  "custom_extra_body": {},
+  "max_context_tokens": 128000
+}
+== provider_sources ==
+{
+  "provider": "openai",
+  "type": "openai_responses",
+  "provider_type": "chat_completion",
+  "key": [
+    "sk-reDAbrIE79M3q9Vel8Tug19gK9FxlE12"
+  ],
+  "api_base": "https://token.sensenova.cn/v1/",
+  "timeout": 120,
+  "proxy": "",
+  "custom_headers": {},
+  "id": "openai-responses_1",
+  "enable": true
+}
+== preferences table ==
+  cols: ['created_at', 'updated_at', 'id', 'scope', 'scope_id', 'key', 'value']

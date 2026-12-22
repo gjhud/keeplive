@@ -1,0 +1,80 @@
+cua-driver 0.76.8 â€?cross-platform computer-use automation driver
+Usage: cua-driver [SUBCOMMAND] [OPTIONS]
+Subcommands: mcp, list-tools, describe, call, serve, stop, revoke, status, config, telemetry, recording, update, check-update, doctor, diagnose, permissions, autostart, skills, manifest, kwin-capture, extension, perception, channel, cursor-theme, cursor, sessions, history, connect, mcp-config, test
+
+permissions options (macOS):
+  cua-driver permissions status   Show whether Cua Driver can use your mouse and keyboard (Accessibility)
+                                  and see your screen (Screen Recording). Never asks for anything. If Cua
+                                  Driver isn't running, it starts briefly in the background to check, so
+                                  the answer is Cua Driver's own, not your terminal's. Add --json for data.
+  cua-driver permissions grant    Open a short guide that walks you through both switches in System
+                                  Settings, one at a time, then takes a test screenshot to confirm.
+  cua-driver permissions vnc      For a Mac nobody is sitting at: screenshot, click and type through its
+                                  Screen Sharing (VNC) server, so the owner (or an agent they authorize)
+                                  can approve the prompts that `permissions grant` raises. Runs on any OS:
+    shot <out.png>                Save the screen. Coordinates below are pixels in this image.
+    click <x> <y> --label <text>  Click, and log what the click approves.
+    type-env <NAME>               Type the value of environment variable NAME, then Return.
+    --server <host[:port]>        Default $CUA_VNC_SERVER, port 5900. Credentials come only from
+                                  CUA_VNC_USER and CUA_VNC_PASSWORD, never from the command line.
+
+Updating cua-driver:
+  cua-driver check-update         Ask GitHub whether a newer release is available. Read-only.
+                                  Default output is human-friendly text.
+    --json                        Emit a machine-readable JSON payload (same shape as the
+                                  check_for_update MCP tool). Hermes branches on update_available.
+    --no-cache                    Skip the 1-hour on-disk cache and force a fresh GitHub round-trip.
+  cua-driver update               Same check as above, then suggest --apply if outdated.
+    --apply                       Download + install the latest release via the canonical installer.
+    --json                        Emit the structured check payload (does not change --apply behaviour).
+  cua-driver channel status      Show the saved stable/nightly update channel.
+  cua-driver channel set <name>  Save stable or nightly; run update --apply to switch binaries.
+    --json                        Emit machine-readable channel state.
+
+autostart options (Windows-only today):
+  cua-driver autostart enable     Register a logon Scheduled Task so serve starts at every interactive logon.
+  cua-driver autostart disable    Remove the autostart entry. No-op if not registered.
+  cua-driver autostart status     Print whether the entry is registered + whether the daemon is running.
+  cua-driver autostart kick       Start the entry now without re-logging.
+
+kwin-capture options (Linux, KDE Plasma Wayland):
+  cua-driver kwin-capture status  Show whether exact KWin window capture and activation is on.
+  cua-driver kwin-capture on      Turn it on; no restart. On KWin 6.7 and older this also writes
+                                  the desktop entry KWin checks. A screenshot Deny saved in the desktop
+                                  portal keeps it off; add --override-portal-deny to ignore that.
+                                  It also loads the Cua KWin helper, when that is installed, and
+                                  has KWin start it with every session.
+  cua-driver kwin-capture off     Turn it off from the next call, remove the desktop entry, and
+                                  unload the helper.
+
+skills options (agent skill-pack management, opt-in):
+  cua-driver skills install       Fetch the versioned skill pack from GitHub Releases and symlink it
+                                  into each detected agent's skills/ dir (Claude Code, Codex, Prime Agent,
+                                  OpenClaw, OpenCode, DeepSeek Harness). Idempotent. Never overwrites existing user links.
+  cua-driver skills update        Re-fetch the skill pack from GitHub, refreshing the local copy + links.
+  cua-driver skills uninstall     Remove the agent symlinks. Add --all to also delete the local copy.
+  cua-driver skills status        Report local install state + per-agent link state. Read-only.
+  cua-driver skills path          Print where the local skill pack lives.
+  --from main                     (install only) Fetch latest from main branch instead of the tagged release.
+
+extension options (SIGNED TARGET-SPECIFIC CATALOGS):
+  Verified installs check publisher identity plus exact catalog, archive, manifest,
+  file, original/converted model hashes, component notices, and source revisions.
+  Ed25519 key validity windows and publisher-signed key rotation prevent rollback.
+  Inspect previews license, corresponding source, and provenance first.
+  Install, update, and remove support macOS, Linux, and Windows.
+  cua-driver extension list [--json]
+  cua-driver extension inspect <name> --catalog <catalog.json> [--json]
+  cua-driver extension status [name] [--self-test] [--json]
+  cua-driver extension install <name> --catalog <catalog.json>
+  cua-driver extension update <name> --catalog <catalog.json>
+  cua-driver extension remove <name>
+  Developer only: replace --catalog with --archive <tar.gz> --allow-unsigned-local
+  Compatibility aliases: extension info <name>; extension path <name>
+
+local perception (read-only, no Driver action authority):
+  cua-driver perception parse --image <png> --capture <capture.json> --json
+  The capture file supplies source metadata only; the image is never registered as a reusable capture.
+
+agent authorization (serve only):
+  --no-automation-prompts        Refuse scripting actions without granted macOS Automation consent.

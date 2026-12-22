@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Temp\2\wbwork\read_last_error.py", line 5, in <module>
+    con = sqlite3.connect("file:%s?mode=ro" % db.replace("\\", "/"), uri=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file

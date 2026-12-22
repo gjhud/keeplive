@@ -1,0 +1,16 @@
+== screenshot-related files ==
+  C:\Users\Administrator\Desktop\KARDS资料\KARDS_官方规则_原样.md | 截图 | 1985 bytes
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\capwin.ps1 | PrintWindow | 1075 bytes
+  C:\Users\Administrator\Desktop\备份\bilikards_20261222_005753\main.py | 截图 | 156841 bytes
+total: 3
+== cua_pkg tree (depth 3) ==
+  \cua_pkg
+  \cua_pkg\cua-driver-rs-0.76.8-windows-x86_64
+     cua-cursor-theme.exe
+     cua-driver-uia.exe
+     cua-driver.exe
+     cua_driver_abi.h
+     cua_driver_node_runtime.node
+     cua_driver_sdk.dll
+     LICENSE
+     THIRD_PARTY_NOTICES.md

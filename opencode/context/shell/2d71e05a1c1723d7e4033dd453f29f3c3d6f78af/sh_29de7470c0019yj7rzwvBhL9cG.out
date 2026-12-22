@@ -1,0 +1,101 @@
+===== list_windows rc=0 =====
+stdout: {
+  "_legacy_windows": [
+    {
+      "height": 28,
+      "is_on_screen": false,
+      "minimized": true,
+      "pid": 268,
+      "title": "QQ",
+      "width": 160,
+      "window_id": 2753622,
+      "x": -32000,
+      "y": -32000
+    },
+    {
+      "height": 1080,
+      "is_on_screen": false,
+      "minimized": false,
+      "pid": 5968,
+      "title": "Windows 输入体验",
+      "width": 1920,
+      "window_id": 131512,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 1600,
+      "is_on_screen": true,
+      "minimized": false,
+      "pid": 5316,
+      "title": "Program Manager",
+      "width": 2560,
+      "window_id": 65804,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "current_space_id": null,
+  "windows": [
+    {
+      "app_name": "QQ.exe",
+      "bounds": {
+        "height": 28,
+        "width": 160,
+        "x": -32000,
+        "y": -32000
+      },
+      "is_on_screen": false,
+      "layer": 0,
+      "minimized": true,
+      "pid": 268,
+      "title": "QQ",
+      "window_id": 2753622,
+      "z_index": 2
+    },
+    {
+      "app_name": "TextInputHost.exe",
+      "bounds": {
+        "height": 1080,
+        "width": 1920,
+        "x": 0,
+        "y": 0
+      },
+      "is_on_screen": false,
+      "layer": 0,
+      "minimized": false,
+      "pid": 5968,
+      "title": "Windows 输入体验",
+      "window_id": 131512,
+      "z_index": 1
+    },
+    {
+      "app_name": "explorer.exe",
+      "bounds": {
+        "height": 1600,
+        "width": 2560,
+        "x": 0,
+        "y": 0
+      },
+    
+===== get_desktop_state rc=1 =====
+stdout: Desktop screenshot failed: This PC's desktop isn't on screen: its Remote Desktop session is disconnected, so Windows stopped drawing it. Reconnect, or sign in at the PC itself. To leave a remote PC reachable, end Remote Desktop with `tscon %sessionname% /dest:console` (as administrator) instead of closing the window. (BitBlt: 句柄无效。 (0x80070006))
+
+  NO FILE C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\cua_desktop.png
+===== get_window_state rc=0 =====
+stdout: {
+  "app_name": "QQ.exe",
+  "coordinate_frame": "window",
+  "pid": 268,
+  "screenshot_error": "cannot capture minimized window 0x2a0456: it has no rendered content. Call bring_to_front with this window_id to restore it first. The PrintWindow GDI path and the screen-region BitBlt fallback both return an all-black bitmap for iconic windows.",
+  "window_bounds": {
+    "height": 28,
+    "width": 160,
+    "x": -32000,
+    "y": -32000
+  },
+  "window_id": 2753622,
+  "window_title": "QQ"
+}
+
+  NO FILE C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\cua_qq.png

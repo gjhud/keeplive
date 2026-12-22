@@ -1,0 +1,77 @@
+== top-level ==
+DIR  HQ2 
+FILE KARDS_pak侦察摘要.txt 4855
+DIR  KARDS资料 
+FILE Microsoft Edge.lnk 2362
+FILE OpenCode.lnk 2396
+DIR  SetIcons 
+FILE WorkBuddy.lnk 2407
+FILE _FModel.exe 53675493
+FILE _MainWindow.xaml 71690
+DIR  __pycache__ 
+FILE _analyze.py 777
+FILE _compat.md 24606
+FILE _ctx.py 1279
+FILE _ctx_out.txt 3097
+FILE _exekay.py 1036
+FILE _exekay_out.txt 1592
+FILE _fmodel_game.py 1517
+FILE _fmodel_game.txt 17000
+FILE _fmodel_kards.py 934
+FILE _fmodel_kards.txt 10044
+FILE _fmodel_menu.py 1467
+FILE _fmodel_menu.txt 51039
+FILE _fmodel_src_AesManager.xaml 5425
+FILE _fmodel_src_AesManagerViewModel.cs 4100
+FILE _fmodel_src_CUE4ParseViewModel.cs 87035
+FILE _fmodel_src_SettingsView.xaml 71871
+FILE _fmodel_ui.py 1519
+FILE _fmodel_ui.txt 15444
+FILE _hashoracle.py 1081
+FILE _hashoracle.txt 418
+FILE _keytest.py 2786
+FILE _keytest_out.txt 1648
+FILE _memkey.py 3654
+FILE _memkey_v2.py 8483
+FILE _memkey_v3.py 7360
+FILE _paes.py 3744
+FILE _probe.py 2770
+FILE _probe_out.txt 813
+FILE _tail4k.bin 4096
+DIR  cards_split 
+DIR  cua_pkg 
+FILE desktop.ini 282
+FILE 千问办公.lnk 1408
+DIR  备份 
+FILE 备份_20261221_170251.zip 27139579
+DIR  异画 
+DIR  总部 
+DIR  文档归档 
+DIR  新建文件夹 
+DIR  更新日志 
+DIR  独立 KD原图集 Mk.II 
+DIR  萌娘百科KARDS 
+DIR  阵营图标svg 
+DIR  静冈离线版 
+== keyword hits (depth<=3, text-ish files <=2MB) ==
+  C:\Users\Administrator\Desktop\_fmodel_src_AesManager.xaml -> mss
+  C:\Users\Administrator\Desktop\_fmodel_src_SettingsView.xaml -> mss
+  C:\Users\Administrator\Desktop\_MainWindow.xaml -> mss
+  C:\Users\Administrator\Desktop\cua_pkg\cua-driver-rs-0.76.8-windows-x86_64\THIRD_PARTY_NOTICES.md -> pixel
+  C:\Users\Administrator\Desktop\KARDS资料\KARDS_官方规则_原样.md -> 截图
+  C:\Users\Administrator\Desktop\KARDS资料\KARDS重排攻击_分位签名方案.md -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\KARDS马赛克重排难题记录.txt -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\QQ模拟KARDS对局AstrBot插件大纲.md -> 捕获
+  C:\Users\Administrator\Desktop\KARDS资料\问题.txt -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\board_render_backup_v2.py -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\board_render_backup_v3.py -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\board_render_backup_v4.py -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\board_render_backup_v5.py -> 像素
+  C:\Users\Administrator\Desktop\KARDS资料\识图引擎_测试文件\capwin.ps1 -> PrintWindow
+  C:\Users\Administrator\Desktop\备份\bilikards_20261222_005753\card_adversarial_search.py -> 像素,画面
+  C:\Users\Administrator\Desktop\备份\bilikards_20261222_005753\main.py -> 截图
+  C:\Users\Administrator\Desktop\文档归档\kards_shuffle_quantile_prototype.py -> pixel
+  C:\Users\Administrator\Desktop\萌娘百科KARDS\KARDS.html -> GDI
+  C:\Users\Administrator\Desktop\萌娘百科KARDS\条件胜利卡.txt -> 像素
+  C:\Users\Administrator\Desktop\萌娘百科KARDS\集换式卡牌游戏.txt -> 像素,画面
+total hits: 20

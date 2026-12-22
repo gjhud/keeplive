@@ -1,0 +1,8 @@
+QQ IsIconic: True
+cua-driver.exe : Cua Driver daemon is not running
+所在位置 行:1 字符: 401
++ ... t -First 5; & "C:\Users\Administrator\Desktop\cua_pkg\cua-driver-rs-0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cua Driver daemon is not running:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

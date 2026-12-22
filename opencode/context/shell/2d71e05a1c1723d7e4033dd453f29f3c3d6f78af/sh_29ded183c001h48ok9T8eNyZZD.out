@@ -1,0 +1,17 @@
+py_compile exit: 0
+plugin module: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\main.py
+tool docstring first lines: ['控制本机鼠标键盘与窗口。', '', 'Args:', '    action (str): pos/size/move/click/dbl/type/key/hotkey/wheel/windows/find/front/focus/proc/shot', '    arg (str): 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题，shot 传窗口标题片段（不传抓前台窗口）']
+[21:25:02.304] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+== /clicker shot QQ ==
+[21:25:02.304] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  Text('截图 QQ (853x580, 非黑 99.8%, 19113 色, 1368 ms，已临时恢复并还原最小化)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212502')
+  Image('C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212502.png')
+image file: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_212502.png size: (853, 580) bytes: 87130
+QQ IsIconic after shot: True
+== tool_clicker(action='shot', arg='QQ') ==
+  Text('截图 QQ (853x580, 非黑 99.8%, 19113 色, 1310 ms，已临时恢复并还原最小化)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212503')
+  Image('C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212503.png')
+== /clicker shot NoSuchWindowXYZ ==
+  Text("没找到标题含 'NoSuchWindowXYZ' 的窗口")
+== /clicker help contains shot ==
+help has shot line: True

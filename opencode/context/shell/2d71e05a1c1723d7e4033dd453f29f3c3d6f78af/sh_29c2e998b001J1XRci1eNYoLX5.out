@@ -1,0 +1,11 @@
+===== data\cmd_config.json
+   openai-responses timeout= 120 api_base= https://discovery-api.intern-ai.org.cn/v1
+   openai-responses_1 timeout= 300 api_base= https://token.sensenova.cn/v1/
+   zhipu timeout= 120 api_base= https://open.bigmodel.cn/api/paas/v4
+   model.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   model.fallback = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+===== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+   model.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   model.fallback = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+== log idle ==
+idle seconds: 3

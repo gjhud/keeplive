@@ -1,0 +1,110 @@
+ 185: 
+ 186:     def snapshot(self) -> dict[str, Any]:
+ 187:         # 最近一次实际检索合并后的命中数（预算裁剪前），不是全库条数。
+ 188:         return {"recall": dict(self._recall), "subject": dict(self._subject_diag)}
+ 189: 
+ 190:     # ------------------------------------------------------------ 会话水位
+ 191:     async def _water(self, session_id: str) -> int:
+ 192:         row = await self.store.fetch_one(
+ 193:             "SELECT last_msg_row FROM inject_cursor WHERE persona_id=? AND session_id=?",
+ 194:             (self.config.persona_id, session_id),
+ 195:         )
+ 196:         return int(row.get("last_msg_row") or 0) if row else 0
+ 197: 
+ 198:     async def _set_water(self, session_id: str, row_id: int) -> None:
+ 199:         await self.store.execute(
+ 200:             "INSERT INTO inject_cursor(persona_id, session_id, last_msg_row, last_atom_ids, updated_at) "
+ 201:             "VALUES(?,?,?,'[]',?) "
+ 202:             "ON CONFLICT(persona_id, session_id) DO UPDATE SET "
+ 203:             "last_msg_row=excluded.last_msg_row, updated_at=excluded.updated_at",
+ 204:             (self.config.persona_id, session_id, int(row_id), int(time.time())),
+ 205:         )
+ 206: 
+== actor_ref ==
+   1: """Stable identity keys. Names never participate; missing identity stays empty."""
+   2: 
+   3: from __future__ import annotations
+   4: 
+   5: import hashlib
+   6: import json
+   7: from typing import Any
+   8: from urllib.parse import quote, unquote
+   9: 
+  10: 
+  11: def _text(value: Any) -> str:
+  12:     return "" if value is None else str(value).strip()
+  13: 
+  14: 
+  15: def platform_key(platform: Any) -> str:
+  16:     value = _text(platform).lower()
+  17:     # webchat = 内置对话页，跟 QQ 是同一个人，记忆不该分家。
+  18:     # qq_official / qq_guild = QQ 官方机器人平台，同样归入 qq，记忆共用一套身份键。
+  19:     return {
+  20:         "aiocqhttp": "qq",
+  21:         "onebot": "qq",
+  22:         "onebot_v11": "qq",
+  23:         "webchat": "qq",
+  24:         "qq_official": "qq",
+  25:         "qqguild": "qq",
+  26:         "qq_guild": "qq",
+  27:     }.get(value, value)
+  28: 
+  29: 
+  30: def _part(value: Any) -> str:
+  31:     return quote(_text(value), safe="", encoding="utf-8", errors="replace")
+  32: 
+  33: 
+  34: def subject_ref(platform: Any, user_id: Any) -> str:
+  35:     platform = platform_key(platform)
+  36:     return f"user:{_part(platform)}:{_part(user_id)}" if platform and _text(user_id) else ""
+  37: 
+  38: 
+  39: def session_ref(platform: Any, kind: Any, id: Any) -> str:
+  40:     platform, kind = platform_key(platform), _text(kind).lower()
+  41:     if not platform or kind not in {"group", "private"} or not _text(id):
+  42:         return ""
+  43:     return f"session:{_part(platform)}:{kind}:{_part(id)}"
+  44: 
+  45: 
+  46: def actor_ref(platform: Any = None, user_id: Any = None, *, persona_id: Any = None) -> str:
+  47:     if _text(persona_id):
+  48:         return f"bot:{_part(persona_id)}"
+  49:     if _text(user_id) in {"bot", "__self__"} or _text(user_id).startswith("bot:"):
+  50:         return ""  # A bot identity requires an explicit persona, never a display name.
+  51:     return subject_ref(platform, user_id)
+  52: 
+  53: 
+  54: def event_key(source_type: Any, source_id: Any, sub_id: Any = "") -> str:
+  55:     parts = [_text(source_type), _text(source_id), _text(sub_id)]
+  56:     payload = json.dumps(parts, ensure_ascii=True, separators=(",", ":"))
+  57:     return "event:" + hashlib.sha256(payload.encode("ascii")).hexdigest()
+  58: 
+  59: 
+  60: def parse_ref(value: str, prefix: str) -> tuple[str, ...]:
+  61:     parts = str(value or "").split(":")
+  62:     size = 4 if prefix == "session" else 3
+  63:     if len(parts) != size or parts[0] != prefix or not all(parts):
+  64:         return ()
+  65:     return tuple(unquote(part) for part in parts[1:])
+  66: 
+  67: 
+  68: def resolved_refs(row: dict, platforms: set[str], senders: set[str]) -> tuple[str, str, str, str]:
+  69:     """Resolve only a unique platform and evidence actor, shared by backfill/writes."""
+  70:     # 空串是"没记录"，default 是 AstrBot 的默认平台名，两者都不算真实平台。
+  71:     # 真实库里同一会话会同时出现 `qq` / `default` / 空值，不剔掉就永远算不出唯一平台。
+  72:     known = {p for p in platforms if _text(p) and p != "default"}
+  73:     platform = next(iter(known)) if len(known) == 1 else ""
+  74:     subject = _text(row.get("subject_id"))
+  75:     if subject == "__self__" or row.get("scope") == "self":
+  76:         about = actor_ref(persona_id=row.get("persona_id"))
+  77:     elif subject and not (row.get("session_kind") == "group" and subject == _text(row.get("session_id"))) and (
+  78:         subject.isascii() and subject.isdigit() or subject in senders
+  79:     ):
+  80:         about = subject_ref(platform, subject)
+  81:     else:
+  82:         about = ""
+  83:     where = session_ref(platform, row.get("session_kind"), row.get("session_id"))
+  84:     known_senders = {x for x in senders if _text(x)}
+  85:     sender = next(iter(known_senders)) if len(known_senders) == 1 else ""
+  86:     who = actor_ref(platform, sender, persona_id=row.get("persona_id") if sender == "bot" else None)
+  87:     return about, where, who, "resolved" if about and where else "legacy"

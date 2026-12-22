@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextvars
+import os
+import time
+
 from astrbot.api import llm_tool, logger
 from astrbot.api.event import AstrMessageEvent, MessageChain, filter
 from astrbot.api.star import Star, register
 from astrbot.core.star.filter.command import GreedyStr
 
-from . import winui
+from . import shot, winui
+
+# True 时处于 LLM 工具调用（tool_clicker）上下文：yield 纯字符串作为工具结果，
+# 不 yield event.plain_result / event.image_result（后者会被 AstrBot 当成
+# tool_direct_result 直接发到聊天并中止 agent loop）。
+_TOOL_MODE = contextvars.ContextVar("clicker_tool_mode", default=False)
 
 HELP = (
     "点击插件用法：\n"
@@ -25,7 +35,8 @@ HELP = (
     "/clicker find <标题片段>      按标题找窗口\n"
     "/clicker front                当前前台窗口\n"
     "/clicker focus <标题片段>      激活窗口并带到前台\n"
-    "/clicker proc <进程名>        把某进程的窗口带到前台"
+    "/clicker proc <进程名>        把某进程的窗口带到前台\n"
+    "/clicker shot [标题片段]      按窗口抓真实像素存 PNG；不传抓前台窗口"
 )
 
 
@@ -52,8 +63,11 @@ class ClickerPlugin(Star):
     def _ok(flag, detail):
         return "[ok] %s" % detail if flag else "[fail] %s" % detail
 
-    def _reply(self, event, text):
-        yield event.plain_result(text)
+    async def _reply(self, event, text):
+        if _TOOL_MODE.get():
+            yield text
+        else:
+            yield event.plain_result(text)
 
     # ---------- 命令入口 ----------
 
@@ -204,6 +218,64 @@ class ClickerPlugin(Star):
                 async for r in self._reply(event, self._ok(ok, d)):
                     yield r
 
+        elif sub in ("shot", "screenshot", "cap"):
+            kw = " ".join(rest).strip()
+            fallback_note = ""
+            if kw:
+                hits = winui.find_window(title=kw)
+                if not hits:
+                    async for r in self._reply(event, "没找到标题含 %r 的窗口" % kw):
+                        yield r
+                    return
+                hwnd, title = hits[0]
+            else:
+                hwnd = winui.foreground_hwnd()
+                title = winui.foreground_title() if hwnd else ""
+                if not hwnd:
+                    # 断开的 RDP 会话没有前台窗口，回退取最上层可见业务窗口
+                    hwnd, title = winui.top_window()
+                    if not hwnd:
+                        async for r in self._reply(
+                                event, "当前没有可抓的可见窗口；请带窗口标题：/clicker shot <标题片段>"):
+                            yield r
+                        return
+                    fallback_note = "当前无前台窗口，改抓最上层可见窗口 "
+            now = time.time()
+            out_path = os.path.join(
+                shot.default_shot_dir(),
+                "shot_%s_%03d.png" % (time.strftime("%Y%m%d_%H%M%S", time.localtime(now)),
+                                      int(now * 1000) % 1000))
+            ok, info = await asyncio.to_thread(
+                shot.capture_window, hwnd, out_path, restore_after=False)
+            if not ok:
+                async for r in self._reply(
+                        event, self._ok(False, "截图 %s: %s" % (title[:40], info))):
+                    yield r
+                return
+            nb = ("%.1f" % info["nonblack_pct"]) if info["nonblack_pct"] is not None else "?"
+            cols = info["colors"] if info["colors"] is not None else "?"
+            extra = "，已恢复到前台并保持显示" if info.get("restored_from_minimized") else ""
+            mode_note = "；" + fallback_note.strip() if fallback_note else ""
+            if _TOOL_MODE.get():
+                # 工具调用：首行就是截图保存路径，LLM 可直接取用该路径读图/转发
+                msg = "保存路径: %s\n窗口: %s (%dx%d, 非黑 %s%%, %s 色, %d ms%s%s)" % (
+                    info["path"], title[:40], info["width"], info["height"],
+                    nb, cols, info["elapsed_ms"], extra, mode_note)
+            else:
+                msg = "%s%s (%dx%d, 非黑 %s%%, %s 色, %d ms%s%s)\n保存路径: %s" % (
+                    fallback_note or "截图 ", title[:40], info["width"], info["height"],
+                    nb, cols, info["elapsed_ms"], extra, mode_note, info["path"])
+            async for r in self._reply(event, msg):
+                yield r
+            if _TOOL_MODE.get():
+                # 工具调用只把文本结果交给 LLM，图片不直接发到聊天
+                return
+            try:
+                yield event.image_result(info["path"])
+            except Exception as e:
+                async for r in self._reply(event, "图片回传失败：%s" % e):
+                    yield r
+
         else:
             async for r in self._reply(event, "未知子命令 %r，用 /clicker help" % sub):
                 yield r
@@ -215,8 +287,12 @@ class ClickerPlugin(Star):
         """控制本机鼠标键盘与窗口。
 
         Args:
-            action: pos/size/move/click/dbl/type/key/hotkey/wheel/windows/find/front/focus/proc
-            arg: 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题
+            action (str): pos/size/move/click/dbl/type/key/hotkey/wheel/windows/find/front/focus/proc/shot
+            arg (str): 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题，shot 传窗口标题片段（不传先抓前台窗口，无前台则取最上层可见窗口）
         """
-        async for r in self.clicker_cmd(event, arg="%s %s" % (action, arg)):
-            yield r
+        token = _TOOL_MODE.set(True)
+        try:
+            async for r in self.clicker_cmd(event, arg="%s %s" % (action, arg)):
+                yield r
+        finally:
+            _TOOL_MODE.reset(token)

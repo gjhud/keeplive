@@ -1,0 +1,80 @@
+ 700: 
+ 701:             desc = docstring.description.strip() if docstring.description else ""
+ 702:             tool = llm_tools.spec_to_func(llm_tool_name, args, desc, awaitable)
+ 703:             registering_agent._agent.tools.append(tool)
+ 704: 
+ 705:         return awaitable
+ 706: 
+ 707:     return decorator
+ 708: 
+ 709: 
+ 710: class RegisteringAgent:
+ 711:     """用于 Agent 注册"""
+ 712: 
+ 713:     def llm_tool(self, *args, **kwargs):
+ 714:         kwargs["registering_agent"] = self
+ 715:         return register_llm_tool(*args, **kwargs)
+ 716: 
+ 717:     def __init__(self, agent: Agent[Any]) -> None:
+ 718:         self._agent = agent
+ 719: 
+ 720: 
+ 721: def register_agent(
+ 722:     name: str,
+ 723:     instruction: str,
+ 724:     tools: list[str | FunctionTool] | None = None,
+ 725:     run_hooks: BaseAgentRunHooks[Any] | None = None,
+ 726: ):
+ 727:     """注册一个 Agent
+ 728: 
+ 729:     Args:
+ 730:         name: Agent 的名称
+ 731:         instruction: Agent 的指令
+ 732:         tools: Agent 使用的工具列表
+ 733:         run_hooks: Agent 运行时的钩子函数
+ 734: 
+ 735:     """
+ 736:     tools_ = tools or []
+ 737: 
+ 738:     def decorator(awaitable: Callable[..., Awaitable[Any]]):
+ 739:         AstrAgent = Agent[Any]
+ 740:         agent = AstrAgent(
+ 741:             name=name,
+ 742:             instructions=instruction,
+ 743:             tools=tools_,
+ 744:             run_hooks=run_hooks or BaseAgentRunHooks[Any](),
+ 745:         )
+ 746:         handoff_tool = HandoffTool(agent=agent)
+ 747:         handoff_tool.handler = awaitable
+ 748:         llm_tools.func_list.append(handoff_tool)
+ 749:         return RegisteringAgent(agent)
+ 750: 
+ 751:     return decorator
+ 752: 
+ 753: 
+ 754: def register_on_decorating_result(**kwargs):
+ 755:     """在发送消息前的事件"""
+ 756: 
+ 757:     def decorator(awaitable):
+ 758:         _ = get_handler_or_create(
+ 759:             awaitable,
+ 760:             EventType.OnDecoratingResultEvent,
+ 761:             **kwargs,
+ 762:         )
+ 763:         return awaitable
+ 764: 
+ 765:     return decorator
+ 766: 
+ 767: 
+ 768: def register_after_message_sent(**kwargs):
+ 769:     """在消息发送后的事件"""
+ 770: 
+ 771:     def decorator(awaitable):
+ 772:         _ = get_handler_or_create(
+ 773:             awaitable,
+ 774:             EventType.OnAfterMessageSentEvent,
+ 775:             **kwargs,
+ 776:         )
+ 777:         return awaitable
+ 778: 
+ 779:     return decorator

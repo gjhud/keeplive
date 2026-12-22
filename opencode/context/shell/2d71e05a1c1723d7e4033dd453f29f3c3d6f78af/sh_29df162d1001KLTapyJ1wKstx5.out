@@ -1,0 +1,57 @@
+now: 21:29:32
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  astrbot_plugin_clicker
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:28:24.552] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\shot.py')}
+  [21:28:24.552] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:28:24.552] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:28:24.552] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:28:24.552] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:28:24.567] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:28:24.597] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:28:24.597] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:28:24.597] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [21:28:34.786] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:28:34.786] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:28:34.786] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:28:34.786] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:28:34.786] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:28:34.808] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:28:34.833] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:28:34.837] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:28:34.837] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [21:28:39.832] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:28:39.832] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:28:39.834] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:28:39.834] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:28:39.834] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:28:39.850] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:28:39.866] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:28:39.866] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:28:39.866] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [21:28:48.799] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:28:48.799] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:28:48.799] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:28:48.799] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:28:48.799] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:28:48.819] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:28:48.836] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:28:48.836] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:28:48.836] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+
+Name    Length LastWriteTime      
+----    ------ -------------      
+shot.py   9619 2026/12/22 21:28:24
+main.py  10753 2026/12/22 21:28:48
+
+
+QQ now IsIconic: False rect: (1, 1, 854, 581)

@@ -1,0 +1,115 @@
+  45: 13. 不用「用户/聊天对象/对方」代替已知姓名；第三人身份无法确认时宁可不抽，不根据人名创建用户。
+  46: 14. evidence 必须是支持该事实的 user 消息序号，至少一个，不能编造。不要把提问「你困吗」记成「我困了」。
+  47: 15. 主体必须唯一命中证据中的发言者 ID 或已确认别名；同名无法区分时不抽。
+  48: 16. 句首人称必须纠正：人类说「我今天很累」应写成「当前昵称今天很累」；
+  49:     只有明确关于 {bot_name} 的用户陈述才可写成「我…」，不得把用户自述移到 __self__。
+  50: 17. 证据必须支持 text 的具体内容、肯否与主体，不是仅仅出现相关词。尽量保留陈述原话。
+  51: 
+  52: 聊天记录：
+  53: {conversation}
+  54: """
+  55: 
+  56: MAX_INPUT_CHARS = 6000
+  57: 
+  58: 
+  59: class MemoryExtractor:
+  60:     def __init__(self, plugin: Any) -> None:
+  61:         self.plugin = plugin
+  62:         self.config = plugin.cfg
+  63:         # 本次抽取是否真的拿到并解析了模型输出；失败时不能推进对话水位
+  64:         self.last_ok = False
+  65:         # 上一次真正送进模型的 turn 下标，用来决定水位推到哪里
+  66:         self.consumed_turns: list[int] = []
+  67: 
+  68:     async def extract(self, turns: list[dict[str, Any]]) -> list[MemoryDraft]:
+  69:         self.last_ok = False
+  70:         if not turns:
+  71:             return []
+  72:         bot_name = await narrator_name(self.plugin)
+  73:         conversation, consumed = self._render(turns, bot_name=bot_name, persona_id=self.config.persona_id)
+  74:         self.consumed_turns = consumed
+  75:         if not conversation.strip():
+  76:             return []
+  77: 
+  78:         provider = self._provider()
+  79:         if provider is None:
+  80:             return []
+  81: 
+  82:         try:
+  83:             max_atoms = int(self.config.int("memory.max_atoms_per_extract", 10))
+  84:         except (TypeError, ValueError):
+  85:             max_atoms = 10
+  86:         max_atoms = max(1, min(max_atoms, 30))
+  87: 
+  88:         # 不能用 str.format：PROMPT 里的 JSON 示例带花括号，会被当成占位符
+  89:         # 直接抛 KeyError('"kind"')，历史上记忆一条都没写进去就是这个原因。
+  90:         prompt = (
+  91:             PROMPT.replace("{today}", clock.fmt("%Y-%m-%d", ))
+  92:             .replace("{bot_name}", bot_name)
+  93:             .replace("{max_atoms}", str(max_atoms))
+  94:             .replace("{conversation}", conversation)
+  95:         )
+  96:         try:
+  97:             resp = await provider.text_chat(prompt=prompt, contexts=[])
+  98:             raw = str(getattr(resp, "completion_text", "") or "")
+  99:         except Exception as exc:
+ 100:             logger.warning(f"[congling] 记忆抽取调用失败: {exc_brief(exc)}")
+ 101:             return []
+ 102: 
+ 103:         payload = self._parse(raw)
+ 104:         # 解析成功（哪怕返回空数组）才允许推水位；只有 "[" 不算
+ 105:         self.last_ok = isinstance(payload, list)
+ 106:         if payload is None:
+ 107:             payload = []
+ 108:         try:
+ 109:             await self.plugin.store.kv_set(
+ 110:                 "memory:last_raw",
+ 111:                 {"at": int(time.time()), "raw_len": len(raw), "items": len(payload), "head": raw[:240]},
+ 112:             )
+ 113:         except Exception:
+ 114:             pass
+ 115:         drafts: list[MemoryDraft] = []
+ 116:         for item in payload[: max(1, max_atoms)]:
+ 117:             if not isinstance(item, dict):
+ 118:                 continue
+ 119:             text = str(item.get("text") or "").strip()
+ 120:             if len(text) < 4:
+ 121:                 continue
+ 122:             try:
+ 123:                 confidence = float(item.get("confidence", 0.7))
+ 124:             except (TypeError, ValueError):
+ 125:                 confidence = 0.7
+ 126:             if confidence < 0.5:
+ 127:                 continue
+ 128:             try:
+ 129:                 importance = float(item.get("importance", 0.5))
+ 130:             except (TypeError, ValueError):
+ 131:                 importance = 0.5
+ 132:             drafts.append(
+ 133:                 MemoryDraft(
+ 134:                     kind=str(item.get("kind") or "fact")[:20],
+ 135:                     text=text[:300],
+ 136:                     subject=str(item.get("subject") or "")[:40],
+ 137:                     keywords=[str(word)[:20] for word in (item.get("keywords") or []) if word][:8],
+ 138:                     importance=max(0.0, min(1.0, importance)),
+ 139:                     confidence=max(0.0, min(1.0, confidence)),
+ 140:                     time_hint=str(item.get("time_hint") or "")[:40],
+ 141:                     evidence_msg_ids=[str(x)[:40] for x in (item.get("evidence") or [])][:5],
+ 142:                     level=self._level_of(item),
+ 143:                     level_reason=str(item.get("level_reason") or "")[:160],
+ 144:                     level_tags=[str(t)[:20] for t in (item.get("level_tags") or []) if str(t).strip()][:6],
+ 145:                 )
+ 146:             )
+ 147:         return drafts
+ 148: 
+ 149:     # ------------------------------------------------------------ 工具
+ 150:     @staticmethod
+ 151:     def _level_of(item: dict[str, Any]) -> int:
+ 152:         """模型给的等级只在 1~5 时可信；拿不准就返回 0，让 LevelJudge 从重要度推。"""
+ 153:         try:
+ 154:             value = int(float(item.get("level", 0) or 0))
+ 155:         except (TypeError, ValueError):
+ 156:             return 0
+ 157:         return value if 1 <= value <= 5 else 0
+ 158: 
+ 159:     def _provider(self) -> Any:

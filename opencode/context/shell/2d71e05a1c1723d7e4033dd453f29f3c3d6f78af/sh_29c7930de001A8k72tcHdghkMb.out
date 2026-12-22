@@ -1,0 +1,97 @@
+== lines 14:37:44 - 14:37:50 ==
+[14:37:44.854] [Core] [INFO] [core.core_lifecycle:167]: AstrBot v4.29.4
+[14:37:45.046] [Core] [INFO] [core.persona_mgr:64]: Loaded 2 personas.
+[14:37:45.111] [Core] [INFO] [star.star_manager:306]: Plugin data has neither main.py nor data.py; skipping it.
+[14:37:45.111] [Core] [INFO] [star.star_manager:306]: Plugin web_access has neither main.py nor web_access.py; skipping it.
+[14:37:45.111] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1144]: Traceback (most recent call last):
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM �������� data.plugins.astrbot_plugin_clicker.main_clicker �Ĳ��� action ȱ������ע�͡�
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker from plugin astrbot_plugin_clicker
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker.winui from plugin astrbot_plugin_clicker
+[14:37:45.175] [Core] [INFO] [star.star_manager:809]: Removed handler: clicker_cmd
+[14:37:45.175] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_computer_use ...
+[14:37:45.272] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_computer_use log level: INFO.
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_control
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_list_windows
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_observe
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_click
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_type
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_scroll_drag
+[14:37:45.272] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_window_action
+[14:37:45.272] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_congling ...
+[14:37:45.442] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+[14:37:45.448] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+[14:37:45.448] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+[14:37:45.467] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by ��ˮ & ��ɽ: �����԰桿�ٷ�Ⱥ 577084969 / 951213204����籿�ʼ�����ѡ������졹�������ˡ����˻�������־���ࡢ��ּ��ᵭ���ĳ��ڼ��䣨�������� / �øж� / �û����� / �����ϵ����������Ϣ�������ϲ�ת��/����/��Ƭ/����������ҹ���Σ����ۻ�˯������˯�߽׶Ρ�ֻ�� REM ���Σ����ռǣ��ز�ֻ������ʵ�������Σ����������ˣ��������㣩��ʵ�ò�ѯ���߼���QQ ��չ���ռ�˵˵��ͼ / ���Ѷ�̬ / ���۵��� / ǩ�� / ���Ͽ� / ��ͷ�񣩣���һ���׿��ӻ�������塣���ж��������������ͼ���ɰѼ��仭����ͼ�����汾��ַ������ٷ�
+[14:37:45.467] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[14:37:45.480] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[14:37:45.545] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+[14:37:45.560] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[14:37:45.560] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[14:37:45.608] [Core] [WARN] [v4.29.4] [star.context:481]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[14:37:45.608] [Core] [WARN] [v4.29.4] [provider.manager:310]: Provider openai-responses_1/sensenova-6.8-flash-lite was not found. Its provider or model ID may have been changed.
+[14:37:45.619] [astrbot_plugin_congling] [INFO] [night.state:81]: [congling] ��ҹ����δ����
+[14:37:45.627] [astrbot_plugin_congling] [INFO] [capability.registry:46]: [congling] ����ע����ɣ�12 ��
+[14:37:45.648] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:317]: [congling] Ⱥ�ܾ��������� / ���� / ��Ⱥ��ӭ / ���
+[14:37:45.689] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:162]: [congling] ���������˸�=AstrBot ��ǰ�˸� ģʽ=auto | �ⲿ������ޣ���λ����
+[14:37:45.689] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_life ...
+== clicker load history ==
+[14:37:45.111] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  File "C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins\astrbot_plugin_clicker\main.py", line 34, in <module>
+  File "C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins\astrbot_plugin_clicker\main.py", line 213, in ClickerPlugin
+ValueError: LLM �������� data.plugins.astrbot_plugin_clicker.main_clicker �Ĳ��� action ȱ������ע�͡�
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM �������� data.plugins.astrbot_plugin_clicker.main_clicker �Ĳ��� action ȱ������ע�͡�
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker from plugin astrbot_plugin_clicker
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker.winui from plugin astrbot_plugin_clicker
+== plugin dir ==
+exists: True
+   FIRED_LOG.md
+   __init__.py
+   __pycache__
+   _conf_schema.json
+   main.py
+   metadata.yaml
+   shot.py
+   uia.py
+   winui.py
+== main.py head ==
+  1: """点击插件。/clicker <子命令>，同时暴露为 LLM 工具 clicker。"""
+  2: 
+  3: from __future__ import annotations
+  4: 
+  5: from astrbot.api import llm_tool, logger
+  6: from astrbot.api.event import AstrMessageEvent, MessageChain, filter
+  7: from astrbot.api.star import Star, register
+  8: from astrbot.core.star.filter.command import GreedyStr
+  9: 
+ 10: from . import winui
+ 11: 
+ 12: HELP = (
+ 13:     "点击插件用法：\n"
+ 14:     "/clicker pos                  当前鼠标位置\n"
+ 15:     "/clicker size                 屏幕分辨率\n"
+ 16:     "/clicker move <x> <y>         移动鼠标\n"
+ 17:     "/clicker click [x y] [left|right|middle]\n"
+ 18:     "                              点击，不传坐标点当前位置\n"
+ 19:     "/clicker dbl [x y]            双击\n"
+ 20:     "/clicker type <文本>          输入文本\n"
+ 21:     "/clicker key <键>             按键，如 enter / tab / a\n"
+ 22:     "/clicker hotkey <组合>        组合键，如 ctrl+s\n"
+ 23:     "/clicker wheel <up|down> [圈数]\n"
+ 24:     "/clicker windows              列出可见窗口\n"
+ 25:     "/clicker find <标题片段>      按标题找窗口\n"
+ 26:     "/clicker front                当前前台窗口\n"
+ 27:     "/clicker focus <标题片段>      激活窗口并带到前台\n"
+ 28:     "/clicker proc <进程名>        把某进程的窗口带到前台"
+ 29: )
+ 30: 
+ 31: 
+ 32: @register("astrbot_plugin_clicker", "AstrBot",
+ 33:          "本机鼠标键盘与窗口控制，供 LLM 调用", "1.0.0")
+ 34: class ClickerPlugin(Star):
+ 35:     def __init__(self, context, config=None):
+ 36:         super().__init__(context, config)
+ 37:         self.config = config or {}
+ 38: 
+ 39:     # ---------- 解析工具 ----------
+ 40: 

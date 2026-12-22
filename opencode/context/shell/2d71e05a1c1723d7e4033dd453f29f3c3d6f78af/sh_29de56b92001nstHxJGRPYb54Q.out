@@ -1,0 +1,49 @@
+cua-driver.exe : Cua Driver daemon is not running
+所在位置 行:1 字符: 150
++ ... -rs-0.76.8-windows-x86_64\cua-driver.exe"; & $exe status 2>&1 | Selec ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cua Driver daemon is not running:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+==== doctor ====
+[ok  ] binary: cua-driver 0.76.8 (x86_64-windows)
+         git: afa160b60648
+         sha256: eba788d346fbc61325d14f4b4bdc772b65a5a26683687008e7baa8599ef64503
+[ok  ] install dir: \\?\C:\Users\Administrator\Desktop\cua_pkg\cua-driver-rs-0.76.8-windows-x86_64\cua-driver.exe
+         argv exe:  C:\Users\Administrator\Desktop\cua_pkg\cua-driver-rs-0.76.8-windows-x86_64\cua-driver.exe
+         resolved:  \\?\C:\Users\Administrator\Desktop\cua_pkg\cua-driver-rs-0.76.8-windows-x86_64\cua-driver.exe
+[ok  ] home dir: C:\Users\Administrator\.cua-driver (1 release dir cached)
+[ok  ] telemetry: enabled via default (install-id present)
+[warn] interactive session: session 2: input desktop is not the user Default desktop (session=2; window_station=attached; thread_desktop=Default; input_desktop=error(OpenInputDesktop: 鎷掔粷璁块棶銆?(0x80070005)); foreground_hwnd=0)
+         this usually means the RDP/console session is locked or disconnected; reconnect, use tscon-to-console, or boot the disposable GUI VM with an unlocked console session.
+[ok  ] UI Automation: CoCreateInstance(CUIAutomation) succeeded
+[ok  ] EnumWindows visible: 3 windows
+==== call help ====
+Invoke an MCP tool through the running daemon.
+
+Requires a Cua Driver daemon. JSON arguments may be passed as a positional JSON object or through stdin.
+
+Usage: cua-driver call [OPTIONS] <tool-name> [<json-args>]
+
+Arguments:
+  <tool-name>  Name of the MCP tool to invoke.
+  <json-args>  JSON object for the tool input schema. If omitted, stdin is read when piped.
+
+Options:
+  --screenshot-out-file <path>  Write the first image content block from the response to this path.
+  --socket <string>             Override the daemon socket or named-pipe path.
+  --text                        Print the result's text content instead of its structured JSON, for tools whose output is text (for example get_guide).
+
+Examples:
+  # Call a tool with no arguments
+  cua-driver call list_apps
+  # Click at window coordinates
+  cua-driver call click '{"pid":844,"x":100,"y":200}'
+  # Save the screenshot from a tool response
+  cua-driver call get_window_state '{"pid":844,"window_id":10725}' --screenshot-out-file state.png
+  # Print a tool's text output (guides, summaries) instead of its structured JSON
+  cua-driver call --text get_guide '{"topic":"overview"}'
+  # Read only what changed since an earlier snapshot_id
+  cua-driver call get_window_state '{"pid":844,"window_id":10725,"since":"s0000002a"}'
+  # Return the structured elements instead of the markdown tree
+  cua-driver call get_window_state '{"pid":844,"window_id":10725,"tree_format":"elements"}'

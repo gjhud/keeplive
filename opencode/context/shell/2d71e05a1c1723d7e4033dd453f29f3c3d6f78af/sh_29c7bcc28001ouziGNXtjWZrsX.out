@@ -1,0 +1,91 @@
+[1077]
+1078:     async def _handle_api_error(
+1079:         self,
+1080:         e: Exception,
+1081:         payloads: dict,
+1082:         context_query: list,
+1083:         func_tool: ToolSet | None,
+1084:         chosen_key: str,
+1085:         available_api_keys: list[str],
+1086:         retry_cnt: int,
+1087:         max_retries: int,
+1088:         image_fallback_used: bool = False,
+1089:     ) -> tuple:
+1090:         """处理API错误并尝试恢复"""
+1091:         if "429" in str(e):
+1092:             logger.warning(
+1093:                 f"API 调用过于频繁，尝试使用其他 Key 重试。当前 Key: {chosen_key[:12]}",
+1094:             )
+1095:             # 最后一次不等待
+1096:             if retry_cnt < max_retries - 1:
+1097:                 await asyncio.sleep(1)
+1098:             if chosen_key in available_api_keys:
+1099:                 available_api_keys.remove(chosen_key)
+1100:             if len(available_api_keys) > 0:
+1101:                 chosen_key = random.choice(available_api_keys)
+1102:                 return (
+1103:                     False,
+1104:                     chosen_key,
+1105:                     available_api_keys,
+1106:                     payloads,
+1107:                     context_query,
+1108:                     func_tool,
+1109:                     image_fallback_used,
+1110:                 )
+1111:             raise e
+1112:         if "maximum context length" in str(e) or "context length" in str(e).lower():
+1113:             logger.warning(
+1114:                 f"上下文长度超过限制。尝试弹出最早的记录然后重试。当前记录条数: {len(context_query)}",
+1115:             )
+1116:             await self.pop_record(context_query)
+1117:             payloads["messages"] = context_query
+1118:             return (
+1119:                 False,
+1120:                 chosen_key,
+1121:                 available_api_keys,
+1122:                 payloads,
+1123:                 context_query,
+1124:                 func_tool,
+1125:                 image_fallback_used,
+1126:             )
+1127:         if "The model is not a VLM" in str(e):  # siliconcloud
+1128:             if image_fallback_used or not self._context_contains_image(context_query):
+1129:                 raise e
+1130:             # 尝试删除所有 image
+1131:             return await self._fallback_to_text_only_and_retry(
+1132:                 payloads,
+1133:                 context_query,
+1134:                 chosen_key,
+1135:                 available_api_keys,
+1136:                 func_tool,
+1137:                 "model_not_vlm",
+1138:                 image_fallback_used=True,
+1139:             )
+1140:         if self._is_content_moderated_upload_error(e):
+1141:             if image_fallback_used or not self._context_contains_image(context_query):
+1142:                 raise e
+1143:             return await self._fallback_to_text_only_and_retry(
+1144:                 payloads,
+1145:                 context_query,
+1146:                 chosen_key,
+1147:                 available_api_keys,
+1148:                 func_tool,
+1149:                 "image_content_moderated",
+1150:                 image_fallback_used=True,
+1151:             )
+1152:         if self._is_invalid_attachment_error(e):
+1153:             if image_fallback_used or not self._context_contains_image(context_query):
+1154:                 raise e
+1155:             return await self._fallback_to_text_only_and_retry(
+1156:                 payloads,
+1157:                 context_query,
+1158:                 chosen_key,
+1159:                 available_api_keys,
+1160:                 func_tool,
+1161:                 "invalid_attachment",
+1162:                 image_fallback_used=True,
+1163:             )
+1164: 
+1165:         if (
+1166:             "Function calling is not enabled" in str(e)
+1167:             or ("tool" in str(e).lower() and "support" in str(e).lower())

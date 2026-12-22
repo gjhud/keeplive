@@ -1,0 +1,13 @@
+find_window('QQ') hits: [(2753622, 'QQ')]
+target hwnd: 2753622 title: QQ
+before: IsWindow= True IsIconic= True visible= True
+before rect: (-32000, -32000, -31840, -31972)
+before foreground hwnd: None
+ShowWindow(SW_RESTORE): True err: 5
+BringWindowToTop: True err: 5 SetForegroundWindow: False err: 5
+after: IsIconic= False visible= True
+after rect: (1, 1, 854, 581) size: (853, 580)
+after foreground hwnd: None
+  visible 1: hwnd=2753622 title=QQ iconic=False
+  visible 2: hwnd=131512 title=Windows 输入体验 iconic=False
+  visible 3: hwnd=65804 title=Program Manager iconic=False

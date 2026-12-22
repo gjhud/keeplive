@@ -1,0 +1,28 @@
+   4: 内部再分给 extractor / retriever / atom store / maintenance。
+   8:   → 一轮结束回写（after_sent） → 静默触发抽取（_extract_session）
+  30: from .extractor import MemoryExtractor
+  53:         self.extractor = MemoryExtractor(plugin)
+  67:         self._extracting: set[str] = set()
+ 103:                     await self._extract_session(session_id, force=True)
+ 134:             batch = max(4, self.config.int("memory.batch_extract_size", 20))
+ 135:             idle = self.config.int("memory.idle_extract_seconds", 120)
+ 136:             min_turns = max(2, self.config.int("memory.min_extract_turns", 4))
+ 138:             batch, idle, min_turns = 20, 120, 4
+ 158:             if count >= batch or (quiet >= idle and count >= min_turns):
+ 159:                 await self._extract_session(session_id)
+ 474:             batch_size = max(4, self.config.int("memory.batch_extract_size", 20))
+ 477:                 await self._extract_session(session_id)
+ 539:     async def _extract_session(self, session_id: str, force: bool = False) -> None:
+ 544:         if session_id in self._extracting:
+ 554:             min_turns = max(2, self.config.int("memory.min_extract_turns", 4))
+ 556:             min_turns = 4
+ 557:         if not force and len(rows) < min_turns:
+ 560:         self._extracting.add(session_id)
+ 561:         turns = [
+ 580:             drafts = await self.extractor.extract(turns)
+ 582:             ok = bool(getattr(self.extractor, "last_ok", False))
+ 585:                     "memory:last_extract",
+ 589:                         "turns": len(turns),
+ 606:                 await self.store.kv_set("memory:last_extract_filter", {
+ 622:                 used = getattr(self.extractor, "consumed_turns", None)
+ 639:             self._extracting.discard(session_id)

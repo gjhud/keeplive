@@ -1,0 +1,2 @@
+ 191:     async def _water(self, session_id: str) -> int:
+ 198:     async def _set_water(self, session_id: str, row_id: int) -> None:

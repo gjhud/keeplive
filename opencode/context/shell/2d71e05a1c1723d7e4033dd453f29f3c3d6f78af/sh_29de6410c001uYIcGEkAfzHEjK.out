@@ -1,0 +1,11 @@
+screen BitBlt ok: False err: 5 screen: 2560 1600
+[screen-bitblt] size=2560x1600 mean=0.00 max=0 nonblack=0.00% sampled_colors=1 file=C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\screen_bitblt.png
+QQ hwnd pid: 268 tid: 14064
+QQ visible: True
+PrintWindow flag=2 rect=(-32000,-32000,-31840,-31972) size=160x28
+  PrintWindow ok: True err: 5
+[printwindow-2] size=160x28 mean=255.00 max=255 nonblack=100.00% sampled_colors=1 file=C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\qq_pw_2.png
+PrintWindow flag=0 rect=(-32000,-32000,-31840,-31972) size=160x28
+  PrintWindow ok: True err: 5
+[printwindow-0] size=160x28 mean=200.13 max=255 nonblack=100.00% sampled_colors=160 file=C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\qq_pw_0.png
+PIL.ImageGrab EXC: OSError screen grab failed

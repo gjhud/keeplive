@@ -1,0 +1,12 @@
+time: 14:38:13
+== procs ==
+
+   Id Name    StartTime           MemMB
+   -- ----    ---------           -----
+16672 astrbot 2026/12/22 14:37:20     4
+
+
+port 6185: 10496
+== errors after 14:37 ==
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1144]: Traceback (most recent call last):
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM ???????? data.plugins.astrbot_plugin_clicker.main_clicker ????? action ???????????

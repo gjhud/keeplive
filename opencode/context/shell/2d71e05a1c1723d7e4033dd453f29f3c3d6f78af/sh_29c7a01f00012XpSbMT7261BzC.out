@@ -1,0 +1,90 @@
+ 159:     def _provider(self) -> Any:
+ 160:         provider_id = self.config.str("memory.llm_provider_id", "")
+ 161:         try:
+ 162:             if provider_id:
+ 163:                 provider = self.plugin.context.get_provider_by_id(provider_id)
+ 164:                 if provider is not None:
+ 165:                     return provider
+ 166:             return self.plugin.context.get_using_provider()
+ 167:         except Exception:
+ 168:             return None
+ 169: 
+ 170:     @staticmethod
+ 171:     def _render(turns: list[dict[str, Any]], limit: int = MAX_INPUT_CHARS, *,
+ 172:                 bot_name: str = "", persona_id: str = "") -> tuple[str, list[int]]:
+ 173:         """拼成对话文本，同时返回**真的被送进模型**的那些 turn 下标。
+ 174: 
+ 175:         以前是先拼全文再在 prompt 里切 [:6000]，切掉的尾巴没人知道，
+ 176:         水位却照样推到整批末尾 —— 那部分内容等于被静默丢弃。
+ 177:         """
+ 178:         lines: list[str] = []
+ 179:         used: list[int] = []
+ 180:         total = 0
+ 181:         for turn in turns:
+ 182:             is_user = turn.get("role") == "user"
+ 183:             text = str(turn.get("text") or "").strip().replace("\n", " ")
+ 184:             if not text:
+ 185:                 continue
+ 186:             stamp = ""
+ 187:             if turn.get("ts"):
+ 188:                 stamp = clock.fmt("%m-%d %H:%M", int(turn["ts"]))
+ 189:             # 群里要能看出是谁说的，否则事实会记到别人头上
+ 190:             name = str(turn.get("sender_name") or "").strip()
+ 191:             sid = str(turn.get("sender_id") or "").strip()
+ 192:             actor = str(turn.get("actor_ref") or actor_ref(turn.get("platform"), sid,
+ 193:                         persona_id=persona_id if not is_user else None))
+ 194:             who = (f"user {name or sid or '身份未知'} (ID={sid}, actor_ref={actor or 'unresolved'})" if is_user
+ 195:                    else f"assistant {bot_name or actor or '身份未知'} (ID={persona_id}, actor_ref={actor or 'unresolved'}；仅上下文)")
+ 196:             line = f"[{turn.get('idx', 0)}] {stamp} {who}: {text}"
+ 197:             if lines and total + len(line) + 1 > limit:
+ 198:                 break
+ 199:             lines.append(line)
+ 200:             used.append(int(turn.get("idx", 0)))
+ 201:             total += len(line) + 1
+ 202:         return "\n".join(lines), used
+ 203: 
+ 204:     @staticmethod
+ 205:     def _parse(raw: str) -> list[Any] | None:
+ 206:         """解析成功返回 list（可能为空），失败返回 None。"""
+ 207:         raw = (raw or "").strip()
+ 208:         if not raw:
+ 209:             return None
+ 210:         # 去掉 ```json 包裹
+ 211:         raw = re.sub(r"^```[a-zA-Z]*\s*", "", raw)
+ 212:         raw = re.sub(r"\s*```$", "", raw)
+ 213:         start = raw.find("[")
+ 214:         end = raw.rfind("]")
+ 215:         if start == -1 or end == -1 or end <= start:
+ 216:             return None
+ 217:         try:
+ 218:             data = json.loads(raw[start : end + 1])
+ 219:         except ValueError:
+ 220:             logger.warning("[congling] 记忆抽取返回不是合法 JSON")
+ 221:             return None
+ 222:         return data if isinstance(data, list) else []
+== responses source text_chat ==
+32: # context window for completion when max_output_tokens is omitted, which
+35: _MAX_OUTPUT_TOKENS = 16384
+57: ``Unsupported Responses input item type: 'reasoning'``, so replay is
+88: raw_value = extra_body.get("max_output_tokens")
+90: extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+95: extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+97: if value <= 0 or value > self._MAX_OUTPUT_TOKENS:
+98: extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+100: def _convert_chat_messages_to_response_input(
+105: """Convert AstrBot's OpenAI chat history to Responses input items.
+117: A list of Responses API input items.
+121: response_input: list[dict] = []
+140: response_input.append(
+206: content_parts.append({"type": "input_text", "text": text})
+220: "type": "input_image",
+226: if part_type in {"audio_url", "input_audio"}:
+231: {"type": "input_text", "text": "[Audio]"}
+241: response_input.extend(reasoning_items)
+247: response_input.append(
+272: response_input.append(
+281: return response_input
+337: "input": self._convert_chat_messages_to_response_input(context_query),
+341: payloads["input"] = self._sanitize_input_call_ids(payloads["input"])
+348: def _sanitize_input_call_ids(response_input: list[dict]) -> list[dict]:
+373: for item in response_input:

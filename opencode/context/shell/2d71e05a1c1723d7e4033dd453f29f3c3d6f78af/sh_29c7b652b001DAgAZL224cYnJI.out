@@ -1,0 +1,7 @@
+template chars: 1483
+conversation chars: 3719
+final prompt chars: 5168
+[real-prompt-string] HTTP 200 3.3s len=1591
+   head: {"id":"chatcmpl-569188c59ed64887931d9fc595d1f3f1","object":"response","created_at":1797921663,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":16384,
+[real-prompt-msgs] HTTP 200 1.3s len=1125
+   head: {"id":"chatcmpl-087baad405914f8cbc1e5df45e52462a","object":"response","created_at":1797921666,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":16384,

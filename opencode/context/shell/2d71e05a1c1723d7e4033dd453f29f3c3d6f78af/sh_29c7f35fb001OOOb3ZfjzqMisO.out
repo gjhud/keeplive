@@ -1,0 +1,2 @@
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\humanize\persona.py : 210 : async def display_name(self) -> str:
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\memory\subject.py : 835 : async def display_name(self, subject_key: str) -> str:

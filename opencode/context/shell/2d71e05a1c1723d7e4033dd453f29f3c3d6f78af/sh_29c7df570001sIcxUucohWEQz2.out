@@ -1,0 +1,30 @@
+== tmp copy sizes ==
+
+Name             Length
+----             ------
+congling.db           0
+== source sizes ==
+avatar                 
+backups                
+congling.db     4296704
+congling.db-shm   32768
+congling.db-wal 4128272
+== header of source db (first 16 bytes) ==
+使用“1”个参数调用“ReadAllBytes”时发生异常:“文件“C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_congling\congli
+ng.db”正由另一进程使用，因此该进程无法访问此文件。”
+所在位置 行:1 字符: 347
++ ... bytes) =="; $b=[System.IO.File]::ReadAllBytes("C:\Users\Administrator ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : IOException
+ 
+使用“3”个参数调用“GetString”时发生异常:“数组不能为空。
+参数名: bytes”
+所在位置 行:1 字符: 476
++ ... gling\congling.db"); [System.Text.Encoding]::ASCII.GetString($b,0,16)
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+ 
+
+

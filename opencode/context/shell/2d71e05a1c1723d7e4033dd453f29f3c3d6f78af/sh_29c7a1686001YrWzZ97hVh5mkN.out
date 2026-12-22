@@ -1,0 +1,65 @@
+ 285:         prompt: str | None,
+ 286:         image_urls: list[str] | None = None,
+ 287:         audio_urls: list[str] | None = None,
+ 288:         contexts: list[dict] | list[Message] | None = None,
+ 289:         system_prompt: str | None = None,
+ 290:         tool_calls_result: ToolCallsResult | list[ToolCallsResult] | None = None,
+ 291:         model: str | None = None,
+ 292:         extra_user_content_parts: list[ContentPart] | None = None,
+ 293:         **kwargs: Any,
+ 294:     ) -> tuple[dict, list[dict]]:
+ 295:         """Build a stateless Responses API payload and replayable context.
+ 296: 
+ 297:         Args:
+ 298:             prompt: Current user prompt.
+ 299:             image_urls: Image references attached to the prompt.
+ 300:             audio_urls: Audio references attached to the prompt.
+ 301:             contexts: Existing AstrBot conversation history.
+ 302:             system_prompt: System-level instructions for this request.
+ 303:             tool_calls_result: Function calls and their returned outputs.
+ 304:             model: Optional per-request model override.
+ 305:             extra_user_content_parts: Additional user content blocks.
+ 306:             **kwargs: Reserved provider request arguments.
+ 307: 
+ 308:         Returns:
+ 309:             The Responses payload and its chat-format source context.
+ 310:         """
+ 311:         context_query = copy.deepcopy(self._ensure_message_to_dicts(contexts))
+ 312:         if prompt is not None:
+ 313:             context_query.append(
+ 314:                 await self.assemble_context(
+ 315:                     prompt or "",
+ 316:                     image_urls,
+ 317:                     audio_urls,
+ 318:                     extra_user_content_parts,
+ 319:                 )
+ 320:             )
+ 321: 
+ 322:         for message in context_query:
+ 323:             if isinstance(message, dict):
+ 324:                 message.pop("_no_save", None)
+ 325: 
+ 326:         if tool_calls_result:
+ 327:             if isinstance(tool_calls_result, ToolCallsResult):
+ 328:                 context_query.extend(tool_calls_result.to_openai_messages())
+ 329:             else:
+ 330:                 for result in tool_calls_result:
+ 331:                     context_query.extend(result.to_openai_messages())
+ 332: 
+ 333:         if self._context_contains_image(context_query):
+ 334:             context_query = await self._materialize_context_image_parts(context_query)
+ 335: 
+ 336:         payloads: dict[str, Any] = {
+ 337:             "input": self._convert_chat_messages_to_response_input(context_query),
+ 338:             "model": model or self.get_model(),
+ 339:             "store": False,
+ 340:         }
+ 341:         payloads["input"] = self._sanitize_input_call_ids(payloads["input"])
+ 342:         if system_prompt:
+ 343:             payloads["instructions"] = system_prompt
+ 344: 
+ 345:         return payloads, context_query
+ 346: 
+ 347:     @staticmethod
+ 348:     def _sanitize_input_call_ids(response_input: list[dict]) -> list[dict]:
+ 349:         """Rewrite call_ids of function_call / function_call_output items.

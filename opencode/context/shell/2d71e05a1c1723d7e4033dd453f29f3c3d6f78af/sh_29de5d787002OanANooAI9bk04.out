@@ -1,0 +1,15 @@
+PIL True
+mss False
+numpy True
+win32gui True
+cv2 True
+pyautogui True
+dxcam False
+bettercam False
+winrt False
+comtypes False
+== visible windows ==
+screen (2560, 1600)
+(2753622, 'QQ')
+(131512, 'Windows 输入体验')
+(65804, 'Program Manager')

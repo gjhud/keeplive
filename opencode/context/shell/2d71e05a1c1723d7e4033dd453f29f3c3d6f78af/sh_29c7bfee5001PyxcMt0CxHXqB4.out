@@ -1,0 +1,70 @@
+ 630:                     TEIRerankProvider as TEIRerankProvider,
+ 631:                 )
+ 632:             case "system_one_decision":
+ 633:                 from .sources.system_one_decision_source import (
+ 634:                     SystemOneDecisionProvider as SystemOneDecisionProvider,
+ 635:                 )
+ 636: 
+ 637:     def get_merged_provider_config(self, provider_config: dict) -> dict:
+ 638:         """获取 provider 配置和 provider_source 配置合并后的结果
+ 639: 
+ 640:         Returns:
+ 641:             dict: 合并后的 provider 配置，key 为 provider id，value 为合并后的配置字典
+ 642:         """
+ 643:         pc = copy.deepcopy(provider_config)
+ 644:         provider_source_id = pc.get("provider_source_id", "")
+ 645:         if provider_source_id:
+ 646:             provider_source = None
+ 647:             for ps in self.provider_sources_config:
+ 648:                 if ps.get("id") == provider_source_id:
+ 649:                     provider_source = ps
+ 650:                     break
+ 651: 
+ 652:             if provider_source:
+ 653:                 # 合并配置，provider 的配置优先级更高
+ 654:                 merged_config = {**provider_source, **pc}
+ 655:                 # 保持 id 为 provider 的 id，而不是 source 的 id
+ 656:                 merged_config["id"] = pc["id"]
+ 657:                 pc = merged_config
+ 658:         return pc
+ 659: 
+ 660:     def get_provider_config_by_id(
+ 661:         self,
+ 662:         provider_id: str,
+ 663:         *,
+ 664:         merged: bool = False,
+ 665:     ) -> dict | None:
+ 666:         """Get a provider config by id.
+ 667: 
+ 668:         Args:
+ 669:             provider_id: Provider id to resolve.
+ 670:             merged: Whether to merge provider_source config into the provider config.
+ 671:         """
+ 672:         for provider_config in self.providers_config:
+ 673:             if provider_config.get("id") != provider_id:
+ 674:                 continue
+ 675:             if merged:
+ 676:                 return self.get_merged_provider_config(provider_config)
+ 677:             return copy.deepcopy(provider_config)
+ 678:         return None
+ 679: 
+ 680:     def _resolve_env_key_list(self, provider_config: dict) -> dict:
+ 681:         keys = provider_config.get("key", [])
+ 682:         single_key = isinstance(keys, str)
+ 683:         if single_key:
+ 684:             keys = [keys]
+ 685:         elif not isinstance(keys, list):
+ 686:             return provider_config
+ 687:         resolved_keys = []
+ 688:         for idx, key in enumerate(keys):
+ 689:             if isinstance(key, str) and key.startswith("$"):
+ 690:                 env_key = key[1:]
+ 691:                 if env_key.startswith("{") and env_key.endswith("}"):
+ 692:                     env_key = env_key[1:-1]
+ 693:                 if env_key:
+ 694:                     env_val = os.getenv(env_key)
+ 695:                     if env_val is None:
+ 696:                         provider_id = provider_config.get("id")
+ 697:                         logger.warning(
+ 698:                             f"Provider {provider_id} configuration key[{idx}] "
+ 699:                             f"references environment variable {env_key}, but it is "

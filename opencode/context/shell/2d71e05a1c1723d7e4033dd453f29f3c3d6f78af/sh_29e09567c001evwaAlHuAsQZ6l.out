@@ -1,0 +1,7 @@
+[21:54:36.614] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+[21:54:36.614] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+[21:54:36.647] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+[21:55:07.462] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+[21:55:07.462] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+[21:55:07.494] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+main.py mtime: 21:55:07.384

@@ -1,0 +1,25 @@
+Usage: astrbot [OPTIONS] COMMAND [ARGS]...
+
+  The AstrBot CLI
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  conf      Configuration management commands
+  help      Display help information for commands
+  init      Initialize AstrBot.
+  password  Change the AstrBot dashboard password.
+  plug      Plugin management
+  run       Run AstrBot
+[13:27:34] watcher start, waiting for idle >= 30s
+[14:37:15] idle 31s, restarting
+[14:37:16] pids: 16008
+[14:37:17] old process gone
+[14:37:17] started pid 15208
+[14:38:02] port 6185 listening after 45s
+[14:38:02] port ok = True
+[14:38:07] LOG [14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1144]: Traceback (most recent call last):
+[14:38:07] LOG [14:37:54.999] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+[14:38:07] LOG [14:37:59.955] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.

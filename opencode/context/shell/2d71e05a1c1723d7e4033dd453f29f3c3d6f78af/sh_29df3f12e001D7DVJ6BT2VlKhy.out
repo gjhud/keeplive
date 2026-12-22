@@ -1,0 +1,5 @@
+foreground_hwnd: 0 GetForegroundWindow: None
+== visible windows in EnumWindows (z-order) ==
+ 1 hwnd=2753622    iconic=False class=Chrome_WidgetWin_1           rect=(1,1,854,581) title='QQ'
+ 2 hwnd=131512     iconic=False class=Windows.UI.Core.CoreWindow   rect=(0,0,1920,1080) title='Windows 输入体验'
+ 3 hwnd=65804      iconic=False class=Progman                      rect=(0,0,2560,1600) title='Program Manager'

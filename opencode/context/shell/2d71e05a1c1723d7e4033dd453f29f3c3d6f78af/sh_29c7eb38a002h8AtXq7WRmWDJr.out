@@ -1,0 +1,102 @@
+== perspective narrator_name ==
+   1: """Explicit narrator identity and provenance labels; never rewrite historical prose."""
+   2: 
+   3: from typing import Any
+   4: 
+   5: from astrbot.api import logger
+   6: from ..core.exc import exc_brief
+   7: 
+   8: SELF_SUBJECT = "__self__"
+   9: GENERIC_SUBJECTS = {"", "用户", "聊天对象", "对方", "他", "她", "我"}
+  10: 
+  11: 
+  12: async def narrator_name(plugin: Any) -> str:
+  13:     name = plugin.cfg.str("persona.name", "AstrBot 当前人格") or "AstrBot 当前人格"
+  14:     book = getattr(plugin, "persona", None)
+  15:     if book is not None and hasattr(book, "display_name"):
+  16:         name = await book.display_name() or name
+  17:     return name
+  18: 
+  19: 
+  20: def material_label(subject: str, *, subject_ref: str = "", ref_status: str = "") -> str:
+  21:     if subject == SELF_SUBJECT or subject_ref.startswith("bot:"):
+  22:         return "[主体是我]"
+  23:     if subject_ref.startswith("user:"):
+  24:         return f"[他人：{subject}；不是我的经历]"
+  25:     return "[主体未确认；不能直接认领为我的经历]"
+  26: 
+  27: 
+  28: async def remember_action(plugin: Any, event_type: str, event_id: str, text: str,
+  29:                           *, session_id: str = "", session_kind: str = "",
+  30:                           private_text: str = "", platform: str = "qq",
+  31:                           occurred_at: int | None = None, result: dict | None = None) -> None:
+  32:     memory = getattr(plugin, "memory", None)
+  33:     record = getattr(memory, "record_self_event", None)
+  34:     if record is None:
+  35:         return
+  36:     try:
+  37:         await record(event_type, event_id, text, session_id=session_id, session_kind=session_kind,
+  38:                      private_text=private_text, platform=platform, occurred_at=occurred_at, result=result)
+  39:     except Exception as exc:
+  40:         logger.warning(f"[congling] 自述行为记忆写入失败({event_type}): {exc_brief(exc)}")
+== clock ==
+   1: """全插件唯一的「现在几点」。
+   2: 
+   3: 为什么要有这一个模块：作息窗口、起床点、最晚睡觉、按天切分的日记，原来全都
+   4: 各自调 `time.localtime()`，跟着本机时区走。机器时区一设错，23:30 的疲劳期、
+   5: 08:00 的起床点会一起偏掉，而且面板上显示的钟点还可能是另一个时间。
+   6: 
+   7: 配置项 `clock.source`：
+   8: 
+   9: - `beijing`（默认）：固定 UTC+8。中国没有夏令时，所以它和 `Asia/Shanghai`
+  10:   完全等价，但不需要 `tzdata`——Windows 自带的 Python 没有时区库，
+  11:   为了一个固定偏移去加依赖，会破坏本插件「零强制依赖」的定位。
+  12: - `local`：继续跟本机时区，给不在东八区的人用。
+  13: 
+  14: `time.time()` 不动。它是绝对时间戳，和时区无关。
+  15: """
+  16: 
+  17: from __future__ import annotations
+  18: 
+  19: 
+  20: import time
+  21: from datetime import datetime, timedelta, timezone
+  22: from typing import Any
+  23: 
+  24: # 固定偏移，名字写 CST 只是给日志看的
+  25: BEIJING = timezone(timedelta(hours=8), "CST")
+  26: SOURCES = ("beijing", "local")
+  27: 
+  28: _source = "beijing"
+  29: 
+  30: 
+  31: def configure(config: Any) -> str:
+  32:     """从插件配置读一次。返回最终生效的值。"""
+  33:     raw = ""
+  34:     try:
+  35:         raw = str(config.str("clock.source", "beijing") or "beijing").strip().lower()
+  36:     except Exception:
+  37:         raw = "beijing"
+  38:     return set_source(raw)
+  39: 
+  40: 
+  41: def set_source(name: str) -> str:
+  42:     global _source
+  43:     _source = name if name in SOURCES else "beijing"
+  44:     return _source
+  45: 
+  46: 
+  47: def source() -> str:
+  48:     return _source
+  49: 
+  50: 
+  51: def _tz() -> timezone | None:
+  52:     return BEIJING if _source == "beijing" else None
+  53: 
+  54: 
+  55: def now_dt(ts: float | None = None) -> datetime:
+  56:     """带时区的当前时间（`local` 模式下是不带时区的本地时间）。"""
+  57:     moment = time.time() if ts is None else float(ts)
+  58:     zone = _tz()
+  59:     return datetime.fromtimestamp(moment, zone) if zone else datetime.fromtimestamp(moment)
+  60: 

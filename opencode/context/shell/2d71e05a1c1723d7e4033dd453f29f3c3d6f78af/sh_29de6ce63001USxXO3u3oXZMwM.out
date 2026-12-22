@@ -1,0 +1,9 @@
+tk hwnd: 1311714 rect: 80 80 516 439 winfo: 3082334
+PrintWindow flag=2 ok=True err=0
+[tk_pw_2] 436x359 mean=96.24 max=255 nonblack=94.90% colors=172 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\tk_pw_2.png
+PrintWindow flag=0 ok=True err=0
+[tk_pw_0] 436x359 mean=101.34 max=255 nonblack=99.25% colors=574 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\tk_pw_0.png
+PrintWindow flag=1 ok=True err=0
+[tk_pw_1] 436x359 mean=75.60 max=255 nonblack=85.87% colors=78 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\tk_pw_1.png
+window BitBlt ok: True err: 0
+[tk_bitblt] 436x359 mean=101.34 max=255 nonblack=99.25% colors=574 -> C:\Users\Administrator\AppData\Local\Temp\2\wbwork\capture_test\tk_bitblt.png

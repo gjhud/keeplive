@@ -1,0 +1,79 @@
+   1: import asyncio
+   2: import base64
+   3: import hashlib
+   4: import hmac
+   5: import json
+   6: import re
+   7: import time
+   8: from dataclasses import dataclass, field
+   9: from pathlib import Path
+  10: 
+  11: import aiohttp
+  12: 
+  13: from astrbot.api import llm_tool, logger
+  14: from astrbot.api.event import AstrMessageEvent, filter
+  15: from astrbot.api.star import Star, register
+  16: from astrbot.core.star.filter.command import GreedyStr
+  17: 
+  18: DEFAULT_SERVICE_URL = "http://127.0.0.1:28894"
+  19: DEFAULT_LOCATION = r"C:\Users\Administrator\Documents\默认项目"
+  20: DEFAULT_ALLOWED = ["9409958429924D11CEF91CC938C59FE5"]
+  21: DEFAULT_TITLE = "AstrBot ↔ OpenCode"
+  22: PUSH_LIMIT = 0
+  23: QUESTION_MARKER = "【需答复】"
+  24: MESSAGE_LOOKBACK = 100
+  25: POLL_SECONDS = 2
+  26: 
+  27: HELP = """OpenCode 桥接（我 = 本机编码助手）
+  28: #oc <内容>      把内容交给我处理，完成后自动推送回复
+  29: --"内容"        插话：不等当前任务结束，立刻把内容插到我的下一步（私聊直发或 #oc --"内容"）
+  30: #oc result      重发最近一次结果
+  31: #oc status      查看各对话队列（每个对话单独计数）、当前进度与最近结果
+  32: #oc list        列出会话（序号 + 标题），当前会话用 ● 标记
+  33: #oc switch <序号|标题>  只切换后续消息的会话，不停止当前任务
+  34: #oc stop        中断当前任务并清空排队任务
+  35: #oc new         新建会话，清空上下文
+  36: #oc 答案 <内容>  答复 OpenCode 提出的阻塞式问题（需开启 question_forward）
+  37: #oc help        显示本帮助
+  38: 
+  39: 交流约定：默认中文；结论先行，再给解释与细节；长任务分多条消息主动汇报进度与下一步，
+  40: 不要只在最后回复一次；默认零提问，缺信息自行决策并直接推进。
+  41: 开启 question_forward 后，只有必要的阻塞式问题会以「需答复」发到 QQ，答复后任务继续。
+  42:  输出图片配色：进度/完成汇报白底黑字，【需答复】问题白底黑字+红色边框提醒，渲染按前缀自动识别。"""
+  43: 
+  44: 
+  45: class StaleSessionError(Exception):
+  46:     """任务所属会话已被 #oc new 取代。"""
+  47: 
+  48: 
+  49: class InterruptedError(Exception):
+  50:     """任务被 #oc stop 中断。"""
+  51: 
+  52: 
+  53: @dataclass
+  54: class Job:
+  55:     umo: str
+  56:     text: str
+  57:     timeout: int
+  58:     epoch: int
+  59:     sid: str = ""
+  60:     queued_at: float = field(default_factory=time.monotonic)
+  61:     pushed_ids: set = field(default_factory=set)
+  62:     final_pushed: bool = False
+  63:     progress_at: float = 0.0
+  64:     progress_sig: tuple = None
+  65:     progress_total: int = 0
+  66:     pushed_forms: set = field(default_factory=set)
+  67: 
+  68: 
+  69: def _b64url(raw: bytes) -> str:
+  70:     return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+  71: 
+  72: 
+  73: def _sign_jwt(secret: str, username: str, ttl: int = 3600) -> str:
+  74:     header = _b64url(
+  75:         json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()
+  76:     )
+  77:     payload = _b64url(
+  78:         json.dumps(
+  79:             {"username": username, "exp": int(time.time()) + ttl},

@@ -1,0 +1,95 @@
+   1: import copy
+   2: import inspect
+   3: import json
+   4: from collections.abc import AsyncGenerator
+   5: from typing import Any
+   6: 
+   7: from openai.types.responses import Response
+   8: 
+   9: import astrbot.core.message.components as Comp
+  10: from astrbot import logger
+  11: from astrbot.core.agent.message import ContentPart, Message
+  12: from astrbot.core.agent.tool import ToolSet
+  13: from astrbot.core.exceptions import EmptyModelOutputError
+  14: from astrbot.core.message.message_event_result import MessageChain
+  15: from astrbot.core.provider.entities import LLMResponse, TokenUsage, ToolCallsResult
+  16: 
+  17: from ..headers import build_conversation_headers
+  18: from ..register import register_provider_adapter
+  19: from .openai_source import ProviderOpenAIOfficial
+  20: from .request_retry import retry_provider_request
+  21: 
+  22: 
+  23: @register_provider_adapter(
+  24:     "openai_responses",
+  25:     "OpenAI-compatible Responses API provider adapter",
+  26: )
+  27: class ProviderOpenAIResponses(ProviderOpenAIOfficial):
+  28:     """OpenAI-compatible stateless Responses API provider adapter."""
+  29: 
+  30:     _REASONING_STATE_TYPE = "openai_responses_reasoning"
+  31:     # Some Responses-compatible gateways silently reserve the rest of the
+  32:     # context window for completion when max_output_tokens is omitted, which
+  33:     # makes the total request exceed the model's hard limit. Always send an
+  34:     # explicit, conservative cap.
+  35:     _MAX_OUTPUT_TOKENS = 16384
+  36: 
+  37:     def __init__(self, provider_config: dict, provider_settings: dict) -> None:
+  38:         """Initialize the Responses API client.
+  39: 
+  40:         Args:
+  41:             provider_config: Provider source and model configuration.
+  42:             provider_settings: Global provider settings.
+  43:         """
+  44:         super().__init__(provider_config, provider_settings)
+  45:         self.default_params = inspect.signature(
+  46:             self.client.responses.create,
+  47:         ).parameters.keys()
+  48:         self.preserve_reasoning_items = self._read_bool_setting(
+  49:             "preserve_reasoning_items", False
+  50:         )
+  51: 
+  52:     def _read_bool_setting(self, key: str, default: bool) -> bool:
+  53:         """Read a boolean setting from provider config or global settings.
+  54: 
+  55:         Reasoning items are accepted only by some Responses-compatible models.
+  56:         Replaying them into other models causes
+  57:         ``Unsupported Responses input item type: 'reasoning'``, so replay is
+  58:         disabled by default. Set ``preserve_reasoning_items`` to true on a
+  59:         provider that explicitly supports it.
+  60:         """
+  61:         for source in (self.provider_config, getattr(self, "provider_settings", {})):
+  62:             if not isinstance(source, dict) or key not in source:
+  63:                 continue
+  64:             value = source[key]
+  65:             if isinstance(value, str):
+  66:                 return value.strip().lower() in {"1", "true", "yes", "on"}
+  67:             return bool(value)
+  68:         return default
+  69: 
+  70:     @staticmethod
+  71:     def _field(value: Any, name: str, default: Any = None) -> Any:
+  72:         """Read a field from an SDK model or a plain dictionary.
+  73: 
+  74:         Args:
+  75:             value: SDK model or dictionary to inspect.
+  76:             name: Field name to read.
+  77:             default: Value returned when the field is absent.
+  78: 
+  79:         Returns:
+== manager create ==
+25: from .register import llm_tools, provider_cls_map
+49: self.provider_sources_config: list = config.get("provider_sources", [])
+84: """Default Provider instance. Deprecated; use get_using_provider()."""
+86: """Default speech-to-text Provider. Deprecated; use get_using_provider()."""
+88: """Default text-to-speech Provider. Deprecated; use get_using_provider()."""
+160: async def set_provider(
+244: def _resolve_using_provider(
+318: def get_using_provider(
+340: return self._resolve_using_provider(provider_type, umo, provider_id)
+364: return self._resolve_using_provider(provider_type, umo, provider_id)
+370: await self.load_provider(provider_config)
+456: def dynamic_import_provider(self, type: str) -> None:
+638: """获取 provider 配置和 provider_source 配置合并后的结果
+644: provider_source_id = pc.get("provider_source_id", "")
+645: if provider_source_id:

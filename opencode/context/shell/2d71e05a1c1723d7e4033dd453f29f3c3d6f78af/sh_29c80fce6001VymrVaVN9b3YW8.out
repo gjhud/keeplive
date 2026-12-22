@@ -1,0 +1,6 @@
+zhipu source: {'provider': 'zhipu', 'type': 'zhipu_chat_completion', 'provider_type': 'chat_completion', 'key': ['***'], 'api_base': 'https://open.bigmodel.cn/api/paas/v4', 'timeout': 120, 'proxy': '', 'custom_headers': {}, 'id': 'zhipu', 'enable': True}
+ZHIPU OK in 1.0s len=2 head='[]'
+rows: 93
+first: 3099 12-21 20:42:28 len 4 sender 2FCE820D text-head 摸摸黍黍
+last : 3364 12-22 13:54:05 len 9 sender 2FCE820D
+max len: 95 total chars: 1509

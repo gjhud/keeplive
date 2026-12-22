@@ -1,0 +1,130 @@
+ 390:                 old = str(item.get("call_id") or "")
+ 391:                 if old in remap:
+ 392:                     copied = dict(item)
+ 393:                     copied["call_id"] = remap[old]
+ 394:                     result.append(copied)
+ 395:                 # orphan output (its call was dropped/absent) -> discard
+ 396:                 continue
+ 397:             result.append(item)
+ 398: 
+ 399:         return result
+ 400: 
+ 401:     async def _query(
+ 402:         self,
+ 403:         payloads: dict,
+ 404:         tools: ToolSet | None,
+ 405:         *,
+ 406:         request_max_retries: int | None = None,
+ 407:         conversation_id: str | None = None,
+ 408:     ) -> LLMResponse:
+ 409:         """Send a non-streaming Responses API request.
+ 410: 
+ 411:         Args:
+ 412:             payloads: Prepared Responses API payload.
+ 413:             tools: Functions available to the model.
+ 414:             request_max_retries: Maximum transport-level request attempts.
+ 415: 
+ 416:         Returns:
+ 417:             Normalized AstrBot LLM response.
+ 418: 
+ 419:         Raises:
+ 420:             TypeError: If the SDK returns an unexpected response type.
+ 421:         """
+ 422:         if tools:
+ 423:             response_tools = []
+ 424:             for tool in tools.openai_schema():
+ 425:                 function = tool.get("function", {})
+ 426:                 response_tools.append({"type": "function", **function})
+ 427:             if response_tools:
+ 428:                 payloads["tools"] = response_tools
+ 429:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+ 430: 
+ 431:         extra_body: dict[str, Any] = {}
+ 432:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+ 433:         if isinstance(custom_extra_body, dict):
+ 434:             extra_body.update(custom_extra_body)
+ 435: 
+ 436:         for key in list(payloads):
+ 437:             if key not in self.default_params:
+ 438:                 extra_body[key] = payloads.pop(key)
+ 439: 
+ 440:         max_tokens = extra_body.pop("max_tokens", None)
+ 441:         if max_tokens is not None and "max_output_tokens" not in extra_body:
+ 442:             extra_body["max_output_tokens"] = max_tokens
+ 443:         self._apply_output_token_cap(extra_body)
+ 444:         reasoning_effort = extra_body.pop("reasoning_effort", None)
+ 445:         if reasoning_effort is not None and "reasoning" not in extra_body:
+ 446:             extra_body["reasoning"] = {"effort": reasoning_effort}
+ 447:         extra_body.pop("previous_response_id", None)
+ 448:         extra_body.pop("conversation", None)
+ 449:         extra_body.pop("store", None)
+ 450:         payloads.pop("previous_response_id", None)
+ 451:         payloads.pop("conversation", None)
+ 452:         payloads["store"] = False
+ 453: 
+ 454:         response = await retry_provider_request(
+ 455:             "OpenAI Responses",
+ 456:             lambda: self.client.responses.create(
+ 457:                 **payloads,
+ 458:                 stream=False,
+ 459:                 extra_body=extra_body,
+ 460:                 extra_headers=build_conversation_headers(conversation_id),
+ 461:             ),
+ 462:             max_attempts=request_max_retries,
+ 463:         )
+ 464:         if not isinstance(response, Response):
+ 465:             raise TypeError(
+ 466:                 f"Responses API returned an unexpected type: {type(response)}: "
+ 467:                 f"{response}."
+ 468:             )
+ 469: 
+ 470:         logger.debug("response: %s", response)
+ 471:         return await self._parse_response(response, tools)
+ 472: 
+ 473:     async def _query_stream(
+ 474:         self,
+ 475:         payloads: dict,
+ 476:         tools: ToolSet | None,
+ 477:         *,
+ 478:         request_max_retries: int | None = None,
+ 479:         conversation_id: str | None = None,
+ 480:     ) -> AsyncGenerator[LLMResponse, None]:
+ 481:         """Send a streaming Responses API request.
+ 482: 
+ 483:         Args:
+ 484:             payloads: Prepared Responses API payload.
+ 485:             tools: Functions available to the model.
+ 486:             request_max_retries: Maximum transport-level request attempts.
+ 487: 
+ 488:         Yields:
+ 489:             Text/reasoning deltas followed by one complete normalized response.
+ 490: 
+ 491:         Raises:
+ 492:             EmptyModelOutputError: If the stream ends without a terminal event.
+ 493:         """
+ 494:         if tools:
+ 495:             response_tools = []
+ 496:             for tool in tools.openai_schema():
+ 497:                 function = tool.get("function", {})
+ 498:                 response_tools.append({"type": "function", **function})
+ 499:             if response_tools:
+ 500:                 payloads["tools"] = response_tools
+ 501:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+ 502: 
+ 503:         extra_body: dict[str, Any] = {}
+ 504:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+ 505:         if isinstance(custom_extra_body, dict):
+ 506:             extra_body.update(custom_extra_body)
+ 507: 
+ 508:         for key in list(payloads):
+ 509:             if key not in self.default_params:
+ 510:                 extra_body[key] = payloads.pop(key)
+ 511: 
+ 512:         max_tokens = extra_body.pop("max_tokens", None)
+ 513:         if max_tokens is not None and "max_output_tokens" not in extra_body:
+ 514:             extra_body["max_output_tokens"] = max_tokens
+ 515:         self._apply_output_token_cap(extra_body)
+ 516:         reasoning_effort = extra_body.pop("reasoning_effort", None)
+ 517:         if reasoning_effort is not None and "reasoning" not in extra_body:
+ 518:             extra_body["reasoning"] = {"effort": reasoning_effort}
+ 519:         extra_body.pop("previous_response_id", None)

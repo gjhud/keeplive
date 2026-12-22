@@ -1,0 +1,5 @@
+<class 'list'> []
+== files in data ==
+['data_v4.db']
+== plugin_data ==
+['astrbot_plugin_congling', 'astrbot_plugin_life', 'astrbot_plugin_playwright_tools', 'astrbot_plugin_vote', 'bilikards', 'kards_match', 'opencode_bridge', 'qwenwork_bridge', 'watchmode', 'watch_mode']

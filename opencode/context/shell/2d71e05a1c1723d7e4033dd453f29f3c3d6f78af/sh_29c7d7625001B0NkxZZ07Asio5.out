@@ -1,0 +1,30 @@
+memory
+core
+  __init__.py
+  __pycache__
+  affinity.py
+  atom.py
+  diary.py
+  extractor.py
+  fish_bridge.py
+  forgetting.py
+  grade.py
+  ledger.py
+  life_sync.py
+  maintenance.py
+  permanent.py
+  perspective.py
+  profile.py
+  refs.py
+  relation.py
+  reset.py
+  retrieve.py
+  service.py
+  subject.py
+--- data dir ---
+exists True
+  avatar 0
+  backups 4096
+  congling.db 4296704
+  congling.db-shm 32768
+  congling.db-wal 4128272

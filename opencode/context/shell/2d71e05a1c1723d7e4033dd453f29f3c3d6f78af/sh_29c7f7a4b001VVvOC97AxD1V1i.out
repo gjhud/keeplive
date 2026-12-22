@@ -1,0 +1,45 @@
+ 190:         try:
+ 191:             getter = getattr(manager, "get_default_persona_v3", None)
+ 192:             if callable(getter):
+ 193:                 current = await getter()
+ 194:                 if isinstance(current, dict):
+ 195:                     return {"name": str(current.get("name") or "AstrBot 当前人格"),
+ 196:                             "prompt": str(current.get("prompt") or "")}
+ 197:             wanted = str(getattr(manager, "default_persona", "default") or "default")
+ 198:             current = await manager.get_persona(wanted)
+ 199:             return {"name": str(getattr(current, "name", "") or wanted),
+ 200:                     "prompt": str(getattr(current, "system_prompt", "") or "")}
+ 201:         except Exception as exc:
+ 202:             logger.warning(f"[congling] 读取 AstrBot 当前人格失败: {exc_brief(exc)}")
+ 203:             return {"name": "AstrBot 当前人格", "prompt": ""}
+ 204: 
+ 205:     async def available_personas(self) -> dict[str, Any]:
+ 206:         """旧接口兼容壳：只返回当前人格，不提供可切换目录。"""
+ 207:         current = await self.current_astrbot_persona()
+ 208:         return {"items": [{"id": "", **current}], "default": ""}
+ 209: 
+ 210:     async def display_name(self) -> str:
+ 211:         """写作类模块（日记 / 说说）要用的「我是谁」。
+ 212: 
+ 213:         astrbot 模式下取 AstrBot 当前人格的名字 —— 不然插件还叫自己「绫」，
+ 214:         而框架里挂的是别人，日记一开头就自我介绍了错的名字。
+ 215:         """
+ 216:         name = str((await self.current_astrbot_persona())["name"])
+ 217:         self._persona.name = name
+ 218:         return name
+ 219: 
+ 220:     # ================================================================ 注入
+ 221:     def style_text(self) -> str:
+ 222:         style = self._persona.style or {}
+ 223:         habits = style.get("habits") or DEFAULT_STYLE["habits"]
+ 224:         if isinstance(habits, list):
+ 225:             habits_text = "、".join(str(item) for item in habits)
+ 226:         else:
+ 227:             habits_text = str(habits)
+ 228:         return STYLE_TEMPLATE.format(
+ 229:             max_chars=style.get("max_chars", DEFAULT_STYLE["max_chars"]),
+ 230:             habits=habits_text,
+ 231:             tone=style.get("tone", DEFAULT_STYLE["tone"]),
+ 232:         )
+ 233: 
+ 234:     async def inject(self, event: Any, req: Any) -> None:

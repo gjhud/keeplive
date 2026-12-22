@@ -1,0 +1,65 @@
+ 200:             "INSERT INTO inject_cursor(persona_id, session_id, last_msg_row, last_atom_ids, updated_at) "
+ 201:             "VALUES(?,?,?,'[]',?) "
+ 202:             "ON CONFLICT(persona_id, session_id) DO UPDATE SET "
+ 203:             "last_msg_row=excluded.last_msg_row, updated_at=excluded.updated_at",
+ 204:             (self.config.persona_id, session_id, int(row_id), int(time.time())),
+ 205:         )
+ 206: 
+ 207:     async def _pending_rows(self, session_id: str) -> list[dict[str, Any]]:
+ 208:         """该会话还没消池的消息，按时间正序。"""
+ 209:         water = await self._water(session_id)
+ 210:         rows = await self.store.fetch_all(
+ 211:             "SELECT id, msg_id, sender_id, sender_name, text, ts, platform FROM msg_archive "
+ 212:             "WHERE session_id=? AND id>? AND text IS NOT NULL AND text<>'' "
+ 213:             "ORDER BY id ASC LIMIT 120",
+ 214:             (session_id, water),
+ 215:         )
+ 216:         return rows
+ 217: 
+ 218:     async def _scope_from_archive(self, session_id: str) -> tuple[str, str]:
+ 219:         row = await self.store.fetch_one(
+ 220:             "SELECT session_kind, sender_id FROM msg_archive "
+ 221:             "WHERE session_id=? AND sender_id<>'bot' ORDER BY id DESC LIMIT 1",
+ 222:             (session_id,),
+ 223:         )
+ 224:         if not row:
+ 225:             return "user", session_id
+ 226:         if str(row.get("session_kind") or "") == "group":
+ 227:             return "group", session_id
+ 228:         return "user", str(row.get("sender_id") or session_id)
+ 229: 
+ 230:     # ================================================================ 档位
+ 231:     def tier(self) -> str:
+ 232:         """当前记忆档位：vector（有向量模型）/ llm（只有 chat 模型）/ keyword（都没有）。"""
+ 233:         configured = str(self.config.str("memory.tier", "auto") or "auto").strip().lower()
+ 234:         if configured in {"vector", "llm", "keyword"}:
+ 235:             return configured
+ 236:         try:
+ 237:             if self.retriever.embedding_available():
+ 238:                 return "vector"
+ 239:         except Exception:
+ 240:             pass
+ 241:         return "llm" if self._has_chat_provider() else "keyword"
+ 242: 
+ 243:     def _has_chat_provider(self) -> bool:
+ 244:         try:
+ 245:             provider_id = str(self.config.str("memory.llm_provider_id", "") or "")
+ 246:             if provider_id and self.plugin.context.get_provider_by_id(provider_id) is not None:
+ 247:                 return True
+ 248:             return self.plugin.context.get_using_provider() is not None
+ 249:         except Exception:
+ 250:             return False
+ 251: 
+ 252:     # ================================================================ 注入
+ 253:     @memory_work
+ 254:     async def inject(self, event: Any, req: Any) -> None:
+ 255:         if self.plugin.probe.should_yield("memory") and self.config.bool("compat.yield_memory", True):
+ 256:             logger.debug("[congling] 记忆已让位给外部插件")
+ 257:             return
+ 258: 
+ 259:         # 先看事件自己带着的消息，再退回全局变量。
+ 260:         # 全局变量是「最后一次被感知的消息」，两个会话并发时 A 会用 B 的话去搜。
+ 261:         msg: PerceivedMessage | None = getattr(event, "_congling_msg", None)
+ 262:         if msg is None:
+ 263:             msg = getattr(self.plugin, "_last_perceived", None)
+ 264:         if msg is None:

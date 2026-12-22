@@ -1,0 +1,34 @@
+== FIRED_LOG tail ==
+- uia.py     UIA COM 绑定（未跑通，废弃）
+- metadata.yaml / __init__.py / _conf_schema.json
+
+未重载到 AstrBot，插件当前不在运行状态。
+
+## 六、教训
+
+- Electron/CEF 应用对桌面自动化基本免疫，别用像素方案碰它
+- PowerShell 5.1 会按 GBK 解析 UTF-8 脚本，含中文的 .ps1 一定崩
+- ctypes 声明 argtypes 会把 WINFUNCTYPE 回调拦掉，EnumWindows 必须不声明
+- GetWindowThreadProcessId 的返回值是线程 id，进程 id 在第二个参数槽里
+- 这台机器的鼠标/剪贴板/屏幕抓取是被限的会话，不是代码问题
+== main.py mtime ==
+
+2026年12月22日 9:57:34
+== clicker mention in oldest current log? ==
+[14:37:54.226] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_status
+[14:37:54.226] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_sessions
+[14:37:54.239] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+[14:37:54.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_result
+[14:37:54.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_new
+[14:37:54.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_stop
+[14:37:54.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+[14:37:54.274] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+[14:37:54.291] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+[14:37:54.291] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+[14:37:54.316] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+[14:37:54.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+[14:37:54.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+[14:37:54.342] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+[14:37:54.342] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+
+

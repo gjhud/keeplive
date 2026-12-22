@@ -1,0 +1,7 @@
+Cua Driver daemon listening on \\.\pipe\cua-driver
+
+✨ cua-driver v0.84.1 is available (you have v0.76.8).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.84.1
+
+Cua Driver daemon shutting down.

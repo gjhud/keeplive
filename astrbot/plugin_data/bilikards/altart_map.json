@@ -1,0 +1,419 @@
+{
+  "note": "异画键 -> 原型键 映射",
+  "count": 59,
+  "entries": [
+    {
+      "new_id": "00",
+      "proto_id": "cK",
+      "proto_card_id": "b17_flying_fortress",
+      "proto_name": "B-17 飞行堡垒",
+      "art_file": "B-17 飞行堡垒.png"
+    },
+    {
+      "new_id": "0H",
+      "proto_id": "fL",
+      "proto_card_id": "c47_skytrain",
+      "proto_name": "C-47 空中列车",
+      "art_file": "C-47 空中列车.png"
+    },
+    {
+      "new_id": "0I",
+      "proto_id": "43",
+      "proto_card_id": "fw_190_a",
+      "proto_name": "Fw 190 A 百舌鸟",
+      "art_file": "FW 190 A 百舌鸟.png"
+    },
+    {
+      "new_id": "0J",
+      "proto_id": "1D",
+      "proto_card_id": "p40_kittyhawk",
+      "proto_name": "P-40 小鹰",
+      "art_file": "P-40 小鹰.png"
+    },
+    {
+      "new_id": "0K",
+      "proto_id": "df",
+      "proto_card_id": "p51_mustang",
+      "proto_name": "P-51 野马",
+      "art_file": "P-51 野马.png"
+    },
+    {
+      "new_id": "0L",
+      "proto_id": "1g",
+      "proto_card_id": "churchill_mk_iv",
+      "proto_name": "丘吉尔 Mk IV",
+      "art_file": "丘吉尔 MK VI.png"
+    },
+    {
+      "new_id": "0M",
+      "proto_id": "5u",
+      "proto_card_id": "amphibious_assault",
+      "proto_name": "两栖进攻",
+      "art_file": "两栖进攻.png"
+    },
+    {
+      "new_id": "0N",
+      "proto_id": "89",
+      "proto_card_id": "ural_factories",
+      "proto_name": "乌拉尔工厂",
+      "art_file": "乌拉尔工厂.png"
+    },
+    {
+      "new_id": "0O",
+      "proto_id": "g2",
+      "proto_card_id": "type_97_shinhoto",
+      "proto_name": "九七式改中战车",
+      "art_file": "九式改中战车.png"
+    },
+    {
+      "new_id": "0P",
+      "proto_id": "2W",
+      "proto_card_id": "dive_bombing",
+      "proto_name": "俯冲轰炸",
+      "art_file": "俯冲轰炸.png"
+    },
+    {
+      "new_id": "0Q",
+      "proto_id": "1w",
+      "proto_card_id": "lancaster_mk_i",
+      "proto_name": "兰开斯特 Mk I",
+      "art_file": "兰开斯特 Mk I.png"
+    },
+    {
+      "new_id": "0R",
+      "proto_id": "0l",
+      "proto_card_id": "mi5",
+      "proto_name": "军情五处",
+      "art_file": "军情五处.png"
+    },
+    {
+      "new_id": "0S",
+      "proto_id": "8c",
+      "proto_card_id": "winter_warfare",
+      "proto_name": "冬季战争",
+      "art_file": "冬季战争.png"
+    },
+    {
+      "new_id": "0T",
+      "proto_id": "1O",
+      "proto_card_id": "swordfish_mk_i",
+      "proto_name": "剑鱼 Mk I",
+      "art_file": "剑鱼 Mk I.png"
+    },
+    {
+      "new_id": "0U",
+      "proto_id": "2V",
+      "proto_card_id": "combined_arms",
+      "proto_name": "协同作战",
+      "art_file": "协同作战.png"
+    },
+    {
+      "new_id": "0V",
+      "proto_id": "30",
+      "proto_card_id": "fast_heinz",
+      "proto_name": "古德里安",
+      "art_file": "古德里安.png"
+    },
+    {
+      "new_id": "0W",
+      "proto_id": "30",
+      "proto_card_id": "fast_heinz",
+      "proto_name": "古德里安",
+      "art_file": "古德里安（2）.png"
+    },
+    {
+      "new_id": "0X",
+      "proto_id": "bN",
+      "proto_card_id": "unity_is_strength",
+      "proto_name": "团结就是力量",
+      "art_file": "团结就是力量.png"
+    },
+    {
+      "new_id": "0_",
+      "proto_id": "06",
+      "proto_card_id": "carpet_bombing",
+      "proto_name": "地毯式轰炸",
+      "art_file": "地毯式轰炸.png"
+    },
+    {
+      "new_id": "1I",
+      "proto_id": "8C",
+      "proto_card_id": "329th_engineer_battalion",
+      "proto_name": "工兵第 329 营",
+      "art_file": "工兵第 329 营.png"
+    },
+    {
+      "new_id": "1P",
+      "proto_id": "94",
+      "proto_card_id": "4th_kuban_cossacks",
+      "proto_name": "库班哥萨克第 4 团",
+      "art_file": "库班哥萨克第 4 团.png"
+    },
+    {
+      "new_id": "1X",
+      "proto_id": "gW",
+      "proto_card_id": "mare_nostrum",
+      "proto_name": "我们的海",
+      "art_file": "我们的海.png"
+    },
+    {
+      "new_id": "1Y",
+      "proto_id": "bP",
+      "proto_card_id": "war_bonds",
+      "proto_name": "战争债券",
+      "art_file": "战争债券.png"
+    },
+    {
+      "new_id": "1Z",
+      "proto_id": "bK",
+      "proto_card_id": "the_war_machine",
+      "proto_name": "战争机器",
+      "art_file": "战争机器.png"
+    },
+    {
+      "new_id": "1_",
+      "proto_id": "3g",
+      "proto_card_id": "tactical_strike",
+      "proto_name": "战术打击",
+      "art_file": "战术打击.png"
+    },
+    {
+      "new_id": "20",
+      "proto_id": "iM",
+      "proto_card_id": "zaza_division",
+      "proto_name": "扎扎师",
+      "art_file": "扎扎师.png"
+    },
+    {
+      "new_id": "21",
+      "proto_id": "5Z",
+      "proto_card_id": "expansion",
+      "proto_name": "扩张",
+      "art_file": "扩张.png"
+    },
+    {
+      "new_id": "22",
+      "proto_id": "5U",
+      "proto_card_id": "last_rites",
+      "proto_name": "最后的仪式",
+      "art_file": "最后的仪式.png"
+    },
+    {
+      "new_id": "23",
+      "proto_id": "2h",
+      "proto_card_id": "arming_the_resistance",
+      "proto_name": "武装抵抗",
+      "art_file": "武装抵抗.png"
+    },
+    {
+      "new_id": "24",
+      "proto_id": "bn",
+      "proto_card_id": "death_from_above",
+      "proto_name": "死神降临",
+      "art_file": "死神降临.png"
+    },
+    {
+      "new_id": "25",
+      "proto_id": "0p",
+      "proto_card_id": "naval_support",
+      "proto_name": "海军支援",
+      "art_file": "海军支援.png"
+    },
+    {
+      "new_id": "26",
+      "proto_id": "gL",
+      "proto_card_id": "bolster_the_ranks",
+      "proto_name": "激励部队",
+      "art_file": "激励部队.png"
+    },
+    {
+      "new_id": "27",
+      "proto_id": "7J",
+      "proto_card_id": "burning_sky",
+      "proto_name": "燃烧的天空",
+      "art_file": "燃烧的天空.png"
+    },
+    {
+      "new_id": "28",
+      "proto_id": "6y",
+      "proto_card_id": "1st_signal_regiment",
+      "proto_name": "电信第一联队",
+      "art_file": "电信第一联队.png"
+    },
+    {
+      "new_id": "29",
+      "proto_id": "1k",
+      "proto_card_id": "no_10_commando",
+      "proto_name": "第 10 突击队",
+      "art_file": "第 10 突击队.png"
+    },
+    {
+      "new_id": "2G",
+      "proto_id": "cr",
+      "proto_card_id": "109th_combat_engineers",
+      "proto_name": "第 109 战斗工兵营",
+      "art_file": "第 109 战斗工兵营.png"
+    },
+    {
+      "new_id": "2I",
+      "proto_id": "3N",
+      "proto_card_id": "158_nachschub",
+      "proto_name": "第 158 补给营",
+      "art_file": "第 158 补给营.png"
+    },
+    {
+      "new_id": "2J",
+      "proto_id": "3Q",
+      "proto_card_id": "22_infantry_regiment",
+      "proto_name": "第 22 步兵团",
+      "art_file": "第 22 步兵团.png"
+    },
+    {
+      "new_id": "2K",
+      "proto_id": "17",
+      "proto_card_id": "5th_brigade",
+      "proto_name": "第 5 步兵旅",
+      "art_file": "第 5 步兵旅.png"
+    },
+    {
+      "new_id": "2M",
+      "proto_id": "j8",
+      "proto_card_id": "507th_pir",
+      "proto_name": "第 507 空降步兵团",
+      "art_file": "第 507 空降步兵团.png"
+    },
+    {
+      "new_id": "2a",
+      "proto_id": "dk",
+      "proto_card_id": "593rd_jasco",
+      "proto_name": "第 593 联合通信连",
+      "art_file": "第 593 联合通信连.png"
+    },
+    {
+      "new_id": "2b",
+      "proto_id": "40",
+      "proto_card_id": "8_fallschirmjger",
+      "proto_name": "第 8 空降猎兵团",
+      "art_file": "第 8 空降猎兵团.png"
+    },
+    {
+      "new_id": "2c",
+      "proto_id": "19",
+      "proto_card_id": "85_pioneer_company",
+      "proto_name": "第 85 先锋连",
+      "art_file": "第 85 先锋连.png"
+    },
+    {
+      "new_id": "2d",
+      "proto_id": "83",
+      "proto_card_id": "red_october",
+      "proto_name": "红色十月",
+      "art_file": "红色十月.png"
+    },
+    {
+      "new_id": "2e",
+      "proto_id": "82",
+      "proto_card_id": "red_banner",
+      "proto_name": "红色旗帜",
+      "art_file": "红色旗帜.png"
+    },
+    {
+      "new_id": "2f",
+      "proto_id": "0m",
+      "proto_card_id": "monty",
+      "proto_name": "蒙哥马利",
+      "art_file": "蒙哥马利.png"
+    },
+    {
+      "new_id": "2g",
+      "proto_id": "4E",
+      "proto_card_id": "tiger_ih",
+      "proto_name": "虎式坦克 H 型",
+      "art_file": "虎式坦克 H 型.png"
+    },
+    {
+      "new_id": "2m",
+      "proto_id": "62",
+      "proto_card_id": "tora_tora_tora",
+      "proto_name": "虎！虎！虎！",
+      "art_file": "虎！虎！虎！.png"
+    },
+    {
+      "new_id": "2q",
+      "proto_id": "7H",
+      "proto_card_id": "bloody_sickle",
+      "proto_name": "血红镰刀",
+      "art_file": "血红镰刀.png"
+    },
+    {
+      "new_id": "2r",
+      "proto_id": "pD",
+      "proto_card_id": "bomber_mafia",
+      "proto_name": "轰炸机黑手党",
+      "art_file": "轰炸机黑手党.png"
+    },
+    {
+      "new_id": "2s",
+      "proto_id": "07",
+      "proto_card_id": "close_air_support",
+      "proto_name": "近距离空中支援",
+      "art_file": "近距离空中支援.png"
+    },
+    {
+      "new_id": "2t",
+      "proto_id": "7R",
+      "proto_card_id": "men_of_steel",
+      "proto_name": "钢铁之躯",
+      "art_file": "钢铁之躯.png"
+    },
+    {
+      "new_id": "2u",
+      "proto_id": "88",
+      "proto_card_id": "the_hammer",
+      "proto_name": "铁锤",
+      "art_file": "铁锤.png"
+    },
+    {
+      "new_id": "2_",
+      "proto_id": "g8",
+      "proto_card_id": "spy_ring",
+      "proto_name": "间谍组织",
+      "art_file": "间谍组织.png"
+    },
+    {
+      "new_id": "3A",
+      "proto_id": "84",
+      "proto_card_id": "reserves",
+      "proto_name": "预备役",
+      "art_file": "预备役.png"
+    },
+    {
+      "new_id": "3B",
+      "proto_id": "1u",
+      "proto_card_id": "hurricane_mk_iia",
+      "proto_name": "飓风 Mk IIa",
+      "art_file": "飓风 MK IIA.png"
+    },
+    {
+      "new_id": "3C",
+      "proto_id": "pq",
+      "proto_card_id": "36th_cavalry",
+      "proto_name": "骑兵第 36 师",
+      "art_file": "骑兵第 36 师.png"
+    },
+    {
+      "new_id": "3D",
+      "proto_id": "6x",
+      "proto_card_id": "15th_cavalry_regiment",
+      "proto_name": "骑兵第十五联队",
+      "art_file": "骑兵第十五联队.png"
+    },
+    {
+      "new_id": "3E",
+      "proto_id": "mU",
+      "proto_card_id": "the_glamour_boys",
+      "proto_name": "魅力男孩高地人团",
+      "art_file": "魅力男孩高地人团.png"
+    }
+  ]
+}

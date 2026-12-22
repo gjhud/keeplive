@@ -1,0 +1,10 @@
+== 记忆抽取失败历史 ==
+  [14:38:18.897] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+  [14:38:34.035] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+  [14:38:49.166] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+  [14:39:04.297] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+  [14:39:19.406] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+count: 5
+== docstring parse test ==
+old [('action', None), ('arg', None)]
+new [('action', 'str'), ('arg', 'str')]

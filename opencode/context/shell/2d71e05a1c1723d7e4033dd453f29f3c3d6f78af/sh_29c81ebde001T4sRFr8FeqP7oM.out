@@ -1,0 +1,34 @@
+== last 25 lines ==
+[14:45:29.471] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "Get-ChildItem '\\\\TSCLIENT\\D\\FModel' | Select-Object Name, @{n='KB';e={[math]::R
+[14:45:35.468] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 4.41s).
+Output:
+
+Name               KB LastWriteTime      
+----               -- -------------      
+FModel.exe    52417.5 2026/10/31 16:38:26
+FModel.zip      20527 2026/12/22 12:04:02
+FModel_�̳�.txt     8.9 2026/12/22 14:45:21
+
+
+
+
+[14:45:38.047] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:45:53.197] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:46:08.305] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:46:23.412] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:46:38.697] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:46:53.841] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:47:09.017] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:47:24.128] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:47:39.245] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:47:53.496] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+[14:47:54.374] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+[14:48:09.544] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] �����ȡ����ʧ��: BadRequestError
+== non-congling-retry lines in last 120s ==
+count non-extractor-ish in tail200: 117
+== last 5 non-extractor lines ==
+  
+  
+  
+  
+  [14:47:53.496] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}

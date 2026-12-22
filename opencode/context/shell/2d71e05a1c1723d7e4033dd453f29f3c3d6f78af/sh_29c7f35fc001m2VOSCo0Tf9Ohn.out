@@ -1,0 +1,3 @@
+persona keys: ['persona']
+provider_settings prompt: {"image_caption_prompt": "Please describe the image using Chinese.", "datetime_system_prompt": true, "persona_pool": ["*"], "prompt_prefix": "{{prompt}}"}
+basic: {"enabled": true, "enable_private": true, "enable_group": true, "platforms": ["aiocqhttp", "webchat", "qq_official"], "extra_admins": [], "include_group_role": false}

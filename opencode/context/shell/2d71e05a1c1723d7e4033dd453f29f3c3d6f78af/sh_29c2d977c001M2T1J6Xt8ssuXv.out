@@ -1,0 +1,16 @@
+===== data\cmd_config.json mtime 2026-12-21 16:26:52
+  provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+  compression.provider_id = None
+  provider ids: ['openai-responses/Agents-A1', 'openai-responses/Sage-S2.1-Flash', 'openai-responses/deepseek-v4.1-flash-1017', 'openai-responses_1/sensenova-6.8-flash-lite', 'openai-responses_1/sensenova-6.8-flash', 'openai-responses_1/glm-5.3', 'openai_embedding', 'openai-responses/glm-5.3', 'openai-responses/Atria-Dawn', 'zhipu/glm-4.7-flash', 'zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash', 'zhipu/glm-4.6v-flash', 'zhipu/glm-4v-flash', 'zhipu/glm-4.1v-thinking-flash', 'openai-responses_1/sensenova-u1.6-lite']
+===== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json mtime 2026-12-21 16:26:52
+  provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+  compression.provider_id = None
+  provider ids: []
+STAT ('2026-12-22 04:19:31.479993', 'completed', 'zhipu/glm-4-flash-250414')
+STAT ('2026-12-22 04:11:57.500222', 'completed', 'zhipu/glm-4-flash-250414')
+STAT ('2026-12-22 03:53:39.164715', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+STAT ('2026-12-22 03:53:04.808007', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+STAT ('2026-12-22 03:51:32.108241', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+STAT ('2026-12-22 03:50:49.222268', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+STAT ('2026-12-22 03:36:34.362263', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')
+STAT ('2026-12-22 03:35:58.873052', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite')

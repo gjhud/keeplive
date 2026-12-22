@@ -1,0 +1,14 @@
+now: 21:33:26
+  [21:32:50.663] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py'), (<Change.modified: 2>, 'C:\\Users\\
+  [21:32:50.664] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:32:50.699] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:32:59.272] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:32:59.272] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:32:59.309] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+
+Name     Length LastWriteTime      
+----     ------ -------------      
+winui.py  13007 2026/12/22 21:32:50
+main.py   11156 2026/12/22 21:32:59
+
+

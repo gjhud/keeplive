@@ -1,0 +1,39 @@
+== log files ==
+
+Name                    Length LastWriteTime      
+----                    ------ -------------      
+astrbot.log              47209 2026/12/22 14:46:23
+astrbot.log.allhits.txt      0 2026/12/4 16:51:51 
+astrbot.log.hits.txt      7476 2026/12/4 16:50:01 
+event_loop_watchdog.log 187501 2026/12/21 11:05:49
+traces.db                61440 2026/11/26 14:49:03
+== clicker in logs ==
+astrbot.log                                       
+== clicker dir mtime ==
+
+
+
+FullName                                                                                                       Length L
+                                                                                                                      a
+                                                                                                                      s
+                                                                                                                      t
+                                                                                                                      W
+                                                                                                                      r
+                                                                                                                      i
+                                                                                                                      t
+                                                                                                                      e
+                                                                                                                      T
+                                                                                                                      i
+                                                                                                                      m
+                                                                                                                      e
+--------                                                                                                       ------ -
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\FIRED_LOG.md                           5537 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\uia.py                                 9331 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__                                 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__\shot.cpython-312.pyc      10180 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\shot.py                                5714 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__\__init__.cpython-312.pyc    193 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\_conf_schema.json                         2 2
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__\main.cpython-312.pyc      12537 2
+
+

@@ -1,0 +1,15 @@
+py_compile exit: 0
+[21:33:14.175] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+foreground_hwnd(): 0
+top_window(): (2753622, 'QQ')
+== /clicker shot (no arg) ==
+[21:33:14.175] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  Text('当前无前台窗口，改抓最上层可见窗口 QQ (853x580, 非黑 99.8%, 19113 色, 92 ms)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_213314.png')
+  Image('C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_213314.png')
+  has image: True
+== tool_clicker(action='shot', arg='') ==
+  Text('当前无前台窗口，改抓最上层可见窗口 QQ (853x580, 非黑 99.8%, 19113 色, 95 ms)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_213314.png')
+  Image('C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_213314.png')
+== /clicker shot QQ ==
+  截图 QQ (853x580, 非黑 99.8%, 19113 色, 68 ms)
+QQ IsIconic after: False

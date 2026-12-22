@@ -1,0 +1,25 @@
+== clicker error history (count) ==
+7
+== first/last 3 ==
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM ???
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM ???
+== proc 10496 ==
+
+
+ProcessId       : 10496
+Name            : python.exe
+ParentProcessId : 10324
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:
+                  \Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+
+== log after 14:37:59 (non-empty tail) ==
+] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[14:37:57.918] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[14:37:59.955] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\??????\data\logs\event_loop_watchdog.log (rotates at 1048576 bytes).
+[14:37:59.955] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[14:37:59.960] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[14:38:00.733] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[14:38:02.286] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4447 LLMs from https://models.dev/api.json.
+[14:38:18.897] [astrbot_plugin_congling] [WARN] [v4.29.4] [memory.extractor:100]: [congling] ?????????????: BadRequestError

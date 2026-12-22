@@ -1,0 +1,18 @@
+now: 14:49:50
+astrbot procs: "astrbot.exe","9592","RDP-Tcp#0","2","3,728 K"
+port 6185 owner: 15220
+== key events since 14:48:40 ==
+  [14:48:56.738] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [14:48:56.770] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [14:48:56.793] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [14:48:56.793] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [14:49:00.581] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+  [14:49:04.092] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+== counts ==
+  extractor fail lines: 0
+  Switched from lines: 0
+  Failed to import lines: 0
+  kv memory:last_extract at 14:49:44 = {"at": 1797922184, "session": "AE1CFC665B75D11A217A4BDB2DBC057A", "turns": 7, "drafts": 0, "ok": true, "water": 3364}
+  kv memory:last_raw at 14:49:44 = {"at": 1797922184, "raw_len": 2, "items": 0, "head": "[]"}
+  kv memory:tick at 14:49:44 = {"at": 1797922184, "pool": {"9409958429924D11CEF91CC938C59FE5": 1, "D5A12AC4F1FFE33A5472686CD476AAE6": 3, "F0DB355F50042AE8CBE56468DFBAA72F": 2}}

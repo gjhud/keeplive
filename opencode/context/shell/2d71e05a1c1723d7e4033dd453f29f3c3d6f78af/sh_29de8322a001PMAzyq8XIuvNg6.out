@@ -1,0 +1,47 @@
+child: READY 1508322 2622264 pid: 8076
+list_windows rc: 0 out: {
+  "_legacy_windows": [
+    {
+      "height": 352,
+      "is_on_screen": true,
+      "minimized": false,
+      "pid": 12608,
+      "title": "CuaCaptureTest",
+      "width": 422,
+      "window_id": 2622264,
+      "x": 87,
+      "y": 80
+    },
+    {
+      "height": 28,
+      "is_on_screen": false,
+      "minimized": true,
+      "pid": 268,
+      "title": "QQ",
+      "width": 160,
+      "window_id": 2753622,
+      "x": -32000,
+      "y": -32000
+    },
+    {
+      "height": 1080,
+      "is_on_screen": false,
+      "minimized": false,
+      "pid": 5968,
+      "title": "Windows 输入体验",
+      "width": 1920,
+      "window_id": 131512,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 1600,
+      "is_on_screen": true,
+      "minimized": false,
+      "pid": 5316,
+      "title": "Program Manage
+target window: {'app_name': 'python.exe', 'bounds': {'height': 352, 'width': 422, 'x': 87, 'y': 80}, 'is_on_screen': True, 'layer': 0, 'minimized': False, 'pid': 12608, 'title': 'CuaCaptureTest', 'window_id': 2622264, 'z_index': 3}
+cua rc: 1
+stdout: window_id 2622264 belongs to pid 12608, not pid 8076. Call `list_windows({"pid": 8076})` to get this pid's own windows.
+
+no output png

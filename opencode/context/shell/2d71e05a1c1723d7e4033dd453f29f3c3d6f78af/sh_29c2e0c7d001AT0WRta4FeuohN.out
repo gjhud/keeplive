@@ -1,0 +1,22 @@
+===== data\cmd_config.json
+   provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   provider_settings.max_quoted_fallback_images = 20
+   agent_runner.config.model.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   agent_runner.config.model.fallback_provider_ids = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+   agent_runner.config.compression.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   agent_runner.config.compression.fallback_max_tokens = 128000
+   provider_stt_settings.provider_id = 
+   provider_tts_settings.provider_id = 
+   provider_ltm_settings.image_caption_provider_id = 
+  agent_runner = {"runner_type": "local", "config": {"model": {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash"], "request_max_retries": 2}, "persona": {"persona_id": "default", "safety_mode": true, "safety_mode_strategy": "system_prompt"}, "compression": {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_max_tokens": 128000}, "misc": {"max_steps": 128, "tool_schema_mode": "full", "tool_call_timeout": 120, "sanitize_context_by_modalities": false}}}
+===== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+   provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   provider_settings.max_quoted_fallback_images = 20
+   agent_runner.config.model.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   agent_runner.config.model.fallback_provider_ids = ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash']
+   agent_runner.config.compression.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+   agent_runner.config.compression.fallback_max_tokens = 128000
+   provider_stt_settings.provider_id = 
+   provider_tts_settings.provider_id = 
+   provider_ltm_settings.image_caption_provider_id = 
+  agent_runner = {"runner_type": "local", "config": {"model": {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash"], "request_max_retries": 2}, "persona": {"persona_id": "11111", "safety_mode": true, "safety_mode_strategy": "system_prompt"}, "compression": {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_max_tokens": 128000}, "misc": {"max_steps": 999, "tool_schema_mode": "full", "tool_call_timeout": 120, "sanitize_context_by_modalities": false}}}

@@ -1,0 +1,15 @@
+py_compile exit: 0
+[21:29:17.119] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+QQ hits: [(2753622, 'QQ')]
+step1 minimized: IsIconic= True
+[21:29:17.865] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  result: Text('截图 QQ (853x580, 非黑 99.8%, 19113 色, 1343 ms，已恢复到前台并保持显示)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212917.png')
+  result: Image('C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_212917.png')
+  second call text: 截图 QQ (853x580, 非黑 99.4%, 18588 色, 59 ms)
+step2 after shot: IsIconic= False
+step2 rect: (1, 1, 854, 581) size: (853, 580)
+OK: QQ stays restored after shot
+shots dir: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots
+   shot_20261222_212503.png 87130
+   shot_20261222_212917.png 87130
+   shot_20261222_212919.png 78118

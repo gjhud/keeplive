@@ -1,0 +1,60 @@
+child: READY 2819196 3081778 pid: 15964
+list_windows rc: 0 out: {
+  "_legacy_windows": [
+    {
+      "height": 352,
+      "is_on_screen": true,
+      "minimized": false,
+      "pid": 8036,
+      "title": "CuaCaptureTest",
+      "width": 422,
+      "window_id": 3081778,
+      "x": 87,
+      "y": 80
+    },
+    {
+      "height": 28,
+      "is_on_screen": false,
+      "minimized": true,
+      "pid": 268,
+      "title": "QQ",
+      "width": 160,
+      "window_id": 2753622,
+      "x": -32000,
+      "y": -32000
+    },
+    {
+      "height": 1080,
+      "is_on_screen": false,
+      "minimized": false,
+      "pid": 5968,
+      "title": "Windows 输入体验",
+      "width": 1920,
+      "window_id": 131512,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 1600,
+      "is_on_screen": true,
+      "minimized": false,
+      "pid": 5316,
+      "title": "Program Manager
+target window: {'app_name': 'python.exe', 'bounds': {'height': 352, 'width': 422, 'x': 87, 'y': 80}, 'is_on_screen': True, 'layer': 0, 'minimized': False, 'pid': 8036, 'title': 'CuaCaptureTest', 'window_id': 3081778, 'z_index': 3}
+cua rc: 0
+stdout: {
+  "app_name": "python.exe",
+  "coordinate_frame": "window",
+  "pid": 8036,
+  "screenshot_error": "window capture did not finish within 4s",
+  "window_bounds": {
+    "height": 352,
+    "width": 422,
+    "x": 87,
+    "y": 80
+  },
+  "window_id": 3081778,
+  "window_title": "CuaCaptureTest"
+}
+
+no output png

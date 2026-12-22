@@ -1,0 +1,30 @@
+ 863:     def _dashboard_token(self) -> str:
+ 864:         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"
+ 865:         data = json.loads(config_file.read_text(encoding="utf-8-sig"))
+ 866:         secret = str(data.get("dashboard", {}).get("jwt_secret") or "")
+ 867:         if not secret:
+ 868:             raise RuntimeError("cmd_config.json 缺少 dashboard.jwt_secret")
+ 869:         return _sign_jwt(secret, str(data.get("dashboard", {}).get("username") or "astrbot"))
+ 870: 
+ 871:     @staticmethod
+ 872:     def _split_text(text: str, limit: int = PUSH_LIMIT) -> list:
+ 873:         """默认整条发送，不截断；只有显式配置 push_limit 才分段，且内容不丢失。"""
+ 874:         if limit <= 0:
+ 875:             return [text]
+ 876:         chunks = []
+ 877:         while text:
+ 878:             if len(text) <= limit:
+ 879:                 chunks.append(text)
+ 880:                 break
+ 881:             cut = text.rfind("\n", 0, limit)
+ 882:             if cut < limit // 2:
+ 883:                 cut = limit
+ 884:             chunks.append(text[:cut])
+ 885:             text = text[cut:].lstrip("\n")
+ 886:         return chunks or [""]
+ 887: 
+ 888:     async def _push(self, umo: str, text: str, prefix: str = None) -> None:
+ 889:         token = self._dashboard_token()
+ 890:         url = "http://127.0.0.1:6185/api/v1/im/messages"
+ 891:         if prefix is None:
+ 892:             prefix = str(self.config.get("reply_prefix") or "【OpenCode】")

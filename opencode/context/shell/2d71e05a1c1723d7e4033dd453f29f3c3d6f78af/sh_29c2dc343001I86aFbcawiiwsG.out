@@ -1,0 +1,72 @@
+===== data\cmd_config.json
+ top keys: ['config_version', 'platform_settings', 'provider_sources', 'provider', 'provider_settings', 'agent_runner', 'subagent_orchestrator', 'provider_stt_settings', 'provider_tts_settings', 'provider_ltm_settings', 'content_safety', 'admins_id', 't2i', 't2i_word_threshold', 't2i_strategy', 't2i_endpoint', 't2i_use_file_service', 't2i_active_template', 'http_proxy', 'no_proxy', 'dashboard', 'platform', 'platform_specific', 'wake_prefix', 'log_level', 'log_file_enable', 'log_file_path', 'log_file_max_mb', 'temp_dir_max_size', 'trace_enable', 'trace_db_path', 'trace_db_max_mb', 'trace_retention_days', 'pip_install_arg', 'pypi_index_url', 'persona', 'timezone', 'callback_api_base', 'default_kb_collection', 'plugin_set', 'kb_names', 'kb_fusion_top_k', 'kb_final_top_k', 'kb_agentic_mode', 'disable_builtin_commands', 'disable_metrics']
+ provider_settings keys: ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+    enable = True
+    default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+    image_caption_prompt = Please describe the image using Chinese.
+    provider_pool = ['*']
+    wake_prefix = 
+    web_search = False
+    websearch_provider = tavily
+    websearch_tavily_key = []
+    websearch_bocha_key = []
+    websearch_brave_key = []
+    websearch_baidu_app_builder_key = 
+    websearch_firecrawl_key = []
+    websearch_exa_key = []
+    websearch_anysearch_key = []
+    websearch_deepseek_key = []
+    websearch_serpapi_key = []
+    web_search_link = False
+    display_reasoning_text = False
+    identifier = True
+    group_name_display = False
+    datetime_system_prompt = True
+    persona_pool = ['*']
+    prompt_prefix = {{prompt}}
+    streaming_response = False
+    show_tool_use_status = False
+    show_tool_call_result = False
+    buffer_intermediate_messages = False
+    max_quoted_fallback_images = 20
+    unsupported_streaming_strategy = realtime_segmenting
+    reachability_check = False
+    computer_use_runtime = local
+    computer_use_require_admin = True
+  provider -> [{"id": "openai-responses/Agents-A1", "enable": true, "provider_source_id": "openai-responses", "model": "Agents-A1", "modalities": ["text", "image", "tool_use"], "custom_extra_body": {"max_output_tokens": 16384}, "max_context_tokens": 128000}, {"id": "openai-responses/Sage-S2.1-Flash", "enable": true, "provider_source_id": "openai-responses", "model": "Sage-S2.1-Flash", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {"max_output_tokens": 16384}, "max_context_tokens": 128000}, {"id": "openai-responses/deepseek-v4.1-flash-1017", "enable": true, "provider_source_id": 
+===== data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+ top keys: ['config_version', 'platform_settings', 'provider_sources', 'provider', 'provider_settings', 'agent_runner', 'subagent_orchestrator', 'provider_stt_settings', 'provider_tts_settings', 'provider_ltm_settings', 'content_safety', 'admins_id', 't2i', 't2i_word_threshold', 't2i_strategy', 't2i_endpoint', 't2i_use_file_service', 't2i_active_template', 'http_proxy', 'no_proxy', 'dashboard', 'platform', 'platform_specific', 'wake_prefix', 'log_level', 'log_file_enable', 'log_file_path', 'log_file_max_mb', 'temp_dir_max_size', 'trace_enable', 'trace_db_path', 'trace_db_max_mb', 'trace_retention_days', 'pip_install_arg', 'pypi_index_url', 'persona', 'timezone', 'callback_api_base', 'default_kb_collection', 'plugin_set', 'kb_names', 'kb_fusion_top_k', 'kb_final_top_k', 'kb_agentic_mode', 'disable_builtin_commands', 'disable_metrics']
+ provider_settings keys: ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+    enable = True
+    default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+    image_caption_prompt = Please describe the image using Chinese.
+    provider_pool = ['*']
+    wake_prefix = 
+    web_search = True
+    websearch_provider = tavily
+    websearch_tavily_key = []
+    websearch_bocha_key = []
+    websearch_brave_key = []
+    websearch_baidu_app_builder_key = 
+    websearch_firecrawl_key = []
+    websearch_exa_key = []
+    websearch_anysearch_key = []
+    websearch_deepseek_key = []
+    websearch_serpapi_key = []
+    web_search_link = False
+    display_reasoning_text = True
+    identifier = True
+    group_name_display = True
+    datetime_system_prompt = True
+    persona_pool = ['*']
+    prompt_prefix = {{prompt}}
+    streaming_response = False
+    show_tool_use_status = True
+    show_tool_call_result = True
+    buffer_intermediate_messages = False
+    max_quoted_fallback_images = 20
+    unsupported_streaming_strategy = realtime_segmenting
+    reachability_check = False
+    computer_use_runtime = local
+    computer_use_require_admin = True
+  provider -> []

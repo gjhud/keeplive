@@ -39,6 +39,8 @@ U.IsWindowVisible.argtypes = [ctypes.c_void_p]
 U.IsWindowVisible.restype = ctypes.c_int
 U.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
 U.ShowWindow.restype = ctypes.c_int
+U.IsIconic.argtypes = [ctypes.c_void_p]
+U.IsIconic.restype = ctypes.c_int
 U.SetForegroundWindow.argtypes = [ctypes.c_void_p]
 U.SetForegroundWindow.restype = ctypes.c_int
 U.GetForegroundWindow.argtypes = []
@@ -309,6 +311,35 @@ def hotkey(combo):
 def list_windows(limit=30):
     rows = _enum_all_visible()
     return rows[:limit]
+
+
+# 系统壳窗口（桌面、任务栏、输入法等），无前台窗口时回退要跳过
+_SHELL_CLASSES = {
+    "Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd",
+    "Windows.UI.Core.CoreWindow", "ForegroundStaging", "SysShadow",
+}
+_SHELL_TITLES = {
+    "Program Manager", "Windows 输入体验", "Windows Input Experience",
+    "Default IME", "MSCTFIME UI",
+}
+
+
+def top_window():
+    """没有可用前台窗口时的回退：按 z 序取最上层可见、有标题的业务窗口。
+
+    优先非最小化窗口；没有时退回第一个可见业务窗口。返回 (hwnd, title) 或 (0, "")。
+    """
+    minimized = None
+    for hwnd, title in _enum_all_visible():
+        cb = ctypes.create_unicode_buffer(256)
+        U.GetClassNameW(hwnd, cb, 256)
+        if cb.value in _SHELL_CLASSES or title.strip() in _SHELL_TITLES:
+            continue
+        if not U.IsIconic(hwnd):
+            return hwnd, title
+        if minimized is None:
+            minimized = (hwnd, title)
+    return minimized or (0, "")
 
 
 def bring_process_front(proc_name):

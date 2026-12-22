@@ -1,0 +1,25 @@
+1167:             or ("tool" in str(e).lower() and "support" in str(e).lower())
+1168:             or ("function" in str(e).lower() and "support" in str(e).lower())
+1169:         ):
+1170:             # openai, ollama, gemini openai, siliconcloud 的错误提示与 code 不统一，只能通过字符串匹配
+1171:             logger.warning(
+1172:                 f"{self.get_model()} 不支持函数工具调用，已自动去除，不影响使用。如需永久关闭，可前往 WebUI 中关闭工具调用。",
+1173:             )
+1174:             payloads.pop("tools", None)
+1175:             return (
+1176:                 False,
+1177:                 chosen_key,
+1178:                 available_api_keys,
+1179:                 payloads,
+1180:                 context_query,
+1181:                 None,
+1182:                 image_fallback_used,
+1183:             )
+1184:         # logger.error(f"发生了错误。Provider 配置如下: {self.provider_config}")
+1185: 
+1186:         if is_connection_error(e):
+1187:             proxy = self.provider_config.get("proxy", "")
+1188:             log_connection_failure("OpenAI", e, proxy)
+1189: 
+1190:         raise e
+1191: 

@@ -1,0 +1,12 @@
+== congling config backups ==
+
+astrbot_plugin_congling_config.json -> llm_provider_id = 'openai-responses_1/sensenova-6.8-flash-lite'
+astrbot_plugin_congling_config.json.bak_memprovider_20261221_161612 -> llm_provider_id = ''
+astrbot_plugin_congling_config.json.bak_platform_20261215 -> llm_provider_id = ''
+Name                                                                Length LastWriteTime      
+----                                                                ------ -------------      
+astrbot_plugin_congling_config.json                                  12249 2026/12/21 16:16:12
+astrbot_plugin_congling_config.json.bak_memprovider_20261221_161612  12622 2026/12/15 20:07:38
+astrbot_plugin_congling_config.json.bak_platform_20261215            10693 2026/12/15 20:07:38
+
+

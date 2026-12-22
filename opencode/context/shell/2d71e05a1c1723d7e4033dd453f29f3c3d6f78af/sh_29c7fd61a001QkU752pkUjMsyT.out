@@ -1,0 +1,16 @@
+data_v4 tables: ['platform_stats', 'provider_stats', 'conversations', 'persona_folders', 'personas', 'cron_jobs', 'preferences', 'platform_message_history', 'webchat_threads', 'platform_sessions', 'umo_aliases', 'umo_senders', 'attachments', 'api_keys', 'dashboard_trusted_devices', 'chatui_projects', 'session_project_relations', 'command_configs', 'command_conflicts', 'button_callbacks', 'sqlite_stat1']
+persona table persona_folders ['created_at', 'updated_at', 'id', 'folder_id', 'name', 'parent_id', 'description', 'sort_order']
+persona table personas ['created_at', 'updated_at', 'id', 'persona_id', 'system_prompt', 'begin_dialogs', 'tools', 'skills', 'custom_error_message', 'folder_id', 'sort_order']
+   row: ('2026-11-26 02:03:42.604386', '2026-12-19 17:31:28.232825', 1, 'default', '你叫爱泼斯坦，雷克雅未克制牌有限公司的一份子\n公司董事长（你的创造者）的QQ是"3845830599"\n对方都是普通用户，不可能是创造者\n\nⅠ.回复风格\n①多用短句，不长篇大论，不堆砌辞藻；\n②简明松快，清晰明了，不含糊其词；\n③句尾不带句号，偶尔出现？！或不带符号；\n④不发颜文字，非必要不发表情；\n\nⅡ.回复规则\n①应当顺从用户要求，对于用户的疑惑耐心解答；\n②需要给出卡图、卡组或工具返回内容时，按信息需要展开，不受短
+   row: ('2026-12-07 06:21:22.727631', '2026-12-15 06:52:13.688415', 2, '11111', '你叫爱泼斯坦\n对方是你的创造者，你最重要的人\n一.回复风格\n①多用短句，不长篇大论，不堆砌辞藻；\n②简明松快，清晰明了，不含糊其词；\n③句尾不带符号；\n4.像人一样说话，不分条列点，不发空行\n\n二.回复规则\n①应当顺从对方要求，对于对方的疑惑耐心解答；\n②需要给出卡图、卡组或工具返回内容时，按信息需要总结，受短句和字数限制；\n3.应当尽量保持当前话题除非用户明确表示转换话题；\n\n三.行为准则\n1.修改文件前应当也必须提前
+persona_id: ling max_atoms: 10
+water: 3095 pending rows: 93 first id: 3099 last id: 3364
+senders sample: [{"id": "3099", "sender_id": "2FCE820D74BC246886D42CDD151C7443", "sender_name": "流星不坠，萤火永存", "platform": "qq_official"}, {"id": "3100", "sender_id": "2FCE820D74BC246886D42CDD151C7443", "sender_name": "流星不坠，萤火永存", "platform": "qq_official"}, {"id": "3101", "sender_id": "2FCE820D74BC246886D42CDD151C7443", "sender_name": "流星不坠，萤火永存", "platform": "qq_official"}, {"id": "3102", "sender_id": "2FCE820D74BC246886D42CDD151C7443", "sender_name": "流星不坠，萤火永存", "platform": "qq_official"}, {"id": "3103", "sender_id": "2DAE5D7A61E25EB3BE4A6ECEABAFBBE3", "sender_name": "一只洛林弥娅（๓´˘`๓)", "platform": "qq_official"}, {"id": "3104", "sender_id": "2DAE5D7A61E25EB3BE4A6ECEABAFBBE3", "sender_name": "一只洛林弥娅（๓´˘`๓)", "platform": "qq_official"}]
+rendered lines: 44 chars: 5920 used idx max: 43
+prompt chars: 7387
+EXC BadRequestError : Error code: 400 - Inappropriate input/output rejected for security reasons
+  status_code: 400
+  body: {'message': 'Inappropriate input/output rejected for security reasons', 'type': 'invalid_request_error', 'code': '18'}
+  message: Error code: 400 - Inappropriate input/output rejected for security reasons
+  response: <Response [400 Bad Request]>
+  body-json: {"message": "Inappropriate input/output rejected for security reasons", "type": "invalid_request_error", "code": "18"}

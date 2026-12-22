@@ -1,0 +1,41 @@
+Run Cua Driver as a long-running daemon.
+
+The daemon owns per-process state such as accessibility snapshots, recording state, and cursor overlay state.
+
+Usage: cua-driver serve [OPTIONS]
+
+Options:
+  --socket <string>                 Override the daemon socket or named-pipe path.
+  --pid-file <path>                 Override the pid-file path.
+  --permission-mode <string>        Immutable agent authorization mode: standard, bounded, or unrestricted.
+  --grant <string>...               Pre-authorize a residual standard-mode boundary. Repeatable; supported value: existing-profile.
+  --capability-manifest <path>      Optional narrow-only tool/resource ceiling; required in bounded mode.
+  --host-bundle-id <string>         Advisory host bundle id label echoed in check_permissions output (embedded mode).
+  --cursor-theme <string>           Installed cursor theme id for the agent cursor overlay.
+  --cursor-reduced-motion <string>  Agent cursor motion: auto follows the OS setting, on forces still frames, off allows animation.
+  --glide-ms <number>               Override the agent cursor glide duration, in milliseconds.
+  --dwell-ms <number>               Override how long the agent cursor dwells after a click, in milliseconds.
+  --idle-hide-ms <number>           Override how long an idle agent cursor stays visible, in milliseconds.
+  --dangerously-bypass-approvals    Select unrestricted mode and acknowledge its risk.
+  --approve-capability-manifest     Trusted-launcher confirmation that the exact capability manifest was reviewed.
+  --no-permissions-gate             Skip the macOS first-launch permissions gate.
+  --no-automation-prompts           Refuse scripting actions without granted macOS Automation consent.
+  --embedded                        Run embedded inside a host app: inherit the host's TCC grants, never prompt or relaunch. Also CUA_DRIVER_EMBEDDED=1.
+  --no-overlay                      Disable the agent cursor overlay for this daemon.
+  --experimental-history            Admit the encrypted local Computer History early preview for this daemon launch.
+
+Examples:
+  # Run the daemon in the foreground
+  cua-driver serve
+  # Start a bounded daemon with a reviewed capability manifest
+  cua-driver serve --permission-mode bounded --capability-manifest manifest.yaml --approve-capability-manifest
+  # Run without the agent cursor overlay
+  cua-driver serve --no-overlay
+==== status again ====
+cua-driver.exe : Cua Driver daemon is not running
+所在位置 行:1 字符: 228
++ ... bject -First 40; "==== status again ===="; & $exe status 2>&1 | Selec ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cua Driver daemon is not running:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

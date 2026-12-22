@@ -1,0 +1,9 @@
+py_compile exit: 0
+plugin module: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\main.py
+clicker_cmd is asyncgen: True
+_reply is asyncgen: True
+tool_clicker is asyncgen: True
+[21:12:16.360] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+help outputs: 1 first line: 点击插件用法：
+[21:12:16.360] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+tool outputs: 1 text: 鼠标位置 ?

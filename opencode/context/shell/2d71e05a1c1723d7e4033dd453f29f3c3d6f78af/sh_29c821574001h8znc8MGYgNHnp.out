@@ -1,0 +1,23 @@
+== lines after 14:47:50 ==
+ѡ���� 10 ������/vote start ��ʼͶƱ��Ⱥ��Ա�� /vote <���> �� <ѡ���ı�> ͶƱ��
+֧�ֶ�ͶƱ���У����Ự���롣���ݳ־û��� plugin_data/astrbot_plugin_vote/votes.json��
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+��ǰΪ simplified ˫��״̬�������Զ�ִ������ KARDS ����Ч����
+��ú��ٲ��� bilikards��
+���� 1:5 �׵�ͼƬ����:�� = 1:5�����͡�ʹ�� /watch ���أ�/watch status �鿴״̬��
+����վ������ά���͸��¡��������ݺ���վ�ܹ���Github���У���ʱ��Ϊ˽�У�
+�������2Ⱥ��1087��36�ߵ�0131�γ�ͻ����1940
+����뿪������˽��up��ѯ������ķǳ���Ҫ����ʦ��
+����վ�������Ƹ��๦�ܣ�Bվ�᲻���ڷ������¹�����ʾ��Ƶ��
+�Ȱ� FModel ���Ƶ� D �̣�ͬʱ��һ�������������ַ��
+���� 51.19 MB   D�� 51.19 MB   һ��: True
+Ŀ��Ŀ¼: D:\FModel
+[14:47:53.496] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+== key model events since 14:37 ==
+[14:37:45.111] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+[14:37:45.162] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin astrbot_plugin_clicker: LLM �������� data.plugins.astrbot_plugin_clicker.main_clicker �Ĳ��� action ȱ������ע�͡�
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker from plugin astrbot_plugin_clicker
+[14:37:45.175] [Core] [INFO] [star.star_manager:783]: Removed module data.plugins.astrbot_plugin_clicker.winui from plugin astrbot_plugin_clicker
+[14:37:54.999] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+[14:37:59.955] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[14:47:53.496] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\Ĭ����Ŀ\\data\\plugins\\astrbot_plugin_clicker\\main.py')}

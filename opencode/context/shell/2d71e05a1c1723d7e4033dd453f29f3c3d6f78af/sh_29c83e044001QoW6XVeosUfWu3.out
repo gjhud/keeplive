@@ -1,0 +1,53 @@
+ 872:     def _split_text(text: str, limit: int = PUSH_LIMIT) -> list:
+ 873:         """默认整条发送，不截断；只有显式配置 push_limit 才分段，且内容不丢失。"""
+ 874:         if limit <= 0:
+ 875:             return [text]
+ 876:         chunks = []
+ 877:         while text:
+ 878:             if len(text) <= limit:
+ 879:                 chunks.append(text)
+ 880:                 break
+ 881:             cut = text.rfind("\n", 0, limit)
+ 882:             if cut < limit // 2:
+ 883:                 cut = limit
+ 884:             chunks.append(text[:cut])
+ 885:             text = text[cut:].lstrip("\n")
+ 886:         return chunks or [""]
+ 887: 
+ 888:     async def _push(self, umo: str, text: str, prefix: str = None) -> None:
+ 889:         token = self._dashboard_token()
+ 890:         url = "http://127.0.0.1:6185/api/v1/im/messages"
+ 891:         if prefix is None:
+ 892:             prefix = str(self.config.get("reply_prefix") or "【OpenCode】")
+ 893:         chunks = self._split_text(text, self._int_config("push_limit", PUSH_LIMIT))
+ 894:         for index, chunk in enumerate(chunks):
+ 895:             body = prefix + chunk if index == 0 else chunk
+ 896:             async with self._http().post(
+ 897:                 url,
+ 898:                 headers={"Authorization": f"Bearer {token}"},
+ 899:                 json={"umo": umo, "message": [{"type": "plain", "text": body}]},
+ 900:                 timeout=aiohttp.ClientTimeout(total=30),
+ 901:             ) as resp:
+ 902:                 result = await resp.text()
+ 903:                 if resp.status >= 400:
+ 904:                     raise RuntimeError(f"QQ 推送失败 {resp.status}: {result[:300]}")
+ 905: 
+ 906:     async def _safe_push(self, umo: str, text: str, prefix: str = None) -> bool:
+ 907:         try:
+ 908:             await self._push(umo, text, prefix=prefix)
+ 909:             return True
+ 910:         except Exception as exc:
+ 911:             self.logger.warning("QQ 推送失败: %s", exc)
+ 912:             return False
+ 913: 
+ 914:     async def _deliver(self, job: Job, sid: str, baseline_id: str) -> None:
+ 915:         try:
+ 916:             text = await self._wait_for_reply(job, sid, baseline_id)
+ 917:             self.state["last_result"] = text
+ 918:             self.state["last_result_at"] = int(time.time())
+ 919:             self._save_state()
+ 920:             # 最终结果始终推送；仅在 final_pushed 已置位时避免重复发同一条。
+ 921:             if not job.final_pushed:
+ 922:                 await self._safe_push(job.umo, text)
+ 923:         except asyncio.CancelledError:
+ 924:             raise

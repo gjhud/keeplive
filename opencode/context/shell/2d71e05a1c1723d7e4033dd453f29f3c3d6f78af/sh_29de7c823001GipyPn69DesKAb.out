@@ -1,0 +1,5 @@
+child: READY 2885170 2622588 pid: 9812
+cua rc: 1
+stdout: window_id 2622588 belongs to pid 7468, not pid 9812. Call `list_windows({"pid": 9812})` to get this pid's own windows.
+
+no output png

@@ -1,0 +1,56 @@
+now: 21:12:39
+== last 40 lines ==
+NIST: 3772f2dc51fd06ef461bc464050615ed 
+参考: ac1d27d0662a15694fea248c4f381fdf FAIL
+组01 FAIL
+  纯Py: 7dd684de8972dd4f097f24a92c50f64d91f893bd583623c92f9aa4fcd3c69f1eaad8b0e341290bc8eecb23de4b3009a0
+  参考: 0b295bea976c1b44a34380fcbf670c3214fb377292fbbeca934400a729909b1619e2ab39fb16f30bae803e26108f1b8e
+ECB 10组全部一致: False
+CBC组01 FAIL
+CBC组02 FAIL
+CBC组03 FAIL
+CBC组04 FAIL
+CBC组05 FAIL
+CBC组06 FAIL
+CBC zero-IV 6组全部一致: False
+纯Python 解密 549632B 耗时 26.680 秒
+pycryptodome 同数据     0.0000 秒
+
+[21:11:27.417] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc [图片]:( 在调用插件 astrbot_plugin_clicker 的处理函数 clicker_cmd 时出现异常：'async for' requires an object 
+[21:11:27.434] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看 [图片]
+[21:11:38.571] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我的 AES 还是错的，而且慢得离谱（26.7 秒 vs pycryptodome 的 0.0000 秒）。这条路我判断错了，不继续在这上面耗 我确认一个事实：pycryptodome 就装在我这台上，而且快。问题只在于你 D 盘那台有没有。我直接定这个 [图片]
+[21:11:40.200] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+[21:11:40.200] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import importlib.util\nspec=importlib.util.spec_from_file_location('_paes', r'C:\\Users\\Administrator\\Desktop\\_paes.py')\n_p=imp
+[21:11:41.541] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 标准 SBOX 前16: ['0x63', '0x7c', '0x77', '0x7b', '0xf2', '0x6b', '0x6f', '0xc5', '0x30', '0x1', '0x67', '0x2b', '0xfe', '0xd7', '0xab', '
+我的 SBOX 前16: ['0x63', '0x7c', '0x77', '0x7b', '0xf2', '0x6b', '0x6f', '0xc5', '0x30', '0x1', '0x67', '0x2b', '0xfe', '0xd7', '0xab', '0x76']
+一致: True
+不一致项: 无
+
+[21:11:41.777] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+[21:11:41.777] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+[21:11:41.777] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+[21:11:41.777] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+[21:11:41.777] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+[21:11:41.792] [Core] [INFO] [star.star_manager:306]: Plugin data has neither main.py nor data.py; skipping it.
+[21:11:41.792] [Core] [INFO] [star.star_manager:306]: Plugin web_access has neither main.py nor web_access.py; skipping it.
+[21:11:41.800] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+[21:11:41.831] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+[21:11:41.844] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+找窗口与激活窗口，无第三方依赖。
+指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+
+[21:11:41.847] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+== clicker-related after 21:11 ==
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  astrbot_plugin_clicker
+  [21:11:27.417] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc [图片]:( 在调用插件 astrbot_plugin_clicker 的处理函数 clicker_cmd 时出现异常：'async for' requires an object 
+  [21:11:41.777] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:11:41.777] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:11:41.777] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:11:41.777] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:11:41.777] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:11:41.800] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:11:41.831] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:11:41.844] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:11:41.847] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.

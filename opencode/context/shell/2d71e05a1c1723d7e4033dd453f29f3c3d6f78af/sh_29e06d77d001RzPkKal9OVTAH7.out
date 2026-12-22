@@ -1,0 +1,15 @@
+py_compile exit: 0
+[21:53:09.318] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+== tool_clicker(action='shot', arg='QQ') ==
+[21:53:09.318] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  type=str value='截图 QQ (853x580, 非黑 99.8%, 19113 色, 94 ms)\nC:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_215309.png'
+== tool_clicker(action='size', arg='') ==
+   [('str', '分辨率 2560 x 1600')]
+== tool_clicker(action='windows', arg='') ==
+  type=str first line='可见窗口 3 个（最多列 30）：'
+== command: /clicker shot QQ ==
+   ['text', 'image']
+== command: /clicker size ==
+   [('text', '分辨率 2560 x 1600')]
+tool mode reset after tool call: False
+ALL OK

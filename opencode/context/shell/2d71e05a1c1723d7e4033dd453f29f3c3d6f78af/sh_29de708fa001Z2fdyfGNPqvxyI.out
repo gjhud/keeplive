@@ -1,0 +1,19 @@
+{
+  "height": 1600,
+  "scale_factor": 1.0,
+  "width": 2560
+}
+==== desktop ====
+cua-driver.exe : error: positional JSON arg to 'cua-driver call' did not parse: key must be a string at line 1 column 2
+所在位置 行:1 字符: 236
++ ... ktop ===="; & $exe call get_desktop_state '{"screenshot_out_file":"C: ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: position...line 1 column 2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+       received: {screenshot_out_file:C:\\Users\\Administrator\\AppData\\Local\\Temp\\2\\wbwork\\capture_test\\cua_desk
+top.png}
+hint: PowerShell 5.1 strips quotes around JSON field names in
+      multi-field args. Pipe the JSON via stdin instead:
+        '{"pid":1234,"window_id":5678}' | cua-driver call get_desktop_state
+      Or use PowerShell 7+ (pwsh) which preserves the quotes.

@@ -1,0 +1,8 @@
+[string+maxtok] HTTP 200 10.0s len=2103
+   head: {"id":"chatcmpl-add9a891fa06462ea1b4bfeed0809611","object":"response","created_at":1797921586,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":16384,"model":"sensenova-6.8-flash-lite","output":[{"id":"rs_chatcmpl-add9a891fa06462ea1b4bfeed0809611_0",
+[msgs+maxtok] HTTP 200 19.7s len=2320
+   head: {"id":"chatcmpl-2f6cb40b3bc8420c8917d91a41f0fe8c","object":"response","created_at":1797921597,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":16384,"model":"sensenova-6.8-flash-lite","output":[{"id":"rs_chatcmpl-2f6cb40b3bc8420c8917d91a41f0fe8c_0",
+[msgs-nomaxtok] HTTP 200 8.7s len=2047
+   head: {"id":"chatcmpl-6052f5dab72d47e78f0b708fe534f19c","object":"response","created_at":1797921616,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"model":"sensenova-6.8-flash-lite","output":[{"id":"rs_chatcmpl-6052f5dab72d47e78f0b708fe534f19c_0","
+[string-nomaxtok] HTTP 200 6.3s len=2026
+   head: {"id":"chatcmpl-cadc859e4dd14bc28627077005774826","object":"response","created_at":1797921625,"status":"completed","error":null,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"model":"sensenova-6.8-flash-lite","output":[{"id":"rs_chatcmpl-cadc859e4dd14bc28627077005774826_0","

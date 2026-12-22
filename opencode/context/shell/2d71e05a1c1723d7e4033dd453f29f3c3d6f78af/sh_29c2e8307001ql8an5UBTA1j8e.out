@@ -1,0 +1,5 @@
+data\cmd_config.json updated: ['openai-responses_1 timeout 120 -> 300'] backup: cmd_config.json.bak_timeout_20261222_131704
+   verify timeout = 300
+data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json no change needed
+== log idle check ==
+log last write: 13:17:03  now: 13:17:04  idle seconds: 1
