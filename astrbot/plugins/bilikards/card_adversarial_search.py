@@ -19,6 +19,7 @@
     r = cs.search(Image.open("query.jpg"))
     # {"best": (name, sim), "top": [...], "verdict": "hit"|"candidate"|"reject", "grid": (h,w)}
 """
+import hashlib
 import os
 import numpy as np
 from PIL import Image, ImageOps
@@ -332,6 +333,87 @@ def _variants_for(img: Image.Image, ref_size: tuple) -> list:
     out.append(art.crop((0, 0, art_w, art_h // 2)).resize((art_w, art_h), Image.BOX))
     out.append(art.crop((0, art_h // 2, art_w, art_h)).resize((art_w, art_h), Image.BOX))
     return out
+
+
+def _art_fingerprint(img: Image.Image) -> str:
+    """插画区内容指纹：判断两张卡是否共用同一幅插画。
+
+    同名副本卡（老兵/新兵、惩戒家族十几张、天气家族三个季风雨等）
+    共用一幅插画，特征完全相同，只留一张即可。
+
+    做法：裁插画区 -> 缩到 24x24 -> 灰度 8 级量化 -> md5。
+    24x24 已足够区分不同插画，同时抹掉同插画不同分辨率/微裁的差异。
+    """
+    try:
+        art = _art_region(img).convert("L").resize((24, 24), Image.BOX)
+        arr = np.asarray(art, dtype=np.float32)
+        q = np.clip((arr + 0.5) // 32.0, 0, 7).astype(np.uint8)
+        return hashlib.md5(q.tobytes()).hexdigest()
+    except Exception:
+        return ""
+
+
+def _load_card_names() -> dict[str, str]:
+    """card_id -> 中文卡名；用于把缓存文件名映射回中文卡名查原图集。"""
+    try:
+        import json
+
+        import data_paths
+
+        p = data_paths.CARDS_FILE
+        if not p.is_file():
+            return {}
+        d = json.loads(p.read_text(encoding="utf-8"))
+        fields = (d.get("meta") or {}).get("fields") or []
+        cards = d.get("cards") or {}
+        vals = cards.values() if isinstance(cards, dict) else cards
+        out = {}
+        for row in vals:
+            if not isinstance(row, list) or not row:
+                continue
+            rec = dict(zip(fields, row)) if fields else {}
+            cid = str(rec.get("card_id") or "").strip()
+            if cid:
+                out[cid.lower()] = str(rec.get("name_zh") or "")
+        return out
+    except Exception:
+        return {}
+
+
+_ART_BOX = (int(400 * 0.025), 0, int(400 * 0.975), int(562 * 0.64))
+
+
+def _fit_to_art_box(art: Image.Image) -> Image.Image:
+    """把原插画居中裁成插画区宽高比后缩放到插画区尺寸。"""
+    box = _ART_BOX
+    aw, ah = box[2] - box[0], box[3] - box[1]
+    ratio = aw / ah
+    w, h = art.size
+    if w / h > ratio:
+        nw = int(h * ratio)
+        x0 = (w - nw) // 2
+        art = art.crop((x0, 0, x0 + nw, h))
+    else:
+        nh = int(w / ratio)
+        y0 = (h - nh) // 2
+        art = art.crop((0, y0, w, y0 + nh))
+    return art.resize((aw, ah), Image.LANCZOS)
+
+
+def _apply_local_art(base: Image.Image, art_path) -> Image.Image | None:
+    """把本地高清原插画贴回整卡插画区，返回新整卡。
+
+    缓存里的插画区是有损缩略图（t60.webp 仅 26KB），对抗检索的签名
+    取自插画区，攻击图（客户端原图马赛克）与它不同源时会失配。
+    替换后两边同源。
+    """
+    try:
+        art = Image.open(str(art_path)).convert("RGB")
+        out = base.copy()
+        out.paste(_fit_to_art_box(art), (_ART_BOX[0], _ART_BOX[1]))
+        return out
+    except Exception:
+        return None
 
 
 class CardSearcher:

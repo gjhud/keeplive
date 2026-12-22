@@ -1,0 +1,14 @@
+name: astrbot_plugin_clicker
+display_name: 点击
+short_desc: 本机鼠标键盘与窗口控制，供 LLM 调用
+desc: |
+  通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  找窗口与激活窗口，无第三方依赖。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+version: 1.0.0
+author: "AstrBot"
+astrbot_version: ">=4.25.0"
+tags:
+  - gui
+  - windows
+  - tool
