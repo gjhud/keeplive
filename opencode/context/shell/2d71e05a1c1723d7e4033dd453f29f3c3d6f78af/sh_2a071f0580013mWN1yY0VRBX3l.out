@@ -1,0 +1,96 @@
+205                         return True, ""
+206                     return False, f"HTTP {response.status}: {response.reason}"
+207 
+208     except asyncio.TimeoutError:
+209         return False, f"连接超时: {timeout}秒"
+210     except Exception as e:
+211         return False, f"{e!s}"
+212 
+213 
+214 class _PermissionGuardedTool(FunctionTool):
+215     """Transparent proxy that checks per-tool permissions before delegating.
+216 
+217     Only wraps non-builtin tools. Builtin tools are added to the tool set
+218     without wrapping, so their existing hardcoded permission logic
+219     (``check_admin_permission`` / ``_is_restricted_env``) is unaffected.
+220 
+221     The ``handler`` field is intentionally kept ``None`` so that
+222     ``FunctionToolExecutor._execute_local`` falls through to the
+223     ``is_override_call`` branch and invokes our ``call()`` instead of
+224     calling the raw handler directly.  This ensures the permission
+225     check runs for *every* invocation path.
+226     """
+227 
+228     def __init__(
+229         self,
+230         tool: FunctionTool,
+231         manager: FunctionToolManager,
+232     ) -> None:
+233         # Do NOT pass handler to the parent — keep self.handler = None
+234         # so the tool executor always routes through our call().
+235         super().__init__(
+236             name=tool.name,
+237             description=tool.description,
+238             parameters=getattr(tool, "parameters", {}),
+239         )
+240         self._wrapped = tool
+241         self._mgr = manager
+242         # Mirror mutable state from the underlying tool
+243         self.active = getattr(tool, "active", True)
+244         self.handler_module_path = getattr(tool, "handler_module_path", None)
+245 
+246     async def call(self, context: Any, **kwargs: Any) -> Any:
+247         import inspect as _inspect
+248 
+249         error = await self._mgr._check_tool_permission(self.name, context)
+250         if error is not None:
+251             return error
+252 
+253         # @filter.llm_tool decorated tools have a handler attribute, which is the actual callable.
+254         if self._wrapped.handler is not None:
+255             event = context.context.event
+256             result = self._wrapped.handler(event, **kwargs)
+257             if _inspect.isasyncgen(result):
+258                 last: Any = None
+259                 async for item in result:
+260                     last = item
+261                 return last
+262             if _inspect.isawaitable(result):
+263                 return await result
+264             return result
+265 
+266         # If the tool has a "call" method that is not the default FunctionTool.call, invoke it.
+267         call_override = getattr(type(self._wrapped), "call", None)
+268         if call_override is not None and call_override is not FunctionTool.call:
+269             return await self._wrapped.call(context, **kwargs)
+270 
+271         # Compatibility fallback: if the tool has a "run" method, invoke it. This is for legacy tools that don't use the new handler/call interface.
+272         run = getattr(self._wrapped, "run", None)
+273         if run is not None:
+274             event = context.context.event
+275             result = run(event, **kwargs)
+276             if _inspect.isasyncgen(result):
+277                 last: Any = None
+278                 async for item in result:
+279                     last = item
+280                 return last
+281             if _inspect.isawaitable(result):
+282                 return await result
+283             return result
+284 
+285         return "error: tool has no callable handler"
+286 
+287 
+288 class FunctionToolManager:
+289     def __init__(self) -> None:
+290         self.func_list: list[FuncTool] = []
+291         """All tools include mcp tools and plugin tools, except astrbot builtin tools."""
+292         self.builtin_func_list: dict[type[FuncTool], FuncTool] = {}
+293         """All astrbot builtin tools, keyed by their class. Values are instantiated tool objects, created on demand."""
+294 
+295         self._mcp_server_runtime: dict[str, _MCPServerRuntime] = {}
+296         """MCP runtime metadata, keyed by server name. Updated atomically on MCP lifecycle changes."""
+297         self._mcp_server_runtime_view = MappingProxyType(self._mcp_server_runtime)
+298         self._mcp_client_dict_view = _MCPClientDictView(self._mcp_server_runtime)
+299         self._timeout_mismatch_warned = False
+300         self._timeout_warn_lock = threading.Lock()

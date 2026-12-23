@@ -1,0 +1,71 @@
+30 
+31 
+32 def get_handler_full_name(
+33     awaitable: Callable[..., Awaitable[Any] | AsyncGenerator[Any]],
+34 ) -> str:
+35     """获取 Handler 的全名"""
+36     return f"{awaitable.__module__}_{awaitable.__name__}"
+37 
+38 
+39 def get_handler_or_create(
+40     handler: Callable[
+41         ...,
+42         Awaitable[MessageEventResult | str | None]
+43         | AsyncGenerator[MessageEventResult | str | None],
+44     ],
+45     event_type: EventType,
+46     dont_add=False,
+47     **kwargs,
+48 ) -> StarHandlerMetadata:
+49     """获取 Handler 或者创建一个新的 Handler"""
+50     handler_full_name = get_handler_full_name(handler)
+51     md = star_handlers_registry.get_handler_by_full_name(handler_full_name)
+52     if md:
+53         return md
+54     md = StarHandlerMetadata(
+55         event_type=event_type,
+56         handler_full_name=handler_full_name,
+57         handler_name=handler.__name__,
+58         handler_module_path=handler.__module__,
+59         handler=handler,
+60         event_filters=[],
+61     )
+62 
+63     # 插件handler的附加额外信息
+64     if handler.__doc__:
+65         md.desc = handler.__doc__.strip()
+66     if "desc" in kwargs:
+67         md.desc = kwargs["desc"]
+68         del kwargs["desc"]
+69     md.extras_configs = kwargs
+70 
+71     if not dont_add:
+72         star_handlers_registry.append(md)
+73     return md
+74 
+75 
+76 def register_command(
+77     command_name: str | None = None,
+78     sub_command: str | None = None,
+79     alias: set | None = None,
+80     **kwargs,
+81 ):
+82     """注册一个 Command."""
+83     new_command = None
+84     add_to_event_filters = False
+85     if isinstance(command_name, RegisteringCommandable):
+86         # 子指令
+87         if sub_command is not None:
+88             parent_command_names = (
+89                 command_name.parent_group.get_complete_command_names()
+90             )
+91             new_command = CommandFilter(
+92                 sub_command,
+93                 alias,
+94                 None,
+95                 parent_command_names=parent_command_names,
+96             )
+97             command_name.parent_group.add_sub_command_filter(new_command)
+98         else:
+99             logger.warning(
+100                 f"No sub_command argument was provided while registering a "

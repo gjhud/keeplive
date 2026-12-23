@@ -1,0 +1,54 @@
+=== full lines 33688-33725 ===
+33688 [08:37:56.572] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+33689 [08:37:56.572] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os, time\nfound=[]\nfor dp,dns,fns in os.walk('C:\\\\'):\n    if os.path.basename(dp)=='bilikards':\n        found.append(dp)\n        dns[:]=[]          # 不下钻\n    if dp.count(os.sep)>9: dns[:]=[]\nprint('名为 bilikards 的目录 %d 个:'%len(found))\nfor dp in found:\n    mp=os.path.join(dp,'main.py')\n    if os.path.exists(mp):\n        st=os.stat(mp)\n        print('  %s'%'')\n        print('     %-95s %8d  %s'%(dp,st.st_size,\n            time.strftime('%m-%d %H:%M:%S',time.localtime(st.st_mtime))))\n    else:\n        print('   (无 main.py) ',dp)", 'timeout': 600}
+33690 [08:38:44.600] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 名为 bilikards 的目录 7 个:
+33691    (无 main.py)  C:\Users\Administrator\data\plugin_data\bilikards
+33692   
+33693      C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards                               176505  12-23 08:34:31
+33694    (无 main.py)  C:\Users\Administrator\Documents\keeplive\astrbot\plugins\data\plugin_data\bilikards
+33695    (无 main.py)  C:\Users\Administrator\Documents\keeplive\astrbot\plugin_data\bilikards
+33696   
+33697      C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards                                      176505  12-23 08:29:45
+33698    (无 main.py)  C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards
+33699    (无 main.py)  C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards
+33700 
+33701 [08:38:55.983] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 两份都覆盖了还是 1374。用 dashboard API 查插件真实加载路径 [图片]
+33702 [08:38:57.315] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+33703 [08:38:57.315] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import json, time, jwt, urllib.request\ncfg=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\cmd_config.json'\nc=json.load(open(cfg,encoding='utf-8-sig'))\ndb=c['dashboard']; sec=db['jwt_secret']; un=db['username']\ntok=jwt.encode({'username':un,'exp':int(time.time())+600},sec,algorithm='HS256')\nif isinstance(tok,bytes): tok=tok.decode()\ndef get(path):\n    r=urllib.request.Request('http://127.0.0.1:6185'+path,\n        headers={'Authorization':'Bearer '+tok})\n    return urllib.request.urlopen(r,timeout=20).read().decode('utf-8','replace')\nfor path in ('/api/v1/plugins','/api/v1/plugins/status'):\n    try:\n        d=json.loads(get(path))\n        lst=d if isinstance(d,list) else d.get('data') or d.get('plugins') or []\n        for pl in (lst or []):\n            nm=pl.get('name') or pl.get('plugin_id') or ''\n            if 'kards' in str(nm):\n                print('%s'%nm)\n                print('   keys:',list(pl.keys()))\n                for k,v in pl.items():\n                    if 'path' in k.lower() or 'dir' in k.lower():\n                        print('   %s = %s'%(k,v))\n    except Exception as e:\n        print(path,'失败',e)", 'timeout': 120}
+33704 [08:38:59.686] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: kards_match
+33705    keys: ['name', 'marketplace_name', 'repo', 'author', 'desc', 'version', 'reserved', 'activated', 'online_version', 'display_name', 'logo', 'support_platforms', 'astrbot_version', 'installed_at', 'i18n', 'root_dir_name', 'install_source', 'updates_enabled', 'update_disabled_reason', 'pages']
+33706    root_dir_name = kards_match
+33707 bilikards
+33708    keys: ['name', 'marketplace_name', 'repo', 'author', 'desc', 'version', 'reserved', 'activated', 'online_version', 'display_name', 'logo', 'support_platforms', 'astrbot_version', 'installed_at', 'i18n', 'root_dir_name', 'install_source', 'updates_enabled', 'update_disabled_reason', 'pages']
+33709    root_dir_name = bilikards
+33710 
+33711 [08:39:16.001] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 两份都不是运行时读的。我查 keeplive 的 `__pycache__`，可能 Python 用了旧 pyc [图片]
+33712 [08:39:17.277] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+33713 [08:39:17.277] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os, time, hashlib\nd=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards'\nmc=os.path.join(d,'__pycache__')\nprint('keeplive __pycache__:',os.path.isdir(mc))\nif os.path.isdir(mc):\n    for f in sorted(os.listdir(mc)):\n        p=os.path.join(mc,f); st=os.stat(p)\n        print('   %-45s %8d  %s'%(f,st.st_size,\n            time.strftime('%m-%d %H:%M:%S',time.localtime(st.st_mtime))))\nprint()\nmp=os.path.join(d,'main.py'); st=os.stat(mp)\nprint('源 main.py  mtime:',time.strftime('%m-%d %H:%M:%S',time.localtime(st.st_mtime)),\n      'size',st.st_size)\nprint('md5:',hashlib.md5(open(mp,'rb').read()).hexdigest()[:12])", 'timeout': 120}
+33714 [08:39:18.539] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: keeplive __pycache__: False
+33715 
+33716 源 main.py  mtime: 12-23 08:34:31 size 176505
+33717 md5: bfe53d5268d8
+33718 
+33719 [08:39:28.472] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 没有 `__pycache__`，说明 keeplive 那份也没被加载过。我做决定性测试：在模块顶层加一行加载即打印的 日志 [图片]
+33720 [08:39:30.094] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+33721 [08:39:30.094] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 30, 'offset': 0, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'}
+33722 [08:39:31.385] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: 
+33723 import aiofiles
+33724 from aiofiles import os as aios
+33725 import asyncio
+
+=== full code at line 33959 ===
+[08:40:21.325] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import json, time, jwt, urllib.request, urllib.error, os, shutil\n# 同步到 keeplive 保持一致，排除双副本干扰\nsrc=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\ndst=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards\\main.py'\nshutil.copy2(src,dst)\nprint('已同步两份，size',os.path.getsize(dst))\nimport ast; ast.parse(open(src,'rb').read()); print('语法OK')\ncfg=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\cmd_config.json'\nc=json.load(open(cfg,encoding='utf-8-sig')); db=c['dashboard']\ntok=jwt.encode({'username':db['username'],'exp':int(time.time())+600},db['jwt_secret'],algorithm='HS256')\nif isinstance(tok,bytes): tok=tok.decode()\nreq=urllib.request.Request('http://127.0.0.1:6185/api/v1/plugins/reload',\n    data=json.dumps({'plugin_id':'bilikards'}).encode(),\n    headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json'},method='POST')\nr=urllib.request.urlopen(req,timeout=30)\nprint('重载:',r.read().decode('utf-8','replace'))\ntime.sleep(2)\n# 查日志里的诊断行\nlp=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(lp,'rb').read().decode('gbk',errors='replace')\nhits=[l for l in raw.splitlines() if '[诊断]' in l]\nprint()\nprint('日志里 诊断 标记 %d 条:'%len(hits))\nfor h in hits[-4:]: print('   ',h.strip()[:220])", 'timeout': 180}
+
+=== dirs named bilikards under Documents ===
+  C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards main.py size=175383 mtime=2026-12-23 08:43:30
+  C:\Users\Administrator\Documents\keeplive\astrbot\plugins\data\plugin_data\bilikards (no main.py)
+  C:\Users\Administrator\Documents\keeplive\astrbot\plugin_data\bilikards (no main.py)
+  C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards main.py size=177004 mtime=2026-12-23 08:42:43
+  C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards (no main.py)
+  C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards (no main.py)
+
+=== pycache main.cpython-312.pyc headers ===
+  C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__pycache__\main.cpython-312.pyc flags=0 src_mtime=2026-12-23 08:42:43 src_size=177004 pyc_mtime=2026-12-23 08:42:44
+  C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\__pycache__\main.cpython-312.pyc (missing)

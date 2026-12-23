@@ -1,0 +1,153 @@
+102 PLUGIN_TOOL_STATE_MIGRATION_KEY = "inactivated_llm_tools_plugin_state_migrated_v1"
+248             if not star.activated:
+952         inactivated_llm_tools: list,
+953         inactivated_plugins: list,
+958             inactivated_llm_tools: Persisted inactive tool names.
+959             inactivated_plugins: Persisted inactive plugin module paths.
+966             return inactivated_llm_tools
+969         inactive_plugin_paths = set(inactivated_plugins)
+976                 if func_tool.name in inactivated_llm_tools:
+977                     func_tool.active = not plugin_disabled
+979         if not plugin_tool_names and inactivated_llm_tools:
+980             return inactivated_llm_tools
+983             name for name in inactivated_llm_tools if name not in plugin_tool_names
+985         if updated_tools != inactivated_llm_tools:
+986             await sp.global_put("inactivated_llm_tools", updated_tools)
+1069                     if smd.name and smd.activated:
+1095         inactivated_plugins = await sp.global_get("inactivated_plugins", [])
+1096         inactivated_llm_tools = await sp.global_get("inactivated_llm_tools", [])
+1226                     if path not in inactivated_plugins:
+1259                     plugin_disabled = metadata.module_path in inactivated_plugins
+1308                                 ft.active = (
+1310                                     and ft.name not in inactivated_llm_tools
+1329                     if path not in inactivated_plugins:
+1376                 metadata.activated = metadata.module_path not in inactivated_plugins
+1458             inactivated_llm_tools = (
+1460                     inactivated_llm_tools,
+1461                     inactivated_plugins,
+1464             inactive_tool_names = set(inactivated_llm_tools)
+1468                         concrete_tool.active = False
+1908         将插件的 module_path 加入到 data/shared_preferences.json 的 inactivated_plugins 列表中。
+1920             inactivated_plugins: list = await sp.global_get("inactivated_plugins", [])
+1921             if plugin.module_path not in inactivated_plugins:
+1922                 inactivated_plugins.append(plugin.module_path)
+1925                 func_tool.active = False
+1927             await sp.global_put("inactivated_plugins", inactivated_plugins)
+1929             plugin.activated = False
+1936         if not star_metadata.activated:
+1985         inactivated_plugins: list = await sp.global_get("inactivated_plugins", [])
+1986         inactivated_llm_tools: list = await sp.global_get("inactivated_llm_tools", [])
+1987         if plugin.module_path in inactivated_plugins:
+1988             inactivated_plugins.remove(plugin.module_path)
+1989         await sp.global_put("inactivated_plugins", inactivated_plugins)
+1992             func_tool.active = func_tool.name not in inactivated_llm_tools
+1999             current_plugin.activated = True
+---- terminate
+1926 
+1927             await sp.global_put("inactivated_plugins", inactivated_plugins)
+1928 
+1929             plugin.activated = False
+1930 
+1931     @staticmethod
+1932     async def _terminate_plugin(star_metadata: StarMetadata) -> None:
+1933         """终止插件，调用插件的 terminate() 和 __del__() 方法"""
+1934         logger.info(f"Terminating plugin {star_metadata.name} ...")
+1935 
+1936         if not star_metadata.activated:
+1937             # 说明之前已经被禁用了
+1938             logger.debug(
+1939                 f"Plugin {star_metadata.name} is inactive and does not need to be "
+1940                 "terminated; skipping it."
+1941             )
+1942             return
+1943 
+1944         if star_metadata.star_cls is None:
+1945             return
+1946 
+1947         if "__del__" in star_metadata.star_cls_type.__dict__:
+1948             loop = asyncio.get_running_loop()
+1949             future = loop.run_in_executor(
+1950                 None,
+1951                 star_metadata.star_cls.__del__,
+1952             )
+1953 
+1954             def _log_del_exception(fut: asyncio.Future) -> None:
+1955                 if fut.cancelled():
+1956                     return
+1957                 if (exc := fut.exception()) is not None:
+1958                     logger.error(
+1959                         "Plugin %s raised an exception in __del__: %r",
+1960                         star_metadata.name,
+1961                         exc,
+1962                     )
+1963 
+1964             future.add_done_callback(_log_del_exception)
+1965         elif "terminate" in star_metadata.star_cls_type.__dict__:
+1966             await star_metadata.star_cls.terminate()
+1967 
+1968         # 触发插件卸载事件
+1969         handlers = star_handlers_registry.get_handlers_by_event_type(
+1970             EventType.OnPluginUnloadedEvent,
+1971         )
+1972         for handler in handlers:
+1973             try:
+1974                 logger.info(
+1975                     f"hook(on_plugin_unloaded) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+1976                 )
+1977                 await handler.handler(star_metadata)
+1978             except Exception:
+1979                 logger.error(traceback.format_exc())
+1980 
+1981     async def turn_on_plugin(self, plugin_name: str) -> None:
+1982         plugin = self.context.get_registered_star(plugin_name)
+1983         if plugin is None:
+1984             raise Exception(f"插件 {plugin_name} 不存在。")
+1985         inactivated_plugins: list = await sp.global_get("inactivated_plugins", [])
+---- cleanup
+776     def _cleanup_plugin_state(self, dir_name: str, is_reserved: bool = False) -> None:
+777         plugin_root_name = "astrbot.builtin_stars." if is_reserved else "data.plugins."
+778         module_prefix = f"{plugin_root_name}{dir_name}"
+779 
+780         # 清理 sys.modules
+781         for key in list(sys.modules.keys()):
+782             if self._is_plugin_module_path(key, module_prefix):
+783                 logger.info(f"Removed module {key} from plugin {dir_name}")
+784                 del sys.modules[key]
+785 
+786         # Clean plugin metadata registered before a failed load completes.
+787         for module_path, metadata in list(star_map.items()):
+788             if self._is_plugin_module_path(module_path, module_prefix) or (
+789                 metadata.root_dir_name == dir_name and metadata.reserved == is_reserved
+790             ):
+791                 star_map.pop(module_path, None)
+792                 if metadata in star_registry:
+793                     star_registry.remove(metadata)
+794                 logger.info(f"Removed plugin metadata: {module_path}")
+795 
+796         for metadata in list(star_registry):
+797             if self._is_plugin_module_path(metadata.module_path, module_prefix) or (
+798                 metadata.root_dir_name == dir_name and metadata.reserved == is_reserved
+799             ):
+800                 star_registry.remove(metadata)
+801                 logger.info(
+802                     f"Removed plugin registry entry: {metadata.name or dir_name}"
+803                 )
+804 
+805         # 清理 handlers
+806         for handler in list(star_handlers_registry):
+807             if self._is_plugin_module_path(handler.handler_module_path, module_prefix):
+808                 star_handlers_registry.remove(handler)
+809                 logger.info(f"Removed handler: {handler.handler_name}")
+810 
+811         # 清理工具
+812         for tool in list(llm_tools.func_list):
+813             handler_module_path = getattr(tool, "handler_module_path", None)
+814             if self._is_plugin_module_path(handler_module_path, module_prefix):
+815                 llm_tools.func_list.remove(tool)
+816                 logger.info(f"Removed tool: {tool.name}")
+817 
+818         for adapter_name in unregister_platform_adapters_by_module(module_prefix):
+819             logger.info(f"Removed platform adapter: {adapter_name}")
+820 
+821     def _build_failed_plugin_record(
+822         self,

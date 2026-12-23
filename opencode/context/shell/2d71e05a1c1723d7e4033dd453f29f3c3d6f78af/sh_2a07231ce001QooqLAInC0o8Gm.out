@@ -1,0 +1,21 @@
+==== C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+lines 4220
+34 "[诊断] bilikards.main 已加载，文件=%s 字节=%d",
+1236 def _get_art_searcher():
+1269 logger.warning("卡图检索器初始化失败: %s", exc)
+1414 async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1434 logger.warning("卡图检索异常: %s", exc)
+1439 "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1446 "卡图检索门控标记 v4223: verdict=%s std=%s gated=%s channel=%s",
+3676 async def tool_art_search(
+3714 async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:
+3720 "[诊断] _art_tool_reply 执行实例 id=%d self=%s",
+==== C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\main.py
+lines 4144
+1228 def _get_art_searcher():
+1252 logger.warning("卡图检索器初始化失败: %s", exc)
+1350 async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1370 logger.warning("卡图检索异常: %s", exc)
+1375 "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+3605 async def tool_art_search(
+3643 async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:

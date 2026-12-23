@@ -1,0 +1,151 @@
+1010             success, error = await self.load(specified_dir_name=dir_name)
+1011             if success:
+1012                 self.failed_plugin_dict.pop(dir_name, None)
+1013                 self._rebuild_failed_plugin_info()
+1014                 return success, None
+1015             else:
+1016                 return False, error
+1017 
+1018     async def reload(self, specified_plugin_name=None):
+1019         """重新加载插件
+1020 
+1021         Args:
+1022             specified_plugin_name (str, optional): 要重载的特定插件名称。
+1023                                                  如果为 None，则重载所有插件。
+1024 
+1025         Returns:
+1026             tuple: 返回 load() 方法的结果，包含 (success, error_message)
+1027                 - success (bool): 重载是否成功
+1028                 - error_message (str|None): 错误信息，成功时为 None
+1029 
+1030         """
+1031         async with self._pm_lock:
+1032             specified_module_path = None
+1033             if specified_plugin_name:
+1034                 for smd in star_registry:
+1035                     if smd.name == specified_plugin_name:
+1036                         specified_module_path = smd.module_path
+1037                         break
+1038 
+1039             # 终止插件
+1040             if not specified_module_path:
+1041                 # 重载所有插件
+1042                 for smd in list(star_registry):
+1043                     try:
+1044                         await self._terminate_plugin(smd)
+1045                     except Exception as e:
+1046                         logger.warning(traceback.format_exc())
+1047                         logger.warning(
+1048                             f"Plugin {smd.name} did not terminate cleanly: {e!s}. "
+1049                             "The plugin may not work correctly.",
+1050                         )
+1051                     if smd.name and smd.module_path:
+1052                         await self._unbind_plugin(smd.name, smd.module_path)
+1053 
+1054                 star_handlers_registry.clear()
+1055                 star_map.clear()
+1056                 star_registry.clear()
+1057             else:
+1058                 # 只重载指定插件
+1059                 smd = star_map.get(specified_module_path)
+1060                 if smd:
+1061                     try:
+1062                         await self._terminate_plugin(smd)
+1063                     except Exception as e:
+1064                         logger.warning(traceback.format_exc())
+1065                         logger.warning(
+1066                             f"Plugin {smd.name} did not terminate cleanly: {e!s}. "
+1067                             "The plugin may not work correctly.",
+1068                         )
+1069                     if smd.name and smd.activated:
+1070                         await self._unbind_plugin(smd.name, specified_module_path)
+1071 
+1072             result = await self.load(specified_module_path)
+1073 
+1074             return result
+1075 
+1076     async def load(
+1077         self,
+1078         specified_module_path=None,
+1079         specified_dir_name=None,
+1080         ignore_version_check: bool = False,
+1081     ):
+1082         """载入插件。
+1083         当 specified_module_path 或者 specified_dir_name 不为 None 时，只载入指定的插件。
+1084 
+1085         Args:
+1086             specified_module_path (str, optional): 指定要加载的插件模块路径。例如: "data.plugins.my_plugin.main"
+1087             specified_dir_name (str, optional): 指定要加载的插件目录名。例如: "my_plugin"
+1088 
+1089         Returns:
+1090             tuple: (success, error_message)
+1091                 - success (bool): 是否全部加载成功
+1092                 - error_message (str|None): 错误信息，成功时为 None
+1093 
+1094         """
+1095         inactivated_plugins = await sp.global_get("inactivated_plugins", [])
+1096         inactivated_llm_tools = await sp.global_get("inactivated_llm_tools", [])
+1097         alter_cmd = await sp.global_get("alter_cmd", {})
+1098 
+1099         plugin_modules = self._get_plugin_modules()
+1100         if plugin_modules is None:
+1101             return False, "未找到任何插件模块"
+1102 
+1103         has_load_error = False
+1104 
+1105         # 导入插件模块，并尝试实例化插件类
+1106         for plugin_module in plugin_modules:
+1107             try:
+1108                 module_str = plugin_module["module"]
+1109                 # module_path = plugin_module['module_path']
+1110                 root_dir_name = plugin_module["pname"]  # 插件的目录名
+1111                 reserved = plugin_module.get(
+1112                     "reserved",
+1113                     False,
+1114                 )  # 是否是保留插件。目前在 astrbot/builtin_stars 目录下的都是保留插件。保留插件不可以卸载。
+1115                 plugin_dir_path = (
+1116                     os.path.join(self.plugin_store_path, root_dir_name)
+1117                     if not reserved
+1118                     else os.path.join(self.reserved_plugin_path, root_dir_name)
+1119                 )
+1120                 requirements_path = os.path.join(plugin_dir_path, "requirements.txt")
+1121 
+1122                 path = "data.plugins." if not reserved else "astrbot.builtin_stars."
+1123                 path += root_dir_name + "." + module_str
+1124 
+1125                 # 检查是否需要载入指定的插件
+1126                 if specified_module_path and path != specified_module_path:
+1127                     continue
+1128                 if specified_dir_name and root_dir_name != specified_dir_name:
+1129                     continue
+1130 
+1131                 logger.info("Loading plugin %s ...", root_dir_name)
+1132 
+1133                 # 尝试导入模块
+1134                 try:
+1135                     module = await self._import_plugin_with_dependency_recovery(
+1136                         path=path,
+1137                         module_str=module_str,
+1138                         root_dir_name=root_dir_name,
+1139                         requirements_path=requirements_path,
+1140                         reserved=reserved,
+1141                     )
+1142                 except Exception as e:
+1143                     error_trace = traceback.format_exc()
+1144                     logger.error(error_trace)
+1145                     logger.error(f"Failed to import plugin {root_dir_name}: {e!s}")
+1146                     has_load_error = True
+1147                     self.failed_plugin_dict[root_dir_name] = (
+1148                         self._build_failed_plugin_record(
+1149                             root_dir_name=root_dir_name,
+1150                             plugin_dir_path=plugin_dir_path,
+1151                             reserved=reserved,
+1152                             error=e,
+1153                             error_trace=error_trace,
+1154                         )
+1155                     )
+1156                     self._cleanup_plugin_state(root_dir_name, reserved)
+1157                     continue
+1158 
+1159                 # 检查 _conf_schema.json
+1160                 plugin_config = None

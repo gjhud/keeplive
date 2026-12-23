@@ -1,0 +1,48 @@
+lines 1939
+[08:54:11.043] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+[08:54:11.112] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[08:54:11.410] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官�?B 站动态和相关视频，解析卡组导入码并生成卡组图片�?
+[08:54:11.410] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[08:58:23.137] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+[08:58:23.137] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+[08:58:28.028] [bilikards] [INFO] [bilikards.main:1395]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+[08:58:28.028] [bilikards] [INFO] [bilikards.main:1402]: 卡图检索门控标�?v4223: verdict=candidate std=11.97 gated=True channel=quantile
+[08:58:28.028] [bilikards] [INFO] [bilikards.main:3676]: [诊断] _art_tool_reply 执行实例 id=1940741889088 self=BiliKards
+[08:58:29.398] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: 拿不准，最像的几张（相似度 0.0%�?
+[08:59:02.506] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\card_adversarial_search.py')}
+[08:59:02.506] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+[08:59:03.301] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+[08:59:03.364] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[08:59:03.637] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官�?B 站动态和相关视频，解析卡组导入码并生成卡组图片�?
+[08:59:03.637] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[08:59:03.757] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\card_adversarial_search.py')}
+[08:59:03.757] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+[08:59:04.151] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+[08:59:04.215] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[08:59:04.476] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官�?B 站动态和相关视频，解析卡组导入码并生成卡组图片�?
+[08:59:04.476] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[09:02:29.558] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+[09:02:43.869] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+[09:02:43.933] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[09:02:44.206] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官�?B 站动态和相关视频，解析卡组导入码并生成卡组图片�?
+[09:02:44.206] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[09:02:53.553] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+[09:02:53.553] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+[09:02:53.630] [bilikards] [INFO] [bilikards.main:1395]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+[09:02:53.630] [bilikards] [INFO] [bilikards.main:1402]: 卡图检索门控标�?v4223: verdict=candidate std=11.97 gated=True channel=quantile
+[09:02:53.630] [bilikards] [INFO] [bilikards.main:3676]: [诊断] _art_tool_reply 执行实例 id=1940741889088 self=BiliKards
+[09:02:54.844] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: 拿不准，最像的几张（相似度 0.0%�?
+Traceback (most recent call last):
+Traceback (most recent call last):
+[09:03:22.675] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "lp=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(lp,'rb').read().decode('gbk',errors='replace')\nlines=raw.splitlines()\nbi=[l for l in lines if '[bilikards]' in l and '
+   [08:58:28.028] [bilikards] [INFO] [bilikards.main:3676]: [诊断] _art_tool_reply 执行实例 id=1940741889088 self=BiliKards
+   [09:02:53.630] [bilikards] [INFO] [bilikards.main:1395]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+   [09:02:53.630] [bilikards] [INFO] [bilikards.main:1402]: 卡图检索门控标�?v4223: verdict=candidate std=11.97 gated=True channel=quantile
+   [09:02:53.630] [bilikards] [INFO] [bilikards.main:3676]: [诊断] _art_tool_reply 执行实例 id=1940741889088 self=BiliKards
+   [09:02:43.869] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+   [09:02:53.630] [bilikards] [INFO] [bilikards.main:3676]: [诊断] _art_tool_reply 执行实例 id=1940741889088 self=BiliKards
+[09:04:59.296] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+[09:04:59.296] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+[09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1144]: Traceback (most recent call last):
+[09:04:59.879] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+        # 实例上带版本号，模块刷新后旧实例的方法就是旧代码，必须重建�?

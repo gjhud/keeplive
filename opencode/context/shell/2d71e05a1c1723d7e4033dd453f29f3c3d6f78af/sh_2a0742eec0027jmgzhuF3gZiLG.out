@@ -1,0 +1,50 @@
+476         effective = defaults.get(tool_name)
+477         if effective is None:
+478             effective = self._default_permission(tool_name)
+479 
+480         if effective != "admin":
+481             return None  # member or unknown → pass
+482 
+483         try:
+484             event = context.context.event
+485         except AttributeError:
+486             event = None
+487         if event is None or not event.is_admin():
+488             sender_id = getattr(event, "get_sender_id", lambda: "unknown")()
+489             return (
+490                 f"error: Permission denied. The tool '{tool_name}' requires admin "
+491                 f"privileges. Your ID: {sender_id}. "
+492                 "Ask admin to configure in WebUI → Extension → Components."
+493             )
+494         return None
+495 
+496     def get_full_tool_set(self) -> ToolSet:
+497         """获取完整工具集
+498 
+499         使用 ToolSet.add_tool 进行填充。对于同名工具，去重规则为：
+500         - 优先保留 active=True 的工具；
+501         - 当 active 状态相同时，后加载的工具会覆盖前面的工具。
+502 
+503         因此，后加载的 inactive 工具不会覆盖已激活的工具；
+504         同时，MCP 工具在需要时仍可覆盖被禁用的内置工具。
+505 
+506         Non-builtin tools are wrapped with ``_PermissionGuardedTool`` so that
+507         every invocation checks the per-tool permission configured via the
+508         dashboard.
+509         """
+510         tool_set = ToolSet()
+511         for tool in self.func_list:
+512             tool_set.add_tool(_PermissionGuardedTool(tool, self))
+513         return tool_set
+514 
+515     @staticmethod
+516     def _log_safe_mcp_debug_config(cfg: dict) -> None:
+517         # 仅记录脱敏后的摘要，避免泄露 command/args/url 中的敏感信息
+518         if "command" in cfg:
+519             cmd = cfg["command"]
+520             executable = str(cmd[0] if isinstance(cmd, (list, tuple)) and cmd else cmd)
+521             args_val = cfg.get("args", [])
+522             args_count = (
+523                 len(args_val)
+524                 if isinstance(args_val, (list, tuple))
+525                 else (0 if args_val is None else 1)

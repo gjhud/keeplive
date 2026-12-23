@@ -1,0 +1,189 @@
+---- watcher
+231                 watch_filter=PythonFilter(),
+232                 recursive=True,
+233             ):
+234                 # 处理文件变化
+235                 await self._handle_file_changes(changes)
+236         except asyncio.CancelledError:
+237             pass
+238         except Exception as e:
+239             logger.error(f"Plugin hot-reload watcher failed: {e!s}")
+240             logger.error(traceback.format_exc())
+241 
+242     async def _handle_file_changes(self, changes) -> None:
+243         """处理文件变化"""
+244         logger.info(f"Detected file changes: {changes}")
+245         plugins_to_check = []
+246 
+247         for star in star_registry:
+248             if not star.activated:
+249                 continue
+250             if star.root_dir_name is None:
+251                 continue
+252             if star.reserved:
+253                 plugin_dir_path = os.path.join(
+254                     self.reserved_plugin_path,
+255                     star.root_dir_name,
+256                 )
+257             else:
+258                 plugin_dir_path = os.path.join(
+259                     self.plugin_store_path,
+260                     star.root_dir_name,
+261                 )
+262             plugins_to_check.append((plugin_dir_path, star.name))
+263         reloaded_plugins = set()
+264         for change in changes:
+265             _, file_path = change
+266             for plugin_dir_path, plugin_name in plugins_to_check:
+267                 if (
+268                     os.path.commonpath([plugin_dir_path])
+269                     == os.path.commonpath([plugin_dir_path, file_path])
+270                     and plugin_name not in reloaded_plugins
+271                 ):
+272                     logger.info(
+273                         f"Detected file changes for plugin {plugin_name}; reloading."
+274                     )
+275                     await self.reload(plugin_name)
+276                     reloaded_plugins.add(plugin_name)
+277                     break
+278 
+279     @staticmethod
+280     def _get_classes(arg: ModuleType):
+---- load tail
+1346                     metadata = self._load_plugin_metadata(
+1347                         plugin_path=plugin_dir_path,
+1348                         plugin_obj=obj,
+1349                     )
+1350                     if not metadata:
+1351                         raise Exception(f"无法找到插件 {plugin_dir_path} 的元数据。")
+1352 
+1353                     if not ignore_version_check:
+1354                         is_valid, error_message = (
+1355                             self._validate_astrbot_version_specifier(
+1356                                 metadata.astrbot_version,
+1357                             )
+1358                         )
+1359                         if not is_valid:
+1360                             raise PluginVersionUnsupportedError(
+1361                                 error_message
+1362                                 or "The plugin does not support the current AstrBot version."
+1363                             )
+1364 
+1365                     metadata.star_cls = obj
+1366                     metadata.config = plugin_config
+1367                     metadata.module = module
+1368                     metadata.root_dir_name = root_dir_name
+1369                     metadata.reserved = reserved
+1370                     metadata.star_cls_type = plugin_cls
+1371                     metadata.module_path = path
+1372                     star_map[path] = metadata
+1373                     star_registry.append(metadata)
+1374 
+1375                 # 禁用/启用插件
+1376                 metadata.activated = metadata.module_path not in inactivated_plugins
+1377 
+1378                 # Plugin logo path
+1379                 if os.path.exists(logo_path):
+1380                     metadata.logo_path = logo_path
+1381 
+1382                 assert metadata.module_path, f"插件 {metadata.name} 模块路径为空"
+1383 
+1384                 full_names = []
+1385                 for handler in star_handlers_registry.get_handlers_by_module_name(
+1386                     metadata.module_path,
+1387                 ):
+1388                     full_names.append(handler.handler_full_name)
+1389 
+1390                     # Apply only explicitly saved, valid command permissions.
+1391                     if (
+1392                         metadata.name in alter_cmd
+1393                         and handler.handler_name in alter_cmd[metadata.name]
+1394                     ):
+1395                         cmd_type = alter_cmd[metadata.name][handler.handler_name].get(
+1396                             "permission",
+1397                         )
+1398                         if cmd_type not in COMMAND_PERMISSION_TYPES:
+1399                             continue
+1400                         found_permission_filter = False
+1401                         for filter_ in handler.event_filters:
+1402                             if isinstance(filter_, PermissionTypeFilter):
+1403                                 filter_.permission_type = COMMAND_PERMISSION_TYPES[
+1404                                     cmd_type
+1405                                 ]
+1406                                 found_permission_filter = True
+1407                                 break
+1408                         if not found_permission_filter:
+1409                             handler.event_filters.append(
+1410                                 PermissionTypeFilter(
+1411                                     COMMAND_PERMISSION_TYPES[cmd_type],
+1412                                 ),
+1413                             )
+1414 
+1415                         logger.debug(
+1416                             f"Inserted permission filter {cmd_type} into "
+1417                             f"{metadata.name}.{handler.handler_name}.",
+1418                         )
+1419 
+1420                 metadata.star_handler_full_names = full_names
+1421 
+1422                 # 执行 initialize() 方法
+1423                 if hasattr(metadata.star_cls, "initialize") and metadata.star_cls:
+1424                     await metadata.star_cls.initialize()
+1425 
+1426                 # 触发插件加载事件
+1427                 handlers = star_handlers_registry.get_handlers_by_event_type(
+1428                     EventType.OnPluginLoadedEvent,
+1429                 )
+1430                 for handler in handlers:
+1431                     try:
+1432                         logger.info(
+1433                             f"hook(on_plugin_loaded) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+1434                         )
+1435                         await handler.handler(metadata)
+1436                     except Exception:
+1437                         logger.error(traceback.format_exc())
+1438 
+1439             except BaseException as e:
+1440                 logger.error(f"----- Failed to load plugin {root_dir_name} -----")
+1441                 errors = traceback.format_exc()
+1442                 for line in errors.split("\n"):
+1443                     logger.error(f"| {line}")
+1444                 logger.error("----------------------------------")
+1445                 has_load_error = True
+1446                 self.failed_plugin_dict[root_dir_name] = (
+1447                     self._build_failed_plugin_record(
+1448                         root_dir_name=root_dir_name,
+1449                         plugin_dir_path=plugin_dir_path,
+1450                         reserved=reserved,
+1451                         error=e,
+1452                         error_trace=errors,
+1453                     )
+1454                 )
+1455                 self._cleanup_plugin_state(root_dir_name, reserved)
+1456 
+1457         if not specified_module_path and not specified_dir_name:
+1458             inactivated_llm_tools = (
+1459                 await self._migrate_legacy_plugin_tool_inactivation_state(
+1460                     inactivated_llm_tools,
+1461                     inactivated_plugins,
+1462                 )
+1463             )
+1464             inactive_tool_names = set(inactivated_llm_tools)
+1465             for func_tool in llm_tools.func_list:
+1466                 for concrete_tool in self._iter_concrete_llm_tools(func_tool):
+1467                     if concrete_tool.name in inactive_tool_names:
+1468                         concrete_tool.active = False
+1469 
+1470         # 清除 pip.main 导致的多余的 logging handlers
+1471         for handler in logging.root.handlers[:]:
+1472             logging.root.removeHandler(handler)
+1473         try:
+1474             await sync_command_configs()
+1475         except Exception as e:
+1476             logger.error(f"Failed to synchronize command configuration: {e!s}")
+1477             logger.error(traceback.format_exc())
+1478 
+1479         self._rebuild_failed_plugin_info()
+1480         if has_load_error:
+1481             return False, self.failed_plugin_info
+1482         return True, None

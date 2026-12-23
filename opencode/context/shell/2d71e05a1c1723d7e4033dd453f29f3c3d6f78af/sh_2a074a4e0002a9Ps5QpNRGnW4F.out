@@ -1,0 +1,90 @@
+431                 f"dependencies; reinstalling them: {recover_exc!s}"
+432             )
+433             return None
+434 
+435     async def _import_plugin_with_dependency_recovery(
+436         self,
+437         path: str,
+438         module_str: str,
+439         root_dir_name: str,
+440         requirements_path: str,
+441         *,
+442         reserved: bool = False,
+443     ) -> ModuleType:
+444         recovery_state = self._resolve_import_dependency_recovery_state(
+445             requirements_path,
+446             reserved=reserved,
+447         )
+448 
+449         if recovery_state.mode is ImportDependencyRecoveryMode.PRELOAD_AND_RECOVER:
+450             try:
+451                 pip_installer.prefer_installed_dependencies(
+452                     requirements_path=requirements_path
+453                 )
+454             except Exception as preload_exc:
+455                 logger.info(
+456                     f"Plugin {root_dir_name} could not preload installed "
+457                     f"dependencies; continuing with a normal import: {preload_exc!s}"
+458                 )
+459 
+460         try:
+461             return __import__(path, fromlist=[module_str])
+462         except ModuleNotFoundError as import_exc:
+463             if recovery_state.mode in {
+464                 ImportDependencyRecoveryMode.PRELOAD_AND_RECOVER,
+465                 ImportDependencyRecoveryMode.RECOVER_ON_FAILURE,
+466             }:
+467                 recovered_module = self._try_import_from_installed_dependencies(
+468                     path,
+469                     module_str,
+470                     root_dir_name,
+471                     requirements_path,
+472                     import_exc,
+473                 )
+474                 if recovered_module is not None:
+475                     return recovered_module
+476             elif (
+477                 recovery_state.mode is ImportDependencyRecoveryMode.REINSTALL_ON_FAILURE
+478             ):
+479                 assert recovery_state.install_plan is not None
+480                 logger.info(
+481                     "The precheck for plugin %s found version mismatches; skipping "
+482                     "recovery from installed dependencies: %s",
+483                     root_dir_name,
+484                     sorted(recovery_state.install_plan.version_mismatch_names),
+485                 )
+486 
+487             await self._check_plugin_dept_update(target_plugin=root_dir_name)
+488             return __import__(path, fromlist=[module_str])
+489 
+490     @staticmethod
+491     def _load_plugin_metadata(plugin_path: str, plugin_obj=None) -> StarMetadata | None:
+492         """Load plugin metadata from metadata.yaml or metadata.yml.
+493 
+494         Args:
+495             plugin_path: Plugin directory path.
+496             plugin_obj: Deprecated compatibility argument; ignored.
+497 
+498         Returns:
+499             Loaded plugin metadata, or None if no metadata file exists.
+500         """
+501         del plugin_obj
+502         metadata = None
+503         metadata_label = "metadata.yaml"
+504         plugin_root = Path(plugin_path)
+505 
+506         if not plugin_root.exists():
+507             raise Exception("插件不存在。")
+508 
+509         metadata_path = next(
+510             (
+511                 plugin_root / filename
+512                 for filename in PLUGIN_METADATA_FILENAMES
+513                 if (plugin_root / filename).exists()
+514             ),
+515             None,
+516         )
+517         if metadata_path:
+518             metadata_label = metadata_path.name
+519             with metadata_path.open(encoding="utf-8") as f:
+520                 metadata = yaml.safe_load(f)

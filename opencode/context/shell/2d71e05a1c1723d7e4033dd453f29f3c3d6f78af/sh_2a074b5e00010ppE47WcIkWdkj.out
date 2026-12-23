@@ -1,0 +1,104 @@
+---- 670 725
+670         mcp_client.name = name
+671 
+672         connect_done = asyncio.Event()
+673         connect_error: BaseException | None = None
+674 
+675         async def connect_and_lifecycle() -> None:
+676             # Single task that handles connect, lifecycle, and cleanup.
+677 
+678             nonlocal connect_error
+679             try:
+680                 await mcp_client.connect_to_server(cfg, name)
+681                 await mcp_client.list_tools_and_save()
+682             except asyncio.CancelledError:
+683                 # cleanup on cancellation
+684                 try:
+685                     await mcp_client.cleanup()
+686                 except BaseException:
+687                     pass
+688                 raise
+689             except Exception as e:
+690                 connect_error = e
+691                 try:
+692                     await mcp_client.cleanup()
+693                 except Exception:
+694                     pass
+695                 connect_done.set()
+696                 return
+697 
+698             # Register tools
+699             self.func_list = [
+700                 f
+701                 for f in self.func_list
+702                 if not (isinstance(f, MCPTool) and f.mcp_server_name == name)
+703             ]
+704             for tool in mcp_client.tools:
+705                 func_tool = MCPTool(
+706                     mcp_tool=tool,
+707                     mcp_client=mcp_client,
+708                     mcp_server_name=name,
+709                 )
+710                 self.func_list.append(func_tool)
+711 
+712             logger.info(
+713                 f"Connected to MCP server {name}, "
+714                 f"Tools: {[t.name for t in mcp_client.tools]}"
+715             )
+716 
+717             connect_done.set()
+718 
+719             try:
+720                 await shutdown_event.wait()
+721                 logger.info(f"Received shutdown signal for MCP client {name}")
+722             except asyncio.CancelledError:
+723                 logger.debug(f"MCP client {name} task was cancelled")
+724                 raise
+725             finally:
+---- 830 875
+830         """安全清理单个 MCP 客户端，避免清理异常中断主流程。"""
+831         try:
+832             await mcp_client.cleanup()
+833         except Exception as cleanup_exc:  # noqa: BLE001 - only log here
+834             logger.error(
+835                 f"Failed to cleanup MCP client resources {name}: {cleanup_exc}"
+836             )
+837 
+838     async def _terminate_mcp_client(self, name: str) -> None:
+839         """关闭并清理MCP客户端"""
+840         async with self._runtime_lock:
+841             runtime = self._mcp_server_runtime.get(name)
+842         if runtime:
+843             client = runtime.client
+844             # 关闭MCP连接
+845             await self._cleanup_mcp_client_safely(client, name)
+846             # 移除关联的FuncTool
+847             self.func_list = [
+848                 f
+849                 for f in self.func_list
+850                 if not (isinstance(f, MCPTool) and f.mcp_server_name == name)
+851             ]
+852             async with self._runtime_lock:
+853                 self._mcp_server_runtime.pop(name, None)
+854                 self._mcp_starting.discard(name)
+855             logger.info(f"Disconnected from MCP server {name}")
+856             return
+857 
+858         # Runtime missing but stale tools may still exist after failed flows.
+859         self.func_list = [
+860             f
+861             for f in self.func_list
+862             if not (isinstance(f, MCPTool) and f.mcp_server_name == name)
+863         ]
+864         async with self._runtime_lock:
+865             self._mcp_starting.discard(name)
+866 
+867     @staticmethod
+868     async def test_mcp_server_connection(config: dict) -> list[str]:
+869         if "url" in config:
+870             success, error_msg = await _quick_test_mcp_connection(config)
+871             if not success:
+872                 raise Exception(error_msg)
+873 
+874         mcp_client = MCPClient()
+875         try:

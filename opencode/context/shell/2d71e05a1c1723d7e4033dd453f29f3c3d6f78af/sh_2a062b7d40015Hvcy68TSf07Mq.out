@@ -1,0 +1,5 @@
+5496 | ppid=7100 | start=2026/12/17 13:12:21 | "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+4472 | ppid=5496 | start=2026/12/17 13:12:21 | "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+9592 | ppid=16348 | start=2026/12/22 14:48:44 | "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+16920 | ppid=9592 | start=2026/12/22 14:48:44 | "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+15220 | ppid=16920 | start=2026/12/22 14:48:44 | "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 

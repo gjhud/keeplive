@@ -1,6 +1,0 @@
-total: 52593 last: 1. ˵��
-=== 21:53:15+ key lines ===
-[21:53:21.173] [Core] [INFO] [context.manager:111]: Compress completed. 179322 -> 3748 tokens, compression rate: 2.93%.
-[21:53:38.060] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/glm-5.3 request error: Error code: 429 - token plan entitlement exhausted
-[21:53:38.072] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/glm-5.3 to fallback chat provider: openai-responses/glm-5.3
-DB friend conv: bytes=8946 token_usage=12162 updated=2026-12-15 13:53:44.901413

@@ -1,0 +1,44 @@
+TABLE platform_stats
+   CREATE TABLE platform_stats ( 	id INTEGER NOT NULL,  	timestamp DATETIME NOT NULL,  	platform_id VARCHAR NOT NULL,  	platform_type VARCHAR NOT NULL,  	count INTEGER NOT NULL,  	PRIMARY KEY (id),  	CONSTRAINT uix_platform_stats UNIQUE (timestamp, platform_id, platform_type) )
+TABLE provider_stats
+   CREATE TABLE provider_stats ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	agent_type VARCHAR NOT NULL,  	status VARCHAR NOT NULL,  	umo VARCHAR NOT NULL,  	conversation_id VARCHAR,  	provider_id VARCHAR NOT NULL,  	provider_model VARCHAR,  	token_input_oth
+TABLE conversations
+   CREATE TABLE conversations ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	inner_conversation_id INTEGER NOT NULL,  	conversation_id VARCHAR(36) NOT NULL,  	platform_id VARCHAR NOT NULL,  	user_id VARCHAR NOT NULL,  	content JSON,  	title VARCHAR(255),  	persona_id VARCHAR,  	toke
+TABLE persona_folders
+   CREATE TABLE persona_folders ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	folder_id VARCHAR(36) NOT NULL,  	name VARCHAR(255) NOT NULL,  	parent_id VARCHAR(36),  	description TEXT,  	sort_order INTEGER NOT NULL,  	PRIMARY KEY (id),  	CONSTRAINT uix_person
+TABLE personas
+   CREATE TABLE personas ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	persona_id VARCHAR(255) NOT NULL,  	system_prompt TEXT NOT NULL,  	begin_dialogs JSON,  	tools JSON,  	skills JSON,  	custom_error_message TEXT,  	folder_id VARCHAR(36),  	sort_order INTEG
+TABLE cron_jobs
+   CREATE TABLE cron_jobs ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	job_id VARCHAR(64) NOT NULL,  	name VARCHAR(255) NOT NULL,  	description TEXT,  	job_type VARCHAR(32) NOT NULL,  	cron_expression VARCHAR(255),  	timezone VARCHAR(64),  	payload JSON NOT 
+TABLE preferences
+   CREATE TABLE preferences ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	scope VARCHAR NOT NULL,  	scope_id VARCHAR NOT NULL,  	"key" VARCHAR NOT NULL,  	value JSON NOT NULL,  	PRIMARY KEY (id),  	CONSTRAINT uix_preference_scope_scope_id_key UNIQUE (scope, s
+   HIT ('2026-11-26 02:03:42.925454', '2026-11-26 02:03:42.925454', 2, 'global', 'global', 'inactivated_llm_tools_plugin_state_migrated_v1', '{"val": true}')
+   HIT ('2026-11-26 07:46:25.105362', '2026-12-10 08:07:39.089142', 6, 'global', 'global', 'plugin_install_sources', '{"val": {"bilikards": {"schema_version": 1, "root_dir_name": "bilikards", "install_method": "market", "registry_url": null, "registry_name": "Default", "repo": "https://github.com/gjhud/astrbot_plugin_bili_kards", "download_url": "https://astrbot-cloud-test-s3.astrbot.app/plugins/releases/gjhud/bilikards/1.0.0/bilikards-1.0.0-90eb00ec5672.zip", "installed_at": "2026-11-26T07:46:25.103241+00:00", "market_plugin_id": "Fma/bilikards"}, "astrbot_plugin_playwright_tools": {"schema_version": 1, "root_dir_name": "astrbot_plugin_playwright_tools", "install_method": "market", "registry_url": null, "registry_name": "Default", "repo": "https://github.com/SmileYik/astrbot_plugin_playwright_tools", "download_url": "https://astrbot-cloud-test-s3.astrbot.app/plugins/releases/hahahahahah/astrbot_plugin_playwright_tools/1.6.0/astrbot_plugin_playwright_tools-1.6.0-4b78f160c5f3.zip", "installed_at": "2026-12-10T08:07:39.089142+00:00", "market_plugin_id": "SmileYik/astrbot_plugin_playwright_tools"}}}')
+TABLE platform_message_history
+   CREATE TABLE platform_message_history ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	platform_id VARCHAR NOT NULL,  	user_id VARCHAR NOT NULL,  	sender_id VARCHAR,  	sender_name VARCHAR,  	content JSON NOT NULL,  	llm_checkpoint_id VARCHAR,  	PRIMARY KEY (i
+TABLE webchat_threads
+   CREATE TABLE webchat_threads ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	thread_id VARCHAR(36) NOT NULL,  	creator VARCHAR NOT NULL,  	parent_session_id VARCHAR NOT NULL,  	parent_message_id INTEGER NOT NULL,  	base_checkpoint_id VARCHAR NOT NULL,  	sele
+TABLE platform_sessions
+   CREATE TABLE platform_sessions ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	inner_id INTEGER NOT NULL,  	session_id VARCHAR(100) NOT NULL,  	platform_id VARCHAR NOT NULL,  	creator VARCHAR NOT NULL,  	display_name VARCHAR(255),  	is_group INTEGER NOT NULL,  	PRIMARY KEY (inner_
+TABLE umo_aliases
+   CREATE TABLE umo_aliases ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	umo VARCHAR(512) NOT NULL,  	creator_sender_id VARCHAR(255) NOT NULL,  	auto_name VARCHAR(255),  	user_alias VARCHAR(255),  	PRIMARY KEY (id),  	CONSTRAINT uix_umo_alias_umo UNIQUE (umo
+TABLE umo_senders
+   CREATE TABLE umo_senders ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	umo VARCHAR(512) NOT NULL,  	sender_id VARCHAR(255) NOT NULL,  	sender_name VARCHAR(255) NOT NULL,  	PRIMARY KEY (id),  	CONSTRAINT uix_umo_sender UNIQUE (umo, sender_id) )
+TABLE attachments
+   CREATE TABLE attachments ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	inner_attachment_id INTEGER NOT NULL,  	attachment_id VARCHAR(36) NOT NULL,  	path VARCHAR NOT NULL,  	type VARCHAR NOT NULL,  	mime_type VARCHAR NOT NULL,  	PRIMARY KEY (inner_attachment_id),  	CONSTRAINT ui
+TABLE api_keys
+   CREATE TABLE api_keys ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	inner_id INTEGER NOT NULL,  	key_id VARCHAR(36) NOT NULL,  	name VARCHAR(255) NOT NULL,  	key_hash VARCHAR(128) NOT NULL,  	key_prefix VARCHAR(24) NOT NULL,  	scopes JSON,  	created_by VARCHAR(255) NOT NULL,  	l
+TABLE dashboard_trusted_devices
+   CREATE TABLE dashboard_trusted_devices ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	token_hash VARCHAR(64) NOT NULL,  	totp_secret_hash VARCHAR(64) NOT NULL,  	expires_at DATETIME NOT NULL,  	PRIMARY KEY (id) )
+TABLE chatui_projects
+   CREATE TABLE chatui_projects ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	inner_id INTEGER NOT NULL,  	project_id VARCHAR(36) NOT NULL,  	creator VARCHAR NOT NULL,  	emoji VARCHAR(10),  	title VARCHAR(255) NOT NULL,  	description VARCHAR(1000),  	workspace_type VARCHAR(32) NOT 
+TABLE session_project_relations
+   CREATE TABLE session_project_relations ( 	id INTEGER NOT NULL,  	session_id VARCHAR(100) NOT NULL,  	project_id VARCHAR(36) NOT NULL,  	PRIMARY KEY (id),  	CONSTRAINT uix_session_project_relation UNIQUE (session_id) )
+TABLE command_configs
+   CREATE TABLE command_configs ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	handler_full_name VARCHAR(512) NOT NULL,  	plugin_name VARCHAR(255) NOT NULL,  	module_path VARCHAR(255) NOT NULL,  	original_command VARCHAR(255) NOT NULL,  	resolved_command VARCHAR(255),  	enabled BOOL
+TABLE command_conflicts
+   CREATE TABLE command_conflicts ( 	created_at DATETIME NOT NULL,  	updated_at DATETIME NOT NULL,  	id INTEGER NOT NULL,  	conflict_key VARCHAR(255) NOT NULL,  	handler_full_name VARCHAR(512) NOT NULL,  	plugin_name VARCHAR(255) NOT NULL,  	status VARCHAR(32) NOT NULL,  	resolution VARCHAR(64),  	reso
+TABLE button_callbacks
+   CREATE TABLE button_callbacks (token TEXT PRIMARY KEY, payload TEXT NOT NULL)
+TABLE sqlite_stat1
+   CREATE TABLE sqlite_stat1(tbl,idx,stat)

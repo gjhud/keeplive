@@ -1,0 +1,29 @@
+ea7c983 识图：黑白灰度攻击修复——无彩色图跳过色彩调制
+1786886 识图：新增马赛克攻击通道（碎块打乱重排）
+c26f815 识图：插画小窗族+全局色彩特征，修「截段+反色」攻击漏检
+d29c415 kardsamiya 出题自动接题：不抢答，@我才揭晓
+73b75a3 识图：插画区改为滑动窗口变体，缓存升 v5
+3256ea6 识图：支持插画区变体与本地路径入参
+dbb65ac Add admin permission gate and review queue for card table mutations
+8f744c1 Release v2.0.0: DIY editor, local card load, import and rendering fixes
+ M .gitignore
+ M CHANGELOG.md
+ M README.md
+ M card_adversarial_search.py
+ M card_template.py
+ M data_paths.py
+ M deck_cards.json
+ M deck_code.py
+ M deck_image.py
+ M diy_card.py
+ M dynamic_fetch.py
+ M main.py
+ M manual_deck.py
+ M tests/test_deck_code.py
+ M views/diy_editor/index.html
+ M views/manual_deck/index.html
+ M web_api.py
+?? CHANGELOG_return.txt
+?? UPDATE_LOG_20261221.txt
+?? assets/
+ea7c9830e1ab4e8347f4ff3c7b8246f081c4b073 2026-12-20 18:21:59 +0800 识图：黑白灰度攻击修复——无彩色图跳过色彩调制

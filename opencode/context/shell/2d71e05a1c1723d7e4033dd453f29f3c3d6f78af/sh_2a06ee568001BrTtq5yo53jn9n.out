@@ -1,0 +1,4 @@
+  File "<string>", line 3
+    if 'class ' in l or 'name=" astrbot_file_edit_tool\'
+                        ^
+SyntaxError: unterminated string literal (detected at line 3)

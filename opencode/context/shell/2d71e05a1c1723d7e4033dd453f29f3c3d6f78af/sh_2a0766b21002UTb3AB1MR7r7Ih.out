@@ -1,0 +1,35 @@
+258 def _set_llm_error_message(event: AstrMessageEvent, key: str, **params: str) -> None:
+273 async def _select_provider(
+319 async def _get_session_conv(
+336 async def _apply_kb(
+370 async def _apply_file_extract(
+419 def _apply_prompt_prefix(req: ProviderRequest, cfg: dict) -> None:
+429 async def _get_workspace_path_for_umo(umo: str, plugin_context: Context) -> Path:
+451 async def _apply_workspace_extra_prompt(
+489 def _apply_local_env_tools(
+506 def _build_local_mode_prompt() -> str:
+537 def _filter_skills_for_current_config(
+569 async def _ensure_persona_and_skills(
+737 async def _request_img_caption(
+790 async def _ensure_img_caption(
+833 def _append_audio_attachment(req: ProviderRequest, audio_path: str) -> None:
+839 def _append_quoted_audio_attachment(req: ProviderRequest, audio_path: str) -> None:
+845 async def _append_video_attachment(
+885 def _get_quoted_message_parser_settings(
+896 async def _process_quote_message(
+992 def _append_system_reminders(
+1035 async def _decorate_llm_request(
+1089 def _plugin_tool_fix(event: AstrMessageEvent, req: ProviderRequest) -> None:
+1118 async def _handle_webchat(
+1162 def _apply_llm_safety_mode(config: MainAgentBuildConfig, req: ProviderRequest) -> None:
+1172 def _apply_sandbox_tools(
+1271 def _proactive_cron_job_tools(req: ProviderRequest, plugin_context: Context) -> None:
+1278 async def _apply_web_search_tools(
+1323 def _apply_web_search_citation_prompt(
+1340 async def _get_compress_provider(
+1376 def _get_fallback_chat_providers(
+1410 def _provider_supports_modality(provider: Provider, modality: str) -> bool:
+1417 def _select_image_chat_provider(
+1444 def _matches_provider_wake_prefix(
+1468 async def collect_initial_request(
+1734 async def build_main_agent(

@@ -1,0 +1,120 @@
+===== C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py size 177004 lines 4177
+29 from .media_cache import ImageCache
+30 
+31 # 加载标记：确认运行时到底加载的是哪一份文件。
+32 # 看到这行日志 = 这份文件被 Python 执行了。
+33 logger.info(
+34     "[诊断] bilikards.main 已加载，文件=%s 字节=%d",
+35     os.path.abspath(__file__),
+36     os.path.getsize(os.path.abspath(__file__)) if os.path.exists(__file__) else -1,
+37 )
+38 
+--- 1368-1412 ---
+1368     def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
+1369         _art_recent_images.pop(self._art_key(event), None)
+1370 
+1371     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1372         searcher = self._get_art_searcher()
+1373         if searcher is None:
+1374             yield event.plain_result("卡图库还没准备好，稍后再试")
+1375             return
+1376 
+1377         try:
+1378             from PIL import Image as PILImage
+1379 
+1380             with PILImage.open(local_path) as pil_img:
+1381                 pil_img.load()
+1382                 query = pil_img.convert("RGB").copy()
+1383         except Exception as exc:
+1384             logger.warning("卡图解析失败: %s", exc)
+1385             yield event.plain_result("这张图解析不了，换一张试试")
+1386             return
+1387 
+1388         try:
+1389             result = await asyncio.to_thread(searcher.search, query)
+1390         except Exception as exc:
+1391             logger.warning("卡图检索异常: %s", exc)
+1392             yield event.plain_result("检索出错了，稍后再试")
+1393             return
+1394 
+1395         logger.info(
+1396             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1397             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1398             searcher.grids[0].shape[1] if searcher.grids else "?",
+1399             result.get("best", ("", 0))[0],
+1400             result.get("best", ("", 0))[1],
+1401         )
+1402         logger.info(
+1403             "卡图检索门控标记 v4223: verdict=%s std=%s gated=%s channel=%s",
+1404             result.get("verdict"),
+1405             result.get("input_std"),
+1406             bool(result.get("gated")),
+1407             result.get("channel"),
+1408         )
+1409 
+1410         text = self._art_search_result_text(result)
+1411         if result["verdict"] == "hit":
+1412             import_id = _art_name_to_id(result["best"][0])
+--- diag reply lines --- [3677]
+--- v4223 lines --- [1403]
+--- 卡图检索 lines --- [1396]
+===== C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\main.py size 175383 lines 4144
+29 from .media_cache import ImageCache
+30 
+31 COOLDOWN = 3.0
+32 PENDING_IMPORT_TTL = 60
+33 SEARCH_PAGE_SIZE = 15
+34 SEARCH_PAGE_TTL = 300
+35 _last = {}
+36 # 卡图对抗检索器单例（全库特征常驻内存）
+37 _art_searcher = {}
+38 # 识图用的图片暂存：key 为 (session_id, sender_id)，value 为 (本地路径, 时间戳)
+--- 1368-1412 ---
+1368             result = await asyncio.to_thread(searcher.search, query)
+1369         except Exception as exc:
+1370             logger.warning("卡图检索异常: %s", exc)
+1371             yield event.plain_result("检索出错了，稍后再试")
+1372             return
+1373 
+1374         logger.info(
+1375             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1376             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1377             searcher.grids[0].shape[1] if searcher.grids else "?",
+1378             result.get("best", ("", 0))[0],
+1379             result.get("best", ("", 0))[1],
+1380         )
+1381 
+1382         text = self._art_search_result_text(result)
+1383         if result["verdict"] == "hit":
+1384             import_id = _art_name_to_id(result["best"][0])
+1385             state = SearchPage(
+1386                 query=import_id or "",
+1387                 ids=[import_id] if import_id else [],
+1388                 page=1,
+1389                 expires_at=time.time() + SEARCH_PAGE_TTL,
+1390             )
+1391             if import_id and import_id in deck_code.CARDS:
+1392                 _search_pages[str(event.get_sender_id())] = state
+1393                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1394                     yield chunk
+1395                 return
+1396         yield event.plain_result(text)
+1397 
+1398     @filter.event_message_type(
+1399         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1400     )
+1401     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1402         """Cache the newest image so a later text-only request can still find it.
+1403 
+1404         Users often send the picture first and then type 「认卡」 separately.
+1405         Images are stored per session+sender for a few minutes.
+1406         """
+1407         images = [item for item in event.get_messages() if isinstance(item, Image)]
+1408         if not images:
+1409             return
+1410         if _diy_mode_key(event) in _diy_mode:
+1411             return
+1412         # 本条消息自身带识图指令时交给指令处理，避免重复响应
+--- diag reply lines --- []
+--- v4223 lines --- []
+--- 卡图检索 lines --- [1375]

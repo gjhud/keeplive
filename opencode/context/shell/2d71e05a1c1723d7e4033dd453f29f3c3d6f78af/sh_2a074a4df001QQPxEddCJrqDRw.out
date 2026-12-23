@@ -1,0 +1,19 @@
+provider\func_tool_manager.py 290 self.func_list: list[FuncTool] = []
+provider\func_tool_manager.py 292 self.builtin_func_list: dict[type[FuncTool], FuncTool] = {}
+provider\func_tool_manager.py 341 return len(self.func_list) == 0
+provider\func_tool_manager.py 382 self.func_list.append(
+provider\func_tool_manager.py 396 self.func_list.pop(i)
+provider\func_tool_manager.py 435 cached_tool = self.builtin_func_list.get(tool_cls)
+provider\func_tool_manager.py 440 self.builtin_func_list[tool_cls] = builtin_tool
+provider\func_tool_manager.py 699 self.func_list = [
+provider\func_tool_manager.py 710 self.func_list.append(func_tool)
+provider\func_tool_manager.py 847 self.func_list = [
+provider\func_tool_manager.py 859 self.func_list = [
+provider\func_tool_manager.py 968 tools = [f for f in self.func_list if f.active]
+provider\func_tool_manager.py 976 tools = [f for f in self.func_list if f.active]
+provider\func_tool_manager.py 982 tools = [f for f in self.func_list if f.active]
+star\context.py 757 tool_name = {tool.name for tool in self.provider_manager.llm_tools.func_list}
+star\context.py 772 self.provider_manager.llm_tools.func_list.append(tool)
+star\star_manager.py 815 llm_tools.func_list.remove(tool)
+star\star_manager.py 1841 llm_tools.func_list.remove(func_tool)
+star\register\star_handler.py 748 llm_tools.func_list.append(handoff_tool)

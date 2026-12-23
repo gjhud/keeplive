@@ -1,0 +1,13 @@
+== real errors of each failing call (immediately after) ==
+SetCursorPos -> 0 saved= 0 real= 0
+SetForegroundWindow(2753622) -> 0 saved= 0 real= 0
+SetCursorPos(700,700) -> 0 saved= 0 real= 0
+== visible windows ==
+  hwnd=2753622 title='QQ'
+  hwnd=131512 title='Windows 输入体验'
+  hwnd=65804 title='Program Manager'
+SetForegroundWindow(QQ=2753622) -> 0 saved= 0 real= 0
+SetForegroundWindow(QQ) again -> 0 saved= 0 real= 0
+IsWindow QQ: 1
+== GetLastError via ctypes.windll.kernel32 (no use_last_error) ==
+SetCursorPos via windll: 0 real= 0

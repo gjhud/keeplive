@@ -1,0 +1,11 @@
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\main.py
+    87 p = winui.cursor_pos()
+    102 ok, d = winui.move_to(n[0], n[1])
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\winui.py
+    141 def cursor_pos():
+    192 def move_to(x, y):
+    216 ok, d = move_to(x, y)
+    228 button, (x, y) if x is not None else cursor_pos())
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\main.py
+    117 request.func_tool.remove_tool(tool_name)
+    124 request.func_tool.remove_tool(tool_name)

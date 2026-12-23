@@ -4,6 +4,7 @@ from aiofiles import os as aios
 import asyncio
 import base64
 import json
+import importlib
 import os
 import re
 import secrets
@@ -27,6 +28,14 @@ from . import dynamic_fetch as df
 from . import dynamic_render as dr
 from . import card_adversarial_search as cas
 from .media_cache import ImageCache
+
+# 加载标记：确认运行时到底加载的是哪一份文件。
+# 看到这行日志 = 这份文件被 Python 执行了。
+logger.info(
+    "[诊断] bilikards.main 已加载，文件=%s 字节=%d",
+    os.path.abspath(__file__),
+    os.path.getsize(os.path.abspath(__file__)) if os.path.exists(__file__) else -1,
+)
 
 COOLDOWN = 3.0
 PENDING_IMPORT_TTL = 60
@@ -1226,33 +1235,85 @@ class BiliKards(Star):
     # ---------- 卡图对抗检索 ----------
     @staticmethod
     def _get_art_searcher():
-        """懒加载全库卡图特征检索器，进程内复用。"""
-        # 子模块可能因插件重载而残留旧代码，比对版本号后强制刷新
-        global cas
-        try:
-            import importlib
+        """懒加载全库卡图特征检索器，进程内复用。
 
-            if getattr(cas, "CACHE_VERSION", None) != importlib.import_module(
-                f"{__package__}.card_adversarial_search"
-            ).CACHE_VERSION:
-                cas = importlib.reload(cas)
-        except Exception:
-            pass
+        刷新策略照 kards_match/engine_bridge.py 的模式：
+          mtime 签名 + 强制重载 + 缓存新类。
+        这里用 sys.modules 删除后重新 import，而不只是 importlib.reload。
+        原因：实测插件重载后 importlib.reload(cas) 仍拿到旧模块
+        （func_tool_manager 里旧实例的模块对象没被换掉），
+        导致 cas 里新加的判决门控永远不生效。
+        删 sys.modules 再 import 是一次全新 exec，不依赖旧对象。
+        特征文件是 5.3MB 的 npz，靠 mtime 签名避免每次重复加载。
+        """
+        global cas
+        import sys
+
+        cas = None
+        try:
+            mod_name = f"{__package__}.card_adversarial_search"
+            # 插件目录：跟本文件同级的 card_adversarial_search.py
+            mod_path = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "card_adversarial_search.py",
+            )
+            sig = (
+                os.stat(mod_path).st_mtime_ns
+                if os.path.exists(mod_path)
+                else 0
+            )
+            _art_searcher.setdefault("mod", {})
+            if (
+                _art_searcher["mod"].get("sig") == sig
+                and _art_searcher["mod"].get("cas") is not None
+            ):
+                cas = _art_searcher["mod"]["cas"]
+            else:
+                # 关键：先删 sys.modules 里的旧模块对象，再全新 import。
+                # 只 importlib.reload 不够——旧实例绑定的模块对象
+                # 仍在内存里，实测 reload 后工具调用仍走旧代码。
+                for k in [
+                    m
+                    for m in list(sys.modules)
+                    if m.endswith("card_adversarial_search")
+                ]:
+                    sys.modules.pop(k, None)
+                cas = importlib.import_module(mod_name)
+                _art_searcher["mod"]["sig"] = sig
+                _art_searcher["mod"]["cas"] = cas
+                logger.info(
+                    "cas 模块已强制重载 文件=%s mtime=%d",
+                    getattr(cas, "__file__", "?"),
+                    sig,
+                )
+        except Exception as exc:
+            logger.warning("cas 模块强制重载失败: %s", exc)
+
         searcher = _art_searcher.get("instance")
-        if searcher is None or getattr(
-            searcher, "cache_version", None
-        ) != getattr(cas, "CACHE_VERSION", None):
+        # 模块换新版后，旧实例的方法仍是旧代码，必须重建。
+        # 判据一：cache_version；判据二：模块对象本身是否换过。
+        mod_cas = _art_searcher.get("mod", {}).get("cas")
+        rebuilt = (
+            searcher is None
+            or getattr(searcher, "cache_version", None)
+            != getattr(mod_cas, "CACHE_VERSION", None)
+        )
+        if rebuilt:
             cache_dir = str(data_paths.CARD_CACHE_DIR)
             if not os.path.isdir(cache_dir):
                 return None
             try:
-                searcher = cas.CardSearcher(cache_dir)
-                searcher.cache_version = getattr(cas, "CACHE_VERSION", None)
+                searcher = mod_cas.CardSearcher(cache_dir)
+                searcher.cache_version = getattr(
+                    mod_cas, "CACHE_VERSION", None
+                )
             except Exception as exc:
                 logger.warning("卡图检索器初始化失败: %s", exc)
                 return None
             _art_searcher["instance"] = searcher
+            _art_searcher["built_from"] = mod_cas
         return searcher
+
 
     @staticmethod
     def _art_search_result_text(result) -> str:
@@ -1278,6 +1339,10 @@ class BiliKards(Star):
                 label = info[1] if info and len(info) > 1 else cid
                 lines.append(f"{i}. {label}（{cid}）{sim:.1%}")
             lines.append("确认是哪张可以回复序号，或直接发卡名")
+            # 被输入质量门拦下的：说明白原因，别让人以为是引擎弱
+            gated = (result or {}).get("gated")
+            if gated:
+                lines.append(gated)
         return "\n".join(lines)
 
     async def _manual_art_search(self, event: AstrMessageEvent, payload: str):
@@ -1347,7 +1412,82 @@ class BiliKards(Star):
     def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
         _art_recent_images.pop(self._art_key(event), None)
 
+    def _gate_low_contrast(self, result: dict, query) -> dict:
+        """输入质量门：低对比度图的 hit 降级为 candidate。
+
+        放在 main.py 侧而不是 cas 里，是有原因的：
+          cas 是子模块，插件重载时 importlib.reload 未必生效，
+          实测改 cas 的 search() 后工具调用仍走旧代码，
+          而 main.py 每次重载都重新加载（模块顶层诊断日志可证）。
+          所以门控必须挂在肯定能刷新的那一层。
+
+        阈值 MIN_STD=25.0 依据实测：
+          库内真实卡图 64x64 灰度 std 33~61（压缩后仍 74 张全 PASS）
+          QQ 压缩网点图 std 8.6~12.0
+          两档差 3 倍，取 25 分离。
+
+        低对比度命中时顺手补一趟 legacy 通道：
+          cas.search() 在旧逻辑下被分位通道截走，
+          返回的 top 全 0.0%（分位距离口径，不是相似度）。
+          人拿不到任何信息。legacy 通道有真正的相似度排序，
+          候选能看，所以这里把它拉回来当候选。
+        """
+        if result.get("verdict") != "hit":
+            return result
+        try:
+            from PIL import Image as _Im
+
+            import numpy as _np
+
+            a = _np.asarray(
+                query.convert("L").resize((64, 64), _Im.BOX),
+                dtype=_np.float64,
+            )
+            std = float(a.std())
+        except Exception as exc:
+            logger.warning("输入质量门计算失败: %s", exc)
+            return result
+        result["input_std"] = round(std, 2)
+        if std >= 25.0:
+            result["gated"] = ""
+            return result
+        result["verdict"] = "candidate"
+        result["gated"] = (
+            f"输入对比度 std={std:.2f} 低于 25.0，判定降为 candidate"
+            "（疑似 QQ 压缩网点图/扫描件，低分辨率下打分不可信）。"
+            "建议发原图重试。"
+        )
+        # 分位通道截走后 top 全 0，拉一趟 legacy 补上真实候选
+        try:
+            legacy = self._art_searcher_legacy(query)
+        except Exception as exc:
+            logger.warning("低对比度补跑 legacy 失败: %s", exc)
+            return result
+        if legacy and legacy.get("top"):
+            result["top"] = legacy["top"]
+            result["best"] = legacy["best"]
+            result["channel"] = "legacy_fallback"
+        return result
+
+    def _art_searcher_legacy(self, query):
+        """低对比度补跑用的检索器，复用主实例，避免再加载一份 5.3MB 特征。
+
+        直接走 cas 的 legacy 通道：它有真正的相似度排序，
+        不像分位通道那样返回全 0 距离。
+        """
+        inst = _art_searcher.get("instance")
+        if inst is None:
+            inst = self._get_art_searcher()
+        if inst is None:
+            return None
+        return inst._search_legacy(query, 5, True)
+
     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+        """卡图对抗检索入口：跑检索、套输入质量门、按判决分流。
+
+        门控挂在这一层（main.py 侧）而不是 cas 里，
+        因为子模块的重载不可靠，见 _gate_low_contrast 的说明。
+        """
         searcher = self._get_art_searcher()
         if searcher is None:
             yield event.plain_result("卡图库还没准备好，稍后再试")
@@ -1371,12 +1511,21 @@ class BiliKards(Star):
             yield event.plain_result("检索出错了，稍后再试")
             return
 
+        result = self._gate_low_contrast(result, query)
+
         logger.info(
             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
             os.path.basename(getattr(searcher, "cache_file", "") or ""),
             searcher.grids[0].shape[1] if searcher.grids else "?",
             result.get("best", ("", 0))[0],
             result.get("best", ("", 0))[1],
+        )
+        logger.info(
+            "卡图检索门控: verdict=%s std=%s gated=%s channel=%s",
+            result.get("verdict"),
+            result.get("input_std"),
+            bool(result.get("gated")),
+            result.get("channel"),
         )
 
         text = self._art_search_result_text(result)
@@ -1395,9 +1544,6 @@ class BiliKards(Star):
                 return
         yield event.plain_result(text)
 
-    @filter.event_message_type(
-        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
-    )
     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
         """Cache the newest image so a later text-only request can still find it.
 
@@ -3645,6 +3791,11 @@ class BiliKards(Star):
         results = []
         async for result in self._run_art_search(event, local_path):
             results.append(result)
+        logger.info(
+            "[诊断] _art_tool_reply 执行实例 id=%d self=%s",
+            id(self),
+            type(self).__mro__[0].__name__,
+        )
         return self._collect_tool_text(results) or "没认出来"
 
     @llm_tool(name="kards_alias_add")

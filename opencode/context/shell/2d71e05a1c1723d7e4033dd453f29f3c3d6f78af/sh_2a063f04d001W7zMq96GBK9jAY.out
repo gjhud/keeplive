@@ -1,0 +1,8 @@
+default lines 4177
+def _run_art_search count 1
+class BiliKards count 1
+1374:             yield event.plain_result("卡图库还没准备好，稍后再试")
+keeplive lines 4144
+keeplive 1374:         logger.info(
+keeplive has 卡图检索 line: [1375]
+default has 卡图检索 line: [1396]

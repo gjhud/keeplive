@@ -1,0 +1,121 @@
+600 
+601     """
+602 
+603     def decorator(awaitable):
+604         _ = get_handler_or_create(awaitable, EventType.OnLLMToolRespondEvent, **kwargs)
+605         return awaitable
+606 
+607     return decorator
+608 
+609 
+610 def register_llm_tool(name: str | None = None, **kwargs):
+611     """为函数调用（function-calling / tools-use）添加工具。
+612 
+613     请务必按照以下格式编写一个工具（包括函数注释，AstrBot 会尝试解析该函数注释）
+614 
+615     ```
+616     @llm_tool(name="get_weather") # 如果 name 不填，将使用函数名
+617     async def get_weather(event: AstrMessageEvent, location: str):
+618         \'\'\'获取天气信息。
+619 
+620     Args:
+621             location(string): 地点
+622         \'\'\'
+623         # 处理逻辑
+624     ```
+625 
+626     可接受的参数类型有：string, number, object, array, boolean。
+627 
+628     返回值：
+629         - 返回 str：结果会被加入下一次 LLM 请求的 prompt 中，用于让 LLM 总结工具返回的结果
+630         - 返回 None：结果不会被加入下一次 LLM 请求的 prompt 中。
+631 
+632     可以使用 yield 发送消息、终止事件。
+633 
+634     发送消息：请参考文档。
+635 
+636     终止事件：
+637     ```
+638     event.stop_event()
+639     yield
+640     ```
+641 
+642     """
+643     name_ = name
+644     registering_agent = None
+645     if kwargs.get("registering_agent"):
+646         registering_agent = kwargs["registering_agent"]
+647 
+648     def decorator(
+649         awaitable: Callable[
+650             ...,
+651             AsyncGenerator[MessageEventResult | str | None]
+652             | Awaitable[MessageEventResult | str | None],
+653         ],
+654     ):
+655         llm_tool_name = name_ if name_ else awaitable.__name__
+656         func_doc = awaitable.__doc__ or ""
+657         docstring = docstring_parser.parse(func_doc)
+658         args = []
+659         for arg in docstring.params:
+660             sub_type_name = None
+661             type_name = arg.type_name
+662             if not type_name:
+663                 raise ValueError(
+664                     f"LLM 函数工具 {awaitable.__module__}_{llm_tool_name} 的参数 {arg.arg_name} 缺少类型注释。",
+665                 )
+666             # parse type_name to handle cases like "list[string]"
+667             match = re.match(r"(\w+)\[(\w+)\]", type_name)
+668             if match:
+669                 type_name = match.group(1)
+670                 sub_type_name = match.group(2)
+671             type_name = PY_TO_JSON_TYPE.get(type_name, type_name)
+672             if sub_type_name:
+673                 sub_type_name = PY_TO_JSON_TYPE.get(sub_type_name, sub_type_name)
+674             if type_name not in SUPPORTED_TYPES or (
+675                 sub_type_name and sub_type_name not in SUPPORTED_TYPES
+676             ):
+677                 raise ValueError(
+678                     f"LLM 函数工具 {awaitable.__module__}_{llm_tool_name} 不支持的参数类型：{arg.type_name}",
+679                 )
+680 
+681             arg_json_schema = {
+682                 "type": type_name,
+683                 "name": arg.arg_name,
+684                 "description": arg.description,
+685             }
+686             if sub_type_name:
+687                 if type_name == "array":
+688                     arg_json_schema["items"] = {"type": sub_type_name}
+689             args.append(arg_json_schema)
+690 
+691         if not registering_agent:
+692             doc_desc = docstring.description.strip() if docstring.description else ""
+693             md = get_handler_or_create(awaitable, EventType.OnCallingFuncToolEvent)
+694             llm_tools.add_func(llm_tool_name, args, doc_desc, md.handler)
+695         else:
+696             assert isinstance(registering_agent, RegisteringAgent)
+697             # print(f"Registering tool {llm_tool_name} for agent", registering_agent._agent.name)
+698             if registering_agent._agent.tools is None:
+699                 registering_agent._agent.tools = []
+700 
+701             desc = docstring.description.strip() if docstring.description else ""
+702             tool = llm_tools.spec_to_func(llm_tool_name, args, desc, awaitable)
+703             registering_agent._agent.tools.append(tool)
+704 
+705         return awaitable
+706 
+707     return decorator
+708 
+709 
+710 class RegisteringAgent:
+711     """用于 Agent 注册"""
+712 
+713     def llm_tool(self, *args, **kwargs):
+714         kwargs["registering_agent"] = self
+715         return register_llm_tool(*args, **kwargs)
+716 
+717     def __init__(self, agent: Agent[Any]) -> None:
+718         self._agent = agent
+719 
+720 

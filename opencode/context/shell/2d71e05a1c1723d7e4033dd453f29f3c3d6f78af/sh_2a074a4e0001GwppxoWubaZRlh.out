@@ -1,0 +1,52 @@
+--- head imports
+3 import asyncio
+4 import contextlib
+5 import functools
+6 import inspect
+7 import json
+8 import keyword
+9 import logging
+10 import os
+11 import shutil
+12 import sys
+13 import tempfile
+14 import traceback
+15 from collections.abc import Iterable
+16 from dataclasses import dataclass
+17 from enum import Enum, auto
+18 from pathlib import Path
+19 from types import ModuleType
+21 import yaml
+22 from packaging.specifiers import InvalidSpecifier, SpecifierSet
+23 from packaging.version import InvalidVersion, Version
+25 from astrbot.core import (
+31 from astrbot.core.agent.handoff import FunctionTool, HandoffTool
+32 from astrbot.core.config.astrbot_config import AstrBotConfig
+33 from astrbot.core.config.default import VERSION
+34 from astrbot.core.platform.register import unregister_platform_adapters_by_module
+35 from astrbot.core.provider.register import llm_tools
+36 from astrbot.core.utils.astrbot_path import (
+43 from astrbot.core.utils.io import remove_dir
+44 from astrbot.core.utils.metrics import Metric
+45 from astrbot.core.utils.requirements_utils import (
+50 from . import StarMetadata
+51 from .command_management import sync_command_configs
+52 from .context import Context
+53 from .error_messages import format_plugin_error
+54 from .filter.permission import COMMAND_PERMISSION_TYPES, PermissionTypeFilter
+55 from .star import star_map, star_registry
+56 from .star_handler import EventType, star_handlers_registry
+57 from .updater import PLUGIN_METADATA_FILENAMES, _PluginUpdater
+60     from watchfiles import PythonFilter, awatch
+ctx 397     def get_llm_tool_manager(self) -> FunctionToolManager:
+ctx 399         return self.provider_manager.llm_tools
+ctx 414         return self.provider_manager.llm_tools.activate_llm_tool(name, star_map)
+ctx 428         return await self.provider_manager.llm_tools.activate_llm_tool_async(
+ctx 443         return self.provider_manager.llm_tools.deactivate_llm_tool(name)
+ctx 454         return await self.provider_manager.llm_tools.deactivate_llm_tool_async(name)
+ctx 748     def add_llm_tools(self, *tools: FunctionTool) -> None:
+ctx 757         tool_name = {tool.name for tool in self.provider_manager.llm_tools.func_list}
+ctx 771                 self.provider_manager.llm_tools.remove_func(tool.name)
+ctx 772             self.provider_manager.llm_tools.func_list.append(tool)
+ctx 893         self.provider_manager.llm_tools.add_func(name, func_args, desc, func_obj)
+ctx 906         self.provider_manager.llm_tools.remove_func(name)

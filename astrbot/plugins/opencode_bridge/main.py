@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import contextvars
 import hashlib
 import hmac
 import json
@@ -9,6 +10,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import aiohttp
+
+# 工具调用标记：True 时 _reply 直接返回纯文本给 LLM，不再返回 MessageEventResult
+# （后者会被 AstrBot 直接发到聊天，导致工具返回值恒为空）。
+_OC_TOOL_MODE = contextvars.ContextVar("oc_tool_mode", default=False)
 
 from astrbot.api import llm_tool, logger
 from astrbot.api.event import AstrMessageEvent, filter
@@ -120,7 +125,7 @@ def _parse_interject(text: str) -> str | None:
     "opencode_bridge",
     "OpenCode",
     "把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度",
-    "v1.7.0",
+    "v1.7.1",
 )
 class OpenCodeBridge(Star):
     def __init__(self, context, config=None):
@@ -1069,6 +1074,16 @@ class OpenCodeBridge(Star):
 
     # ---------- commands ----------
 
+    async def _reply(self, event: AstrMessageEvent, text) -> str:
+        """统一出口。工具模式直接返回文本给 LLM；命令模式返回用于 yield 的结果对象。
+
+        注意：oc() 必须是普通协程（return），不能是 async generator —— llm_tool
+        层只接受返回值，yield 会报 async_generator can't be used in 'await'。
+        """
+        if _OC_TOOL_MODE.get():
+            return str(text or "")
+        return event.plain_result(text)
+
     def _enqueue_request(self, event: AstrMessageEvent, text: str, silent: bool = False) -> str:
         timeout = max(30, self._int_config("timeout_seconds", 900))
         sid = str(self.state.get("session_id") or "")
@@ -1171,10 +1186,10 @@ class OpenCodeBridge(Star):
     @filter.command("oc")
     async def oc(self, event: AstrMessageEvent, args: GreedyStr):
         if not self._enabled():
-            yield event.plain_result("OpenCode 桥接已关闭。")
+            return await self._reply(event, "OpenCode 桥接已关闭。")
             return
         if not self._allowed(event):
-            yield event.plain_result("你没有权限使用 OpenCode 桥接。")
+            return await self._reply(event, "你没有权限使用 OpenCode 桥接。")
             return
 
         raw = (args or "").strip()
@@ -1184,11 +1199,11 @@ class OpenCodeBridge(Star):
 
         interject = _parse_interject(raw)
         if interject is not None:
-            yield event.plain_result(await self._interject(event, interject))
+            return await self._reply(event, await self._interject(event, interject))
             return
 
         if not raw or sub in {"help", "帮助", "?"}:
-            yield event.plain_result(HELP)
+            return await self._reply(event, HELP)
             return
 
         if sub in {"status", "状态", "progress", "进度"}:
@@ -1222,41 +1237,41 @@ class OpenCodeBridge(Star):
                 time.strftime("%H:%M:%S", time.localtime(last_at)) if last_at else "—"
             )
             lines.append(f"最近结果（{last_time}）：{last}")
-            yield event.plain_result("\n".join(lines))
+            return await self._reply(event, "\n".join(lines))
             return
 
         if sub in {"list", "列表", "sessions", "会话"}:
-            yield event.plain_result(await self._switch_session(rest))
+            return await self._reply(event, await self._switch_session(rest))
             return
 
         if sub in {"switch", "切换", "use", "使用", "选择", "select"}:
-            yield event.plain_result(await self._switch_session(rest))
+            return await self._reply(event, await self._switch_session(rest))
             return
 
         if sub in {"result", "结果", "last"}:
             text = str(self.state.get("last_result") or "").strip()
             if not text:
-                yield event.plain_result("暂无最近结果。")
+                return await self._reply(event, "暂无最近结果。")
                 return
             umo = str(event.unified_msg_origin or "")
             if await self._safe_push(umo, text, prefix="【上次结果】"):
-                yield event.plain_result("已重发最近一次结果。")
+                return await self._reply(event, "已重发最近一次结果。")
             else:
-                yield event.plain_result(text)
+                return await self._reply(event, text)
             return
 
         if sub in {"答案", "answer", "答复"}:
             umo = str(event.unified_msg_origin or "")
             pending = self._pending_questions.get(umo)
             if not pending:
-                yield event.plain_result("当前没有待答复的问题。")
+                return await self._reply(event, "当前没有待答复的问题。")
                 return
             sid = str(pending.get("sid") or "")
             form = pending.get("form") or {}
             form_id = str(form.get("id") or "")
             if not sid or not form_id:
                 self._pending_questions.pop(umo, None)
-                yield event.plain_result("待答复问题已失效。")
+                return await self._reply(event, "待答复问题已失效。")
                 return
             answer = self._parse_answer(rest, form)
             try:
@@ -1267,9 +1282,9 @@ class OpenCodeBridge(Star):
                     timeout=15,
                 )
                 self._pending_questions.pop(umo, None)
-                yield event.plain_result("已提交答复，OpenCode 将继续执行。")
+                return await self._reply(event, "已提交答复，OpenCode 将继续执行。")
             except Exception as exc:
-                yield event.plain_result(f"提交答复失败：{exc}")
+                return await self._reply(event, f"提交答复失败：{exc}")
             return
 
         if sub in {"new", "新建", "reset"}:
@@ -1295,11 +1310,11 @@ class OpenCodeBridge(Star):
                 except Exception as exc:
                     self.logger.debug("新建会话后刷新列表失败: %s", exc)
                 extra = f"；已清理 {cleared} 个排队任务" if cleared else ""
-                yield event.plain_result(
+                return await self._reply(event, 
                     f"已新建 OpenCode 会话：{self._session_label(sid)}{extra}"
                 )
             except Exception as exc:
-                yield event.plain_result(f"新建会话失败：{exc}")
+                return await self._reply(event, f"新建会话失败：{exc}")
             return
 
         if sub in {"stop", "停止", "interrupt"}:
@@ -1307,7 +1322,7 @@ class OpenCodeBridge(Star):
             if not sid:
                 sid = str(self.state.get("session_id") or "")
             if not sid:
-                yield event.plain_result("当前没有 OpenCode 会话。")
+                return await self._reply(event, "当前没有 OpenCode 会话。")
                 return
             try:
                 await self._oc_request("POST", f"/api/session/{sid}/interrupt", timeout=15)
@@ -1318,7 +1333,7 @@ class OpenCodeBridge(Star):
             if self._active_job is not None:
                 self._interrupt_requested = True
             extra = f"，并清空 {cleared} 个排队任务" if cleared else ""
-            yield event.plain_result(f"已请求中断 OpenCode 当前任务{extra}。")
+            return await self._reply(event, f"已请求中断 OpenCode 当前任务{extra}。")
             return
 
         if sub in {"test", "检测", "check", "检查"}:
@@ -1329,35 +1344,35 @@ class OpenCodeBridge(Star):
                 try:
                     result = await self._oc_request("POST", "/api/session", test_payload, timeout=15)
                     if result:
-                        yield event.plain_result("✅ 默认模型（opencode/BIG PICKLE）可用。")
+                        return await self._reply(event, "✅ 默认模型（opencode/BIG PICKLE）可用。")
                         # 清理临时会话
                         sid = str((result or {}).get("data", {}).get("id") or "")
                         if sid:
                             await self._oc_request("DELETE", f"/api/session/{sid}", timeout=5)
                 except Exception as default_exc:
                     # 默认模型失败，尝试备用模型
-                    yield event.plain_result(f"❌ 默认模型不可用：{str(default_exc)[:100]}")
+                    return await self._reply(event, f"❌ 默认模型不可用：{str(default_exc)[:100]}")
                     try:
                         fallback_payload = test_payload.copy()
                         fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")
                         fallback_payload["model"] = fallback_model
                         result = await self._oc_request("POST", "/api/session", fallback_payload, timeout=15)
                         if result:
-                            yield event.plain_result(f"✅ 备用模型（{fallback_model}）可用。")
+                            return await self._reply(event, f"✅ 备用模型（{fallback_model}）可用。")
                             # 清理临时会话
                             sid = str((result or {}).get("data", {}).get("id") or "")
                             if sid:
                                 await self._oc_request("DELETE", f"/api/session/{sid}", timeout=5)
                         else:
-                            yield event.plain_result("❌ 备用模型也失败。")
+                            return await self._reply(event, "❌ 备用模型也失败。")
                     except Exception as fallback_exc:
-                        yield event.plain_result(f"❌ 备用模型也不可用：{str(fallback_exc)[:100]}")
+                        return await self._reply(event, f"❌ 备用模型也不可用：{str(fallback_exc)[:100]}")
             except Exception as exc:
-                yield event.plain_result(f"检测失败：{exc}")
+                return await self._reply(event, f"检测失败：{exc}")
             return
 
         message = rest if rest else raw
-        yield event.plain_result(self._enqueue_request(event, message))
+        return await self._reply(event, self._enqueue_request(event, message))
 
     # ---------- LLM tools ----------
     # 所有工具复用命令处理器，权限检查与 #oc 完全一致。
@@ -1365,14 +1380,20 @@ class OpenCodeBridge(Star):
     @llm_tool(name="oc_status")
     async def tool_oc_status(self, event: AstrMessageEvent):
         """查看 OpenCode 桥接会话、排队数量、当前进度和最近结果。"""
-        async for result in self.oc(event, GreedyStr("status")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("status"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_sessions")
     async def tool_oc_sessions(self, event: AstrMessageEvent):
         """列出可切换的 OpenCode 会话（序号、标题、最近更新时间）。"""
-        async for result in self.oc(event, GreedyStr("list")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("list"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_switch")
     async def tool_oc_switch(self, event: AstrMessageEvent, target: str):
@@ -1381,32 +1402,47 @@ class OpenCodeBridge(Star):
         Args:
             target(string): 会话序号（如 2）或标题关键字（如 AstrBot）。
         """
-        async for result in self.oc(event, GreedyStr(f"switch {target}")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr(f"switch {target}"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_result")
     async def tool_oc_result(self, event: AstrMessageEvent):
         """把最近一次 OpenCode 结果重新推送到当前会话。"""
-        async for result in self.oc(event, GreedyStr("result")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("result"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_new")
     async def tool_oc_new(self, event: AstrMessageEvent):
         """新建 OpenCode 会话，清空当前上下文与排队任务。"""
-        async for result in self.oc(event, GreedyStr("new")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("new"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_stop")
     async def tool_oc_stop(self, event: AstrMessageEvent):
         """中断 OpenCode 正在执行的任务并清空排队任务。"""
-        async for result in self.oc(event, GreedyStr("stop")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("stop"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_help")
     async def tool_oc_help(self, event: AstrMessageEvent):
         """查看 OpenCode 桥接命令用法。"""
-        async for result in self.oc(event, GreedyStr("help")):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr("help"))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_ask")
     async def tool_oc_ask(self, event: AstrMessageEvent, message: str):
@@ -1415,8 +1451,11 @@ class OpenCodeBridge(Star):
         Args:
             message(string): 要交给 OpenCode 处理的任务内容。
         """
-        async for result in self.oc(event, GreedyStr(message)):
-            yield result
+        token = _OC_TOOL_MODE.set(True)
+        try:
+            return await self.oc(event, GreedyStr(message))
+        finally:
+            _OC_TOOL_MODE.reset(token)
 
     @llm_tool(name="oc_interject")
     async def tool_oc_interject(self, event: AstrMessageEvent, message: str):

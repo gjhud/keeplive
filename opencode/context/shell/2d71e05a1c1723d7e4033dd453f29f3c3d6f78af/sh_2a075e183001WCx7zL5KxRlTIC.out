@@ -1,0 +1,4 @@
+  File "<string>", line 4
+    content = con.execute(" select content from conversations where conversation_id=d3617f2a-7f43-4c51-9bcb-4bce58b88c34\).fetchone()[0];
+                          ^
+SyntaxError: unterminated string literal (detected at line 4)

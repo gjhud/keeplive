@@ -1,0 +1,22 @@
+TOTAL 224
+5 33713 [08:39:17.277] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os, time, hashlib\nd=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards'\nmc=os.path.join(d,'__pycache__')\nprint('keeplive __pycache__:',os.path.isdir(mc))\n
+6 33721 [08:39:30.094] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 30, 'offset': 0, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'}
+7 33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclass
+8 33756 [08:39:41.047] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+9 33757 [08:39:41.047] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+10 33758 [08:39:41.047] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+----
+7 33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclass
+8 33756 [08:39:41.047] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+9 33757 [08:39:41.047] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+10 33758 [08:39:41.047] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+11 33759 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler ks_search from plugin bilikards (151)
+12 33760 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler remember_art_image from plugin bilikards (150)
+----
+61 33809 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_add from plugin bilikards (101)
+62 33812 [08:39:41.088] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+63 33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+64 33814 [08:39:42.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+65 33815 [08:39:42.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+66 33816 [08:39:42.034] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+----

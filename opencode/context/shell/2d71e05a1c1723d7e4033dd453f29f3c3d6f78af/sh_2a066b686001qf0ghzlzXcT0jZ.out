@@ -1,0 +1,12 @@
+[2026-12-23 08:53:41] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 08:53:41] [INFO] 已拉起 AstrBot，PID=1436
+[2026-12-23 08:54:18] [INFO] AstrBot 启动成功，WebUI 端口可用
+--- err ---
+[2026-12-23 08:54:17 +0800] [15428] [INFO] Running on http://127.0.0.1:6185 (CTRL + C to quit)
+--- root archived ---
+--- procs ---
+5496 | ppid=7100 | start=2026/12/17 13:12:21 | "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+4472 | ppid=5496 | start=2026/12/17 13:12:21 | "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+1436 | ppid=16348 | start=2026/12/23 8:53:41 | "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+10612 | ppid=1436 | start=2026/12/23 8:53:41 | "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+15428 | ppid=10612 | start=2026/12/23 8:53:41 | "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 

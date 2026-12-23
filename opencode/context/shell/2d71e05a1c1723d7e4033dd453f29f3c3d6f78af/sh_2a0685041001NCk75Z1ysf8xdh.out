@@ -1,0 +1,4 @@
+early tool parts: 1294
+
+######## 08:53:15 msg_2a06309fd001nWYp9WNHbYVoS6 write C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_dump.py outlen 754
+    {"content": "# -*- coding: utf-8 -*-\n\"\"\"Read-only: dump full log lines 34005-34095 (08:40 reload + call) trimmed.\"\"\"\nimport sys\n\nsys.stdout.reconfigure(encoding=\"utf-8\", errors=\"replace\")\nlog = r\"C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log\"\ntext = open(log, \"rb\").read(

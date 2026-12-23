@@ -1,0 +1,100 @@
+601         event, extract_persona_custom_error_message_from_persona(persona)
+602     )
+603 
+604     if persona:
+605         # Inject persona system prompt
+606         if prompt := persona["prompt"]:
+607             req.system_prompt += f"\n# Persona Instructions\n\n{prompt}\n"
+608         if begin_dialogs := copy.deepcopy(persona.get("_begin_dialogs_processed")):
+609             req.contexts[:0] = begin_dialogs
+610     elif (
+611         use_webchat_special_default
+612         and event.get_extra("enable_default_system_prompt") is not False
+613     ):
+614         req.system_prompt += CHATUI_SPECIAL_DEFAULT_PERSONA_PROMPT
+615 
+616     # Inject skills prompt
+617     runtime = cfg.get("computer_use_runtime", "none")
+618     skills: list[SkillInfo] = []
+619     skill_manager = None
+620     try:
+621         skill_manager = SkillManager()
+622         skills = skill_manager.list_skills(active_only=True, runtime=runtime)
+623         skills = _filter_skills_for_current_config(skills, cfg)
+624     except Exception:
+625         logger.exception("Failed to list skills while preparing LLM request.")
+626     workspace_skills: list[SkillInfo] = []
+627     if runtime == "local" and skill_manager:
+628         workspace_root = await _get_workspace_path_for_umo(
+629             event.unified_msg_origin,
+630             plugin_context,
+631         )
+632         workspace_skills.extend(skill_manager.list_workspace_skills(workspace_root))
+633 
+634     if skills or workspace_skills:
+635         if persona and persona.get("skills") is not None:
+636             if not persona["skills"]:
+637                 skills = []
+638             else:
+639                 allowed = set(persona["skills"])
+640                 skills = [skill for skill in skills if skill.name in allowed]
+641         if workspace_skills and (not persona or persona.get("skills") != []):
+642             skills_by_name = {skill.name: skill for skill in skills}
+643             for skill in workspace_skills:
+644                 skills_by_name[skill.name] = skill
+645             skills = [skills_by_name[name] for name in sorted(skills_by_name)]
+646         if skills:
+647             req.system_prompt += f"\n{build_skills_prompt(skills)}\n"
+648             if runtime == "none":
+649                 req.system_prompt += (
+650                     "User has not enabled the Computer Use feature. "
+651                     "You cannot use shell or Python to perform skills. "
+652                     "If you need to use these capabilities, ask the user to enable Computer Use in the AstrBot WebUI -> Config."
+653                 )
+654     tmgr = plugin_context.get_llm_tool_manager()
+655 
+656     # inject toolset in the persona
+657     if (persona and persona.get("tools") is None) or not persona:
+658         persona_toolset = tmgr.get_full_tool_set()
+659         for tool in list(persona_toolset):
+660             if not tool.active:
+661                 persona_toolset.remove_tool(tool.name)
+662     else:
+663         persona_toolset = ToolSet()
+664         if persona["tools"]:
+665             for tool_name in persona["tools"]:
+666                 tool = tmgr.get_func(tool_name)
+667                 if tool and tool.active:
+668                     persona_toolset.add_tool(tool)
+669     if not req.func_tool:
+670         req.func_tool = persona_toolset
+671     else:
+672         req.func_tool.merge(persona_toolset)
+673 
+674     # sub agents integration
+675     orch_cfg = plugin_context.get_config().get("subagent_orchestrator", {})
+676     so = plugin_context.subagent_orchestrator
+677     if orch_cfg.get("main_enable", False) and so:
+678         remove_dup = bool(orch_cfg.get("remove_main_duplicate_tools", False))
+679 
+680         assigned_tools: set[str] = set()
+681         agents = orch_cfg.get("agents", [])
+682         if isinstance(agents, list):
+683             for a in agents:
+684                 if not isinstance(a, dict):
+685                     continue
+686                 if a.get("enabled", True) is False:
+687                     continue
+688                 persona_tools = None
+689                 pid = a.get("persona_id")
+690                 if pid:
+691                     persona = plugin_context.persona_manager.get_persona_v3_by_id(pid)
+692                     if persona is not None:
+693                         persona_tools = persona.get("tools")
+694                 tools = a.get("tools", [])
+695                 if persona_tools is not None:
+696                     tools = persona_tools
+697                 if tools is None:
+698                     assigned_tools.update(
+699                         [
+700                             tool.name

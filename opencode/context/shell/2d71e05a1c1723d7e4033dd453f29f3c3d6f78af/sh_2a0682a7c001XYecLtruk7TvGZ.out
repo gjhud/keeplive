@@ -1,0 +1,20 @@
+message count (0,)
+session_part count (2917,)
+session_message count (1278,)
+message types: [('assistant', 1095), ('compaction', 15), ('idle', 56), ('model-switched', 2), ('synthetic', 15), ('system', 19), ('user', 76)]
+session_part types: [('reasoning', 973), ('text', 609), ('tool', 1335)]
+message 34005 0
+message main:1374 0
+message 卡图检�? 缓存=_adv 0
+message 字节=176835 0
+message 08:40:36 0
+session_part 34005 13
+session_part main:1374 38
+session_part 卡图检�? 缓存=_adv 13
+session_part 字节=176835 19
+session_part 08:40:36 27
+SP ('msg_2a06811c1001Lvnc59P2dhHuGL', 2, 'tool', 1797987510414, '{"type":"tool","id":"call_01_2mo48die1wpdyh0ts5i7o0lq","name":"shell","executed":false,"state":{"status":"running","input":{"command":"$env:PYTHONIOENCODING=\\"utf-8\\"; & \\"C:\\\\Users\\\\Administrator\\\\AppData\\\\Roaming\\\\uv\\\\tools\\\\astrbot\\\\Scripts\\\\python.exe\\" -X utf8 \\"C:\\\\Users\\\\Administrator\\\\AppDat')
+SP ('msg_2a06811c1001Lvnc59P2dhHuGL', 1, 'tool', 1797987508468, '{"type":"tool","id":"call_00_kj5j8uw6xbp3clt7eo6uw8al","name":"write","executed":false,"state":{"status":"completed","input":{"content":"# -*- coding: utf-8 -*-\\nimport sqlite3, sys, json, time\\n\\nsys.stdout.reconfigure(encoding=\\"utf-8\\", errors=\\"replace\\")\\nsid = \\"ses_dea84a78bffeUB5ab3SeSAqGMV\\')
+SP ('msg_2a06811c1001Lvnc59P2dhHuGL', 0, 'reasoning', 1797987507839, '{"type":"reasoning","text":"Parts maybe in `session_part` table or `message` table (legacy). Check counts & sample. `message` has data; `session_part` has data. Query counts for session. Also maybe older session used another project? Let\'s inspect `message` and `session_part` for this session, marke')
+SP ('msg_2a067ec07001HgGTsLGRUOmwwE', 2, 'tool', 1797987502651, '{"type":"tool","id":"call_01_b6nptbwa19abrskqb4wf1p1b","name":"shell","executed":false,"state":{"status":"completed","input":{"command":"$env:PYTHONIOENCODING=\\"utf-8\\"; & \\"C:\\\\Users\\\\Administrator\\\\AppData\\\\Roaming\\\\uv\\\\tools\\\\astrbot\\\\Scripts\\\\python.exe\\" -X utf8 \\"C:\\\\Users\\\\Administrator\\\\AppD')
+SP ('msg_2a067ec07001HgGTsLGRUOmwwE', 1, 'tool', 1797987500845, '{"type":"tool","id":"call_00_z7aq3dvcs1hl418tau6cf8dp","name":"write","executed":false,"state":{"status":"completed","input":{"content":"# -*- coding: utf-8 -*-\\nimport sqlite3, sys, json, time\\n\\nsys.stdout.reconfigure(encoding=\\"utf-8\\", errors=\\"replace\\")\\nsid = \\"ses_dea84a78bffeUB5ab3SeSAqGMV\\')

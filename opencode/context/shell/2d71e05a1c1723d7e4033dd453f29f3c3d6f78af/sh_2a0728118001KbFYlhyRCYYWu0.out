@@ -1,0 +1,124 @@
+==== KEEPLIVE
+1340             _art_recent_images.pop(key, None)
+1341             return ""
+1342         if not Path(path).exists():
+1343             _art_recent_images.pop(key, None)
+1344             return ""
+1345         return path
+1346 
+1347     def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
+1348         _art_recent_images.pop(self._art_key(event), None)
+1349 
+1350     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1351         searcher = self._get_art_searcher()
+1352         if searcher is None:
+1353             yield event.plain_result("卡图库还没准备好，稍后再试")
+1354             return
+1355 
+1356         try:
+1357             from PIL import Image as PILImage
+1358 
+1359             with PILImage.open(local_path) as pil_img:
+1360                 pil_img.load()
+1361                 query = pil_img.convert("RGB").copy()
+1362         except Exception as exc:
+1363             logger.warning("卡图解析失败: %s", exc)
+1364             yield event.plain_result("这张图解析不了，换一张试试")
+1365             return
+1366 
+1367         try:
+1368             result = await asyncio.to_thread(searcher.search, query)
+1369         except Exception as exc:
+1370             logger.warning("卡图检索异常: %s", exc)
+1371             yield event.plain_result("检索出错了，稍后再试")
+1372             return
+1373 
+1374         logger.info(
+1375             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1376             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1377             searcher.grids[0].shape[1] if searcher.grids else "?",
+1378             result.get("best", ("", 0))[0],
+1379             result.get("best", ("", 0))[1],
+1380         )
+1381 
+1382         text = self._art_search_result_text(result)
+1383         if result["verdict"] == "hit":
+1384             import_id = _art_name_to_id(result["best"][0])
+1385             state = SearchPage(
+1386                 query=import_id or "",
+1387                 ids=[import_id] if import_id else [],
+1388                 page=1,
+1389                 expires_at=time.time() + SEARCH_PAGE_TTL,
+1390             )
+1391             if import_id and import_id in deck_code.CARDS:
+1392                 _search_pages[str(event.get_sender_id())] = state
+1393                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1394                     yield chunk
+1395                 return
+1396         yield event.plain_result(text)
+1397 
+1398     @filter.event_message_type(
+1399         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1400     )
+==== CURRENT
+1400 
+1401     def _take_recent_art_image(self, event: AstrMessageEvent) -> str:
+1402         key = self._art_key(event)
+1403         item = _art_recent_images.get(key)
+1404         if not item:
+1405             return ""
+1406         path, ts = item
+1407         if time.time() - ts > ART_RECENT_TTL:
+1408             _art_recent_images.pop(key, None)
+1409             return ""
+1410         if not Path(path).exists():
+1411             _art_recent_images.pop(key, None)
+1412             return ""
+1413         return path
+1414 
+1415     def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
+1416         _art_recent_images.pop(self._art_key(event), None)
+1417 
+1418     def _gate_low_contrast(result: dict, query) -> dict:
+1419     """输入质量门：低对比度图的 hit 降级为 candidate。
+1420 
+1421     放在 main.py 侧而不是 cas 里，是有原因的：
+1422       cas 是子模块，插件重载时 importlib.reload 未必生效，
+1423       实测改 cas 的 search() 后工具调用仍走旧代码，
+1424       而 main.py 每次重载都重新加载（模块顶层诊断日志可证）。
+1425       所以门控必须挂在肯定能刷新的那一层。
+1426 
+1427     阈值 MIN_STD=25.0 依据实测：
+1428       库内真实卡图 64x64 灰度 std 33~61（压缩后仍 74 张全 PASS）
+1429       QQ 压缩网点图 std 8.6~12.0
+1430       两档差 3 倍，取 25 分离。
+1431 
+1432     只拦 verdict，不改分数：候选列表原样保留，
+1433     只是不再自称「认出来了」。
+1434     """
+1435     if result.get("verdict") != "hit":
+1436         return result
+1437     try:
+1438         from PIL import Image as _Im
+1439 
+1440         import numpy as _np
+1441 
+1442         a = _np.asarray(
+1443             query.convert("L").resize((64, 64), _Im.BOX), dtype=_np.float64
+1444         )
+1445         std = float(a.std())
+1446     except Exception as exc:
+1447         logger.warning("输入质量门计算失败: %s", exc)
+1448         return result
+1449     result["input_std"] = round(std, 2)
+1450     if std < 25.0:
+1451         result["verdict"] = "candidate"
+1452         result["gated"] = (
+1453             f"输入对比度 std={std:.2f} 低于 25.0，判定降为 candidate"
+1454             "（疑似 QQ 压缩网点图/扫描件，低分辨率下打分不可信）。建议发原图重试。"
+1455         )
+1456     else:
+1457         result["gated"] = ""
+1458     return result
+1459 
+1460 

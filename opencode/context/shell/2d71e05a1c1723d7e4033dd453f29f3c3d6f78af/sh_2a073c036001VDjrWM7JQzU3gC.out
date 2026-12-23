@@ -1,0 +1,4 @@
+1549 [09:04:59.322] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+1564 [09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin bilikards: expected an indented block after function definition on line 1371 (main.py, line 1372)
+TOTAL 2139
+LAST [09:10:51.767] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurr

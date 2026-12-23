@@ -1,0 +1,2 @@
+cols ['created_at', 'updated_at', 'inner_conversation_id', 'conversation_id', 'platform_id', 'user_id', 'content', 'title', 'persona_id', 'token_usage']
+CONV d3617f2a-7f43-4c51-9bcb-4bce58b88c34 2026-12-23 00:57:59.830385 default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5 None len 717920

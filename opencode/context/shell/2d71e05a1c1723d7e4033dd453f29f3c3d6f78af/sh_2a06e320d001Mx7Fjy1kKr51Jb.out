@@ -1,0 +1,81 @@
+880             else:
+881                 error = str(info)
+882                 lines.append(f"加载插件目录 {dir_name} 时出现问题，原因：{error}。")
+883 
+884         self.failed_plugin_info = "\n".join(lines) + "\n"
+885 
+886     @staticmethod
+887     def _iter_concrete_llm_tools(func_tool: FunctionTool) -> Iterable[FunctionTool]:
+888         """Return concrete function tools that may belong to a plugin.
+889 
+890         Args:
+891             func_tool: A registered function tool, possibly a handoff tool.
+892 
+893         Returns:
+894             The concrete function tools to inspect for plugin ownership.
+895         """
+896         if isinstance(func_tool, HandoffTool):
+897             agent = getattr(func_tool, "agent", None)
+898             tools = getattr(agent, "tools", None) if agent else None
+899             for tool in tools or []:
+900                 if isinstance(tool, FunctionTool):
+901                     yield tool
+902             return
+903         yield func_tool
+904 
+905     @staticmethod
+906     def _is_plugin_llm_tool(
+907         func_tool: FunctionTool,
+908         plugin_module_path: str | None,
+909     ) -> bool:
+910         """Check whether a function tool belongs to a plugin module.
+911 
+912         Args:
+913             func_tool: Function tool to inspect.
+914             plugin_module_path: Plugin module path.
+915 
+916         Returns:
+917             Whether the tool belongs to the plugin module.
+918         """
+919         module_path = getattr(func_tool, "handler_module_path", None)
+920         return bool(
+921             plugin_module_path
+922             and module_path
+923             and (
+924                 module_path == plugin_module_path
+925                 or module_path.startswith(f"{plugin_module_path}.")
+926             )
+927             and not module_path.endswith(("astrbot.builtin_stars", "data.plugins"))
+928         )
+929 
+930     @classmethod
+931     def _iter_plugin_llm_tools(
+932         cls,
+933         plugin_module_path: str | None,
+934     ) -> Iterable[FunctionTool]:
+935         """Return registered LLM tools owned by a plugin module.
+936 
+937         Args:
+938             plugin_module_path: Plugin module path.
+939 
+940         Returns:
+941             Matching function tools, including sub-tools inside handoff tools.
+942         """
+943         if not plugin_module_path:
+944             return
+945         for func_tool in llm_tools.func_list:
+946             for concrete_tool in cls._iter_concrete_llm_tools(func_tool):
+947                 if cls._is_plugin_llm_tool(concrete_tool, plugin_module_path):
+948                     yield concrete_tool
+949 
+950     async def _migrate_legacy_plugin_tool_inactivation_state(
+951         self,
+952         inactivated_llm_tools: list,
+953         inactivated_plugins: list,
+954     ) -> list:
+955         """Remove plugin-owned tools from the legacy manual tool blacklist.
+956 
+957         Args:
+958             inactivated_llm_tools: Persisted inactive tool names.
+959             inactivated_plugins: Persisted inactive plugin module paths.
+960 

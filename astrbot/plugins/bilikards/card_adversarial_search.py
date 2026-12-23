@@ -421,6 +421,22 @@ class CardSearcher:
     # 非卡图（无关照片、扫描件）top1 最高 0.840。取 0.93 分离两者。
     HIT = 0.93
     CANDIDATE = 0.80
+    # 输入质量门：全局灰度对比度低于此值的图（QQ 压缩后的网点抖动图、
+    # 扫描件、纯色块图）不允许输出 verdict="hit"。
+    #
+    # 依据实测标定：
+    #   库内真实卡图（Katyusha、各国 HQ 头像等）全局 std 35~57
+    #   QQ 压缩过的密集网点测试图 全局 std 8.6~12.0
+    #   两档差 3 倍，取 25 分离。
+    #
+    # 为什么拦在判决出口而不是拦在分数上：
+    #   分数阈值本身没坏。真卡 top1 最低 0.977、非卡图最高 0.840，
+    #   HIT=0.93 这条线是标定过的。坏的是低对比度图在这种线附近的
+    #   打分不可信——引擎在 64x64 尺度上比的是噪声，噪声相关系数
+    #   照样能到 0.75 以上，于是撞出一个高置信错答。
+    #   降分治标（会把真卡也压低），降 verdict 治本：
+    #   候选照样列给你看，但不冒充"认出来了"。
+    MIN_STD_FOR_HIT = 25.0
     # 粗筛后进入密集窗口精修的候选数
     REFINE_TOP = 20
     # 选角平局容差：两朝向头部分数差小于此值视为平局，改看断档裁决。
@@ -674,21 +690,56 @@ class CardSearcher:
 
         qres = self._search_quantile(qimg, topk)
         if qres["verdict"] == "hit":
-            out = dict(qres)
-            out["grid"] = None
-            out["channel"] = "quantile"
-            return out
+            gated = self._gate_hit(dict(qres), qimg)
+            if gated["verdict"] == "hit":
+                gated["grid"] = None
+                gated["channel"] = "quantile"
+                return gated
+            # 分位通道这个 hit 被输入质量门拦下（0 分假命中）。
+            # 继续走传统通道：它有真正的相似度排序，候选能看。
+            # 不能直接返回 gated，否则 top 全 0.0%，人拿不到任何信息。
 
         res = self._search_legacy(qimg, topk, refine)
         # 传统通道已判 hit 时以其为准，分位通道只作旁证附在结果里
         if res.get("verdict") == "hit":
             res["quantile"] = qres.get("quantile")
             res["channel"] = "legacy"
-            return res
+            gated = self._gate_hit(res, qimg)
+            if gated["verdict"] == "hit":
+                return gated
+            # 传统通道也被拦下：降级后附上门控说明，候选照样给
+            gated["quantile"] = qres.get("quantile")
+            gated["channel"] = "fused"
+            return gated
         # 两通道都没判 hit：分数高的传统通道结果作为 candidate 输出
         res["quantile"] = qres.get("quantile")
         res["quantile_top"] = qres["top"]
         res["channel"] = "fused"
+        return res
+
+    def _gate_hit(self, res: dict, qimg: Image.Image) -> dict:
+        """低对比度输入的 hit 降级为 candidate。
+
+        两条通道（quantile / legacy）都会走到这里，
+        统一在对外入口 search 的出口拦，避免漏拦。
+        候选列表原样保留，只是不再自称"认出来了"。
+        """
+        if res.get("verdict") != "hit":
+            return res
+        a = np.asarray(
+            qimg.convert("L").resize((64, 64), Image.BOX), dtype=np.float64
+        )
+        std = float(a.std())
+        res["input_std"] = round(std, 2)
+        if std < self.MIN_STD_FOR_HIT:
+            res["verdict"] = "candidate"
+            res["gated"] = (
+                f"输入对比度 std={std:.2f} 低于 {self.MIN_STD_FOR_HIT}，"
+                "判定降为 candidate（疑似 QQ 压缩网点图/扫描件，"
+                "低分辨率下打分不可信）。建议发原图重试。"
+            )
+        else:
+            res["gated"] = ""
         return res
 
     def _load_quantile_sigs(self) -> dict:

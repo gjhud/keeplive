@@ -1,0 +1,36 @@
+
+Name                            Length Mode  
+----                            ------ ----  
+astrbot_plugin_clicker                 d-----
+astrbot_plugin_computer_use            d-----
+astrbot_plugin_congling                d-----
+astrbot_plugin_life                    d-----
+astrbot_plugin_playwright_tools        d-----
+astrbot_plugin_vote                    d-----
+bilikards                              d-----
+data                                   d-----
+kards_match                            d-----
+opencode_bridge                        d-----
+qwenwork_bridge                        d-----
+watchmode                              d-----
+web_access                             d-----
+
+
+---data/plugins/data---
+
+FullName                                                                                              
+--------                                                                                              
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data                               
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\t2i_templates                             
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\temp                                      
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\cmd_config.json                           
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards                     
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards\.storage_migrated_v1
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\plugin_data\bilikards\deck_cards.json     
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\t2i_templates\astrbot_powershell.html     
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\t2i_templates\astrbot_vitepress.html      
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\t2i_templates\base.html                   
+C:\Users\Administrator\Documents\默认项目\data\plugins\data\temp\tool_images                          
+
+
+---init files---

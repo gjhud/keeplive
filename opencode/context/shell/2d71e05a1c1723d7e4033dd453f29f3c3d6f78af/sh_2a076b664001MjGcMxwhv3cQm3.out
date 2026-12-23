@@ -1,0 +1,11 @@
+now 2026-12-23 09:14:24
+178455 12-23 09:12:01 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+12881 12-22 22:22:10 C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\main.py
+16474 12-22 22:23:35 C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\winui.py
+9619 12-22 21:28:24 C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\shot.py
+log lines 2351 mtime 09:12:32
+last bilikards load-related:
+1494 [09:04:59.296] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+1516 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+1549 [09:04:59.322] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+1564 [09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin bilikards: expected an indented block after function definition on line 1371 (mai

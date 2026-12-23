@@ -1,0 +1,66 @@
+lines 4144
+1340             _art_recent_images.pop(key, None)
+1341             return ""
+1342         if not Path(path).exists():
+1343             _art_recent_images.pop(key, None)
+1344             return ""
+1345         return path
+1346 
+1347     def _forget_recent_art_image(self, event: AstrMessageEvent) -> None:
+1348         _art_recent_images.pop(self._art_key(event), None)
+1349 
+1350     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1351         searcher = self._get_art_searcher()
+1352         if searcher is None:
+1353             yield event.plain_result("卡图库还没准备好，稍后再试")
+1354             return
+1355 
+1356         try:
+1357             from PIL import Image as PILImage
+1358 
+1359             with PILImage.open(local_path) as pil_img:
+1360                 pil_img.load()
+1361                 query = pil_img.convert("RGB").copy()
+1362         except Exception as exc:
+1363             logger.warning("卡图解析失败: %s", exc)
+1364             yield event.plain_result("这张图解析不了，换一张试试")
+1365             return
+1366 
+1367         try:
+1368             result = await asyncio.to_thread(searcher.search, query)
+1369         except Exception as exc:
+1370             logger.warning("卡图检索异常: %s", exc)
+1371             yield event.plain_result("检索出错了，稍后再试")
+1372             return
+1373 
+1374         logger.info(
+1375             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1376             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1377             searcher.grids[0].shape[1] if searcher.grids else "?",
+1378             result.get("best", ("", 0))[0],
+1379             result.get("best", ("", 0))[1],
+1380         )
+1381 
+1382         text = self._art_search_result_text(result)
+1383         if result["verdict"] == "hit":
+1384             import_id = _art_name_to_id(result["best"][0])
+1385             state = SearchPage(
+1386                 query=import_id or "",
+1387                 ids=[import_id] if import_id else [],
+1388                 page=1,
+1389                 expires_at=time.time() + SEARCH_PAGE_TTL,
+1390             )
+1391             if import_id and import_id in deck_code.CARDS:
+1392                 _search_pages[str(event.get_sender_id())] = state
+1393                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1394                     yield chunk
+1395                 return
+1396         yield event.plain_result(text)
+1397 
+1398     @filter.event_message_type(
+1399         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1400     )
+ M backup.log
+ D opencode/context/opencode.db.bak_20261210
+ D opencode/context/opencode.db.bak_20261211_pre_fix
+ D opencode/context/opencode.db.before_legacy

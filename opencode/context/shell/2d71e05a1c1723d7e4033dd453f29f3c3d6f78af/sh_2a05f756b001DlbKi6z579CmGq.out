@@ -1,0 +1,100 @@
+=== metadata / Loading plugin bilikards / Removing / Added tool around 08:39-08:47 ===
+33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\nimport aiohttp\n\nfrom astrbot.api import llm_tool, logger\nfrom astrbot.api.event import AstrMessageEvent, filter\nfrom astrbot.api.star import Star, register\nfrom astrbot.core.message.components import Image, Plain\nfrom astrbot.core.star.filter.command import GreedyStr\n\nfrom . import bili_fetch as bf\nfrom . import data_paths, deck_code
+33757 [08:39:41.047] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33779 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33812 [08:39:41.088] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+33820 [08:39:42.073] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33851 [08:39:42.355] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+33854 [08:39:42.355] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+33857 [08:39:42.469] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33879 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33912 [08:39:42.501] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33913 [08:39:42.952] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+33920 [08:39:43.015] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33951 [08:39:43.304] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+33954 [08:39:43.304] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+33959 [08:40:21.325] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import json, time, jwt, urllib.request, urllib.error, os, shutil\n# 同步到 keeplive 保持一致，排除双副本干扰\nsrc=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\ndst=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards\\main.py'\nshutil.copy2(src,dst)\nprint('已同步两份，size',os.path.getsize(dst))\nimport ast; ast.parse(open(src,'rb').read()); print('语法OK')\ncfg=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\cmd_config.json'\nc=json.load(open(cfg,encoding='utf-8-sig')); db=c['dashboard']\ntok=jwt.encode({'username':db['username'],'exp':int(time
+33981 [08:40:21.845] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34014 [08:40:21.874] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34015 [08:40:22.372] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+34022 [08:40:22.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34053 [08:40:22.695] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+34056 [08:40:22.695] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+34059 [08:40:26.204] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 已同步两份，size 176835
+34097 [08:42:15.523] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "lp=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(lp,'rb').read().decode('gbk',errors='replace')\nlines=raw.splitlines()\nhits=[l for l in lines if 'kards_art_search' in l and 'Added' in l]\nprint('kards_art_search 工具注册次数:',len(hits))\nfor h in hits: print('   ',h.strip()[:170])\nprint()\n# 找每次重载后新实例的注册\nhits2=[l for l in lines if 'Loading plugin bilikards' in l or 'bilikards (1' in l or 'Plugin bilikards' in l]\nprint('bilikards 加载事件 %d 条:'%len(hits2))\nfor h in hits2[-6:]: print('   ',h.strip()[:170])", 'timeout': 120}
+34141 [08:42:31.329] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本。"""\n        results = []\n        async for result in self._run_art_search(event, local_path):\n            results.append(result)\n        logger.info(\n            "[诊断] _art_tool_reply self_id=%d type=%s 门控标记=%s",\n            id(self),\n            type(self).__module__,\n            \'v4223\' in open(\n                os.path.join(os.path.dirname(os.path.abspath(__file__)),\n                             "__pycache__", "main.cpython-312.pyc"),\n                "rb").re
+34143 [08:42:31.417] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34165 [08:42:31.422] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34198 [08:42:31.441] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34199 [08:42:32.017] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+34206 [08:42:32.076] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34237 [08:42:32.347] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+34240 [08:42:32.347] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+34243 [08:42:32.466] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34265 [08:42:32.468] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34298 [08:42:32.489] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34299 [08:42:32.918] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+34306 [08:42:32.967] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34337 [08:42:33.242] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+34340 [08:42:33.242] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+34345 [08:42:43.933] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本。"""\n        results = []\n        async for result in self._run_art_search(event, local_path):\n            results.append(result)\n        logger.info(\n            "[诊断] _art_tool_reply 执行实例 id=%d self=%s",\n            id(self),\n            type(self).__mro__[0].__name__,\n        )\n        return self._collect_tool_text(results) or "没认出来"', 'old': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本。"""\n 
+34347 [08:42:43.996] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34369 [08:42:44.005] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34402 [08:42:44.021] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34403 [08:42:44.577] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+34410 [08:42:44.633] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34441 [08:42:44.890] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+34444 [08:42:44.890] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+34447 [08:42:45.049] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34469 [08:42:45.052] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34502 [08:42:45.068] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34503 [08:42:45.518] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+34510 [08:42:45.567] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34541 [08:42:45.808] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+34544 [08:42:45.808] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+34547 [08:43:28.928] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先说结论：门控代码本身是好的，我独立跑验证过 4 张真实卡图全 PASS、测试图正确降级。**问题出在 AstrBot 的插件重载不彻底**——工具调用走的还是旧实例。我把证据捋一下：日志里同一个模块打出两套行号。诊断日志报 `main:33`（我新加的代码，对得上），卡图检索日志却报 `main:1374`（新文件里 1374 行是`convert("RGB")`，对不上）。同一份 main.py 不可能有两套行号，除非有两个模块实例在跑`kards_art_search` 这个 llm_tool 的重载行为和别的 handler不一样。日志里每次重载都有 `Removed handler`，但 `Added llm tool:kards_art_search` 累计 27 次却从没移除过——旧实例绑定的闭包留在func_tool_manager 里，工具调用一直走旧代码。我改 `_get_art_searcher` 的强制reload、覆盖 keeplive、甚至加模块顶层诊断，全都无效，因为执行入口根本不在新实例上这个只能靠重启 AstrBot 解决。我先把备份恢复干净，不留脏副本 [图片]
+34564 [08:45:27.160] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：oc_ask，参数：{'message': '背景：AstrBot 4.29.4，插件 bilikards 在 C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards。运行日志在 C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log（编码 GBK）。\n\n问题：我在插件里加了新代码，通过 dashboard API 重载插件（POST http://127.0.0.1:6185/api/v1/plugins/reload，body {"plugin_id":"bilikards"}，返回 {"status":"ok","message":"重载成功。"}），但新代码不生效。\n\n已确认的证据：\n1. main.py 顶部（约第 33 行）我加了 logger.info("[诊断] bilikards.main 已加载，文件=%s 字节=%d", ...)。重载后日志里出现了这行：\n   [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节
+
+=== count Added llm tool: kards_art_search over whole log + nearby timestamps ===
+count: 58
+   (34102, '    [21:31:19.914] [')
+   (34103, '    [22:40:28.021] [')
+   (34104, '    [22:43:58.036] [')
+   (34105, '    [00:21:39.536] [')
+   (34106, '    [00:50:21.156] [')
+   (34107, '    [08:15:22.352] [')
+   (34108, '    [08:15:23.299] [')
+   (34109, '    [08:15:57.368] [')
+   (34110, '    [08:16:49.505] [')
+   (34111, '    [08:16:50.563] [')
+   (34112, '    [08:20:01.419] [')
+   (34113, '    [08:21:01.143] [')
+   (34114, '    [08:22:48.736] [')
+   (34115, '    [08:22:49.655] [')
+   (34116, '    [08:24:03.921] [')
+   (34117, '    [08:24:05.103] [')
+   (34118, '    [08:24:53.332] [')
+   (34119, '    [08:29:46.242] [')
+   (34120, '    [08:29:47.143] [')
+   (34121, '    [08:30:00.386] [')
+   (34122, '    [08:36:10.168] [')
+   (34123, '    [08:39:42.073] [')
+   (34124, '    [08:39:43.015] [')
+   (34125, '    [08:40:22.420] [')
+   (34206, '[08:42:32.076] [Core')
+   (34306, '[08:42:32.967] [Core')
+   (34410, '[08:42:44.633] [Core')
+   (34510, '[08:42:45.567] [Core')
+   (34564, '[08:45:27.160] [Core')
+   (35509, '   [08:40:22.420] [C')
+
+=== last 3 [诊断] lines ===
+   (34141, '[08:42:31.329] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{\'new\': \'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\\n        """跑一次识图并把结果转成工具返回的纯文本。"""\\n        results = []\\n        asy')
+   (34199, '[08:42:32.017] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节=177257')
+   (34299, '[08:42:32.918] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节=177257')
+   (34345, '[08:42:43.933] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{\'new\': \'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\\n        """跑一次识图并把结果转成工具返回的纯文本。"""\\n        results = []\\n        asy')
+   (34403, '[08:42:44.577] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节=177004')
+   (34503, '[08:42:45.518] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节=177004')
+   (34564, "[08:45:27.160] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：oc_ask，参数：{'message': '背景：AstrBot 4.29.4，插件 bilikards 在 C:\\\\Users\\\\Administrator\\\\Documents\\\\默认项目\\\\data\\\\plugins\\\\bilikards。运行日志在 C:\\\\Users\\\\Administrator\\\\Documents\\\\默认项目\\\\astrbot.log（编码")
+   (35502, '   [08:40:22.372] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py 字节=176835')

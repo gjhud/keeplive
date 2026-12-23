@@ -1,0 +1,33 @@
+
+
+ProcessId       : 5496
+ParentProcessId : 7100
+CreationDate    : 2026/12/17 13:12:21
+ExecutablePath  : C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe
+CommandLine     : "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Adminis
+                  trator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+ProcessId       : 4472
+ParentProcessId : 5496
+CreationDate    : 2026/12/17 13:12:21
+ExecutablePath  : C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe"  C:\Us
+                  ers\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+ProcessId       : 16920
+ParentProcessId : 9592
+CreationDate    : 2026/12/22 14:48:44
+ExecutablePath  : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\
+                  .local\bin\astrbot.exe" run 
+
+ProcessId       : 15220
+ParentProcessId : 16920
+CreationDate    : 2026/12/22 14:48:44
+ExecutablePath  : C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:
+                  \Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+
+----

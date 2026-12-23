@@ -1,0 +1,7 @@
+raw len 27127
+text len 26486
+LINELEN 306
+33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclass
+...TAIL...
+33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclass
+=====

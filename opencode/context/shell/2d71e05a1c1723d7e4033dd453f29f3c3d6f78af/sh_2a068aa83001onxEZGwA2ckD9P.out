@@ -1,0 +1,28 @@
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084543_grep_astrbot.txt 15298
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084544_grep_star.txt 8701
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084551_read_star_manager.py.txt 6088
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084551_read_star_manager.py.txt 5220
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084551_read_star_manager.py.txt 5287
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084552_read_star_handler.py.txt 5820
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084602_read_star_handler.py.txt 5467
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084602_read_func_tool_manager.py.txt 8966
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084602_grep_star_manager.py.txt 6048
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084616_read_star_manager.py.txt 5560
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084616_read_star_manager.py.txt 6306
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084641_read_star_handler.py.txt 9391
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084641_read_tool.py.txt 5066
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084641_grep_dashboard.txt 7131
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084642_glob_bilikards.txt 10940
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recovered\084652_read_star_manager.py.txt 7120
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 32
++ ... NG="utf-8"; & "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Administrator\AppData\Local\Temp\2\wbwork\recover_oldtool.py", line 31, in <module>
+    with open(fn, "w", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:\\Users\\Administrator\\AppData\\Local\\Temp\\2\\wbwork\\recovered\\084659_she
+ll_diag_bilikards_reload_log.py".txt'

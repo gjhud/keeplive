@@ -10,8 +10,8 @@ import ctypes
 import time
 import subprocess
 
-U = ctypes.windll.user32
-K = ctypes.windll.kernel32
+U = ctypes.WinDLL("user32", use_last_error=True)
+K = ctypes.WinDLL("kernel32", use_last_error=True)
 
 # user32 显式签名，避免 64 位下返回值被截断
 U.GetSystemMetrics.argtypes = [ctypes.c_int]
@@ -57,7 +57,44 @@ U.mouse_event.restype = None
 U.GetClassNameW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
 U.GetClassNameW.restype = ctypes.c_int
 # EnumWindows 不能声明 argtypes，否则 WINFUNCTYPE 回调会被 argtypes 拦掉
-# SendInput 同样不声明，ctypes 自动推断
+
+
+# ---- SendInput 结构体（x64 下 INPUT 必须是 40 字节，否则 SendInput 报 err=87）----
+ULONG_PTR = ctypes.c_size_t
+
+
+class MOUSEINPUT(ctypes.Structure):
+    _fields_ = [("dx", ctypes.c_long), ("dy", ctypes.c_long),
+                ("mouseData", ctypes.c_ulong), ("dwFlags", ctypes.c_ulong),
+                ("time", ctypes.c_ulong), ("dwExtraInfo", ULONG_PTR)]
+
+
+class KEYBDINPUT(ctypes.Structure):
+    _fields_ = [("wVk", ctypes.c_ushort), ("wScan", ctypes.c_ushort),
+                ("dwFlags", ctypes.c_ulong), ("time", ctypes.c_ulong),
+                ("dwExtraInfo", ULONG_PTR)]
+
+
+class HARDWAREINPUT(ctypes.Structure):
+    _fields_ = [("uMsg", ctypes.c_ulong), ("wParamL", ctypes.c_ushort),
+                ("wParamH", ctypes.c_ushort)]
+
+
+class _INPUTUNION(ctypes.Union):
+    _fields_ = [("mi", MOUSEINPUT), ("ki", KEYBDINPUT), ("hi", HARDWAREINPUT)]
+
+
+class INPUT(ctypes.Structure):
+    _fields_ = [("type", ctypes.c_ulong), ("u", _INPUTUNION)]
+
+
+INPUT_MOUSE = 0
+INPUT_KEYBOARD = 1
+KEYEVENTF_KEYUP = 0x0002
+KEYEVENTF_UNICODE = 0x0004
+
+U.SendInput.argtypes = [ctypes.c_uint, ctypes.c_void_p, ctypes.c_int]
+U.SendInput.restype = ctypes.c_uint
 
 SW_RESTORE = 9
 MOUSEEVENTF_MOVE = 0x0001
@@ -101,27 +138,83 @@ def screen_size():
     return U.GetSystemMetrics(0), U.GetSystemMetrics(1)
 
 
-def cursor_pos():
+def cursor_pos_info():
+    """返回 (ok, (x, y) | None, err)。
+
+    GetCursorPos 在非交互桌面 / 已断开的 RDP 会话里可能失败，这里把 Win32
+    错误一并带回，避免上层只能显示一个 "?"。
+    """
     pt = POINT()
+    ctypes.set_last_error(0)
     if not U.GetCursorPos(ctypes.byref(pt)):
-        return None
-    return pt.x, pt.y
+        return False, None, "GetCursorPos 失败 %s" % _err_text()
+    return True, (int(pt.x), int(pt.y)), ""
+
+
+def cursor_pos():
+    ok, pos, _err = cursor_pos_info()
+    return pos if ok else None
+
+
+def _err_text():
+    """读取当前线程最近一次 Win32 错误，格式化成 err=5(Access is denied.)"""
+    e = ctypes.get_last_error()
+    if not e:
+        return "err=0(未设置)"
+    try:
+        msg = ctypes.FormatError(e).strip()
+    except Exception:
+        msg = ""
+    return "err=%d(%s)" % (e, msg) if msg else "err=%d" % e
+
+
+def _send_input(inp):
+    """发送一个 INPUT，成功返回 (True, "")，失败返回 (False, 错误描述)。"""
+    ctypes.set_last_error(0)
+    n = U.SendInput(1, ctypes.byref(inp), ctypes.sizeof(INPUT))
+    if n != 1:
+        return False, _err_text()
+    return True, ""
+
+
+def _mouse_input(flags, dx=0, dy=0, data=0):
+    inp = INPUT()
+    inp.type = INPUT_MOUSE
+    inp.u.mi.dx = int(dx)
+    inp.u.mi.dy = int(dy)
+    inp.u.mi.mouseData = int(data) & 0xFFFFFFFF
+    inp.u.mi.dwFlags = int(flags)
+    inp.u.mi.time = 0
+    inp.u.mi.dwExtraInfo = 0
+    return _send_input(inp)
+
+
+def _key_input(vk=0, scan=0, flags=0):
+    inp = INPUT()
+    inp.type = INPUT_KEYBOARD
+    inp.u.ki.wVk = int(vk) & 0xFFFF
+    inp.u.ki.wScan = int(scan) & 0xFFFF
+    inp.u.ki.dwFlags = int(flags)
+    inp.u.ki.time = 0
+    inp.u.ki.dwExtraInfo = 0
+    return _send_input(inp)
 
 
 def move_to(x, y):
-    return (bool(U.SetCursorPos(int(x), int(y))), (x, y))
+    x, y = int(x), int(y)
+    ctypes.set_last_error(0)
+    if not U.SetCursorPos(x, y):
+        return False, "SetCursorPos(%d, %d) 失败 %s" % (x, y, _err_text())
+    return True, "(%d, %d)" % (x, y)
 
 
 def _mouse_event(flags, dx=0, dy=0, data=0):
-    U.mouse_event(ctypes.c_uint(flags), ctypes.c_uint(dx),
-                  ctypes.c_uint(dy), ctypes.c_uint(data), 0)
+    """发送鼠标事件（SendInput）。返回 (ok, 错误描述或空串)。"""
+    return _mouse_input(flags, dx, dy, data)
 
 
 def click(x=None, y=None, button="left", hold=0.05):
     """button: left / right / middle。x,y 为 None 时在当前位置点击"""
-    if x is not None:
-        move_to(x, y)
-        time.sleep(0.03)
     down = {"left": MOUSEEVENTF_LEFTDOWN,
             "right": MOUSEEVENTF_RIGHTDOWN,
             "middle": MOUSEEVENTF_MIDDLEDOWN}.get(button)
@@ -130,10 +223,23 @@ def click(x=None, y=None, button="left", hold=0.05):
           "middle": MOUSEEVENTF_MIDDLEUP}.get(button)
     if not down:
         return False, "不支持的按钮: %s" % button
-    _mouse_event(down)
+    if x is not None:
+        ok, d = move_to(x, y)
+        if not ok:
+            return False, d
+        time.sleep(0.03)
+    ok, err = _mouse_event(down)
+    if not ok:
+        return False, "%s 按下失败 %s" % (button, err)
     time.sleep(hold)
-    _mouse_event(up)
-    return True, "%s click at %s" % (button, (x, y))
+    ok, err = _mouse_event(up)
+    if not ok:
+        return False, "%s 抬起失败 %s" % (button, err)
+    okp, pos, _perr = cursor_pos_info()
+    pos_text = "(%d, %d)" % pos if okp and pos else "未知"
+    return True, "%s click at %s" % (
+        button,
+        "(%d, %d)" % (int(x), int(y)) if x is not None else pos_text)
 
 
 def wheel(direction="up", amount=3):
@@ -143,7 +249,9 @@ def wheel(direction="up", amount=3):
     if not flags:
         return False, "不支持的方向: %s" % direction
     delta = WHEEL_DELTA * int(amount) * (1 if direction in ("up", "right") else -1)
-    _mouse_event(flags, 0, 0, delta)
+    ok, err = _mouse_event(flags, 0, 0, delta)
+    if not ok:
+        return False, "wheel %s x%d 失败 %s" % (direction, amount, err)
     return True, "wheel %s x%d" % (direction, amount)
 
 
@@ -152,10 +260,14 @@ def press(key, down_only=False):
     k = VK_MAP.get(str(key).lower())
     if k is None:
         return False, "不支持的键: %s" % key
-    U.keybd_event(ctypes.c_byte(k), ctypes.c_byte(0), 0, 0)
+    ok, err = _key_input(vk=k, flags=0)
+    if not ok:
+        return False, "key %s 按下失败 %s" % (key, err)
     if not down_only:
         time.sleep(0.03)
-        U.keybd_event(ctypes.c_byte(k), ctypes.c_byte(0), 2, 0)
+        ok, err = _key_input(vk=k, flags=KEYEVENTF_KEYUP)
+        if not ok:
+            return False, "key %s 抬起失败 %s" % (key, err)
     return True, "key %s" % key
 
 
@@ -164,41 +276,27 @@ def hold_key(name, ms):
     ok, d = press(name, down_only=True)
     if not ok:
         return False, d
-    time.sleep(ms / 1000.0)
-    U.keybd_event(ctypes.c_byte(VK_MAP[name]), ctypes.c_byte(0), 2, 0)
+    try:
+        time.sleep(ms / 1000.0)
+    finally:
+        ok2, err = _key_input(vk=VK_MAP[str(name).lower()], flags=KEYEVENTF_KEYUP)
+    if not ok2:
+        return False, "hold %s 抬起失败 %s" % (name, err)
     return True, "hold %s %dms" % (name, ms)
 
 
 def type_text(text, interval=0.02):
     """用 SendInput 逐字输入，支持中英文（SendInput 走硬件键，比 keybd_event 稳）"""
-    INPUT_KEYBOARD = 1
-    KEYEVENTF_UNICODE = 0x0004
-
-    class KEYBDINPUT(ctypes.Structure):
-        _fields_ = [("wVk", ctypes.c_ushort), ("wScan", ctypes.c_ushort),
-                    ("dwFlags", ctypes.c_ulong), ("time", ctypes.c_ulong),
-                    ("dwExtraInfo", ctypes.POINTER(ctypes.c_ulong))]
-
-    class _INPUTUNION(ctypes.Union):
-        _fields_ = [("ki", KEYBDINPUT)]
-
-    class INPUT(ctypes.Structure):
-        _fields_ = [("type", ctypes.c_ulong), ("u", _INPUTUNION)]
-
     count = 0
     for ch in text:
         code = ord(ch)
-        for is_up in (False, True):
-            flags = KEYEVENTF_UNICODE | (2 if is_up else 0)
-            inp = INPUT()
-            inp.type = INPUT_KEYBOARD
-            inp.u.ki.wVk = 0
-            inp.u.ki.wScan = code
-            inp.u.ki.dwFlags = flags
-            inp.u.ki.time = 0
-            inp.u.ki.dwExtraInfo = None
-            U.SendInput(1, ctypes.byref(inp), ctypes.sizeof(INPUT))
-            count += 1
+        ok, err = _key_input(scan=code, flags=KEYEVENTF_UNICODE)
+        if not ok:
+            return False, "第 %d 个字 %r 按下失败 %s" % (count + 1, ch, err)
+        ok, err = _key_input(scan=code, flags=KEYEVENTF_UNICODE | KEYEVENTF_KEYUP)
+        if not ok:
+            return False, "第 %d 个字 %r 抬起失败 %s" % (count + 1, ch, err)
+        count += 1
         time.sleep(interval)
     return True, "typed %d chars" % count
 
@@ -255,7 +353,7 @@ def _process_of(hwnd):
 
 
 def activate(hwnd):
-    """激活窗口并带到前台"""
+    """激活窗口并带到前台；如实返回成败（断开的 RDP 会话里 SetForegroundWindow 会失败）"""
     ftid, _ = _tid_pid(U.GetForegroundWindow())
     tid, _ = _tid_pid(hwnd)
     attached = False
@@ -263,10 +361,15 @@ def activate(hwnd):
         if U.AttachThreadInput(ftid, tid, True):
             attached = True
     U.ShowWindow(hwnd, SW_RESTORE)
-    U.SetForegroundWindow(hwnd)
+    ctypes.set_last_error(0)
+    ok = bool(U.SetForegroundWindow(hwnd))
+    err = "" if ok else _err_text()
     time.sleep(0.2)
+    fg = int(U.GetForegroundWindow() or 0)
     if attached:
         U.AttachThreadInput(ftid, tid, False)
+    if not ok or fg != int(hwnd):
+        return False, "SetForegroundWindow 失败 %s（当前前台 hwnd=%d）" % (err or "err=0", fg)
     return True, "activated"
 
 
@@ -296,16 +399,32 @@ def hotkey(combo):
             mods.append(VK_MAP[p])
         else:
             main = p
-    for m in mods:
-        U.keybd_event(ctypes.c_byte(m), ctypes.c_byte(0), 0, 0)
     if main is None:
-        for m in reversed(mods):
-            U.keybd_event(ctypes.c_byte(m), ctypes.c_byte(0), 2, 0)
         return False, "缺少主键"
-    ok, _ = press(main)
-    for m in reversed(mods):
-        U.keybd_event(ctypes.c_byte(m), ctypes.c_byte(0), 2, 0)
-    return ok, "hotkey %s" % combo
+    if VK_MAP.get(main) is None:
+        return False, "不支持的键: %s" % main
+
+    def _release_mods():
+        errs = []
+        for m in reversed(mods):
+            ok, err = _key_input(vk=m, flags=KEYEVENTF_KEYUP)
+            if not ok:
+                errs.append(err)
+        return errs
+
+    for m in mods:
+        ok, err = _key_input(vk=m, flags=0)
+        if not ok:
+            _release_mods()
+            return False, "hotkey %s 修饰键按下失败 %s" % (combo, err)
+    ok, d = press(main)
+    errs = _release_mods()
+    if not ok:
+        return False, "hotkey %s: %s" % (combo, d)
+    if errs:
+        return False, "hotkey %s 修饰键抬起失败 %s" % (
+            combo, "; ".join(sorted(set(errs))))
+    return True, "hotkey %s" % combo
 
 
 def list_windows(limit=30):

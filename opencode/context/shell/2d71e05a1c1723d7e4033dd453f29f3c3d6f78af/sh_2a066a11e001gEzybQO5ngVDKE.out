@@ -1,0 +1,26 @@
+=== files named main.py* or target sizes ===
+(14078, '11-27 11:04:02', 'C:\\Users\\Administrator\\Documents\\默认项目\\plugin_backups\\watchmode_20261127_1107\\main.py')
+(40919, '12-07 12:38:35', 'C:\\Users\\Administrator\\Documents\\默认项目\\backup\\main.py')
+(51371, '11-26 15:46:17', 'C:\\Users\\Administrator\\Documents\\默认项目\\plugin_backups\\bilikards_backup\\main.py')
+(130844, '12-14 09:24:59', 'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards\\main.py.bak_deckimg_20261215')
+(130844, '12-14 09:24:59', 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py.bak_deckimg_20261215')
+(175383, '12-23 08:43:30', 'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards\\main.py')
+(177004, '12-23 08:42:43', 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')
+
+=== recent files (<30h) in bilikards (excluding pycache) ===
+12-23 08:56:45 1567 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\find_bilikards_snapshots.py
+12-23 08:54:12 547 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_line.py
+12-23 08:53:16 609 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_dump.py
+12-23 08:52:02 1388 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_count.py
+12-23 08:51:09 990 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_err.py
+12-23 08:49:18 1083 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_log5.py
+12-23 08:48:56 1319 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_log4.py
+12-23 08:48:00 2015 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_log3.py
+12-23 08:47:21 1435 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_log2.py
+12-23 08:46:54 1160 C:\Users\Administrator\AppData\Local\Temp\2\wbwork\diag_bilikards_reload_log.py
+12-23 08:43:30 39485 C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\card_adversarial_search.py
+12-23 08:43:30 175383 C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\main.py
+12-23 08:42:43 177004 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py
+12-23 08:15:56 41541 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_adversarial_search.py
+12-22 08:06:51 6850 C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\test_adversarial.py
+12-22 08:06:51 6850 C:\Users\Administrator\Documents\keeplive\astrbot\plugins\bilikards\test_adversarial.py

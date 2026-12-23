@@ -1,0 +1,86 @@
+1785                 )
+1786                 plugin_id = failed_info.get("plugin_id")
+1787 
+1788             await self._cleanup_plugin_optional_artifacts(
+1789                 root_dir_name=dir_name,
+1790                 plugin_label=plugin_label,
+1791                 plugin_id=plugin_id,
+1792                 delete_config=delete_config,
+1793                 delete_data=delete_data,
+1794             )
+1795 
+1796             self.failed_plugin_dict.pop(dir_name, None)
+1797             self._rebuild_failed_plugin_info()
+1798 
+1799     async def _unbind_plugin(self, plugin_name: str, plugin_module_path: str) -> None:
+1800         """解绑并移除一个插件。
+1801 
+1802         Args:
+1803             plugin_name: 要解绑的插件名称
+1804             plugin_module_path: 插件的完整模块路径
+1805 
+1806         """
+1807         plugin = None
+1808         del star_map[plugin_module_path]
+1809         for i, p in enumerate(star_registry):
+1810             if p.name == plugin_name:
+1811                 plugin = p
+1812                 del star_registry[i]
+1813                 break
+1814         for handler in star_handlers_registry.get_handlers_by_module_name(
+1815             plugin_module_path,
+1816         ):
+1817             logger.info(
+1818                 f"Removed handler {handler.handler_name} from plugin {plugin_name} "
+1819                 f"({len(star_handlers_registry)})",
+1820             )
+1821             star_handlers_registry.remove(handler)
+1822 
+1823         for k in [
+1824             k
+1825             for k in star_handlers_registry.star_handlers_map
+1826             if k.startswith(plugin_module_path)
+1827         ]:
+1828             del star_handlers_registry.star_handlers_map[k]
+1829 
+1830         # llm_tools 中移除该插件的工具函数绑定
+1831         to_remove = []
+1832         for func_tool in llm_tools.func_list:
+1833             mp = func_tool.handler_module_path
+1834             if (
+1835                 mp
+1836                 and mp.startswith(plugin_module_path)
+1837                 and not mp.endswith(("astrbot.builtin_stars", "data.plugins"))
+1838             ):
+1839                 to_remove.append(func_tool)
+1840         for func_tool in to_remove:
+1841             llm_tools.func_list.remove(func_tool)
+1842 
+1843         # Unregister platform adapters registered by this plugin
+1844         # module_path is like "data.plugins.my_plugin.main", extract prefix like "data.plugins.my_plugin"
+1845         module_prefix = ".".join(plugin_module_path.split(".")[:-1])
+1846         if module_prefix:
+1847             unregistered_adapters = unregister_platform_adapters_by_module(
+1848                 module_prefix
+1849             )
+1850             for adapter_name in unregistered_adapters:
+1851                 logger.info(
+1852                     f"Removed platform adapter {adapter_name} from plugin {plugin_name}",
+1853                 )
+1854 
+1855         if plugin is None:
+1856             return
+1857 
+1858         self._purge_modules(
+1859             root_dir_name=plugin.root_dir_name,
+1860             is_reserved=plugin.reserved,
+1861         )
+1862 
+1863     async def update_plugin(
+1864         self,
+1865         plugin_name: str,
+1866         proxy="",
+1867         download_url: str = "",
+1868         repo_url: str = "",
+1869     ) -> None:
+1870         """Update and reload an installed plugin.

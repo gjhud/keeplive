@@ -1,0 +1,80 @@
+1490 [09:04:59.212] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_edit_tool']
+1491 [09:04:59.212] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'def _gate_low_contrast(result: dict, query) -> dict:\n    """输入质量门：低对比度图的 hit 降级�?candidate。\n\n    放在 main.py 侧而不�?cas 里，是有原因的：\n      cas 是子模块，插件重载时 i
+1492 [09:04:59.212] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+1493 [09:04:59.296] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1494 [09:04:59.296] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+1495 [09:04:59.296] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+1496 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler ks_search from plugin bilikards (151)
+1497 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler remember_art_image from plugin bilikards (150)
+1498 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search from plugin bilikards (149)
+1499 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (148)
+1500 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (147)
+1501 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (146)
+1502 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kd_deck from plugin bilikards (145)
+1503 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (144)
+1504 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search_message from plugin bilikards (143)
+1505 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_auto_answer from plugin bilikards (142)
+1506 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_reveal from plugin bilikards (141)
+1507 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (140)
+1508 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (139)
+1509 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (138)
+1510 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (137)
+1511 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (136)
+1512 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (135)
+1513 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (134)
+1514 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (133)
+1515 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (132)
+1516 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+1517 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (130)
+1518 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (129)
+1519 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (128)
+1520 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (127)
+1521 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (126)
+1522 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_update from plugin bilikards (125)
+1523 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (124)
+1524 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (123)
+1525 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (122)
+1526 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (121)
+1527 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (120)
+1528 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (119)
+1529 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (118)
+1530 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (117)
+1531 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (116)
+1532 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (115)
+1533 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (114)
+1534 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_question from plugin bilikards (113)
+1535 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (112)
+1536 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (111)
+1537 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (110)
+1538 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_report from plugin bilikards (109)
+1539 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_list from plugin bilikards (108)
+1540 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_detail from plugin bilikards (107)
+1541 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_close from plugin bilikards (106)
+1542 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_delete from plugin bilikards (105)
+1543 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_undo from plugin bilikards (104)
+1544 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_search from plugin bilikards (103)
+1545 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_similar from plugin bilikards (102)
+1546 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_add from plugin bilikards (101)
+1547 [09:04:59.322] [Core] [INFO] [star.star_manager:306]: Plugin data has neither main.py nor data.py; skipping it.
+1548 [09:04:59.322] [Core] [INFO] [star.star_manager:306]: Plugin web_access has neither main.py nor web_access.py; skipping it.
+1549 [09:04:59.322] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+1550 [09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1144]: Traceback (most recent call last):
+1564 [09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin bilikards: expected an indented block after function definition on line 1371 (main.py, line 1372)
+1565 [09:04:59.879] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1566 [09:05:00.795] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurrence(s) using first match mode.
+1570 [09:05:06.969] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 收到，我去翻 kards_match 的强制重载示�?[图片]
+1571 [09:05:08.484] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_grep_tool']
+1572 [09:05:08.484] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'-C': 8, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\kards_match\\main.py', 'pattern': 'importlib|reload|sys.modules'}
+1573 [09:05:09.809] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_grep_tool` Result: No matches found.
+1574 [09:05:19.024] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1575 [09:05:19.024] [Core] [INFO] [respond.stage:322]: The message is empty; skipping the respond stage.
+1576 [09:05:19.024] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_grep_tool']
+1577 [09:05:19.024] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'-C': 6, 'glob': '*.py', 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\kards_match', 'pattern': 'importlib|reload|force_reload'}
+1578 [09:05:20.531] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_grep_tool` Result: C:\Users\Administrator\Documents\默认项目\data\plugins\kards_match\engine_bridge.py-105-        load_skipped_cards(eng, skipped_config)
+1869 [09:05:32.567] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: 猎奇
+1870 [09:05:32.577] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1871 [09:05:53.314] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: kards_match 的示例核心是：mtime 签名 + `importlib.reload` + 缓存新类 ，`force_reload` 清缓存强制刷新。我照这个模式在 main.py 侧做强制重载，不依赖 cas 自己的逻辑 [图片]
+1872 [09:05:54.634] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+1873 [09:05:54.634] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 18, 'offset': 1226, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'}
+1874 [09:05:55.912] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result:     @filter.command("ks")
+1893 [09:05:59.705] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] F~ma/9409958429924D11CEF91CC938C59FE5: 子代理模型跑主模型这来了

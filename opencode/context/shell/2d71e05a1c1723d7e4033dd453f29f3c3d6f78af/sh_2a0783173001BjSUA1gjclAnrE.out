@@ -1,0 +1,127 @@
+now 09:16:01
+bilikards main 173930 09:15:39
+log lines 2559 09:15:41
+--- clicker/bilikards events after line 1500 ---
+1501 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (146)
+1502 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kd_deck from plugin bilikards (145)
+1503 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (144)
+1504 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search_message from plugin bilikards (143)
+1505 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_auto_answer from plugin bilikards (142)
+1506 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_reveal from plugin bilikards (141)
+1507 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (140)
+1508 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (139)
+1509 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (138)
+1510 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (137)
+1511 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (136)
+1512 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (135)
+1513 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (134)
+1514 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (133)
+1515 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (132)
+1516 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+1517 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (130)
+1518 [09:04:59.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (129)
+1519 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (128)
+1520 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (127)
+1521 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (126)
+1522 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_update from plugin bilikards (125)
+1523 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (124)
+1524 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (123)
+1525 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (122)
+1526 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (121)
+1527 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (120)
+1528 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (119)
+1529 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (118)
+1530 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (117)
+1531 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (116)
+1532 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (115)
+1533 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (114)
+1534 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_question from plugin bilikards (113)
+1535 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (112)
+1536 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (111)
+1537 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (110)
+1538 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_report from plugin bilikards (109)
+1539 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_list from plugin bilikards (108)
+1540 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_detail from plugin bilikards (107)
+1541 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_close from plugin bilikards (106)
+1542 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_delete from plugin bilikards (105)
+1543 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_undo from plugin bilikards (104)
+1544 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_search from plugin bilikards (103)
+1545 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_similar from plugin bilikards (102)
+1546 [09:04:59.305] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_add from plugin bilikards (101)
+1549 [09:04:59.322] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+1557   File "C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__init__.py", line 1, in <module>
+1559   File "C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py", line 1372
+1564 [09:04:59.756] [Core] [ERRO] [v4.29.4] [star.star_manager:1145]: Failed to import plugin bilikards: expected an indented block after function definition on line 1371 (main.py, line 1372)
+1565 [09:04:59.879] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1566 [09:05:00.795] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurr
+1873 [09:05:54.634] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 18, 'offset': 1226, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bili
+1897 [09:07:59.729] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 40, 'offset': 1232, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bili
+1942 [09:09:45.307] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': '# ---------- 卡图对抗检索 ----------\n    @staticmethod\n    def _get_art_searcher():\n        """
+1943 [09:09:45.398] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1944 [09:09:46.519] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1945 [09:09:46.670] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurr
+1949 [09:09:50.773] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nsrc=open
+1955 [09:09:56.721] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'-C': 2, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\paths.py', 'patter
+1960 [09:10:01.207] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nsrc=open
+1980 [09:10:08.966] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os\np=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards'\nprint(
+1991 [09:10:19.880] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'global cas\n        import sys\n\n        cas = None\n        try:\n            mod_name = f
+1993 [09:10:19.990] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1994 [09:10:20.602] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+1995 [09:10:21.171] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurr
+2001 [09:10:26.938] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2030 [09:10:34.631] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nsrc=open
+2069 [09:10:42.280] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2136 [09:10:50.525] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'try:\n            result = await asyncio.to_thread(\n                searcher.search, query,
+2137 [09:10:50.598] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+2138 [09:10:51.109] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+2139 [09:10:51.767] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurr
+2142 [09:11:21.835] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ast\np=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.p
+2157 [09:11:38.911] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 70, 'offset': 1421, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bili
+2231 [09:11:46.816] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2257 [09:12:01.689] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'p=r\'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py\'\nlines=
+2258 [09:12:01.845] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+2259 [09:12:02.968] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+2267 [09:12:09.705] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2295 [09:12:17.974] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2351 [09:12:32.072] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2410 [09:14:39.334] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ast,os\np=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\mai
+2418 [09:14:48.062] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os\np=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards'\nfor f 
+2432 [09:14:54.555] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd /d "C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards" && git status
+2436 + ... Users\Administrator\Documents\默认项目\data\plugins\bilikards" && git sta ...
+2440 + ... cuments\默认项目\data\plugins\bilikards" && git status --short && echo -- ...
+2444 + ... \data\plugins\bilikards" && git status --short && echo --- && git log ...
+2453 [09:15:00.484] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd "C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards"; git status --sh
+2491 [09:15:08.350] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\winui.py')}
+2492 [09:15:08.351] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+2493 [09:15:08.351] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+2494 [09:15:08.351] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (100)
+2495 [09:15:08.351] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (99)
+2498 [09:15:08.361] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+2499 [09:15:08.378] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+2500 [09:15:08.393] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+2502 指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+2504 [09:15:08.393] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+2507 [09:15:09.918] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2522 [09:15:18.393] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+2523 [09:15:18.393] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+2524 [09:15:18.393] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+2525 [09:15:18.393] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (100)
+2526 [09:15:18.393] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (99)
+2529 [09:15:18.407] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+2530 [09:15:18.438] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+2531 [09:15:18.438] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+2533 指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+2535 [09:15:18.438] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+2536 [09:15:18.546] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+2537 [09:15:18.546] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+2538 [09:15:18.546] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+2539 [09:15:18.546] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (100)
+2540 [09:15:18.546] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (99)
+2543 [09:15:18.559] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+2544 [09:15:18.567] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+2545 [09:15:18.575] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+2547 指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+2549 [09:15:18.575] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+2552 [09:15:39.660] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\nlines=op
+2553 [09:15:39.894] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+2554 [09:15:40.409] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}

@@ -36,7 +36,7 @@ HELP = (
     "/clicker front                当前前台窗口\n"
     "/clicker focus <标题片段>      激活窗口并带到前台\n"
     "/clicker proc <进程名>        把某进程的窗口带到前台\n"
-    "/clicker shot [标题片段]      按窗口抓真实像素存 PNG；不传抓前台窗口"
+    "/clicker shot [标题片段]      按窗口抓真实像素存 PNG，只返回保存路径（不推送图片）"
 )
 
 
@@ -60,10 +60,25 @@ class ClickerPlugin(Star):
         return out
 
     @staticmethod
+    def _fmt(v):
+        """把任意返回值安全地转成字符串（旧版 winui 可能把 tuple 当 detail 返回）。"""
+        if isinstance(v, str):
+            return v
+        if isinstance(v, tuple):
+            return "(%s)" % ", ".join(ClickerPlugin._fmt(x) for x in v)
+        if isinstance(v, list):
+            return "[%s]" % ", ".join(ClickerPlugin._fmt(x) for x in v)
+        if v is None:
+            return "未知"
+        return str(v)
+
+    @staticmethod
     def _ok(flag, detail):
-        return "[ok] %s" % detail if flag else "[fail] %s" % detail
+        return ("[ok] %s" if flag else "[fail] %s") % ClickerPlugin._fmt(detail)
 
     async def _reply(self, event, text):
+        if not isinstance(text, str):
+            text = self._fmt(text)
         if _TOOL_MODE.get():
             yield text
         else:
@@ -84,8 +99,15 @@ class ClickerPlugin(Star):
         rest = parts[1:]
 
         if sub == "pos":
-            p = winui.cursor_pos()
-            async for r in self._reply(event, "鼠标位置 %s" % (p or "?")):
+            ok, p, err = winui.cursor_pos_info()
+            if ok and p is not None:
+                msg = "[ok] 鼠标位置 (%d, %d)" % (p[0], p[1])
+            else:
+                msg = (
+                    "[fail] 鼠标位置获取失败: %s"
+                    "（当前会话可能是非交互桌面/已断开 RDP，GetCursorPos 不可用）" % err
+                )
+            async for r in self._reply(event, msg):
                 yield r
 
         elif sub == "size":
@@ -100,7 +122,7 @@ class ClickerPlugin(Star):
                     yield r
             else:
                 ok, d = winui.move_to(n[0], n[1])
-                async for r in self._reply(event, self._ok(ok, "移动到 %s" % d)):
+                async for r in self._reply(event, self._ok(ok, "移动到 %s" % self._fmt(d))):
                     yield r
 
         elif sub == "click":
@@ -122,9 +144,12 @@ class ClickerPlugin(Star):
                 async for r in self._reply(event, "需要 x y"):
                     yield r
             else:
-                winui.click(n[0], n[1], "left")
-                winui.click(n[0], n[1], "left")
-                async for r in self._reply(event, "[ok] 双击 (%g, %g)" % (n[0], n[1])):
+                ok, d = winui.click(n[0], n[1], "left")
+                if ok:
+                    ok, d = winui.click(n[0], n[1], "left")
+                msg = ("[ok] 双击 (%g, %g)" % (n[0], n[1])) if ok else (
+                    "[fail] 双击 (%g, %g): %s" % (n[0], n[1], d))
+                async for r in self._reply(event, msg):
                     yield r
 
         elif sub == "type":
@@ -205,8 +230,9 @@ class ClickerPlugin(Star):
                         yield r
                 else:
                     ok, d = winui.activate(hits[0][0])
-                    async for r in self._reply(event,
-                                              self._ok(ok, "已激活 " + hits[0][1][:40])):
+                    title = hits[0][1][:40]
+                    done = ("已激活 %s" % title) if ok else ("激活 %s 失败: %s" % (title, d))
+                    async for r in self._reply(event, self._ok(ok, done)):
                         yield r
 
         elif sub == "proc":
@@ -215,7 +241,9 @@ class ClickerPlugin(Star):
                     yield r
             else:
                 ok, d = winui.bring_process_front(rest[0])
-                async for r in self._reply(event, self._ok(ok, d)):
+                done = ("已把 %s 带到前台" % rest[0]) if ok else (
+                    "把 %s 带到前台失败: %s" % (rest[0], d))
+                async for r in self._reply(event, self._ok(ok, done)):
                     yield r
 
         elif sub in ("shot", "screenshot", "cap"):
@@ -256,25 +284,12 @@ class ClickerPlugin(Star):
             cols = info["colors"] if info["colors"] is not None else "?"
             extra = "，已恢复到前台并保持显示" if info.get("restored_from_minimized") else ""
             mode_note = "；" + fallback_note.strip() if fallback_note else ""
-            if _TOOL_MODE.get():
-                # 工具调用：首行就是截图保存路径，LLM 可直接取用该路径读图/转发
-                msg = "保存路径: %s\n窗口: %s (%dx%d, 非黑 %s%%, %s 色, %d ms%s%s)" % (
-                    info["path"], title[:40], info["width"], info["height"],
-                    nb, cols, info["elapsed_ms"], extra, mode_note)
-            else:
-                msg = "%s%s (%dx%d, 非黑 %s%%, %s 色, %d ms%s%s)\n保存路径: %s" % (
-                    fallback_note or "截图 ", title[:40], info["width"], info["height"],
-                    nb, cols, info["elapsed_ms"], extra, mode_note, info["path"])
+            # 命令与 LLM 工具统一只返回保存路径文本：不返回图片内容、不推送到聊天。
+            msg = "保存路径: %s\n窗口: %s (%dx%d, 非黑 %s%%, %s 色, %d ms%s%s)" % (
+                info["path"], title[:40], info["width"], info["height"],
+                nb, cols, info["elapsed_ms"], extra, mode_note)
             async for r in self._reply(event, msg):
                 yield r
-            if _TOOL_MODE.get():
-                # 工具调用只把文本结果交给 LLM，图片不直接发到聊天
-                return
-            try:
-                yield event.image_result(info["path"])
-            except Exception as e:
-                async for r in self._reply(event, "图片回传失败：%s" % e):
-                    yield r
 
         else:
             async for r in self._reply(event, "未知子命令 %r，用 /clicker help" % sub):
@@ -288,7 +303,7 @@ class ClickerPlugin(Star):
 
         Args:
             action (str): pos/size/move/click/dbl/type/key/hotkey/wheel/windows/find/front/focus/proc/shot
-            arg (str): 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题，shot 传窗口标题片段（不传先抓前台窗口，无前台则取最上层可见窗口）
+            arg (str): 该子命令的参数，如 click 传 "100 200 left"，focus 传窗口标题，shot 传窗口标题片段（不传先抓前台窗口，无前台则取最上层可见窗口；返回保存路径文本，不发图片）
         """
         token = _TOOL_MODE.set(True)
         try:

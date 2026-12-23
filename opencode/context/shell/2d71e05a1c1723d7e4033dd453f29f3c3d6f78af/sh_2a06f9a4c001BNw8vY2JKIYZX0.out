@@ -1,0 +1,17 @@
+core\astr_agent_tool_exec.py 278 ctx.get_llm_tool_manager()
+core\astr_agent_tool_exec.py 279 if hasattr(ctx, "get_llm_tool_manager")
+core\astr_agent_tool_exec.py 640 ctx.get_llm_tool_manager().get_builtin_tool(SendMessageToUserTool)
+core\astr_main_agent.py 364 plugin_context.get_llm_tool_manager().get_builtin_tool(
+core\astr_main_agent.py 495 tool_mgr = plugin_context.get_llm_tool_manager()
+core\astr_main_agent.py 654 tmgr = plugin_context.get_llm_tool_manager()
+core\astr_main_agent.py 1274 tool_mgr = plugin_context.get_llm_tool_manager()
+core\astr_main_agent.py 1293 tool_mgr = plugin_context.get_llm_tool_manager()
+core\astr_main_agent.py 1918 plugin_context.get_llm_tool_manager().get_builtin_tool(
+core\astr_main_agent.py 1933 plugin_context.get_llm_tool_manager().get_builtin_tool(
+core\cron\manager.py 584 self.ctx.get_llm_tool_manager().get_builtin_tool(
+core\platform\astr_message_event.py 552 func_tool_manager: [Deprecated] 函数工具管理器，用于调用函数工具。用 self.context.get_llm_tool_manager() 获取。已过时，请使用 tool_set 参数代替。
+core\provider\manager.py 81 self.llm_tools = llm_tools
+core\provider\register.py 11 llm_tools = FuncCall()
+core\star\context.py 397 def get_llm_tool_manager(self) -> FunctionToolManager:
+core\star\star_manager.py 1096 inactivated_llm_tools = await sp.global_get("inactivated_llm_tools", [])
+core\star\star_manager.py 1458 inactivated_llm_tools = (

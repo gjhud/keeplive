@@ -1,0 +1,6 @@
+log lines 2429
+16 [08:54:06.087] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+17 [08:54:06.119] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+18 [08:54:06.123] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本�?
+20 指令 /clicker <子命�?，同时暴露为 LLM 工具 clicker�?
+22 [08:54:06.123] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.

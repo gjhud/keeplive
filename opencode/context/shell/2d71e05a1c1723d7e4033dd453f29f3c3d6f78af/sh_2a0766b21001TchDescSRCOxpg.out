@@ -1,0 +1,69 @@
+---- 315-350
+315         self._step_budget_notified: set[int] = set()
+316         self._aborted = False
+317         self._last_tool_round_had_result = False
+318         self._empty_after_tool_retries = 0
+319         self._silence_continue_rounds = 0
+320         # 本轮运行是否真正发起过工具调用（用于“工具调用后静默续跑”判定）
+321         self._run_used_tools = False
+322 
+323         # These two are used for tool schema mode handling
+324         # We now have two modes:
+325         # - "full": use full tool schema for LLM calls, default.
+326         # - "skills_like": use light tool schema for LLM calls, and re-query with param-only schema when needed.
+327         #   Light tool schema does not include tool parameters.
+328         #   This can reduce token usage when tools have large descriptions.
+329         # See #4681
+330         self.tool_schema_mode = tool_schema_mode
+331         self._tool_schema_param_set = None
+332         self._skill_like_raw_tool_set = None
+333         if tool_schema_mode == "skills_like":
+334             tool_set = self.req.func_tool
+335             if not tool_set:
+336                 return
+337             self._skill_like_raw_tool_set = tool_set
+338             light_set = tool_set.get_light_tool_set()
+339             self._tool_schema_param_set = tool_set.get_param_only_tool_set()
+340             # MODIFIE the req.func_tool to use light tool schemas
+341             self.req.func_tool = light_set
+342 
+343         # append existing messages in the run context
+344         messages = bind_checkpoint_messages(request.contexts or [])
+345         if (
+346             request.prompt is not None
+347             or request.image_urls
+348             or request.audio_urls
+349             or request.extra_user_content_parts
+350         ):
+---- 1215-1245
+1215     async def step_until_done(
+1216         self, max_step: int
+1217     ) -> T.AsyncGenerator[AgentResponse, None]:
+1218         """Process steps until the agent is done."""
+1219         self._step_budget_max = max_step
+1220         self._step_budget_used = 0
+1221         self._step_budget_notified = set()
+1222         step_count = 0
+1223         while not self.done() and step_count < max_step:
+1224             step_count += 1
+1225             async for resp in self.step():
+1226                 yield resp
+1227 
+1228         #  如果循环结束了但是 agent 还没有完成，说明是达到了 max_step
+1229         if not self.done():
+1230             logger.warning(
+1231                 f"Agent reached max steps ({max_step}), forcing a final response."
+1232             )
+1233             # 拔掉所有工具
+1234             if self.req:
+1235                 self.req.func_tool = None
+1236             # 注入提示词
+1237             self.run_context.messages.append(
+1238                 Message(
+1239                     role="user",
+1240                     content=self.MAX_STEPS_REACHED_PROMPT,
+1241                 )
+1242             )
+1243             # 再执行最后一步
+1244             async for resp in self.step():
+1245                 yield resp

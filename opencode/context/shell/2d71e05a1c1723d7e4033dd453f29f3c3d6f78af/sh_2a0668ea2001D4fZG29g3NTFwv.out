@@ -1,0 +1,19 @@
+
+FullName                                                                Length LastWriteTime      
+--------                                                                ------ -------------      
+C:\Users\Administrator\Documents\默认项目\logs\夜间作业日志_20261219.md   4563 2026/12/19 12:25:02
+
+
+--- rotate script hits ---
+
+Path                                                            LineNumber Line                                        
+----                                                            ---------- ----                                        
+C:\Users\Administrator\Documents\默认项目\rotate-logs.ps1              191             try { Remove-Item -LiteralPath $
+                                                                           p -Force -ErrorAction SilentlyContinue } cat
+                                                                           ch { }                                      
+C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1         10 $OutLog        = Join-Path $Root 'astrbot.lo
+                                                                           g'                                          
+C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1        127             Move-Item $OutLog $archive -Forc
+                                                                           e -ErrorAction SilentlyContinue             
+
+

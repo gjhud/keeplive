@@ -1,0 +1,118 @@
+
+Name         Mode   LinkType Target
+----         ----   -------- ------
+config       d-----          {}    
+kards_engine d-----          {}    
+plugins      d-----          {}    
+plugin_data  d-----          {}    
+scripts      d-----          {}    
+
+
+---
+
+Name                                      Mode   LinkType
+----                                      ----   --------
+.venv                                     d-----         
+backup                                    d-----         
+backups                                   d-----         
+cards_split                               d-----         
+cards_split_txt                           d-----         
+data                                      d-----         
+FModel                                    d-----         
+kards_engine                              d-----         
+local_embedding                           d-----         
+logs                                      d-----         
+plugin_backups                            d-----         
+SnowCatQQ                                 d-----         
+temp                                      d-----         
+__pycache__                               d-----         
+.astrbot                                  -a----         
+.keepalive_heartbeat                      -a----         
+astrbot.err.log                           -a----         
+astrbot.lock                              -a----         
+astrbot.log                               -a----         
+astrbot.log.allhits.txt                   -a----         
+astrbot.log.hits.txt                      -a----         
+astrbot_last100.log                       -a----         
+astrbot_last100.log.allhits.txt           -a----         
+astrbot_last100.log.hits.txt              -a----         
+batch_download_cards.py                   -a----         
+batch_download_with_progress.py           -a----         
+bilikards_pick_report.txt                 -a----         
+bilikards_report.txt                      -a----         
+bilikards_report_v2.txt                   -a----         
+bilikards_search_report.txt               -a----         
+bilikards_sole_report.txt                 -a----         
+bilikards_ttl_report.txt                  -a----         
+bilikards_webdbl_report.txt               -a----         
+bili_qr.png                               -a----         
+bili_qr2.png                              -a----         
+bili_qr_big.png                           -a----         
+bili_qr_local.png                         -a----         
+bot_persona.txt                           -a----         
+cards.json                                -a----         
+cards_text.txt                            -a----         
+card_ids.txt                              -a----         
+congling_alias.db                         -a----         
+data_v4.db                                -a----         
+diy_cleanup_report.txt                    -a----         
+download_missing_cards.py                 -a----         
+error_log.txt                             -a----         
+error_log.txt.allhits.txt                 -a----         
+error_log.txt.hits.txt                    -a----         
+extract_card_ids.py                       -a----         
+github_identity.txt                       -a----         
+github_pubkey_clean.txt                   -a----         
+important_context_checkpoint.txt          -a----         
+kards_count_diff_utf8.txt                 -a----         
+kards_engine_work_log.txt                 -a----         
+keepalive.log                             -a----         
+keepalive.pid                             -a----         
+keepalive_astrbot.ps1                     -a----         
+keepalive_astrbot.ps1.bak_20261216_080500 -a----         
+keepalive_astrbot.ps1.bak_20261221_085942 -a----         
+keeplive_backup.ps1                       -a----         
+opus_plugin_dump.html                     -a----         
+refill.log                                -a----         
+refill_card_cache.py                      -a----         
+render_test_board.py                      -a----         
+render_test_board.py.bak_20261218_195500  -a----         
+restart_astrbot.ps1                       -a----         
+restart_marker.log                        -a----         
+rotate-logs.log                           -a----         
+rotate-logs.log.hits.txt                  -a----         
+rotate-logs.ps1                           -a----         
+sanitize_repo.py                          -a----         
+scan_result.txt                           -a----         
+simple_batch_download.py                  -a----         
+simple_test.py                            -a----         
+start_astrbot.ps1                         -a----         
+test_101_infantry_regiment.webp           -a----         
+test_batch_download.py                    -a----         
+test_board.png                            -a----         
+test_card_download.py                     -a----         
+test_deck_image.py                        -a----         
+test_download_strategy.py                 -a----         
+test_font.py                              -a----         
+test_image_render.py                      -a----         
+test_ktd_mode.py                          -a----         
+test_qq_bridge_images.py                  -a----         
+test_render_detailed.py                   -a----         
+test_search.py                            -a----         
+test_vision_candidates.py                 -a----         
+test_wrapper.py                           -a----         
+_import_diag.log                          -a----         
+_news_test_marker.txt                     -a----         
+_smoke_backfill2.py                       -a----         
+_smoke_backfill3.py                       -a----         
+_smoke_bridge_restart.py                  -a----         
+_smoke_marks.py                           -a----         
+_smoke_qq_board.py                        -a----         
+保活并入日志轮转日志_20261214.txt         -a----         
+修复日志_handler绑定_20261213.txt         -a----         
+修复日志_单位up编号_20261213.txt          -a----         
+卡图样式更新日志_20261213.txt             -a----         
+卡盘样式更新日志_20261213.txt             -a----         
+更新日志_20261213.txt                     -a----         
+
+

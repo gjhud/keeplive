@@ -1,0 +1,4 @@
+log exists True size 19991
+lines 188
+72 [08:54:11.043] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+79 [08:54:11.112] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search

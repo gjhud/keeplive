@@ -1,0 +1,242 @@
+90 if TYPE_CHECKING:
+91     from loguru import Record
+92 
+93 
+94 class _RecordEnricherFilter(logging.Filter):
+95     """为 logging.LogRecord 注入 AstrBot 日志字段。"""
+96 
+97     def filter(self, record: logging.LogRecord) -> bool:
+98         if record.name.startswith(PLUGIN_LOGGER_PREFIX):
+99             # Records from a per-plugin logger are tagged with the plugin name.
+100             plugin_name = record.name[len(PLUGIN_LOGGER_PREFIX) :]
+101             record.plugin_tag = f"[{plugin_name}]"
+102             record.source = "plugin"
+103             record.plugin_name = plugin_name
+104         else:
+105             is_plugin = _is_plugin_path(record.pathname)
+106             record.plugin_tag = "[Plug]" if is_plugin else "[Core]"
+107             record.source = "plugin" if is_plugin else "core"
+108             record.plugin_name = None
+109         record.short_levelname = _get_short_level_name(record.levelname)
+110         record.astrbot_version_tag = (
+111             f" [v{VERSION}]" if record.levelno >= logging.WARNING else ""
+112         )
+113         record.source_file = _build_source_file(record.pathname)
+114         record.source_line = record.lineno
+115         record.is_trace = record.name == "astrbot.trace"
+116         record.category = getattr(record, "category", None) or "system"
+117         context = _log_context.get()
+118         context_is_active = context is not None and context.active
+119         record.platform_id = getattr(record, "platform_id", None) or (
+120             context.platform_id if context_is_active else None
+121         )
+122         record.platform_type = getattr(record, "platform_type", None) or (
+123             context.platform_type if context_is_active else None
+124         )
+125         span = get_current_span()
+126         # Copied task contexts can still reference a span after its execution ends.
+127         if span.is_recording():
+128             trace_context = span.get_span_context()
+129             record.trace_id = format_trace_id(trace_context.trace_id)
+130             record.span_id = format_span_id(trace_context.span_id)
+131         return True
+132 
+133 
+134 class _QueueAnsiColorFilter(logging.Filter):
+135     """Attach ANSI color prefix for WebUI console rendering."""
+136 
+137     _LEVEL_COLOR = {
+138         "DEBUG": "\u001b[1;34m",
+139         "INFO": "\u001b[1;36m",
+140         "WARNING": "\u001b[1;33m",
+141         "ERROR": "\u001b[31m",
+142         "CRITICAL": "\u001b[1;31m",
+143     }
+144 
+145     def filter(self, record: logging.LogRecord) -> bool:
+146         record.ansi_prefix = self._LEVEL_COLOR.get(record.levelname, "\u001b[0m")
+147         record.ansi_reset = "\u001b[0m"
+148         return True
+149 
+150 
+151 def _is_plugin_path(pathname: str | None) -> bool:
+152     if not pathname:
+153         return False
+154     norm_path = os.path.normpath(pathname)
+155     return ("data/plugins" in norm_path) or ("astrbot/builtin_stars/" in norm_path)
+156 
+157 
+158 def _get_short_level_name(level_name: str) -> str:
+159     level_map = {
+160         "DEBUG": "DBUG",
+161         "INFO": "INFO",
+162         "WARNING": "WARN",
+163         "ERROR": "ERRO",
+164         "CRITICAL": "CRIT",
+165     }
+166     return level_map.get(level_name, level_name[:4].upper())
+167 
+168 
+169 def _build_source_file(pathname: str | None) -> str:
+170     if not pathname:
+171         return "unknown"
+172     dirname = os.path.dirname(pathname)
+173     return (
+174         os.path.basename(dirname) + "." + os.path.basename(pathname).replace(".py", "")
+175     )
+176 
+177 
+178 def _patch_record(record: "Record") -> None:
+179     extra = record["extra"]
+180     extra.setdefault("plugin_tag", "[Core]")
+181     extra.setdefault("short_levelname", _get_short_level_name(record["level"].name))
+182     level_no = record["level"].no
+183     extra.setdefault("astrbot_version_tag", f" [v{VERSION}]" if level_no >= 30 else "")
+184     extra.setdefault("source_file", _build_source_file(record["file"].path))
+185     extra.setdefault("source_line", record["line"])
+186     extra.setdefault("is_trace", False)
+187     extra.setdefault("category", "system")
+188     extra.setdefault("source", "core")
+189     extra.setdefault("plugin_name", None)
+190     extra.setdefault("platform_id", None)
+191     extra.setdefault("platform_type", None)
+192     extra.setdefault(
+193         "trace_tag",
+194         (
+195             f" [trace_id={extra['trace_id']} span_id={extra.get('span_id', '')}]"
+196             if extra.get("trace_id")
+197             else ""
+198         ),
+199     )
+200 
+590             The plugin's dedicated logger.
+591         """
+592         plugin_logger = cls.GetLogger(f"{PLUGIN_LOGGER_PREFIX}{plugin_name}")
+593         if plugin_name not in cls._plugin_logger_names:
+594             cls._plugin_logger_names.add(plugin_name)
+595             if cls._log_broker is not None:
+596                 cls.set_queue_handler(plugin_logger, cls._log_broker)
+597         # GetLogger() resets the level to DEBUG, so re-apply the effective level.
+598         plugin_logger.setLevel(cls._effective_plugin_log_level(plugin_name))
+599         return plugin_logger
+600 
+601     @classmethod
+602     def set_queue_handler(cls, logger: logging.Logger, log_broker: LogBroker) -> None:
+603         cls._log_broker = log_broker
+604 
+605         targets = [logger]
+606         if logger.name == "astrbot":
+607             targets.extend(
+608                 logging.getLogger(f"{PLUGIN_LOGGER_PREFIX}{name}")
+609                 for name in cls._plugin_logger_names
+610             )
+611         for target in targets:
+612             cls._ensure_logger_enricher_filter(target)
+613 
+614             if any(isinstance(handler, LogQueueHandler) for handler in target.handlers):
+615                 continue
+616 
+617             handler = LogQueueHandler(log_broker)
+618             handler.setLevel(logging.DEBUG)
+619             handler.addFilter(_QueueAnsiColorFilter())
+620             handler.setFormatter(
+621                 logging.Formatter(
+622                     "%(ansi_prefix)s[%(asctime)s.%(msecs)03d] %(plugin_tag)s [%(short_levelname)s]%(astrbot_version_tag)s "
+623                     "[%(source_file)s:%(source_line)d]: %(message)s%(ansi_reset)s",
+624                     datefmt="%Y-%m-%d %H:%M:%S",
+625                 ),
+626             )
+627             target.addHandler(handler)
+628 
+629     @classmethod
+630     def _remove_sink(cls, sink_id: int | None) -> None:
+631         if sink_id is None:
+632             return
+633         try:
+634             _loguru.remove(sink_id)
+635         except ValueError:
+636             pass
+637 
+638     @classmethod
+639     def _add_file_sink(
+640         cls,
+641         *,
+642         file_path: str,
+643         level: int,
+644         max_mb: int | None,
+645         backup_count: int,
+646     ) -> int:
+647         os.makedirs(os.path.dirname(file_path) or ".", exist_ok=True)
+648         rotation = f"{max_mb} MB" if max_mb and max_mb > 0 else None
+649         retention = (
+650             backup_count if rotation and backup_count and backup_count > 0 else None
+651         )
+652         logging_level_name = logging.getLevelName(level)
+653         if isinstance(logging_level_name, int):
+654             logging_level_name = "INFO"
+655         return _loguru.add(
+656             file_path,
+657             level=logging_level_name,
+658             format=(
+659                 "[{time:YYYY-MM-DD HH:mm:ss.SSS}] {extra[plugin_tag]} "
+660                 "[{extra[short_levelname]}]{extra[astrbot_version_tag]} "
+661                 "[{extra[source_file]}:{extra[source_line]}]{extra[trace_tag]}: {message}"
+662             ),
+663             encoding="utf-8",
+664             rotation=rotation,
+665             retention=retention,
+666             enqueue=True,
+667             filter=lambda record: not record["extra"].get("is_trace", False),
+668         )
+669 
+670     @classmethod
+671     def configure_logger(
+672         cls,
+673         logger: logging.Logger,
+674         config: dict | None,
+675         override_level: str | None = None,
+676     ) -> None:
+677         if not config:
+678             return
+679 
+680         level = override_level or config.get("log_level")
+681         if level:
+682             try:
+683                 logger.setLevel(level)
+684             except Exception:
+685                 logger.setLevel(logging.INFO)
+686 
+687             # Sync the console loguru sink and root logger to the configured
+688             try:
+689                 configured_level = logging.getLevelName(logger.level)
+690                 if isinstance(configured_level, str):
+691                     if cls._console_output is None:
+692                         cls._console_output = BoundedConsoleSink(sys.stdout)
+693                     new_sink_id = _loguru.add(
+694                         cls._console_output,
+695                         level=configured_level,
+696                         colorize=cls._console_output.isatty(),
+697                         filter=lambda record: (
+698                             not record["extra"].get("is_trace", False)
+699                         ),
+700                         format=(
+701                             "<green>[{time:HH:mm:ss.SSS}]</green> {extra[plugin_tag]} "
+702                             "<level>[{extra[short_levelname]}]</level>{extra[astrbot_version_tag]} "
+703                             "[{extra[source_file]}:{extra[source_line]}]: <level>{message}</level>"
+704                         ),
+705                     )
+706                     _loguru.remove(cls._console_sink_id)
+707                     cls._console_sink_id = new_sink_id
+708             except Exception:
+709                 pass
+710 
+711             root_logger = logging.getLogger()
+712             root_logger.setLevel(logger.level)
+713             for name, level in cls._NOISY_LOGGER_LEVELS.items():
+714                 logging.getLogger(name).setLevel(level)
+715 
+716             # Plugin loggers without an explicit override follow the global level.
+717             plugin_level = logger.level
+718             overrides = cls._load_plugin_level_overrides()
+719             for name in cls._plugin_logger_names:
+720                 if name not in overrides:

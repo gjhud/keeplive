@@ -1,0 +1,40 @@
+py_compile exit: 0
+== struct sizes ==
+MOUSEINPUT=32 KEYBDINPUT=24 HARDWAREINPUT=8 INPUT=40
+== winui injection APIs (expect False + err=5) ==
+[22:23:51.085] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  move_to                  ok=False detail=SetCursorPos(500, 500) 失败 err=0(未设置)
+  click(x,y)               ok=False detail=SetCursorPos(500, 500) 失败 err=0(未设置)
+  click(None)              ok=False detail=left 按下失败 err=5(拒绝访问。)
+  wheel                    ok=False detail=wheel up x2 失败 err=5(拒绝访问。)
+  press                    ok=False detail=key a 按下失败 err=5(拒绝访问。)
+  hold_key                 ok=False detail=key shift 按下失败 err=5(拒绝访问。)
+  type_text                ok=False detail=第 1 个字 'H' 按下失败 err=5(拒绝访问。)
+  hotkey                   ok=False detail=hotkey ctrl+s 修饰键按下失败 err=5(拒绝访问。)
+  press(bad)               ok=False detail=不支持的键: nosuchkey
+  activate(QQ)             ok=False detail=SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+  bring_process_front(QQ)  ok=False detail=SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+== /clicker command outputs (expect [fail]) ==
+[22:23:51.616] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  /clicker move 500 500   -> [fail] 移动到 SetCursorPos(500, 500) 失败 err=0(未设置)
+  /clicker click 500 500  -> [fail] SetCursorPos(500, 500) 失败 err=0(未设置)
+  /clicker click          -> [fail] left 按下失败 err=5(拒绝访问。)
+  /clicker dbl 500 500    -> [fail] 双击 (500, 500): SetCursorPos(500, 500) 失败 err=0(未设置)
+  /clicker type hello     -> [fail] 第 1 个字 'h' 按下失败 err=5(拒绝访问。)
+  /clicker key a          -> [fail] key a 按下失败 err=5(拒绝访问。)
+  /clicker hotkey ctrl+s  -> [fail] hotkey ctrl+s 修饰键按下失败 err=5(拒绝访问。)
+  /clicker wheel up 2     -> [fail] wheel up x2 失败 err=5(拒绝访问。)
+  /clicker focus QQ       -> [fail] 激活 QQ 失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+  /clicker proc QQ        -> [fail] 把 QQ 带到前台失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+== tool_clicker focus/proc/type/shot (expect str only) ==
+  tool focus  -> [fail] 激活 QQ 失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+  tool proc   -> [fail] 把 QQ 带到前台失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）
+  tool click  -> [fail] SetCursorPos(500, 500) 失败 err=0(未设置)
+  tool shot   -> 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_222352_585.png | 窗口: QQ (853x580, 非黑 99.8%, 19113 色, 122 ms)
+== /clicker shot QQ still works ==
+  kinds: ['text', 'image']
+  text: 截图 QQ (853x580, 非黑 99.8%, 19113 色, 65 ms) | 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_222352_707.png
+== tool_clicker shot empty arg still works ==
+   保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_222352_777.png | 窗口: QQ (853x580, 非黑 99.8%, 19113 色, 72 ms；当前无前台窗口，改抓最上层可见窗口)
+QQ IsIconic after: False
+ALL OK

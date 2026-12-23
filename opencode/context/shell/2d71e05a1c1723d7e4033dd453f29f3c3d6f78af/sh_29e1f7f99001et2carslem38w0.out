@@ -1,0 +1,6 @@
+sizeof MOUSEINPUT: 32 KEYBDINPUT: 24 HARDWAREINPUT: 8 union: 32 INPUT: 40
+SendInput unicode down: ret=0 err=5 (0x00000005)
+SendInput unicode up: ret=0 err=5 (0x00000005)
+SendInput mouse move: ret=0 err=5
+keybd_event ret: 0 err: 5
+keybd_event up ret: 0 err: 5

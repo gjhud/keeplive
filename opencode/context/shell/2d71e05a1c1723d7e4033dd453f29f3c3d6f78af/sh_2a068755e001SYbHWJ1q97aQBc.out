@@ -1,0 +1,38 @@
+parts in 08:45:30-08:53:56: 177
+{'reasoning': 41, 'text': 24, 'tool': 112}
+
+=== 08:45:43 msg_2a05c436c001EbXI6RtAYcAGnB name grep statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"include": "*.py", "limit": 200, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot", "pattern": "Added llm tool|Removed llm tool|Removed handler|llm_tool"}
+
+=== 08:45:43 msg_2a05c436c001EbXI6RtAYcAGnB name grep statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"include": "*.py", "limit": 80, "path": "C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py", "pattern": "_run_art_search|kards_art_search|\\[诊断\\]|卡图检�?}
+
+=== 08:45:44 msg_2a05c436c001EbXI6RtAYcAGnB name grep statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"include": "*.py", "limit": 120, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star", "pattern": "def reload|plugin_id|unregister|remove_tool|unbind|terminate|StarTools|ToolSet|func_tool"
+
+=== 08:45:51 msg_2a05c81bd00179uj9mg3kqEeYl name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 130, "offset": 990, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\star_manager.py"}
+
+=== 08:45:51 msg_2a05c81bd00179uj9mg3kqEeYl name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 120, "offset": 1780, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\star_manager.py"}
+
+=== 08:45:51 msg_2a05c81bd00179uj9mg3kqEeYl name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 120, "offset": 875, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\star_manager.py"}
+
+=== 08:45:52 msg_2a05c81bd00179uj9mg3kqEeYl name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 150, "offset": 600, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\register\\star_handler.py"}
+
+=== 08:45:57 msg_2a05c97f5001Jli0N1K1XG9LvI name grep statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"include": "*.py", "limit": 80, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\register\\star_handler.py", "pattern": "def get_handler_or_create|class StarHandlerMetadata|handler_mod
+
+=== 08:45:58 msg_2a05c97f5001Jli0N1K1XG9LvI name grep statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"include": "*.py", "limit": 80, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\provider\\func_tool_manager.py", "pattern": "class FunctionTool|handler_module_path|def add_func|def remove_f
+
+=== 08:45:58 msg_2a05c97f5001Jli0N1K1XG9LvI name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 120, "offset": 1, "path": "C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py"}
+
+=== 08:45:58 msg_2a05c97f5001Jli0N1K1XG9LvI name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 110, "offset": 3610, "path": "C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py"}
+
+=== 08:46:02 msg_2a05cb318001XL9a3xtvKE0muR name read statekeys ['status', 'input', 'content', 'metadata'] executed False
+INPUT {"limit": 140, "offset": 1, "path": "C:\\Users\\Administrator\\AppData\\Roaming\\uv\\tools\\astrbot\\Lib\\site-packages\\astrbot\\core\\star\\register\\star_handler.py"}

@@ -1,0 +1,101 @@
+1 ﻿# AstrBot 保活脚本（最终版）：进程消失或 WebUI 端口假死时自动拉起
+2 # 用法：powershell.exe -NoProfile -WindowStyle Hidden -File keepalive_astrbot.ps1
+3 
+4 $ErrorActionPreference = 'Continue'
+5 
+6 $Root          = $PSScriptRoot
+7 $AstrbotExe    = Join-Path $env:USERPROFILE '.local\bin\astrbot.exe'
+8 $KeepAliveLog  = Join-Path $Root 'keepalive.log'
+9 $HeartbeatFile = Join-Path $Root '.keepalive_heartbeat'
+10 $OutLog        = Join-Path $Root 'astrbot.log'
+11 $ErrLog        = Join-Path $Root 'astrbot.err.log'
+12 $CheckInterval = 10   # 检查间隔（秒）
+13 $UnhealthyMax  = 3    # 进程在但端口连续不监听多少次后强制重启
+14 $HeartbeatInterval = 15
+15 
+16 # 日志轮转配置
+17 $LogRotateThreshold = 512MB
+18 $LogRotateChunk     = 512MB
+19 $LogRotateInclude   = @('*.log', '*.err', '*.out', '*.jsonl', '*log*.txt')
+20 $LogRotateLast      = 0
+21 
+22 $script:UnhealthyCount = 0
+23 
+24 function Write-KeepAliveLog {
+25     param([string]$Message, [string]$Level = 'INFO')
+26     $time = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+27     $line = "[$time] [$Level] $Message"
+28     try {
+29         Add-Content -Path $KeepAliveLog -Value $line -Encoding UTF8 -ErrorAction Stop
+30     } catch {
+31         Write-Warning "写入日志失败：$($_.Exception.Message)"
+32         try {
+33             Set-Content -Path $KeepAliveLog -Value ($line + "`n") -Encoding UTF8 -Append -ErrorAction Stop
+34         } catch {
+35             Write-Warning "无法写入$KeepAliveLog - $_"
+36         }
+37     }
+38 }
+39 
+40 function Get-AstrbotProcesses {
+....
+101     } catch {
+102         Write-KeepAliveLog "日志轮转异常：$($_.Exception.Message)" 'ERROR'
+103     }
+104     return $rotated
+105 }
+106 
+107 function Stop-AstrbotProcesses {
+108     foreach ($p in (Get-AstrbotProcesses)) {
+109         try {
+110             Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+111             Write-KeepAliveLog "已停止 AstrBot 进程 PID=$($p.ProcessId)" 'INFO'
+112         } catch {
+113             Write-KeepAliveLog "停止 AstrBot 进程 PID=$($p.ProcessId) 失败：$($_.Exception.Message)" 'ERROR'
+114         }
+115     }
+116     Start-Sleep -Seconds 3
+117 }
+118 
+119 function Start-Astrbot {
+120     if (-not (Test-Path $AstrbotExe)) {
+121         Write-KeepAliveLog "错误：找不到 astrbot.exe ($AstrbotExe)" 'ERROR'
+122         return $false
+123     }
+124     if ((Test-Path $OutLog) -and ((Get-Item $OutLog).Length -gt 5MB)) {
+125         $archive = Join-Path $Root ('astrbot-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+126         try {
+127             Move-Item $OutLog $archive -Force -ErrorAction SilentlyContinue
+128             Write-KeepAliveLog "已归档旧日志 $archive" 'INFO'
+129         } catch {
+130             Write-KeepAliveLog "归档日志失败：$($_.Exception.Message)" 'ERROR'
+131         }
+132     }
+133     $env:PATH = "$env:USERPROFILE\.local\bin;$env:USERPROFILE\AppData\Roaming\uv\tools\astrbot\Scripts;$env:PATH"
+134     $env:ASTRBOT_RELOAD = '1'
+135     try {
+136         $proc = Start-Process -FilePath $AstrbotExe -ArgumentList 'run' `
+137             -WorkingDirectory $Root `
+138             -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
+139             -WindowStyle Hidden -PassThru
+140         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
+141         $deadline = (Get-Date).AddSeconds(120)
+142         while ((Get-Date) -lt $deadline) {
+143             Start-Sleep -Seconds 2
+144             if (Test-PortListening) {
+145                 Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
+146                 return $true
+147             }
+148             try { if ($proc.HasExited) { break } } catch {}
+149         }
+150         Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理" 'WARN'
+151         return $false
+152     } catch {
+153         Write-KeepAliveLog "拉起 AstrBot 失败：$($_.Exception.Message)" 'ERROR'
+154         return $false
+155     }
+156 }
+157 
+158 function Get-AllKeepAlivePids {
+159     try {
+160         $pids = @()

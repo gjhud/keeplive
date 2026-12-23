@@ -1,0 +1,264 @@
+=== all kards_art_search / 卡图检索 / _art_tool_reply / 执行实例 lines with timestamps ===
+   80 [14:48:59.696] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+ 1774 [16:14:38.814] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+ 1775 [16:14:38.814] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\art_test_blur.jpg'}
+ 1776 [16:14:57.784] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=surging_power.webp 0.9543
+ 1777 [16:14:59.347] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 1787 [16:15:28.012] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search', 'kards_art_search']
+ 1788 [16:15:28.012] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\kards_engine\\altart\\轰炸机黑手党.png'}
+ 1789 [16:15:42.114] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=we_can_do_it.webp 0.9410
+ 1791 [16:15:43.664] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 1801 [16:15:43.664] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\art_test_blur_only.jpg'}
+ 1802 [16:15:57.210] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=surging_power.webp 0.9597
+ 1803 [16:15:59.092] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 1995 [16:18:50.121] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+ 1996 [16:18:50.121] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\bomber_default.png'}
+ 1997 [16:18:50.229] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 1.0000
+ 1998 [16:18:51.534] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 2015 [16:19:16.767] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search', 'kards_art_search']
+ 2016 [16:19:16.767] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_A_blur.jpg'}
+ 2017 [16:19:30.913] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9996
+ 2018 [16:19:32.355] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 2025 [16:19:32.355] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_B_blur_small.jpg'}
+ 2026 [16:19:46.279] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9983
+ 2027 [16:19:47.762] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 2035 [16:19:54.800] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search', 'kards_art_search']
+ 2036 [16:19:54.800] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_C_blur_mosaic.jpg'}
+ 2037 [16:20:08.817] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9993
+ 2038 [16:20:10.190] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 2045 [16:20:10.190] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_D_hard.jpg'}
+ 2046 [16:20:23.824] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9930
+ 2047 [16:20:25.272] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+ 3125 [16:39:36.750] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+ 3165 [16:39:43.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+18717 [21:31:11.468] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (33)
+18815 [21:31:19.914] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+21145 [22:40:25.816] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (90)
+21306 [22:40:28.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+21710 [22:43:55.930] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (76)
+21855 [22:43:58.036] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+23187 [00:21:37.308] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (88)
+23345 [00:21:39.536] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+25353 [00:50:19.171] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (75)
+25497 [00:50:21.156] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+29097 [08:00:09.512] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+29105 [08:00:59.287] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8457
+29363 [08:05:55.211] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+29364 [08:05:55.211] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+29365 [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+29366 [08:05:56.558] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+29378 [08:06:18.970] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+29379 [08:06:18.970] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080223986_5695.png'}
+29380 [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+29381 [08:06:34.450] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: 拿不准，最像的几张（相似度 85.4%）
+29391 [08:07:21.178] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+29392 [08:07:21.178] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+29393 [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+29395 [08:07:22.543] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+30293 [08:15:16.837] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+30333 [08:15:22.352] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+30393 [08:15:22.784] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+30433 [08:15:23.299] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+30561 [08:15:56.790] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+30601 [08:15:57.368] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+31037 [08:16:48.858] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+31077 [08:16:49.505] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+31136 [08:16:50.048] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+31176 [08:16:50.563] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+31280 [08:19:36.524] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_write_tool，参数：{'content': '================================================================================\n卡图对抗检索 · 输入质量门控  更新日志\n日期：2026-12-23  08:13\n插件：bilikards\n============================================================================
+31281 [08:19:37.827] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_write_tool` Result: File written successfully: C:\Users\Administrator\Desktop\维护\卡图检索_输入质量门控_20261223.md
+31319 [08:20:00.461] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+31359 [08:20:01.419] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+31402 [08:20:13.759] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+31403 [08:20:13.759] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+31404 [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+31405 [08:20:15.061] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+31412 [08:20:29.932] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 还是白色死神——门控没生效。`kards_art_search` 这个工具可能不在 bilikards 插件里，我查一下 [图片]
+31414 [08:20:31.258] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'glob': '*.py', 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins', 'pattern': 'kards_art_search|art_search', 'result_limit': 30}
+31460 [08:20:45.254] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: `kards_art_search` 是 bilikards 自己的 llm_tool，走 `tool_art_search`，可能用它自己那套格式化输出，没走我改的分支。我读那段 [图片]
+31464 [08:20:47.773] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result:     async def tool_art_search(
+31674 [08:20:58.433] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (31)
+31770 [08:21:01.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32075 [08:22:47.865] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'logger.info(\n            "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",\n            os.path.basename(getattr(searcher, "cache_file", "") or ""),\n            searcher.grids[0].shape[1] if searcher.grids else "?",\n            result.ge
+32099 [08:22:47.949] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+32139 [08:22:48.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32198 [08:22:49.123] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+32238 [08:22:49.655] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32351 [08:24:03.154] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': '@staticmethod\n    def _get_art_searcher():\n        """懒加载全库卡图特征检索器，进程内复用。"""\n        # 子模块可能因插件重载而残留旧代码，比对版本号后强制刷新。\n        # 强制 reload 而不看 CACHE_VERSION：\n        #   原先只有 CACHE_VERSION 变化才刷新，但加判决门控这类\n        #   不改特
+32375 [08:24:03.271] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+32415 [08:24:03.921] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32474 [08:24:04.555] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+32514 [08:24:05.103] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32582 [08:24:52.832] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+32622 [08:24:53.332] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+32663 [08:25:05.791] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+32664 [08:25:05.791] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+32665 [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32666 [08:25:07.241] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+32703 [08:26:01.238] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "Select-String -Path \'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log\' -Pattern \'门控|卡图检索\' | Select-Object -Last 12"', 'timeout': 60, 'yield_time_ms': 30000}
+32710 [08:26:22.184] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(p,'rb').read()\nfor enc in ('utf-8','utf-8-sig','gbk'):\n    try:\n        t=raw.decode(enc); break\n    except: continue\nlines=t.splitlines()\nprint(
+32734 [08:26:32.680] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(p,'rb').read()\nfor enc in ('utf-8','utf-8-sig'):\n    try: t=raw.decode(enc); break\n    except: continue\nlines=t.splitlines()\ng=[l for l in lines i
+32741 [08:26:42.104] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "p=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(p,'rb').read()\nok=None\nfor enc in ('utf-8','utf-8-sig','gbk','gb18030'):\n    try:\n        t=raw.decode(enc); ok=enc; break\n    except Exception as
+32753     [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32760 [08:26:53.204] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 最后一条卡图检索是 08:25:05，那是我**第一次**跑的。重载后的调用没日志，说明没走到这个分支。我查 bilikards 的最近日志 [图片]
+32766    [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32767    [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+32768    [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32776    [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32783    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32784    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32788 [08:27:12.738] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+32789 [08:27:12.738] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+32790 [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32791 [08:27:14.047] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+32802    [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32803    [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+32804    [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32805    [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32806    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32807    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32808    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+32839 [08:27:49.349] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os\np=r\'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py\'\nlines=open(p,\'rb\').read().decode(\'utf-8\',\'replace\').splitlines()\nprint(\'文件总行数\',len(lines))\nprint()\nprint(\'第 1374 
+32847 [08:28:17.895] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 日志行号是硬证据。日志里始终是 `main:1374`，但我改完的 main.py 里 `logger.info("卡图检索")` 已经挪到 1388 行了。1374 现在那行是 `query = pil_img.convert(...)`。这说明**插件跑的 main.py 根本没刷新**，重载只改了模块引用没重新执行文件。我查重载时的报错 [图片]
+32858    [08:26:53.204] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 最后一条卡图检索是 08:25:05，那是我**第一次**跑的。重载后的调用没日志，说明没走到这个分支。我查 bilikards 的最近日志 [图片]
+32864    [08:28:17.895] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 日志行号是硬证据。日志里始终是 `main:1374`，但我改完的 main.py 里 `logger.info("卡图检索")` 已经挪到 1388 行了。1374 现在那行是 `query 
+32970 [08:29:45.512] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'logger.info(\n            "卡图检索门控标记 v4223: verdict=%s std=%s gated=%s channel=%s",\n            result.get("verdict"),\n            result.get("input_std"),\n            bool(result.get("gated")),\n            result.get("
+32994 [08:29:45.614] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33034 [08:29:46.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33093 [08:29:46.645] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33133 [08:29:47.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33194 [08:29:59.838] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33234 [08:30:00.386] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33279 [08:30:07.065] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+33280 [08:30:07.065] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+33281 [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33282 [08:30:08.421] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+33296    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33297    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33298    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33299    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33375 [08:33:06.378] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 发现 `默认项目` 里 main.py 的"卡图检索"日志在 1388 行，但运行日志一直报 `main:1374`。1374 正好是我改动前那行的位置——**运行时读的是另一份文件**。看 keeplive 那份的行号 [图片]
+33377 [08:33:07.892] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "paths=[\n r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py',\n r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards\\main.py',\n]\nfor p in paths:\n    lines=open(p,'r
+33497 [08:34:31.486] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import shutil, os, hashlib, ast\ndst_dir=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards'\nsrc_dir=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards'\nfor fn in ('card_adve
+33530 [08:36:09.568] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33570 [08:36:10.168] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33612 [08:36:49.661] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+33613 [08:36:49.661] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+33614 [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33615 [08:36:51.151] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+33626    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33627    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33628    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33629    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33630    [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+33779 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33820 [08:39:42.073] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33879 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33920 [08:39:43.015] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33981 [08:40:21.845] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34022 [08:40:22.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34070 [08:40:35.986] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['kards_art_search']
+34071 [08:40:35.986] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+34072 [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34073 [08:40:37.291] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `kards_art_search` Result: （图片）
+34084    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34085    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34086    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34087    [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34088    [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检索: 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+34095 [08:42:13.970] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 诊断日志报 main:33（新代码），卡图检索日志报 main:1374（旧代码）——同一次工具调用里两套行号。这说明存 在两个 main 模块实例。我验证注册表 [图片]
+34097 [08:42:15.523] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "lp=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(lp,'rb').read().decode('gbk',errors='replace')\nlines=raw.splitlines()\nhits=[l for l in lines if 'kards_art_search' in l and 'Added' in l]\nprint('ka
+34099 [08:42:16.925] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: kards_art_search 工具注册次数: 27
+34100     [14:48:59.696] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34101     [16:39:43.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34102     [21:31:19.914] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34103     [22:40:28.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34104     [22:43:58.036] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34105     [00:21:39.536] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34106     [00:50:21.156] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34107     [08:15:22.352] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34108     [08:15:23.299] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34109     [08:15:57.368] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34110     [08:16:49.505] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34111     [08:16:50.563] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34112     [08:20:01.419] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34113     [08:21:01.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34114     [08:22:48.736] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34115     [08:22:49.655] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34116     [08:24:03.921] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34117     [08:24:05.103] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34118     [08:24:53.332] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34119     [08:29:46.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34120     [08:29:47.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34121     [08:30:00.386] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34122     [08:36:10.168] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34123     [08:39:42.073] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34124     [08:39:43.015] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34125     [08:40:22.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34165 [08:42:31.422] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34206 [08:42:32.076] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34265 [08:42:32.468] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34306 [08:42:32.967] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34345 [08:42:43.933] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本。"""\n        results = []\n        async for result in self._run_art_search(event, local_path):\n           
+34369 [08:42:44.005] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34410 [08:42:44.633] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34469 [08:42:45.052] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+34510 [08:42:45.567] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+34547 [08:43:28.928] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先说结论：门控代码本身是好的，我独立跑验证过 4 张真实卡图全 PASS、测试图正确降级。**问题出在 AstrBot 的插件重载不彻底**——工具调用走的还是旧实例。我把证据捋一下：日志里同一个模块打出两套行号。诊断日志报 `main:33`（我新加的代码，对得上），卡图检索日志却报 `main:1374`（新文件里 1374 行是`convert("RGB")`，对不上）。同一份 main.py 不可能有两套行号，除非有两个模块实例在跑`kard
+34564 [08:45:27.160] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：oc_ask，参数：{'message': '背景：AstrBot 4.29.4，插件 bilikards 在 C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards。运行日志在 C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log（编码 GBK）。\n\n问题：我在插件里加了新代码，通过 dashboard API 重载插件（POST http://127.0.0.1:61
+35468    [08:40:21.845] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+35509    [08:40:22.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+
+=== timestamps of last 10 'Loading plugin bilikards' and 'Detected file changes' and restarts ===
+   73 [14:48:59.232] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+ 3103 [16:39:36.743] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+ 3158 [16:39:36.791] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+18808 [21:31:19.349] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+21299 [22:40:27.450] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+21848 [22:43:57.557] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+23338 [00:21:38.942] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+25490 [00:50:20.641] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+30271 [08:15:16.828] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+30326 [08:15:16.863] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+30371 [08:15:22.781] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+30426 [08:15:22.811] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+30539 [08:15:56.790] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+30594 [08:15:56.820] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+31015 [08:16:48.856] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+31070 [08:16:48.878] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+31114 [08:16:50.041] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+31169 [08:16:50.071] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+31352 [08:20:00.487] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+31763 [08:21:00.634] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32077 [08:22:47.939] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+32132 [08:22:47.968] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32176 [08:22:49.120] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+32231 [08:22:49.140] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32353 [08:24:03.258] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+32408 [08:24:03.298] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32452 [08:24:04.549] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+32507 [08:24:04.590] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32615 [08:24:52.861] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+32972 [08:29:45.609] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33027 [08:29:45.630] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33071 [08:29:46.633] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33126 [08:29:46.662] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33227 [08:29:59.865] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33337 [08:32:02.474] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import re\np=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(p,'rb').re
+33563 [08:36:09.600] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33757 [08:39:41.047] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33812 [08:39:41.088] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33857 [08:39:42.469] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33912 [08:39:42.501] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34014 [08:40:21.874] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34097 [08:42:15.523] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "lp=r'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log'\nraw=open(lp,'rb').read().deco
+34131     [08:40:21.874] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34143 [08:42:31.417] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34198 [08:42:31.441] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34243 [08:42:32.466] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34298 [08:42:32.489] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34347 [08:42:43.996] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34402 [08:42:44.021] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+34447 [08:42:45.049] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+34502 [08:42:45.068] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+35501    [08:40:21.874] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...

@@ -1,0 +1,119 @@
+
+========================= 084922_38_shell_diag_bilikards_log5.py_.txt lines 264
+  3:  1775 [16:14:38.814] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\art_test_blur.jpg'}
+  4:  1776 [16:14:57.784] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=surging_power.webp 0.9543
+  7:  1788 [16:15:28.012] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\kards_engine\\altart\\轰炸机黑手党.png'}
+  8:  1789 [16:15:42.114] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=we_can_do_it.webp 0.9410
+  10:  1801 [16:15:43.664] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\art_test_blur_only.jpg'}
+  11:  1802 [16:15:57.210] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=surging_power.webp 0.9597
+  14:  1996 [16:18:50.121] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\bomber_default.png'}
+  15:  1997 [16:18:50.229] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 1.0000
+  18:  2016 [16:19:16.767] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_A_blur.jpg'}
+  19:  2017 [16:19:30.913] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9996
+  21:  2025 [16:19:32.355] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_B_blur_small.jpg'}
+  22:  2026 [16:19:46.279] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9983
+  25:  2036 [16:19:54.800] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_C_blur_mosaic.jpg'}
+  26:  2037 [16:20:08.817] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9993
+  28:  2045 [16:20:10.190] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\d_D_hard.jpg'}
+  29:  2046 [16:20:23.824] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=bomber_mafia.webp 0.9930
+  43: 29097 [08:00:09.512] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  44: 29105 [08:00:59.287] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8457
+  46: 29364 [08:05:55.211] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  47: 29365 [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  50: 29379 [08:06:18.970] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080223986_5695.png'}
+  51: 29380 [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+  54: 29392 [08:07:21.178] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  55: 29393 [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  67: 31280 [08:19:36.524] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_write_tool，参数：{'content': '================================================================================\n卡图对抗检�?· 输入质量门控  更新日志\n日期�?026-12-23  08:13\n插件：bilikards\n========================================
+  68: 31281 [08:19:37.827] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_write_tool` Result: File written successfully: C:\Users\Administrator\Desktop\维护\卡图检索_输入质量门控_20261223.md
+  72: 31403 [08:20:13.759] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  73: 31404 [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  75: 31412 [08:20:29.932] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 还是白色死神——门控没生效。`kards_art_search` 这个工具可能不在 bilikards 插件里，我查一�?[图片]
+  86: 32351 [08:24:03.154] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': '@staticmethod\n    def _get_art_searcher():\n        """懒加载全库卡图特征检索器，进程内复用�?""\n        # 子模块可能因插件重载而残留旧代码，比对版本号后强制刷新。\n        # 强制 reload 而不�?CACHE_VERSION：\n        #   原先只有 CACHE_VER
+  94: 32664 [08:25:05.791] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  95: 32665 [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  97: 32703 [08:26:01.238] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "Select-String -Path \'C:\\Users\\Administrator\\Documents\\默认项目\\astrbot.log\' -Pattern \'门控|卡图检索\' | Select-Object -Last 12"', 'timeout': 60, 'yield_t
+  101: 32753     [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  103: 32766    [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  104: 32767    [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+  105: 32768    [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  106: 32776    [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  107: 32783    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  108: 32784    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  110: 32789 [08:27:12.738] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  111: 32790 [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  113: 32802    [08:05:55.291] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  114: 32803    [08:06:33.166] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=432_infantry_regiment.webp 0.8541
+  115: 32804    [08:07:21.253] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  116: 32805    [08:20:13.838] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  117: 32806    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  118: 32807    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  119: 32808    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  120: 32839 [08:27:49.349] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os\np=r\'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py\'\nlines=open(p,\'rb\').read().decode(\'utf-8\',\'replace\').splitlines()\nprint(\'文件总行数\',l
+  121: 32847 [08:28:17.895] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 日志行号是硬证据。日志里始终�?`main:1374`，但我改完的 main.py �?`logger.info("卡图检�?)` 已经挪到 1388 行了�?374 现在那行�?`query = pil_img.convert(...)`。这说明**插件跑的 main.py 根本没刷�?*，重载只改了模块引用没重新执行文件。我查重载时的报�?[图片]
+  123: 32864    [08:28:17.895] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 日志行号是硬证据。日志里始终�?`main:1374`，但我改完的 main.py �?`logger.info("卡图检�?)` 已经挪到 1388 行了�?374 现在那行�?`query 
+  124: 32970 [08:29:45.512] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'logger.info(\n            "卡图检索门控标�?v4223: verdict=%s std=%s gated=%s channel=%s",\n            result.get("verdict"),\n            result.get("input_std"),\n            bool(result.get(
+  132: 33280 [08:30:07.065] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  133: 33281 [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  135: 33296    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  136: 33297    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  137: 33298    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  138: 33299    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  139: 33375 [08:33:06.378] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 发现 `默认项目` �?main.py �?卡图检�?日志�?1388 行，但运行日志一直报 `main:1374`�?374 正好是我改动前那行的位置—�?*运行时读的是另一份文�?*。看 keeplive 那份的行�?[图片]
+  145: 33613 [08:36:49.661] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  146: 33614 [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  148: 33626    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  149: 33627    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  150: 33628    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  151: 33629    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  152: 33630    [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  160: 34071 [08:40:35.986] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  161: 34072 [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  163: 34084    [08:25:05.870] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  164: 34085    [08:27:12.821] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  165: 34086    [08:30:07.139] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  166: 34087    [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  167: 34088    [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  168: 34095 [08:42:13.970] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 诊断日志�?main:33（新代码），卡图检索日志报 main:1374（旧代码）——同一次工具调用里两套行号。这说明�?在两�?main 模块实例。我验证注册�?[图片]
+  206: 34547 [08:43:28.928] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先说结论：门控代码本身是好的，我独立跑验证过 4 张真实卡图全 PASS、测试图正确降级�?*问题出在 AstrBot 的插件重载不彻底**——工具调用走的还是旧实例。我把证据捋一下：日志里同一个模块打出两套行号。诊断日志报 `main:33`（我新加的代码，对得上），卡图检索日志却�?`main:1374`（新文件�?1374 行是`convert("RGB")`，对不上）。同
+
+========================= 084724_21_shell_diag_bilikards_log2.py_.txt lines 126
+  0: === lines containing tool_art / kards_art_search / 卡图检�?/ _art_tool_reply / 诊断 / keeplive / 双副�?===
+  4: 33613 [08:36:49.661] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  5: 33614 [08:36:49.735] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  13: 33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  16: 33913 [08:39:42.952] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  19: 34015 [08:40:22.372] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  21: 34059 [08:40:26.204] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 已同步两份，size 176835
+  23: 34071 [08:40:35.986] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  24: 34072 [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  26: 34095 [08:42:13.970] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 诊断日志�?main:33（新代码），卡图检索日志报 main:1374（旧代码）——同一次工具调用里两套行号。这说明�?在两�?main 模块实例。我验证注册�?[图片]
+  29: 34141 [08:42:31.329] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本�?""\n        results = []\n        async for result in self._run_art_sea
+  31: 34199 [08:42:32.017] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+  34: 34299 [08:42:32.918] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+  36: 34345 [08:42:43.933] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'async def _art_tool_reply(self, event: AstrMessageEvent, local_path: str) -> str:\n        """跑一次识图并把结果转成工具返回的纯文本�?""\n        results = []\n        async for result in self._run_art_sea
+  38: 34403 [08:42:44.577] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+  41: 34503 [08:42:45.518] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+  43: 34547 [08:43:28.928] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先说结论：门控代码本身是好的，我独立跑验证过 4 张真实卡图全 PASS、测试图正确降级�?*问题出在 AstrBot 的插件重载不彻底**——工具调用走的还是旧实例。我把证据捋一下：日志里同一个模块打出两套行号。诊断日志报 `main:33`（我新加的代码，对得上），卡图检索日志却�?`main:1374`（新文件�?1374 行是`convert("RGB")`，对不上）。同
+  58: 34015 [08:40:22.372] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  63: 33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  65: 33913 [08:39:42.952] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  70: 34015 [08:40:22.372] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  72: 34059 [08:40:26.204] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 已同步两份，size 176835
+  74: 34071 [08:40:35.986] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：kards_art_search，参数：{'image_path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\media_image_20261223080220070_f8b6.jpg'}
+  75: 34072 [08:40:36.067] [bilikards] [INFO] [bilikards.main:1374]: 卡图检�? 缓存=_adv_feats_v7.npz 变体=115 结果=the_white_death.webp 0.0000
+  86: 34199 [08:42:32.017] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+  88: 34299 [08:42:32.918] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177257
+  93: 34403 [08:42:44.577] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+  95: 34503 [08:42:45.518] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=177004
+  98: 34547 [08:43:28.928] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先说结论：门控代码本身是好的，我独立跑验证过 4 张真实卡图全 PASS、测试图正确降级�?*问题出在 AstrBot 的插件重载不彻底**——工具调用走的还是旧实例。我把证据捋一下：日志里同一个模块打出两套行号。诊断日志报 `main:33`（我新加的代码，对得上），卡图检索日志却�?`main:1374`（新文件�?1374 行是`convert("RGB")`，对不上）。同
+
+========================= 084804_23_shell_diag_bilikards_log3.py_.txt lines 54
+  14: 33701 [08:38:55.983] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 两份都覆盖了还是 1374。用 dashboard API 查插件真实加载路�?[图片]
+  41: [08:40:21.325] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import json, time, jwt, urllib.request, urllib.error, os, shutil\n# 同步�?keeplive 保持一致，排除双副本干扰\nsrc=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\ndst=r'C:\\U
+  47:   C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards main.py size=177004 mtime=2026-12-23 08:42:43
+  52:   C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__pycache__\main.cpython-312.pyc flags=0 src_mtime=2026-12-23 08:42:43 src_size=177004 pyc_mtime=2026-12-23 08:42:44
+
+========================= 084659_20_shell_diag_bilikards_reload_log.py_.txt lines 224
+  63: 33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+  159: 33913 [08:39:42.952] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835

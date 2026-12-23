@@ -1,0 +1,86 @@
+35         jsonschema.validate(
+36             self.parameters, jsonschema.Draft202012Validator.META_SCHEMA
+37         )
+38         return self
+39 
+40 
+41 @dataclass
+42 class FunctionTool(ToolSchema, Generic[TContext]):
+43     """A callable tool, for function calling."""
+44 
+45     handler: (
+46         Callable[..., Awaitable[str | None] | AsyncGenerator[MessageEventResult, None]]
+47         | None
+48     ) = None
+49     """a callable that implements the tool's functionality. It should be an async function."""
+50 
+51     handler_module_path: str | None = None
+52     """
+53     The module path of the handler function. This is empty when the origin is mcp.
+54     This field must be retained, as the handler will be wrapped in functools.partial during initialization,
+55     causing the handler's __module__ to be functools
+56     """
+57     active: bool = True
+58     """
+59     Whether the tool is active. This field is a special field for AstrBot.
+60     You can ignore it when integrating with other frameworks.
+61     """
+62     is_background_task: bool = False
+63     """
+64     Declare this tool as a background task. Background tasks return immediately
+65     with a task identifier while the real work continues asynchronously.
+66     """
+67 
+68     def __repr__(self) -> str:
+69         return f"FuncTool(name={self.name}, parameters={self.parameters}, description={self.description})"
+70 
+71     async def call(self, context: ContextWrapper[TContext], **kwargs) -> ToolExecResult:
+72         """Run the tool with the given arguments. The handler field has priority."""
+73         raise NotImplementedError(
+74             "FunctionTool.call() must be implemented by subclasses or set a handler."
+75         )
+76 
+77 
+78 @dataclass
+79 class ToolSet:
+80     """A set of function tools that can be used in function calling.
+81 
+82     This class provides methods to add, remove, and retrieve tools, as well as
+83     convert the tools to different API formats (OpenAI, Anthropic, Google GenAI).
+84     """
+85 
+86     tools: list[FunctionTool] = Field(default_factory=list)
+87 
+88     def empty(self) -> bool:
+89         """Check if the tool set is empty."""
+90         return len(self.tools) == 0
+91 
+92     def add_tool(self, tool: FunctionTool) -> None:
+93         """Add a tool to the set.
+94 
+95         If a tool with the same name already exists:
+96         - Prefer the one that is active (active=True)
+97         - If both have the same active state, use the new one (overwrite)
+98         """
+99         for i, existing_tool in enumerate(self.tools):
+100             if existing_tool.name == tool.name:
+101                 # Use getattr with a default of True for compatibility with tools
+102                 # that may not define an `active` attribute (e.g., mocks).
+103                 existing_active = bool(getattr(existing_tool, "active", True))
+104                 new_active = bool(getattr(tool, "active", True))
+105                 # Overwrite if new tool is active, or if existing tool is not active
+106                 if new_active or not existing_active:
+107                     self.tools[i] = tool
+108                 return
+109         self.tools.append(tool)
+110 
+111     def remove_tool(self, name: str) -> None:
+112         """Remove a tool by its name."""
+113         self.tools = [tool for tool in self.tools if tool.name != name]
+114 
+115     def get_tool(self, name: str) -> FunctionTool | None:
+116         """Get a tool by its name."""
+117         for tool in self.tools:
+118             if tool.name == name:
+119                 return tool
+120         return None

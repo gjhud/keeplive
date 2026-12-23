@@ -1,0 +1,224 @@
+total lines: 34687
+last stamped line: [08:46:57.381] [Core] [INFO] [runners.to
+13182 [19:08:38.300] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\Users\\Administrator\\Documents\\默认项目\\conglingsr-main\\data\\plugins\\bilikards\\kards && python -c "import io,os; p=\'aes_finder.py\'; print(os.path.exists(p), os.path.getsize(p) i
+13193 [19:08:39.944] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\conglingsr-main\\data\\plugins\\bilikards\\kards', 'pattern': '5A6F12E1|0x5A6F12E1|PakMagic|magic'}
+33690 [08:38:44.600] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 名为 bilikards 的目录 7 个:
+33713 [08:39:17.277] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os, time, hashlib\nd=r'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\bilikards'\nmc=os.path.join(d,'__pycache__')\nprint('keeplive __pycache__:',os.path.isdir(mc))\n
+33721 [08:39:30.094] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'limit': 30, 'offset': 0, 'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'}
+33755 [08:39:40.945] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_edit_tool，参数：{'new': 'import aiofiles\nfrom aiofiles import os as aios\nimport asyncio\nimport base64\nimport json\nimport os\nimport re\nimport secrets\nimport string\nimport threading\nimport time\nfrom dataclass
+33756 [08:39:41.047] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+33757 [08:39:41.047] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33758 [08:39:41.047] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+33759 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler ks_search from plugin bilikards (151)
+33760 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler remember_art_image from plugin bilikards (150)
+33761 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search from plugin bilikards (149)
+33762 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (148)
+33763 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (147)
+33764 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (146)
+33765 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler kd_deck from plugin bilikards (145)
+33766 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (144)
+33767 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search_message from plugin bilikards (143)
+33768 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_auto_answer from plugin bilikards (142)
+33769 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_reveal from plugin bilikards (141)
+33770 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (140)
+33771 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (139)
+33772 [08:39:41.047] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (138)
+33773 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (137)
+33774 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (136)
+33775 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (135)
+33776 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (134)
+33777 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (133)
+33778 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (132)
+33779 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33780 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (130)
+33781 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (129)
+33782 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (128)
+33783 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (127)
+33784 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (126)
+33785 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_update from plugin bilikards (125)
+33786 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (124)
+33787 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (123)
+33788 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (122)
+33789 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (121)
+33790 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (120)
+33791 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (119)
+33792 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (118)
+33793 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (117)
+33794 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (116)
+33795 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (115)
+33796 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (114)
+33797 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_question from plugin bilikards (113)
+33798 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (112)
+33799 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (111)
+33800 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (110)
+33801 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_report from plugin bilikards (109)
+33802 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_list from plugin bilikards (108)
+33803 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_detail from plugin bilikards (107)
+33804 [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_close from plugin bilikards (106)
+33805 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_delete from plugin bilikards (105)
+33806 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_undo from plugin bilikards (104)
+33807 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_search from plugin bilikards (103)
+33808 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_similar from plugin bilikards (102)
+33809 [08:39:41.068] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_add from plugin bilikards (101)
+33812 [08:39:41.088] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33813 [08:39:42.002] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+33814 [08:39:42.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+33815 [08:39:42.021] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+33816 [08:39:42.034] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+33817 [08:39:42.050] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+33818 [08:39:42.050] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+33819 [08:39:42.066] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+33820 [08:39:42.073] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33821 [08:39:42.082] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+33822 [08:39:42.082] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+33823 [08:39:42.098] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+33824 [08:39:42.098] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+33825 [08:39:42.114] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+33826 [08:39:42.126] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+33827 [08:39:42.138] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+33828 [08:39:42.146] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+33829 [08:39:42.152] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+33830 [08:39:42.163] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+33831 [08:39:42.179] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+33832 [08:39:42.179] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+33833 [08:39:42.195] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+33834 [08:39:42.195] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+33835 [08:39:42.203] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+33836 [08:39:42.211] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+33837 [08:39:42.229] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+33838 [08:39:42.229] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+33839 [08:39:42.243] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+33840 [08:39:42.254] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+33841 [08:39:42.259] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+33842 [08:39:42.259] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+33843 [08:39:42.275] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+33844 [08:39:42.280] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+33845 [08:39:42.292] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+33846 [08:39:42.308] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+33847 [08:39:42.308] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+33848 [08:39:42.324] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+33849 [08:39:42.338] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+33850 [08:39:42.339] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+33851 [08:39:42.355] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+33854 [08:39:42.355] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+33855 [08:39:42.355] [bilikards] [INFO] [bilikards.web_api:1207]: Manual deck Web API routes registered
+33856 [08:39:42.469] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py')}
+33857 [08:39:42.469] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin bilikards; reloading.
+33858 [08:39:42.469] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+33859 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler ks_search from plugin bilikards (151)
+33860 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler remember_art_image from plugin bilikards (150)
+33861 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search from plugin bilikards (149)
+33862 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (148)
+33863 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (147)
+33864 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (146)
+33865 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler kd_deck from plugin bilikards (145)
+33866 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (144)
+33867 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search_message from plugin bilikards (143)
+33868 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_auto_answer from plugin bilikards (142)
+33869 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_reveal from plugin bilikards (141)
+33870 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (140)
+33871 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (139)
+33872 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (138)
+33873 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (137)
+33874 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (136)
+33875 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (135)
+33876 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (134)
+33877 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (133)
+33878 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_card_search from plugin bilikards (132)
+33879 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_art_search from plugin bilikards (131)
+33880 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_add from plugin bilikards (130)
+33881 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_diy from plugin bilikards (129)
+33882 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_list from plugin bilikards (128)
+33883 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_alias_delete from plugin bilikards (127)
+33884 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_import from plugin bilikards (126)
+33885 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_update from plugin bilikards (125)
+33886 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_setid from plugin bilikards (124)
+33887 [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_fix from plugin bilikards (123)
+33888 [08:39:42.484] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_add from plugin bilikards (122)
+33889 [08:39:42.484] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_remove from plugin bilikards (121)
+33890 [08:39:42.484] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_list from plugin bilikards (120)
+33891 [08:39:42.484] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_show from plugin bilikards (119)
+33892 [08:39:42.484] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_clear from plugin bilikards (118)
+33893 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_main_faction from plugin bilikards (117)
+33894 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_ally_faction from plugin bilikards (116)
+33895 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_confirm from plugin bilikards (115)
+33896 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_cancel from plugin bilikards (114)
+33897 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_question from plugin bilikards (113)
+33898 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_review from plugin bilikards (112)
+33899 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_approve from plugin bilikards (111)
+33900 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_reject from plugin bilikards (110)
+33901 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_report from plugin bilikards (109)
+33902 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_list from plugin bilikards (108)
+33903 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_detail from plugin bilikards (107)
+33904 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_close from plugin bilikards (106)
+33905 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_delete from plugin bilikards (105)
+33906 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_bug_undo from plugin bilikards (104)
+33907 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_search from plugin bilikards (103)
+33908 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_similar from plugin bilikards (102)
+33909 [08:39:42.486] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_kb_add from plugin bilikards (101)
+33912 [08:39:42.501] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+33913 [08:39:42.952] [Core] [INFO] [bilikards.main:33]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=176835
+33914 [08:39:42.967] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+33915 [08:39:42.983] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+33916 [08:39:42.983] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+33917 [08:39:42.999] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+33918 [08:39:43.003] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+33919 [08:39:43.015] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+33920 [08:39:43.015] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+33921 [08:39:43.032] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+33922 [08:39:43.032] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+33923 [08:39:43.047] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+33924 [08:39:43.055] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+33925 [08:39:43.064] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+33926 [08:39:43.064] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+33927 [08:39:43.081] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+33928 [08:39:43.096] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+33929 [08:39:43.107] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+33930 [08:39:43.112] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+33931 [08:39:43.112] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+33932 [08:39:43.132] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+33933 [08:39:43.142] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+33934 [08:39:43.144] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+33935 [08:39:43.160] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+33936 [08:39:43.176] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+33937 [08:39:43.176] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+33938 [08:39:43.192] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+33939 [08:39:43.192] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+33940 [08:39:43.208] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+33941 [08:39:43.208] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+33942 [08:39:43.224] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+33943 [08:39:43.224] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+33944 [08:39:43.240] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+33945 [08:39:43.245] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+33946 [08:39:43.256] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+33947 [08:39:43.270] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+33948 [08:39:43.272] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+33949 [08:39:43.288] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+33950 [08:39:43.296] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+33951 [08:39:43.304] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+33954 [08:39:43.304] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+33955 [08:39:43.304] [bilikards] [INFO] [bilikards.web_api:1207]: Manual deck Web API routes registered
+33956 [08:39:43.312] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py. Replaced 1 occurrence(s) using first match mode.
+33957 [08:40:19.741] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 这是决定性的检测。我重载后查日志里出现哪份文件路径 [图片]
+33959 [08:40:21.325] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import json, time, jwt, urllib.request, urllib.error, os, shutil\n# 同步到 keeplive 保持一致，排除双副本干扰\nsrc=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards\\main.py'\ndst=r'C:\\U
+33960 [08:40:21.825] [Core] [INFO] [star.star_manager:1934]: Terminating plugin bilikards ...
+33961 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler ks_search from plugin bilikards (151)
+33962 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler remember_art_image from plugin bilikards (150)
+33963 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search from plugin bilikards (149)
+33964 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler search_next_page from plugin bilikards (148)
+33965 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler search_pick_card from plugin bilikards (147)
+33966 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler kardsdeck from plugin bilikards (146)
+33967 [08:40:21.825] [Core] [INFO] [star.star_manager:1817]: Removed handler kd_deck from plugin bilikards (145)
+33968 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler import_pending_card_image from plugin bilikards (144)
+33969 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler art_search_message from plugin bilikards (143)
+33970 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_auto_answer from plugin bilikards (142)
+33971 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler challenge_reveal from plugin bilikards (141)
+33972 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler diy_mode_message from plugin bilikards (140)
+33973 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler kards from plugin bilikards (139)
+33974 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler confirm_draft_message from plugin bilikards (138)
+33975 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_help from plugin bilikards (137)
+33976 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_deck_parse from plugin bilikards (136)
+33977 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news from plugin bilikards (135)
+33978 [08:40:21.841] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_news_refresh from plugin bilikards (134)
+33979 [08:40:21.845] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_video_search from plugin bilikards (133)
+... truncated ...

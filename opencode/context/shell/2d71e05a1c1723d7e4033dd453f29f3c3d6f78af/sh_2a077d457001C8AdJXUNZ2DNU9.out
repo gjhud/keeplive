@@ -1,0 +1,11 @@
+[pass] _fmt/_ok tuple: [ok] 移动到 (100, 200) | [fail] (1, 2)
+[09:15:56.679] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+[09:15:56.679] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+[pass] move(tuple detail): [ok] 移动到 (12.0, 34.0)
+[info] cursor_pos_info -> False None GetCursorPos 失败 err=5(拒绝访问。)
+[09:15:56.679] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+[pass] pos command: [fail] 鼠标位置获取失败: GetCursorPos 失败 err=5(拒绝访问。)（当前会话可能是非交互桌面/已断开 RDP，GetCursorPos 不可用）
+[09:15:56.684] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+[pass] shot command: 保存路径: C:\Users\Administrator\Documents\默认项目\data\shots\shot_20261223_091500_123.png | 窗口: QQ (853x580, 非黑 87.5%, 12345 色, 42 ms)
+[pass] shot tool: 保存路径: C:\Users\Administrator\Documents\默认项目\data\shots\shot_20261223_091500_123.png | 窗口: QQ (853x580, 非黑 87.5%, 12345 色, 42 ms)
+SMOKE OK

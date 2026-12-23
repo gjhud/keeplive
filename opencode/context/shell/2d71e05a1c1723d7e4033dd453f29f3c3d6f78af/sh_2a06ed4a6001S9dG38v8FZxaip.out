@@ -1,0 +1,31 @@
+"""Filesystem tool audit.
+
+Tool exposure from the main agent:
+- Local runtime exposes `astrbot_read_file_tool`, `astrbot_file_write_tool`,
+  `astrbot_file_edit_tool`, and `astrbot_grep_tool`.
+- Sandbox runtime exposes `astrbot_upload_file`, `astrbot_download_file`,
+  `astrbot_read_file_tool`, `astrbot_file_write_tool`,
+  `astrbot_file_edit_tool`, and `astrbot_grep_tool`.
+
+Local behavior follows each role's `filesystem_scope` permission:
+- `none`: read/write/edit/grep are denied before accessing any local resources.
+- `host`: read/write/edit/grep are not path-restricted by this module; access
+  depends on host OS permissions.
+- `workspace`: read/grep are restricted to globally installed Skills,
+  plugin-provided Skills, built-in plugin Skills, the current session or project
+  workspace, and AstrBot temporary directories. Write/edit are restricted to the
+  current workspace and temporary directories. Administrators may also update
+  globally installed Skills; plugin-provided and built-in Skills remain read-only.
+- Upload and download tools are not exposed in Local mode.
+
+Remote Sandbox behavior still follows `computer_use_require_admin`:
+- Admin + sandbox: read/write/edit/grep are not path-restricted by this
+  module;
+  sandbox filesystem boundaries are enforced by the sandbox runtime. Upload and
+  download are allowed.
+- Member + sandbox: read/write/edit/grep are also not path-restricted by this
+  module. Upload/download are denied by `check_admin_permission` if invoked.
+
+Local path resolution rule:
+- In local runtime, relative paths are resolved under the primary workspace.
+- In sandbox runtime, relative paths are passed t

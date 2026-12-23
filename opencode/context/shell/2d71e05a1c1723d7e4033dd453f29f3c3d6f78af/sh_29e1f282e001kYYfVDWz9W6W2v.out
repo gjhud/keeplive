@@ -1,0 +1,186 @@
+pid: 9860 session: 2 SHELL SESSIONNAME: RDP-Tcp#0
+GetThreadDesktop: 380 err: 0 name: Default
+GetProcessWindowStation: 372 err: 0 name: WinSta0
+GetInputDesktop: 0 err: 0 name: None
+OpenInputDesktop(DESKTOP_READOBJECTS): None err: 5
+OpenInputDesktop(more rights): None err: 5
+== QQ window ==
+IsWindow: True IsIconic: False
+QQ pid: 268 session: 2
+== API return values ==
+GetForegroundWindow: None
+SetForegroundWindow(QQ): False err: 5
+GetForegroundWindow after: None
+SetCursorPos(500,500): False err: 5
+cursor_pos(): None
+SendInput unicode up/down (ret, lasterr): [(0, 87), (0, 87)]
+keybd_event(0x41, flag=0) ret: 0 lasterr: 5
+keybd_event(0x41, flag=2) ret: 0 lasterr: 5
+== mouse_event ==
+mouse_event calls done, lasterr: 5
+== shots dir ==
+exists: True entries: []
+== recent astrbot.log clicker/tool lines (21:54+) ==
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  astrbot_plugin_clicker
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  对，图片直接发到你这来了。这说明 clicker 能调用、能截图、能送图。
+  但有个关键点我得跟你说清楚：clicker 操作的是**我这台服务器**的鼠标键盘窗口，不是你物理机。我现在截到的是我这台的桌面。刚才那张图你能看到，是因为我在 ECS 上截的屏，跟你机器上跑什么没关系。
+  所以 clicker 能帮上忙的场景是：我这台服务器上跑的软件（AstrBot dashboard、浏览器、命令行窗口）我可以自己点、自己输、自己截。用 pw_page / pw_interact 那套浏览器工具也一样，是在我这台开的浏览器。
+  它帮不上的是游戏内存扫描那件事——KARDS 跑在你物理机，进程表我看不到，clicker 也点不到那边的窗口。
+  你现在是想让我用 clicker 干点别的活，还是就是确认这功能通不通？
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:54:36.614] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:54:36.614] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:54:36.614] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:54:36.614] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:54:36.614] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:54:36.622] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:54:36.647] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:54:36.651] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:54:36.651] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [21:55:07.462] [Core] [INFO] [star.star_manager:244]: Detected file changes: {(<Change.modified: 2>, 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py')}
+  [21:55:07.462] [Core] [INFO] [star.star_manager:272]: Detected file changes for plugin astrbot_plugin_clicker; reloading.
+  [21:55:07.462] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_clicker ...
+  [21:55:07.462] [Core] [INFO] [star.star_manager:1817]: Removed handler clicker_cmd from plugin astrbot_plugin_clicker (151)
+  [21:55:07.462] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_clicker from plugin astrbot_plugin_clicker (150)
+  [21:55:07.478] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  [21:55:07.494] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  [21:55:07.494] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+  指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+  [21:55:07.494] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+  [21:57:21.766] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:57:21.766] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'pos'}
+  [21:57:23.058] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 鼠标位置 ?
+  [21:57:27.592] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:57:27.592] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'size'}
+  [21:57:29.028] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 分辨率 2560 x 1600
+  [21:57:33.731] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:57:33.731] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'windows'}
+  [21:57:34.900] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 可见窗口 3 个（最多列 30）：
+  [21:57:52.097] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:57:52.097] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'front', 'arg': 'QQ'}
+  [21:57:53.595] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 前台窗口: (空)
+  [21:57:58.031] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:57:58.031] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'focus', 'arg': 'QQ'}
+  [21:57:59.623] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] 已激活 QQ
+  [21:58:04.993] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:58:04.993] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'shot', 'arg': 'QQ'}
+  [21:58:06.561] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215805_000.png
+  [21:58:11.437] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+  [21:58:11.437] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_215805_000.png'}
+  [21:58:13.012] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Image returned and cached at path='C:\Users\Administrator\Documents\默认项目\data\temp\tool_images\call_ff272e0b96d04dadb2ef7950_0.jpg'. Review the image belo
+  [21:58:20.384] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:58:20.384] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'click', 'arg': '150 60 left'}
+  [21:58:21.687] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] left click at (150.0, 60.0)
+  [21:58:28.811] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:58:28.811] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'shot', 'arg': 'QQ'}
+  [21:58:30.273] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215828_817.png
+  [21:58:34.388] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+  [21:58:34.388] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_215828_817.png'}
+  [21:58:35.633] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Image returned and cached at path='C:\Users\Administrator\Documents\默认项目\data\temp\tool_images\call_c5fe8b52ee624f1f82a97170_0.jpg'. Review the image belo
+  [21:58:42.031] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:58:42.031] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'find', 'arg': '搜索'}
+  [21:58:43.382] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 没找到标题含 '搜索' 的窗口
+  [21:59:06.573] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:59:06.573] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'move', 'arg': '150 60'}
+  [21:59:08.154] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: error: not all arguments converted during string formatting
+  [21:59:19.860] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [21:59:19.860] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import shutil, os\nd=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots'\nif os.path.isdir(d):\n    n=os.lis
+  [21:59:21.270] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 截图目录: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots
+  [21:59:35.489] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:59:35.490] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'type', 'arg': '收到，截图已清理'}
+  [21:59:37.235] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] typed 16 chars
+  [21:59:40.789] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:59:40.789] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'key', 'arg': 'Enter'}
+  [21:59:42.031] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] key Enter
+  [21:59:51.953] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [21:59:51.955] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'shot', 'arg': 'QQ'}
+  [21:59:53.309] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_215951_958.png
+  [21:59:57.168] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+  [21:59:57.168] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_215951_958.png'}
+  [21:59:58.528] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Image returned and cached at path='C:\Users\Administrator\Documents\默认项目\data\temp\tool_images\call_e6d415089afd4b79950ddb49_0.jpg'. Review the image belo
+  [22:00:11.746] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:00:11.746] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'click', 'arg': '560 410 left'}
+  [22:00:13.161] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] left click at (560.0, 410.0)
+  [22:00:17.616] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:00:17.616] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'type', 'arg': '截图已清理，这条是 clicker 发的测试'}
+  [22:00:19.361] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] typed 44 chars
+  [22:00:56.355] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:00:56.355] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'shot', 'arg': 'QQ'}
+  [22:00:58.028] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_220056_355.png
+  [22:01:04.012] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+  [22:01:04.012] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_220056_355.png'}
+  [22:01:05.234] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Image returned and cached at path='C:\Users\Administrator\Documents\默认项目\data\temp\tool_images\call_ade23751364046768ad30a34_0.jpg'. Review the image belo
+  [22:01:35.048] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:01:35.048] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'pos'}
+  [22:01:36.257] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 鼠标位置 ?
+  [22:01:48.620] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:01:48.620] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'windows'}
+  [22:01:49.939] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 可见窗口 3 个（最多列 30）：
+  [22:01:59.868] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:01:59.868] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\nclass RECT(ctypes.Structure):\n    _fields_=[('L',ctypes.c_long),('T',ctypes.c_long),('R'
+  [22:02:01.398] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+  [22:02:10.389] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:02:10.389] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'focus', 'arg': 'QQ'}
+  [22:02:11.880] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] 已激活 QQ
+  [22:02:20.502] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:02:20.503] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'dbl', 'arg': '560 408 left'}
+  [22:02:21.998] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] 双击 (560, 408)
+  [22:02:26.228] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:02:26.228] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'type', 'arg': '收到，截图已清理'}
+  [22:02:27.587] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] typed 16 chars
+  [22:02:33.658] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:02:33.658] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'shot', 'arg': 'QQ'}
+  [22:02:35.126] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: 保存路径: C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_clicker\shots\shot_20261222_220233_658.png
+  [22:02:39.453] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_file_read_tool']
+  [22:02:39.454] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots\\shot_20261222_220233_658.png'}
+  [22:02:40.803] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Image returned and cached at path='C:\Users\Administrator\Documents\默认项目\data\temp\tool_images\call_57e252db7ac248d8bb1cbc05_0.jpg'. Review the image belo
+  [22:03:33.908] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:03:33.908] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\ntext='收到，截图已清理'\nCF_UNICODETEXT=13\n# 全局剪贴板写入\nu.OpenClipboard(0)\nu.EmptyClipboard()\ncb
+  [22:03:35.368] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+  [22:03:59.307] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:03:59.307] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'move', 'arg': '425 288'}
+  [22:04:00.508] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: error: not all arguments converted during string formatting
+  [22:04:08.181] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['clicker']
+  [22:04:08.181] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：clicker，参数：{'action': 'click', 'arg': '425 288 left'}
+  [22:04:09.679] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `clicker` Result: [ok] left click at (425.0, 288.0)
+  [22:04:18.682] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:04:18.682] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\nclass PT(ctypes.Structure): _fields_=[('x',ctypes.c_long),('y',ctypes.c_long)]\np=PT(); u
+  [22:04:20.063] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: clicker 说点的是 (425, 288)
+  [22:04:30.365] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 找到问题了：clicker 报告点击成功，但系统真实光标在 (0,0)——它根本没挪动鼠标。我查一下屏幕缩放 [图片]
+  [22:04:31.605] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:04:31.605] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\ns=ctypes.WinDLL('shcore',use_last_error=True)\n# 屏幕物理/逻辑分辨率\nprint('GetSystemMetrics 0/1:
+  [22:04:32.938] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: GetSystemMetrics 0/1: 2560 x 1600
+  [22:04:48.007] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:04:48.007] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes, os\nu=ctypes.WinDLL('user32',use_last_error=True)\n# 最后一次 SetCursorPos 的错误码\nok=u.SetCursorPos(425,288)\nerr=ctypes.get_last_error()\npr
+  [22:04:49.412] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: SetCursorPos ok=0  err=0x00000000
+  [22:05:07.233] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 定位清楚了，我把结论直接告诉你。clicker 的读操作全通：截图、窗口列表 、激活窗口都正常。但**鼠标键盘注入不生效**——证据是：- clicker 报「left click at (425,288)」成功，但系统真实光标位置是 (0,0)- 我自己用 SetCursorPos(425,288)也返回失败，
+  [22:05:08.507] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:05:08.507] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os\nd=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots'\nt=r'C:\\Users\\Administrator\\Documents\\默
+  [22:05:09.914] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: shots 目录残留: ['shot_20261222_215951_958.png', 'shot_20261222_220056_355.png', 'shot_20261222_220233_658.png']
+  [22:05:42.650] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:05:42.655] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os\nd=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots'\nt=r'C:\\Users\\Administrator\\Documents\\默
+  [22:05:44.039] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: 已删 shots 3 个, tool_images 3 个
+  [22:06:11.276] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:06:11.284] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\nuser32_err=lambda: ctypes.get_last_error()\n\n# 关键：我自己的线程桌面 vs 输入桌面\nu.GetThreadDesktop.a
+  [22:06:12.915] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+  [22:06:33.312] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:06:33.312] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\nctypes.set_last_error_flag(True)\n\nclass KEYB(ctypes.Structure):\n    _fields_=[('wVk',c
+  [22:06:34.735] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+  [22:06:46.349] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_python']
+  [22:06:46.349] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import ctypes\nu=ctypes.WinDLL('user32',use_last_error=True)\n\nclass KEYB(ctypes.Structure):\n    _fields_=[('wVk',ctypes.c_ushort),('wScan',ctypes.c_
+  [22:06:47.785] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: SendInput 实际注入: 0 /2   err=0x00000057

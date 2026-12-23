@@ -10,6 +10,9 @@ from pathlib import Path
 
 import aiohttp
 
+# 工具调用标记：True 时 _reply 直接返回纯文本给 LLM，不再返回 MessageEventResult
+# （后者会被 AstrBot 直接发到聊天，导致工具返回值恒为空）。
+
 from astrbot.api import llm_tool, logger
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Star, register
@@ -167,7 +170,7 @@ def _location_dir(item: dict) -> str:
     "qwenwork_bridge",
     "千问桥接",
     "让 AstrBot 的 QQ 消息进入本机千问办公（QwenWork）助手的独立会话，并把回复与进度推回 QQ",
-    "v1.0.0",
+    "v1.0.2",
 )
 class QwenWorkBridge(Star):
     def __init__(self, context, config=None):
@@ -1444,16 +1447,26 @@ class QwenWorkBridge(Star):
         except Exception as exc:
             yield event.plain_result(f"插话失败：{exc}")
 
+    async def _reply(self, event: AstrMessageEvent, text, tool_mode: bool = False):
+        """统一出口。工具模式返回纯文本给 LLM；命令模式返回结果对象供 yield 回发。
+
+        注意 qw() 必须保持普通协程（用 return），不能是 async generator：
+        llm_tool 层只接受返回值，yield 会报 async_generator can't be used in 'await'。
+        """
+        if tool_mode:
+            return str(text or "")
+        return event.plain_result(text)
+
     @filter.event_message_type(
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
     )
     @filter.command("qw")
-    async def qw(self, event: AstrMessageEvent, args: GreedyStr):
+    async def qw(self, event: AstrMessageEvent, args: GreedyStr, tool_mode: bool = False):
         if not self._enabled():
-            yield event.plain_result("千问桥接已关闭。")
+            return await self._reply(event, "千问桥接已关闭。", tool_mode=tool_mode)
             return
         if not self._allowed(event):
-            yield event.plain_result("你没有权限使用千问桥接。")
+            return await self._reply(event, "你没有权限使用千问桥接。", tool_mode=tool_mode)
             return
 
         raw = (args or "").strip()
@@ -1464,13 +1477,13 @@ class QwenWorkBridge(Star):
         interject = _parse_interject(raw)
         if interject is not None:
             try:
-                yield event.plain_result(await self._interject(event, interject))
+                return await self._reply(event, await self._interject(event, interject), tool_mode=tool_mode)
             except Exception as exc:
-                yield event.plain_result(f"插话失败：{exc}")
+                return await self._reply(event, f"插话失败：{exc}", tool_mode=tool_mode)
             return
 
         if not raw or sub in {"help", "帮助", "?"}:
-            yield event.plain_result(HELP)
+            return await self._reply(event, HELP, tool_mode=tool_mode)
             return
 
         if sub in {"status", "状态", "progress", "进度"}:
@@ -1502,41 +1515,41 @@ class QwenWorkBridge(Star):
             last_at = self.state.get("last_result_at")
             last_time = time.strftime("%H:%M:%S", time.localtime(last_at)) if last_at else "—"
             lines.append(f"最近结果（{last_time}）：{last}")
-            yield event.plain_result("\n".join(lines))
+            return await self._reply(event, "\n".join(lines), tool_mode=tool_mode)
             return
 
         if sub in {"list", "列表", "sessions", "会话"}:
-            yield event.plain_result(await self._switch_session(rest))
+            return await self._reply(event, await self._switch_session(rest), tool_mode=tool_mode)
             return
 
         if sub in {"switch", "切换", "use", "使用", "选择", "select"}:
-            yield event.plain_result(await self._switch_session(rest))
+            return await self._reply(event, await self._switch_session(rest), tool_mode=tool_mode)
             return
 
         if sub in {"result", "结果", "last"}:
             text = str(self.state.get("last_result") or "").strip()
             if not text:
-                yield event.plain_result("暂无最近结果。")
+                return await self._reply(event, "暂无最近结果。", tool_mode=tool_mode)
                 return
             umo = str(event.unified_msg_origin or "")
             if await self._safe_push(umo, text, prefix="【上次结果】"):
-                yield event.plain_result("已重发最近一次结果。")
+                return await self._reply(event, "已重发最近一次结果。", tool_mode=tool_mode)
             else:
-                yield event.plain_result(text)
+                return await self._reply(event, text, tool_mode=tool_mode)
             return
 
         if sub in {"答案", "answer", "答复"}:
             umo = str(event.unified_msg_origin or "")
             pending = self._pending_questions.get(umo)
             if not pending:
-                yield event.plain_result("当前没有待答复的问题。")
+                return await self._reply(event, "当前没有待答复的问题。", tool_mode=tool_mode)
                 return
             sid = str(pending.get("sid") or "")
             question = pending.get("question") or {}
             qid = str(question.get("id") or question.get("requestID") or "")
             if not sid or not qid:
                 self._pending_questions.pop(umo, None)
-                yield event.plain_result("待答复问题已失效。")
+                return await self._reply(event, "待答复问题已失效。", tool_mode=tool_mode)
                 return
             answer = self._parse_answer(rest, question)
             try:
@@ -1547,17 +1560,17 @@ class QwenWorkBridge(Star):
                     timeout=15,
                 )
                 self._pending_questions.pop(umo, None)
-                yield event.plain_result("已提交答复，千问将继续执行。")
+                return await self._reply(event, "已提交答复，千问将继续执行。", tool_mode=tool_mode)
             except Exception as exc:
-                yield event.plain_result(f"提交答复失败：{exc}")
+                return await self._reply(event, f"提交答复失败：{exc}", tool_mode=tool_mode)
             return
 
         if sub in {"允许", "放行", "allow", "yes"}:
-            yield event.plain_result(await self._reply_pending_permission(event, rest))
+            return await self._reply(event, await self._reply_pending_permission(event, rest), tool_mode=tool_mode)
             return
 
         if sub in {"拒绝", "deny", "reject", "no"}:
-            yield event.plain_result(await self._reply_pending_permission(event, "reject"))
+            return await self._reply(event, await self._reply_pending_permission(event, "reject"), tool_mode=tool_mode)
             return
 
         if sub in {"new", "新建", "reset"}:
@@ -1584,9 +1597,9 @@ class QwenWorkBridge(Star):
                 except Exception as exc:
                     self.logger.debug("新建会话后刷新列表失败: %s", exc)
                 extra = f"；已清理 {cleared} 个排队任务" if cleared else ""
-                yield event.plain_result(f"已新建千问会话：{self._session_label(sid)}{extra}")
+                return await self._reply(event, f"已新建千问会话：{self._session_label(sid)}{extra}", tool_mode=tool_mode)
             except Exception as exc:
-                yield event.plain_result(f"新建会话失败：{exc}")
+                return await self._reply(event, f"新建会话失败：{exc}", tool_mode=tool_mode)
             return
 
         if sub in {"stop", "停止", "interrupt"}:
@@ -1594,7 +1607,7 @@ class QwenWorkBridge(Star):
             if not sid:
                 sid = str(self.state.get("session_id") or "")
             if not sid:
-                yield event.plain_result("当前没有千问会话。")
+                return await self._reply(event, "当前没有千问会话。", tool_mode=tool_mode)
                 return
             try:
                 await self._api("POST", f"/api/session/{sid}/interrupt", {}, timeout=15)
@@ -1606,11 +1619,11 @@ class QwenWorkBridge(Star):
             if self._active_job is not None:
                 self._interrupt_requested = True
             extra = f"，并清空 {cleared} 个排队任务" if cleared else ""
-            yield event.plain_result(f"已请求中断千问当前任务{extra}。")
+            return await self._reply(event, f"已请求中断千问当前任务{extra}。", tool_mode=tool_mode)
             return
 
         message = rest if rest else raw
-        yield event.plain_result(self._enqueue_request(event, message))
+        return await self._reply(event, self._enqueue_request(event, message), tool_mode=tool_mode)
 
     async def _reply_pending_permission(self, event: AstrMessageEvent, raw: str) -> str:
         umo = str(event.unified_msg_origin or "")
@@ -1638,14 +1651,12 @@ class QwenWorkBridge(Star):
     @llm_tool(name="qw_status")
     async def tool_qw_status(self, event: AstrMessageEvent):
         """查看千问桥接会话、排队数量、当前进度和最近结果。"""
-        async for result in self.qw(event, GreedyStr("status")):
-            yield result
+        return await self.qw(event, GreedyStr("status"), tool_mode=True)
 
     @llm_tool(name="qw_sessions")
     async def tool_qw_sessions(self, event: AstrMessageEvent):
         """列出可切换的千问会话（序号、标题、最近更新时间）。"""
-        async for result in self.qw(event, GreedyStr("list")):
-            yield result
+        return await self.qw(event, GreedyStr("list"), tool_mode=True)
 
     @llm_tool(name="qw_switch")
     async def tool_qw_switch(self, event: AstrMessageEvent, target: str):
@@ -1654,32 +1665,27 @@ class QwenWorkBridge(Star):
         Args:
             target(string): 会话序号（如 2）或标题关键字。
         """
-        async for result in self.qw(event, GreedyStr(f"switch {target}")):
-            yield result
+        return await self.qw(event, GreedyStr(f"switch {target}"), tool_mode=True)
 
     @llm_tool(name="qw_result")
     async def tool_qw_result(self, event: AstrMessageEvent):
         """把最近一次千问结果重新推送到当前会话。"""
-        async for result in self.qw(event, GreedyStr("result")):
-            yield result
+        return await self.qw(event, GreedyStr("result"), tool_mode=True)
 
     @llm_tool(name="qw_new")
     async def tool_qw_new(self, event: AstrMessageEvent):
         """新建千问会话，清空当前上下文与排队任务。"""
-        async for result in self.qw(event, GreedyStr("new")):
-            yield result
+        return await self.qw(event, GreedyStr("new"), tool_mode=True)
 
     @llm_tool(name="qw_stop")
     async def tool_qw_stop(self, event: AstrMessageEvent):
         """中断千问正在执行的任务并清空排队任务。"""
-        async for result in self.qw(event, GreedyStr("stop")):
-            yield result
+        return await self.qw(event, GreedyStr("stop"), tool_mode=True)
 
     @llm_tool(name="qw_help")
     async def tool_qw_help(self, event: AstrMessageEvent):
         """查看千问桥接命令用法。"""
-        async for result in self.qw(event, GreedyStr("help")):
-            yield result
+        return await self.qw(event, GreedyStr("help"), tool_mode=True)
 
     @llm_tool(name="qw_ask")
     async def tool_qw_ask(self, event: AstrMessageEvent, message: str):
@@ -1688,8 +1694,7 @@ class QwenWorkBridge(Star):
         Args:
             message(string): 要交给千问处理的任务内容。
         """
-        async for result in self.qw(event, GreedyStr(message)):
-            yield result
+        return await self.qw(event, GreedyStr(message), tool_mode=True)
 
     @llm_tool(name="qw_interject")
     async def tool_qw_interject(self, event: AstrMessageEvent, message: str):

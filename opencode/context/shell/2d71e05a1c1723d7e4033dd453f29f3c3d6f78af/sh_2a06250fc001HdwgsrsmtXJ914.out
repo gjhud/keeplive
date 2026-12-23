@@ -1,0 +1,68 @@
+Loading count: 32 Added count: 31
+non-matching pairs:
+   1  load=14:48:59.232  added=14:48:59.696
+   2  load=16:39:36.791  added=16:39:43.736   <-- MISMATCH
+   3  load=21:31:19.349  added=21:31:19.914
+   4  load=22:40:27.450  added=22:40:28.021   <-- MISMATCH
+   5  load=22:43:57.557  added=22:43:58.036   <-- MISMATCH
+   6  load=00:21:38.942  added=00:21:39.536   <-- MISMATCH
+   7  load=00:50:20.641  added=00:50:21.156   <-- MISMATCH
+   8  load=08:15:16.863  added=08:15:22.352   <-- MISMATCH
+   9  load=08:15:22.811  added=08:15:23.299   <-- MISMATCH
+  10  load=08:15:56.820  added=08:15:57.368   <-- MISMATCH
+  11  load=08:16:48.878  added=08:16:49.505   <-- MISMATCH
+  12  load=08:16:50.071  added=08:16:50.563
+  13  load=08:20:00.487  added=08:20:01.419   <-- MISMATCH
+  14  load=08:21:00.634  added=08:21:01.143   <-- MISMATCH
+  15  load=08:22:47.968  added=08:22:48.736   <-- MISMATCH
+  16  load=08:22:49.140  added=08:22:49.655
+  17  load=08:24:03.298  added=08:24:03.921
+  18  load=08:24:04.590  added=08:24:05.103   <-- MISMATCH
+  19  load=08:24:52.861  added=08:24:53.332   <-- MISMATCH
+  20  load=08:29:45.630  added=08:29:46.242   <-- MISMATCH
+  21  load=08:29:46.662  added=08:29:47.143   <-- MISMATCH
+  22  load=08:29:59.865  added=08:30:00.386   <-- MISMATCH
+  23  load=08:36:09.600  added=08:36:10.168   <-- MISMATCH
+  24  load=08:39:41.088  added=08:39:42.073   <-- MISMATCH
+  25  load=08:39:42.501  added=08:39:43.015   <-- MISMATCH
+  26  load=08:40:21.874  added=08:40:22.420   <-- MISMATCH
+  27  load=08:42:15.523  added=08:42:32.076   <-- MISMATCH
+  28  load=08:42:31.441  added=08:42:32.967   <-- MISMATCH
+  29  load=08:42:32.489  added=08:42:44.633   <-- MISMATCH
+  30  load=08:42:44.021  added=08:42:45.567   <-- MISMATCH
+  31  load=08:42:45.068  added=08:45:27.160   <-- MISMATCH
+  32  load=08:49:55.911  added=-   <-- MISMATCH
+
+=== all 'Removed handler tool_art_search' timestamps ===
+   [16:39:36.750] [Core] [INFO] [star.star_manager:1817]: Removed
+   [21:31:11.468] [Core] [INFO] [star.star_manager:1817]: Removed
+   [22:40:25.816] [Core] [INFO] [star.star_manager:1817]: Removed
+   [22:43:55.930] [Core] [INFO] [star.star_manager:1817]: Removed
+   [00:21:37.308] [Core] [INFO] [star.star_manager:1817]: Removed
+   [00:50:19.171] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:15:16.837] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:15:22.784] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:15:56.790] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:16:48.858] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:16:50.048] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:20:00.461] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:20:58.433] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:22:47.949] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:22:49.123] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:24:03.271] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:24:04.555] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:24:52.832] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:29:45.614] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:29:46.645] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:29:59.838] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:36:09.568] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:39:41.055] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:39:42.469] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:40:21.845] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:42:31.422] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:42:32.468] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:42:44.005] [Core] [INFO] [star.star_manager:1817]: Removed
+   [08:42:45.052] [Core] [INFO] [star.star_manager:1817]: Removed
+
+=== Was BiliKards imported elsewhere? search 'Loading plugin' + 'bilikards.main' logger line ===
+diag main:33 count: 8

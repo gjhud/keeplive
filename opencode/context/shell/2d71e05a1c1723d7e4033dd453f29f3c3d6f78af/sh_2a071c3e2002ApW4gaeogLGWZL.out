@@ -1,0 +1,96 @@
+330 
+331     @property
+332     @deprecated(reason="Use mcp_server_runtime_view instead.")
+333     def mcp_server_runtime(self) -> Mapping[str, _MCPServerRuntime]:
+334         """Backward-compatible read-only view (deprecated). Do not mutate.
+335 
+336         Note: Mutations are not supported and will raise TypeError.
+337         """
+338         return self._mcp_server_runtime_view
+339 
+340     def empty(self) -> bool:
+341         return len(self.func_list) == 0
+342 
+343     def spec_to_func(
+344         self,
+345         name: str,
+346         func_args: list[dict],
+347         desc: str,
+348         handler: Callable[..., Awaitable[Any] | AsyncGenerator[Any]],
+349     ) -> FuncTool:
+350         params = {
+351             "type": "object",  # hard-coded here
+352             "properties": {},
+353         }
+354         for param in func_args:
+355             p = copy.deepcopy(param)
+356             p.pop("name", None)
+357             params["properties"][param["name"]] = p
+358         return FuncTool(
+359             name=name,
+360             parameters=params,
+361             description=desc,
+362             handler=handler,
+363         )
+364 
+365     def add_func(
+366         self,
+367         name: str,
+368         func_args: list,
+369         desc: str,
+370         handler: Callable[..., Awaitable[Any] | AsyncGenerator[Any]],
+371     ) -> None:
+372         """添加函数调用工具
+373 
+374         @param name: 函数名
+375         @param func_args: 函数参数列表，格式为 [{"type": "string", "name": "arg_name", "description": "arg_description"}, ...]
+376         @param desc: 函数描述
+377         @param func_obj: 处理函数
+378         """
+379         # check if the tool has been added before
+380         self.remove_func(name)
+381 
+382         self.func_list.append(
+383             self.spec_to_func(
+384                 name=name,
+385                 func_args=func_args,
+386                 desc=desc,
+387                 handler=handler,
+388             ),
+389         )
+390         logger.info(f"Added llm tool: {name}")
+391 
+392     def remove_func(self, name: str) -> None:
+393         """删除一个函数调用工具。"""
+394         for i, f in enumerate(self.func_list):
+395             if f.name == name:
+396                 self.func_list.pop(i)
+397                 break
+398 
+399     def get_func(self, name) -> FuncTool | None:
+400         # 优先返回已激活的工具（后加载的覆盖前面的，与 ToolSet.add_tool 保持一致）
+401         # 使用 getattr(..., True) 与 ToolSet.add_tool 保持一致：没有 active 属性的工具视为已激活
+402         for f in reversed(self.func_list):
+403             if f.name == name and getattr(f, "active", True):
+404                 return f
+405         # 退化则拿最后一个同名工具
+406         for f in reversed(self.func_list):
+407             if f.name == name:
+408                 return f
+409         if isinstance(name, str):
+410             try:
+411                 builtin_tool = self.get_builtin_tool(name)
+412             except KeyError:
+413                 return None
+414             if getattr(builtin_tool, "active", True):
+415                 return builtin_tool
+416             return builtin_tool
+417         return None
+418 
+419     def get_builtin_tool(self, tool: str | type[FuncTool]) -> FuncTool:
+420         ensure_builtin_tools_loaded()
+421 
+422         if isinstance(tool, str):
+423             tool_cls = get_builtin_tool_class(tool)
+424             if tool_cls is None:
+425                 raise KeyError(f"Builtin tool {tool} is not registered.")

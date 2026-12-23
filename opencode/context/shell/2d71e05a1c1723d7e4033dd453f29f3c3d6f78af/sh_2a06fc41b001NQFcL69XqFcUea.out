@@ -1,0 +1,241 @@
+280     def _get_classes(arg: ModuleType):
+281         """获取指定模块（可以理解为一个 python 文件）下所有的类"""
+282         classes = []
+283         clsmembers = inspect.getmembers(arg, inspect.isclass)
+284         for name, _ in clsmembers:
+285             if name.lower().endswith("plugin") or name.lower() == "main":
+286                 classes.append(name)
+287                 break
+288         return classes
+289 
+290     @staticmethod
+291     def _get_modules(path):
+292         modules = []
+293 
+294         dirs = os.listdir(path)
+295         # 遍历文件夹，找到 main.py 或者和文件夹同名的文件
+296         for d in dirs:
+297             # Staged installs and rollback backups are not discoverable plugins.
+298             if d.startswith((".plugin-install-", ".plugin-upload-", ".plugin-backup-")):
+299                 continue
+300             if os.path.isdir(os.path.join(path, d)):
+301                 if os.path.exists(os.path.join(path, d, "main.py")):
+302                     module_str = "main"
+303                 elif os.path.exists(os.path.join(path, d, d + ".py")):
+304                     module_str = d
+305                 else:
+306                     logger.info(
+307                         f"Plugin {d} has neither main.py nor {d}.py; skipping it."
+308                     )
+309                     continue
+310                 if os.path.exists(os.path.join(path, d, "main.py")) or os.path.exists(
+311                     os.path.join(path, d, d + ".py"),
+312                 ):
+313                     modules.append(
+314                         {
+315                             "pname": d,
+316                             "module": module_str,
+317                             "module_path": os.path.join(path, d, module_str),
+318                         },
+319                     )
+320         return modules
+321 
+322     def _get_plugin_modules(self) -> list[dict]:
+323         plugins = []
+324         if os.path.exists(self.plugin_store_path):
+325             plugins.extend(self._get_modules(self.plugin_store_path))
+326         if os.path.exists(self.reserved_plugin_path):
+327             _p = self._get_modules(self.reserved_plugin_path)
+328             for p in _p:
+329                 p["reserved"] = True
+330             plugins.extend(_p)
+331         return plugins
+332 
+333     async def _check_plugin_dept_update(
+334         self, target_plugin: str | None = None
+335     ) -> bool | None:
+336         """检查插件的依赖
+337         如果 target_plugin 为 None，则检查所有插件的依赖
+338         """
+339         plugin_dir = self.plugin_store_path
+340         if not os.path.exists(plugin_dir):
+341             return False
+342         to_update = []
+343         if target_plugin:
+344             to_update.append(target_plugin)
+345         else:
+346             for p in self.context.get_all_stars():
+347                 to_update.append(p.root_dir_name)
+348         for p in to_update:
+349             plugin_path = os.path.join(plugin_dir, p)
+350             await self._ensure_plugin_requirements(plugin_path, p)
+351         return True
+352 
+353     async def _ensure_plugin_requirements(
+354         self,
+355         plugin_dir_path: str,
+356         plugin_label: str,
+357     ) -> None:
+358         requirements_path = os.path.join(plugin_dir_path, "requirements.txt")
+359         if not os.path.exists(requirements_path):
+360             return
+361 
+362         try:
+363             await _install_requirements_with_precheck(
+364                 plugin_label=plugin_label,
+365                 requirements_path=requirements_path,
+366             )
+367         except asyncio.CancelledError:
+368             raise
+369         except DependencyConflictError as e:
+370             logger.error(f"Dependency conflict in plugin {plugin_label}: {e!s}")
+371             raise
+372         except Exception as e:
+373             dependency_error = PluginDependencyInstallError(
+374                 plugin_label=plugin_label,
+375                 requirements_path=requirements_path,
+376                 error=e,
+377             )
+378             logger.exception(str(dependency_error))
+379             raise dependency_error from e
+380 
+381     @staticmethod
+382     def _resolve_import_dependency_recovery_state(
+383         requirements_path: str,
+384         *,
+385         reserved: bool,
+386     ) -> ImportDependencyRecoveryState:
+387         if reserved or not os.path.exists(requirements_path):
+388             return ImportDependencyRecoveryState(ImportDependencyRecoveryMode.DISABLED)
+389 
+390         install_plan = plan_missing_requirements_install(requirements_path)
+391         if install_plan is None:
+392             return ImportDependencyRecoveryState(
+393                 ImportDependencyRecoveryMode.RECOVER_ON_FAILURE
+394             )
+395         if install_plan.version_mismatch_names:
+396             return ImportDependencyRecoveryState(
+397                 ImportDependencyRecoveryMode.REINSTALL_ON_FAILURE,
+398                 install_plan=install_plan,
+399             )
+400 
+401         return ImportDependencyRecoveryState(
+402             ImportDependencyRecoveryMode.PRELOAD_AND_RECOVER,
+403             install_plan=install_plan,
+404         )
+405 
+406     @staticmethod
+407     def _try_import_from_installed_dependencies(
+408         path: str,
+409         module_str: str,
+410         root_dir_name: str,
+411         requirements_path: str,
+412         import_exc: Exception,
+413     ) -> ModuleType | None:
+414         try:
+415             logger.info(
+416                 f"Plugin {root_dir_name} failed to import; attempting recovery "
+417                 f"from installed dependencies: {import_exc!s}"
+418             )
+419             pip_installer.prefer_installed_dependencies(
+420                 requirements_path=requirements_path
+421             )
+422             module = __import__(path, fromlist=[module_str])
+423             logger.info(
+424                 f"Plugin {root_dir_name} recovered its dependencies from "
+425                 "site-packages; skipping reinstallation."
+426             )
+427             return module
+428         except (ImportError, ModuleNotFoundError) as recover_exc:
+429             logger.info(
+430                 f"Plugin {root_dir_name} could not recover from installed "
+431                 f"dependencies; reinstalling them: {recover_exc!s}"
+432             )
+433             return None
+434 
+435     async def _import_plugin_with_dependency_recovery(
+436         self,
+437         path: str,
+438         module_str: str,
+439         root_dir_name: str,
+440         requirements_path: str,
+441         *,
+442         reserved: bool = False,
+443     ) -> ModuleType:
+444         recovery_state = self._resolve_import_dependency_recovery_state(
+445             requirements_path,
+446             reserved=reserved,
+447         )
+448 
+449         if recovery_state.mode is ImportDependencyRecoveryMode.PRELOAD_AND_RECOVER:
+450             try:
+451                 pip_installer.prefer_installed_dependencies(
+452                     requirements_path=requirements_path
+453                 )
+454             except Exception as preload_exc:
+455                 logger.info(
+456                     f"Plugin {root_dir_name} could not preload installed "
+457                     f"dependencies; continuing with a normal import: {preload_exc!s}"
+458                 )
+459 
+460         try:
+461             return __import__(path, fromlist=[module_str])
+462         except ModuleNotFoundError as import_exc:
+463             if recovery_state.mode in {
+464                 ImportDependencyRecoveryMode.PRELOAD_AND_RECOVER,
+465                 ImportDependencyRecoveryMode.RECOVER_ON_FAILURE,
+466             }:
+467                 recovered_module = self._try_import_from_installed_dependencies(
+468                     path,
+469                     module_str,
+470                     root_dir_name,
+471                     requirements_path,
+472                     import_exc,
+473                 )
+474                 if recovered_module is not None:
+475                     return recovered_module
+476             elif (
+477                 recovery_state.mode is ImportDependencyRecoveryMode.REINSTALL_ON_FAILURE
+478             ):
+479                 assert recovery_state.install_plan is not None
+480                 logger.info(
+481                     "The precheck for plugin %s found version mismatches; skipping "
+482                     "recovery from installed dependencies: %s",
+483                     root_dir_name,
+484                     sorted(recovery_state.install_plan.version_mismatch_names),
+485                 )
+486 
+487             await self._check_plugin_dept_update(target_plugin=root_dir_name)
+488             return __import__(path, fromlist=[module_str])
+489 
+490     @staticmethod
+491     def _load_plugin_metadata(plugin_path: str, plugin_obj=None) -> StarMetadata | None:
+492         """Load plugin metadata from metadata.yaml or metadata.yml.
+493 
+494         Args:
+495             plugin_path: Plugin directory path.
+496             plugin_obj: Deprecated compatibility argument; ignored.
+497 
+498         Returns:
+499             Loaded plugin metadata, or None if no metadata file exists.
+500         """
+501         del plugin_obj
+502         metadata = None
+503         metadata_label = "metadata.yaml"
+504         plugin_root = Path(plugin_path)
+505 
+506         if not plugin_root.exists():
+507             raise Exception("插件不存在。")
+508 
+509         metadata_path = next(
+510             (
+511                 plugin_root / filename
+512                 for filename in PLUGIN_METADATA_FILENAMES
+513                 if (plugin_root / filename).exists()
+514             ),
+515             None,
+516         )
+517         if metadata_path:
+518             metadata_label = metadata_path.name
+519             with metadata_path.open(encoding="utf-8") as f:
+520                 metadata = yaml.safe_load(f)

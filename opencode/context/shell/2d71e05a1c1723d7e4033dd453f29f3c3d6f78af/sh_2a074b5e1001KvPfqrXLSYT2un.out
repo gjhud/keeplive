@@ -1,0 +1,83 @@
+741                         logger.exception("Failed to persist a proactive group message.")
+742                 return True
+743         logger.warning(
+744             f"cannot find platform for session {str(session)}, message not sent"
+745         )
+746         return False
+747 
+748     def add_llm_tools(self, *tools: FunctionTool) -> None:
+749         """添加 LLM 工具。
+750 
+751         Args:
+752             *tools: 要添加的函数工具对象。
+753 
+754         Note:
+755             如果工具已存在，会替换已存在的工具。
+756         """
+757         tool_name = {tool.name for tool in self.provider_manager.llm_tools.func_list}
+758         module_path = ""
+759         for tool in tools:
+760             if not module_path:
+761                 tool.handler_module_path = _resolve_tool_handler_module_path(tool)
+762                 module_path = tool.handler_module_path
+763             else:
+764                 tool.handler_module_path = module_path
+765             logger.info(
+766                 f"plugin(module_path {module_path}) added LLM tool: {tool.name}"
+767             )
+768 
+769             if tool.name in tool_name:
+770                 logger.warning("Replacing existing LLM tool: " + tool.name)
+771                 self.provider_manager.llm_tools.remove_func(tool.name)
+772             self.provider_manager.llm_tools.func_list.append(tool)
+773 
+774     def register_web_api(
+775         self,
+776         route: str,
+777         view_handler: WebApiHandler,
+778         methods: list[str],
+779         desc: str,
+780     ) -> None:
+781         """注册 Web API。
+782 
+783         Args:
+784             route: API 路由路径。
+785             view_handler: 异步视图处理函数。
+786             methods: HTTP 方法列表。
+787             desc: API 描述。
+788 
+789         Note:
+790             如果相同路由和方法已注册，会替换现有的 API。
+--- 880-910
+881             该方法已弃用，请使用新的注册方式。
+882         """
+883         md = StarHandlerMetadata(
+884             event_type=EventType.OnLLMRequestEvent,
+885             handler_full_name=func_obj.__module__ + "_" + func_obj.__name__,
+886             handler_name=func_obj.__name__,
+887             handler_module_path=func_obj.__module__,
+888             handler=func_obj,
+889             event_filters=[],
+890             desc=desc,
+891         )
+892         star_handlers_registry.append(md)
+893         self.provider_manager.llm_tools.add_func(name, func_args, desc, func_obj)
+894 
+895     @deprecated(reason="Use deactivate_llm_tool() to disable a tool instead.")
+896     def unregister_llm_tool(self, name: str) -> None:
+897         """[DEPRECATED]删除一个函数调用工具。
+898 
+899         Args:
+900             name: 工具名称。
+901 
+902         Note:
+903             如果再要启用，需要重新注册。
+904             该方法已弃用。
+905         """
+906         self.provider_manager.llm_tools.remove_func(name)
+907 
+908     @deprecated(reason="Use the command decorator (@filter.command) instead.")
+909     def register_commands(
+910         self,
+911         star_name: str,
+912         command_name: str,
