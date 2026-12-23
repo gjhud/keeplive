@@ -1,0 +1,66 @@
+===== state.json
+{
+  "last_request": "怎么默认配置文件的主聊天模型是那个智谱**免费模型？",
+  "last_request_at": 1798016322,
+  "last_result_at": 1797949464,
+  "session_epoch": 4,
+  "session_choices": [
+    {
+      "id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+      "title": "AstrBot 部署",
+      "updated": 1796986362610,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_dbfc4a168ffekRerW4hSASPPd0",
+      "title": "Inference exceeds tpm/rpm limit",
+      "updated": 1796982403018,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796607004532,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_de8092807fferAIUgutoQdaxMW",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796370322319,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    }
+  ],
+  "session_choices_total": 4,
+  "session_choices_at": 1796988794,
+  "session_id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+  "last_result": "**结论先行**：复核后确认“clicker 能读不能写”的结论成立——当前断开的 RDP 会话下所有注入接口都失败，但不是因为“线程桌面为 NULL”；同时我修掉了插件里 `INPUT` 结构体尺寸错误和注入/激活接口“假成功”的问题，现在所有写操作都会如实返回 `[fail] …`，截图 `shot` 仍正常，且已热重载生效。\n\n**做了什么 / 复核结果**\n- 桌面环境独立复核：\n  - `GetThreadDesktop` 为有效句柄，桌面名 `Default`；`GetProcessWindowStation` 为 `WinSta0`。所以“两个都返回 NULL”不成立，进程在交互式窗口站的 `Default` 桌面上。\n  - `GetInputDesktop` 返回 0，`OpenInputDesktop` 返回 NULL、`err=5`（Access Denied）；QQ 与我们同在 session 2。\n  - `SendInput` 返回 0、`err=5(拒绝访问。)`；`SetCursorPos`、`SetForegroundWindow` 返回 0，且在本环境不设置 `GetLastError`（干净进程里为 0，之前看到的 `err=5/1400` 是其它 API 残留的错误码）。\n  - 补充更正：`keybd_event` 和 `mouse_event` 的 Win32 文档返回值是 `void`，之前打印的“返回 0”只是 ctypes 默认 `int` 返回值的假象，不能作为失败依据；现在统一改用有返回值的 `SendInput` 来判断。\n- 修复的插件问题：\n  1. `type_text` 的 `INPUT` 结构体原来只有 32 字节（x64 下必须 40 字节），导致 `SendInput` 报 `err=87`。已改为模块级标准 `MOUSEINPUT/KEYBDINPUT/HARDWAREINPUT` 联合结构，`sizeof(INPUT)=40`。\n  2. `type_text`、`press`、`hold_key`、`hotkey`、`click`、`wheel` 全部改用 `SendInput` 并检查返回值；`move_to` 检查 `SetCursorPos`；失败时返回具体失败点和错误码。\n  3. `activate()` 检查 `SetForegroundWindow` 返回值并再次核对 `GetForegroundWindow()==目标 hwnd`，不再无条件报成功；`bring_process_front` 随之如实失败。\n  4. `main.py` 的 `/clicker dbl` 检查两次点击结果；`focus`、`proc` 失败时输出 “激活 QQ 失败: …”而不是“已激活”。\n  5. 每个受检调用前 `ctypes.set_last_error(0)`，错误码只反映本次调用；`SendInput` 失败显示 `err=5(拒绝访问。)`，不设置错误码的接口显示 `err=0(未设置)`。\n- 改动文件（备份）：\n  - `C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\winui.py`（备份 `winui.py.bak_inject_20261222_222039`）\n  - `C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\astrbot_plugin_clicker\\main.py`（备份 `main.py.bak_inject_20261222_222039`）\n\n**验证结果**\n- `py_compile winui.py main.py` 退出码 0。\n- 冒烟（当前断开会话、桩事件）：\n  - `move_to`/`click 500 500`：`[fail] SetCursorPos(500, 500) 失败 err=0(未设置)`。\n  - `click`（当前位置）：`[fail] left 按下失败 err=5(拒绝访问。)`；`dbl`、`type hello`、`key a`、`hotkey ctrl+s`、`wheel up 2` 全部 `[fail]`，含 `err=5(拒绝访问。)`。\n  - `focus QQ`：`[fail] 激活 QQ 失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）`。\n  - `proc QQ`：`[fail] 把 QQ 带到前台失败: SetForegroundWindow 失败 err=0(未设置)（当前前台 hwnd=0）`。\n  - `tool_clicker` 上述动作均只返回单个 `str`（`[fail] …`），工具模式结束后 `_TOOL_MODE` 复位为 `False`。\n  - 截图仍正常：`/clicker shot QQ` 返回 `text`+`image`（`截图 QQ (853x580, 非黑 99.8%, 19113 色, 65 ms)` + 保存路径）；`tool_clicker(action=\"shot\")` 返回 `保存路径: …` 开头文本；`tool_clicker(action=\"shot\", arg=\"\")` 回退抓 QQ 正常。\n- 热重载：22:22:01.129 重载 `winui.py`、22:22:10.460 重载 `main.py`、22:23:35.899 重载 `winui.py`（最后一次修改 22:23:35.899，早于 22:23:35.980 重载），日志均有 `Added llm tool: clicker`，无 `Failed to import`。\n- 说明：冒烟测试在 `C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugin_data\\astrbot_plugin_clicker\\shots` 新生成了 6 张 PNG（`shot_20261222_222240_607/702/760.png`、`shot_20261222_222352_585/707/777.png`）；你之前清空的截图目录被测试重新写入，如果需要空目录可再清掉，我没有自动删。\n\n**下一步 / 风险**\n- 当前断开的 RDP 会话里点击、打字、激活窗口仍然不可用，这是会话状态限制，插件已无法绕开；重连/保持 RDP 会话处于活动状态后再试 `/clicker click`、`/clicker focus QQ` 才有成功可能。\n- 截图能力不受影响，可继续用 `tool_click
+===== queue.json
+{
+  "version": 1,
+  "saved_at": 1798016322,
+  "pending_count": 0,
+  "pending": []
+}
+===== config
+﻿{
+  "enabled": true,
+  "service_url": "http://127.0.0.1:28894",
+  "password": "",
+  "location": "C:\\Users\\Administrator\\Documents\\默认项目",
+  "title": "AstrBot ↔ OpenCode",
+  "allowed_senders": [
+    "9409958429924D11CEF91CC938C59FE5"
+  ],
+  "bridge_all": false,
+  "question_forward": true,
+  "system_hint": "你正在通过 QQ 与我协作，我只能在聊天里看到消息，无法在任务中途补充信息。请遵守：\n1. 结论先行：每条回复开头先用一句话给出结论或本步结果，再解释原因与细节。\n2. 分步推进：把任务拆成可验证的步骤，边做边用多条消息主动汇报；每条包含「做了什么 / 发现了什么 / 下一步」，完成一步就推一条，不要攒到最后。\n3. 中文优先：全程中文，路径、命令、代码与专有名词保留原文。\n4. 可执行输出：给可直接运行的命令或完整代码，写明绝对路径、改了哪些文件、以及如何验证。\n5. 完整输出：长文本原样给出，不截断、不省略、不缩写；不做字数限制。\n6. 零提问：不提出任何问题，不要求确认，不给用户出选择题，不把决策抛回给用户；缺信息直接按最合理假设推进。\n7. 不虚构：无法验证的结果要标明假设与风险。",
+  "timeout_seconds": 900,
+  "reply_prefix": "【OpenCode】",
+  "push_limit": 0,
+  "progress_steps": 10,
+  "progress_seconds": 20,
+  "progress_delay": 15,
+  "progress_prefix": "【进度】",
+  "queue_notice": true,
+  "session_list_limit": 20
+}

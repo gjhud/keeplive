@@ -1,0 +1,55 @@
+{'enable': True, 'username': 'astrbot', 'password': '***', 'pbkdf2_password': 'pbkdf2_sha256$600000$72202450b6d91ceb61a403da0810e216$2949ede986a5843a1b4ff698c11f5fc831a6f3ec7285e4a8621fdd8ba8c530bc', 'password_storage_upgraded': True, 'password_change_required': False, 'jwt_secret': '***', 'host': '127.0.0.1', 'port': 6185, 'disable_access_log': True, 'trust_proxy_headers': False, 'auth_rate_limit': {'enable': True, 'average_interval': 1, 'max_burst': 3}, 'totp': {'enable': False, 'secret': '', 'recovery_code_hash': ''}, 'ssl': {'enable': False, 'cert_file': '', 'key_file': '', 'ca_certs': ''}}
+config_profiles.py 37 def get_service(request: Request) -> ConfigProfileService:
+config_profiles.py 41 def get_routing_service(request: Request) -> ConfigRoutingService:
+config_profiles.py 45 def get_display_service(request: Request) -> ConfigDisplayService:
+config_profiles.py 49 def get_file_service(request: Request) -> ConfigFileService:
+config_profiles.py 53 async def _json_or_empty(request: Request) -> dict:
+config_profiles.py 61 def _alias_error(message: str):
+config_profiles.py 65 def _model_dict(payload) -> dict[str, Any]:
+config_profiles.py 69 def _can_edit_admin_ids(auth: AuthContext) -> bool:
+config_profiles.py 85 @router.get("/config-profiles/schema")
+config_profiles.py 86 async def get_config_profile_schema(
+config_profiles.py 93 @router.get("/config-profiles")
+config_profiles.py 94 async def list_config_profiles(
+config_profiles.py 101 @router.post(
+config_profiles.py 105 async def create_config_profile(
+config_profiles.py 120 @router.get("/config-profiles/{config_id}")
+config_profiles.py 121 async def get_config_profile(
+config_profiles.py 129 @router.put(
+config_profiles.py 133 async def update_config_profile(
+config_profiles.py 149 @router.patch("/config-profiles/{config_id}")
+config_profiles.py 150 async def rename_config_profile(
+config_profiles.py 160 @router.delete("/config-profiles/{config_id}")
+config_profiles.py 161 async def delete_config_profile(
+config_profiles.py 170 @router.get("/system-config/schema")
+config_profiles.py 171 async def get_system_config_schema(
+config_profiles.py 178 @router.get("/system-config")
+config_profiles.py 179 async def get_system_config(
+config_profiles.py 186 @router.get("/system-config/runtime")
+config_profiles.py 187 async def get_system_config_runtime(
+config_profiles.py 194 @router.put(
+config_profiles.py 198 async def update_system_config(
+config_profiles.py 213 @router.get("/config-routes")
+config_profiles.py 214 async def list_config_routes(
+config_profiles.py 221 @router.put("/config-routes")
+config_profiles.py 222 async def replace_config_routes(
+config_profiles.py 231 @router.put("/config-routes/{umo}")
+config_profiles.py 232 async def upsert_config_route(
+config_profiles.py 242 @router.delete("/config-routes/{umo}")
+config_profiles.py 243 async def delete_config_route(
+config_profiles.py 253 async def get_dashboard_alias_default_config(
+config_profiles.py 261 async def list_dashboard_alias_config_profiles(
+config_profiles.py 269 async def create_dashboard_alias_config_profile(
+config_profiles.py 289 async def get_dashboard_alias_config_profile(
+config_profiles.py 306 async def delete_dashboard_alias_config_profile(
+config_profiles.py 323 async def rename_dashboard_alias_config_profile(
+config_profiles.py 340 async def update_dashboard_alias_astrbot_config(
+config_profiles.py 365 async def get_dashboard_alias_configs(
+config_profiles.py 377 async def update_dashboard_alias_plugin_configs(
+config_profiles.py 395 async def upload_dashboard_alias_config_file(
+config_profiles.py 418 async def delete_dashboard_alias_config_file(
+config_profiles.py 438 async def list_dashboard_alias_config_files(
+config_profiles.py 458 async def get_dashboard_alias_config_routes(
+config_profiles.py 466 async def update_dashboard_alias_config_routes(
+config_profiles.py 480 async def upsert_dashboard_alias_config_route(
+config_profiles.py 494 async def delete_dashboard_alias_config_route(

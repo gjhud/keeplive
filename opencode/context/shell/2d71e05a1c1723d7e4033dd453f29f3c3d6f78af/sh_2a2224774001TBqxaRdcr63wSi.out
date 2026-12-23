@@ -1,0 +1,120 @@
+lines 26838 mtime 17:00:37
+--- all 'Loading model' lines
+162 [11:19:21.592] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Agents-A1) ...
+163 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Sage-S2.1-Flash) ...
+164 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+165 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+167 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+168 [11:19:21.817] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+169 [11:19:21.817] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+171 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/glm-5.3) ...
+172 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Atria-Dawn) ...
+173 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.7-flash) ...
+174 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4-flash-250414) ...
+175 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+176 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+177 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+178 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+179 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+--- provider/fallback/error related lines after 11:19:10 (excluding tool spam)
+20 指令 /clicker <子命�?，同时暴露为 LLM 工具 clicker�?
+25 [11:19:15.970] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_control
+26 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_list_windows
+27 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_observe
+28 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_click
+29 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_type
+30 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_scroll_drag
+31 [11:19:15.984] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_computer_use.main) added LLM tool: cu_window_action
+52 [11:19:20.065] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_page
+53 [11:19:20.065] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_read
+54 [11:19:20.065] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_interact
+55 [11:19:20.065] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_media
+162 [11:19:21.592] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Agents-A1) ...
+163 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Sage-S2.1-Flash) ...
+164 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+165 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+166 [11:19:21.802] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+167 [11:19:21.802] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+168 [11:19:21.817] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+169 [11:19:21.817] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+170 [11:19:21.817] [Core] [INFO] [sources.openai_embedding_source:40]: [OpenAI Embedding] openai_embedding Using API Base: http://127.0.0.1:8788/v1
+171 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/glm-5.3) ...
+172 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Atria-Dawn) ...
+173 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.7-flash) ...
+174 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4-flash-250414) ...
+175 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+176 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+177 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+178 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+179 [11:19:21.866] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+185 [11:19:25.266] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\Administrator\Documents\默认项目\data\logs\e
+189 [11:19:28.113] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4480 LLMs from https://models.dev/api.json.
+190 [11:22:44.603] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #sid
+191 [11:22:44.619] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: UMO: 「default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5�?UID: �?409958429924D11CEF91CC938C59FE5�?*Use UMO to set whitelis
+192 [11:23:21.764] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 直接测试，以后重启让oc�?
+194 [11:24:23.295] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [引用消息(: @qq_official直接测试，以后重启让oc�?] 
+201 [11:24:27.255] [bilikards] [INFO] [bilikards.main:1284]: cas 模块已强制重�?文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_adversarial_search.py mtime=1797987542405034500
+212 [11:25:03.142] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 分数正常了，82.2% 而不�?0%，top1 是第 432 步兵团——正好就是你之前说的那张图的答案 再验一下原图路径没被我改坏 [图片]
+225 [11:26:13.701] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 两张都对了。之前是"相似�?0.0%"那种�?0 假命中，现在 jpg 压缩�?82.2%、png 原图 85.4% ，top1 都是�?432 步兵�?再确认库内真卡图没被我改�?[图片]
+227 [11:26:15.303] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import sys,os,importlib\nD=r'C:\\Users\\Administrator\\Documents\\默认项目\\data\\plugins\\bilikards'\nfor m in list(sys.modules):\n   
+234 [11:26:31.353] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] aes抓取有日志产�?
+235 [11:26:31.771] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+236 [11:29:47.719] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] aes抓取有日志产�?
+237 [11:29:47.736] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=1
+239 [11:30:16.848] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+245 [11:30:20.238] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': "Write-Host '=== 文件时间大小 ==='\nGet-ChildItem 'D:\\kards' -File | Sort-Object LastWriteTime -Descending |\n  Select-Object Name,Leng
+246 [11:30:23.632] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+433 [11:31:11.009] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 收到，我再去�?日志"到底落在哪翻一遍，包括我上面没覆盖的位�?[图片]
+435 [11:31:12.607] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os,glob,time,subprocess,datetime\n\nprint('=== 1. D 盘现在是什么映�?===')\ntry:\n    print('D: 目录:', os.listdir('D:')[:15])\nexcept
+442 [11:31:44.192] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 就在D # KARDS�?
+443 [11:31:44.209] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=2
+444 [11:31:53.669] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+447 [11:31:53.677] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os,glob,time,datetime\nTS='\\\\\\\\TSCLIENT'\n\nprint('=== 1. D 盘映�?===')\ntry:\n    print('D: 顶层:', os.listdir('D:')[:20])\
+448 [11:31:53.734] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=1
+457 [11:32:25.482] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 收到，去 D:\KARDS �?[图片]
+459 [11:32:26.864] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os,time,datetime\nnow=time.time()\nhits=[]\ntry:\n    for root,dirs,files in os.walk(r'D:\\KARDS'):\n        dirs[:]=[d for 
+463 [11:33:47.113] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: D:\KARDS 里最�?30 分钟没有任何文件变动。我扩大范围�?D 盘找 [图片]
+465 [11:33:48.418] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os,time,datetime\nnow=time.time(); hits=[]\nfor base in [r\'D:\\\\\',\'\\\\\\\\TSCLIENT\\\\D\\\\KARDS\']:\n    try:\n       
+466 [11:34:36.182] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] stop
+468 [11:34:36.216] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: Requested to stop 1 running tasks. [图片]
+469 [11:35:14.727] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你直接列出D:KARDS # 里的单文件即�?
+470 [11:36:06.479] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #qw 测试消息
+471 [11:36:34.426] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #qw
+472 [11:36:46.134] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] kards
+473 [11:36:46.160] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: KARDS 助手 动�?kards news｜视�?kards now �?卡组�?kards deck �?搜卡 kards s 词｜认图 发图+识图 别名 kards alias 卡名～别�?卡组 add/del/list/show/clear DIY kards di
+474 [11:36:51.506] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ktd
+475 [11:36:51.555] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已进入对局模式 状�?对局ID 48adb7ae status waiting 会话ID 9409958429924D11CEF91CC938C59FE5 seed bc9d2bbf turn 1 当前玩家 9409958429924D11CEF91CC938C59FE5 
+514 [11:36:57.782] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 退�?
+515 [11:36:57.788] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 检测到你的本地卡组：Soviet+Anzac �?9张，本局使用�?[图片]
+516 [11:36:59.376] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [图片] [图片]
+517 [11:37:04.146] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已进入对局模式（已自动建局，卡组从 bilikards 读） 短指令（每条 <8 字符，编号见棋盘）： n=重开 s=状�?d=�?�?e=结束回合 p<N>=打出手牌N�?p<N>�?/ p<N>�?部署到编号序列左/�?a<N>=攻击前线首个可攻击敌�?a<N> <编号
+518 [11:37:05.564] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已退出对局模式 [图片]
+1368 [11:37:30.499] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1371 [11:37:30.515] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "Get-ChildItem -Path \'D:\\KARDS\' -Recurse -File -Force | Select-Object FullName, Length, LastWri
+1373 [11:37:47.371] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1378 [11:38:21.536] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1384 [11:38:34.825] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1390 [11:38:37.506] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "Get-ChildItem -Path \'D:\\KARDS\' -File -Force -ErrorAction SilentlyContinue | Select-Object Name
+1407 [12:00:12.953] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "cd C:\\Users\\Administrator\\Documents\\默认项目; git -C . rev-parse --show-toplevel 2>$null; Write-O
+1419 [12:00:18.264] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "Get-ChildItem -Path \'C:\\Users\\Administrator\\Documents\\默认项目\' -Directory -Force -ErrorAction 
+1438 [12:00:23.114] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "$ErrorActionPreference=\'SilentlyContinue\'; Get-ChildItem -Path \'C:\\Users\\Administrator\' -Di
+1444 [12:01:25.833] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os\n\nroots = [r\'C:\\Users\\Administrator\', r\'D:\\kards\', r\'D:\\KARDS\']\nhits = []\nfor root in roots:\n    if not os.
+1451 [12:01:33.837] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os\n\nroots = [r\'C:\\Users\\Administrator\', r\'D:\\kards\', r\'D:\\KARDS\']\nhits = []\nfor root in roots:\n    if not os.
+1455 [12:02:10.896] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_read_tool，参数：{'path': 'C:/Users/Administrator/Documents/默认项目/data/workspaces/default_1905724871_FriendMessage_9409958429924D11CEF91CC938C59FE5/MEMORY.md'}
+1456 [12:02:10.896] [Core] [ERRO] [v4.29.4] [computer_tools.fs:442]: Error reading file: [Errno 2] No such file or directory: 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\workspaces\\default_1905724871_FriendMessage_9409958429924D11CEF91CC9
+1457 [12:02:10.896] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_read_tool` Result: Error reading file: [Errno 2] No such file or directory: 'C:\\Users\\Administrator\\Documents\\默认项目\\data\\workspaces\\default_1905724
+1458 [12:02:10.896] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "cd \'C:\\Users\\Administrator\\Documents\\keeplive\'; git status -sb; Write-Output \'===LOG===\';
+1498 [12:02:21.508] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "cd \'C:\\Users\\Administrator\\Documents\\keeplive\'; Get-Content backup.log -Tail 30 -Encoding U
+1500 [12:02:30.629] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "cd \'C:\\Users\\Administrator\\Documents\\keeplive\'; git ls-files | Select-String -Pattern \'bac
+1506 [12:02:58.415] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': "import os, glob\n\nroot = r'C:\\Users\\Administrator\\Documents\\keeplive'\ncands = []\nfor base, dirs, files in os.walk(root):\n  
+1691 [12:05:18.473] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -ExecutionPolicy Bypass -File "C:\\Users\\Administrator\\Documents\\默认项目\\sanitize_repo.py" -? 2>&1 | Selec
+1698 [12:05:47.834] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -ExecutionPolicy Bypass -File "C:\\Users\\Administrator\\Documents\\默认项目\\keeplive_backup.ps1"', 'timeout':
+1704 [12:06:30.177] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "cd \'C:\\Users\\Administrator\\Documents\\keeplive\'; Get-Content backup.log -Tail 16 -Encoding U
+1706 [12:06:58.712] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import os, re, json\n\nrepo = r\'C:\\Users\\Administrator\\Documents\\keeplive\'\nkeys = [\'dashboard\', \'password\', \'pbkdf2_pas
+1708 [12:07:41.512] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_python，参数：{'code': 'import json, os\n\np = r\'C:\\Users\\Administrator\\Documents\\keeplive\\astrbot\\plugins\\data\\cmd_config.json\'\nd = json.load(o
+1725 [12:13:38.102] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你看看那个log
+2574 [12:13:46.076] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+2745 [12:16:09.306] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ?那它把日志扔哪去了，反正我运行了也尝试抓取了
+3594 [12:16:23.873] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [引用消息(: @qq_official?那它把日志扔哪去了，反正我运行了也尝试抓取了)] 
+3600 [12:16:26.905] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'powershell -NoProfile -Command "$p=@(\'C:\\Users\\Administrator\',\'D:\\\',\'C:\\\'); $out=@(); foreach($r in $p){ Get-ChildItem 
+3602 [12:16:32.484] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 

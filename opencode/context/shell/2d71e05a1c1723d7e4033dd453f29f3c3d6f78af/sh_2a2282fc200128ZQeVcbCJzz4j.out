@@ -1,0 +1,25 @@
+main.py 103 self.capabilities: Any = None
+main.py 155 await self._safe_boot("capability", self._boot_capability)
+main.py 211 from .core.modelhub import ModelHub
+main.py 294 async def _boot_capability(self) -> None:
+main.py 295 if not self.cfg.bool("capability.enabled", True):
+main.py 297 from .capability.registry import CapabilityRegistry
+main.py 299 self.capabilities = CapabilityRegistry(self)
+main.py 300 await self.capabilities.start()
+main.py 856 if self.capabilities is not None:
+main.py 857 self.capabilities.attach_tools(req)
+main.py 1211 "capability": self.capabilities is not None,
+core\modelhub.py 46 def provider_of(self, capability: str) -> Any:
+core\modelhub.py 55 target = "chat" if capability == "vision" else capability
+core\modelhub.py 62 logger.debug(f"[congling] 取默�?{capability} provider 失败: {exc!r}")
+core\modelhub.py 65 def provider_ready(self, capability: str) -> bool:
+core\modelhub.py 66 return self.provider_of(capability) is not None
+core\modelhub.py 97 def route(self, capability: str) -> str:
+core\modelhub.py 99 if self.provider_ready(capability):
+core\modelhub.py 101 if capability in MMX_CAPS and self.mmx_available():
+core\modelhub.py 107 provider = self.provider_of("chat")
+core\modelhub.py 119 provider = self.provider_of("vision")
+core\modelhub.py 137 provider = self.provider_of("stt")
+core\modelhub.py 154 provider = self.provider_of("tts")
+core\modelhub.py 173 provider = self.provider_of("embedding")
+perception\media.py 31 from ..core.modelhub import ModelHub

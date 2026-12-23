@@ -1,0 +1,22 @@
+conversations: 15
+== conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34 2026-12-23 09:01:41.265020 title= None len= 801841
+  [191] role=assistant hit=['智谱', '主聊天模�?] len=410
+      ...  kards_art_search 是反过来的，你给一张卡图它能认出是哪张  这些走的是本地卡表，不是解包产物。你先说�?art 引擎那边要什么格式的图，单张 PNG 还是整套图集，分辨率有要求吗。我看看现有卡图能不能直接喂进去，不行我这边想办法调整尺寸和命名规范�? 另外插一句，你最后那�?oc 怎么默认主聊天模型是智谱免费模型"我没顾上答。要不要我现在去�?oc 的配置？
+== conv b58face4-0601-40c7-9eff-44c99fbeea97 2026-12-23 01:03:47.263657 title= None len= 794793
+== conv c4f11946-7809-4b2d-a63d-70285bf75415 2026-12-22 09:16:51.790425 title= None len= 477180
+  [56] role=tool hit=['glm'] len=10973
+      ... o\",\n        \"tool_use\"\n      ],\n      \"custom_extra_body\": {},\n      \"max_context_tokens\": 128000\n    },\n    {\n      \"id\": \"openai-responses_1/glm-5.3\",\n      \"enable\": true,\n      \"provider_source_id\": \"openai-responses_1\",\n      \"model\": \"glm-5.3\",\n      \"modalities\": [\n        \"text\",\n        \"tool_use\"\n      ],\n      \"custom_extra_body\": {},\n      \
+  [58] role=tool hit=['glm'] len=6096
+      ... ig\": {\n      \"model\": {\n        \"provider_id\": \"openai-responses_1/sensenova-6.8-flash-lite\",\n        \"fallback_provider_ids\": [\n          \"zhipu/glm-4.7-flash\",\n          \"zhipu/glm-z1-flash\",\n          \"zhipu/glm-4-flash-250414\",\n          \"openai-responses/Sage-S2.1-Flash\",\n          \"openai-responses/deepseek-v4.1-flash-1017\"\n        ],\n        \"request_max_retrie
+== conv 9603479b-c7f2-412a-bb5b-d1bb07e38e17 2026-12-22 03:53:39.164715 title= None len= 242034
+== conv 72761339-c616-46c3-a8a7-df96fb2fba69 2026-12-21 07:13:49.369710 title= None len= 23389
+== conv d13e972e-851b-4ca7-b80d-a5a281dcc37f 2026-12-19 12:54:34.226495 title= None len= 594787
+== conv ef3dd4d4-66a8-4d7b-ad0d-f00e2606782e 2026-12-19 12:15:05.058008 title= None len= 18895
+== conv da7078ac-71c3-44eb-8e2d-505391c1feaa 2026-12-07 01:38:21.051167 title= None len= 1652
+== conv bd9f21e8-051f-4ff3-b8b3-7255001ea7b8 2026-12-06 15:45:47.197407 title= None len= 3173
+== conv 559de3ed-e673-48bd-a107-ec49bfe108e7 2026-11-29 05:52:24.759527 title= None len= 556567
+== conv 5b7db249-e733-4bc6-8893-f48ba48d82d5 2026-11-28 04:07:08.591523 title= None len= 11279
+== conv a6107dd1-616b-4850-8f13-83bd20241f58 2026-11-28 03:02:22.534813 title= None len= 10121
+== conv c469668d-bfa1-4f3f-bbc0-f32bd7a57fdc 2026-11-27 15:12:29.919409 title= None len= 7047
+== conv 151c4d62-23c8-41d3-afe6-9b2dd64be7f5 2026-11-27 14:20:49.279906 title= None len= 2
+== conv 45410d98-9e71-4e50-96f4-fa6771f907cf 2026-11-27 08:14:17.754646 title= None len= 7465

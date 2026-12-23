@@ -1,0 +1,17 @@
+astrbot\group_chat_context.py 162 async def on_req_llm(self, event: AstrMessageEvent, req: ProviderRequest) -> None:
+builtin_commands\main.py 28 @filter.command("help")
+builtin_commands\main.py 33 @filter.command("sid")
+builtin_commands\main.py 39 @filter.command("name")
+builtin_commands\main.py 44 @filter.command("reset")
+builtin_commands\main.py 50 @filter.command("stop")
+builtin_commands\main.py 55 @filter.command("new")
+builtin_commands\main.py 61 @filter.command("stats")
+builtin_commands\main.py 67 @filter.command("provider")
+builtin_commands\main.py 68 async def provider(
+builtin_commands\main.py 78 @filter.command("dashboard_update")
+builtin_commands\main.py 83 @filter.command("set")
+builtin_commands\main.py 88 @filter.command("unset")
+builtin_commands\main.py 94 @filter.command("reload")
+builtin_commands\commands\provider.py 32 async def _test_provider_capability(self, provider):
+builtin_commands\commands\provider.py 47 async def _build_provider_display_data(
+builtin_commands\commands\provider.py 111 async def provider(

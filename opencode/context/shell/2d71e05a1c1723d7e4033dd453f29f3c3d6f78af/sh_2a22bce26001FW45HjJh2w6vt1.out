@@ -1,0 +1,49 @@
+         "name": "deepseek-flash",
+          "modelID": "deepseek-flash"
+        },
+        "sensenova-6.8-flash": {
+          "name": "sensenova-6.8-flash",
+          "modelID": "sensenova-6.8-flash"
+        },
+        "glm-5.3": {
+          "name": "glm-5.3",
+          "modelID": "glm-5.3"
+        }
+      }
+    },
+    "astrbot": {
+      "name": "AstrBot (Sensenova image)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://token.sensenova.cn/v1",
+        "apiKey": "{file:C:/Users/Administrator/.config/opencode/sensenova.key}"
+      },
+      "models": {
+        "sensenova-u1.5-lite": {
+          "name": "sensenova-u1.5-lite image",
+          "modelID": "sensenova-u1.5-lite",
+          "type": "image",
+          "package": "@opencode/ai/providers/openai-compatible/images",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "body": {
+            "size": "512x512"
+          }
+        }
+      }
+    }
+  },
+  "experimental": {
+    "image_generate": {
+      "model": "astrbot/sensenova-u1.5-lite"
+    }
+  }
+}
+

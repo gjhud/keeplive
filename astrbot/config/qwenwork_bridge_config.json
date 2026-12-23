@@ -1,6 +1,6 @@
 ﻿{
     "enabled": true,
-    "service_url": "http://127.0.0.1:4096",
+    "service_url": "",
     "location": "C:\\Users\\Administrator\\Documents\\默认项目",
     "agent": "qwenwork",
     "model": "",

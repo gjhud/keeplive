@@ -1,0 +1,39 @@
+223 def _normalize_model_name(self, model_name: str) -> str:
+224 """规范化模型名称：处理大小写、符号，分离提供商和模型�?""
+225 if not model_name:
+226 return model_name
+229 model_name = model_name.lower().strip()
+230 model_name = model_name.replace(" ", "_")
+231 model_name = model_name.replace("-", "_")
+232 model_name = model_name.replace(".", "_")
+233 model_name = model_name.replace(" ", "_")
+235 # 如果包含斜杠，分割为提供商和模型�?
+236 if "/" in model_name:
+237 parts = model_name.split("/", 1)
+239 model = parts[1].strip() if len(parts) > 1 else ""
+254 "glm": "glm",
+261 return f"{provider}/{model}" if model else provider
+263 return model_name
+265 async def _oc_request(self, method: str, path: str, payload=None, timeout: int = 60, force_model=None, use_fallback=True, check_per_sentence=False):
+279 if use_fallback and force_model != "fallback":
+280 # 添加模型参数尝试备用模型 - sensenova/6.7-flash-lite
+282 fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")
+283 fallback_payload["model"] = fallback_model
+285 return await self._oc_request(method, path, fallback_payload, timeout, force_model="fallback", use_fallback=False, check_per_sentence=check_per_sentence)
+287 # 备用模型也失败（常见：同�?429），不抛异常�?
+290 "OpenCode 服务限流�?29），备用模型同样失败，回退跳过本次请求: %s",
+294 # 已经在备用模型上仍是 429：同样回退，不�?
+296 "OpenCode 服务限流�?29），备用模型仍限流，回退跳过本次请求"
+777 next_step = f"继续{'�?.join(running[:1])}" if running else "等待模型汇�?
+1120 # 当前任务还在运行，steer 会在模型下一次调用前送达�?
+1340 # 手动触发模型检测，尝试创建临时会话
+1342 # 先尝试默认模型（opencode/BIG PICKLE�?
+1347 return await self._reply(event, "�?默认模型（opencode/BIG PICKLE）可用�?)
+1353 # 默认模型失败，尝试备用模�?
+1354 return await self._reply(event, f"�?默认模型不可用：{str(default_exc)[:100]}")
+1357 fallback_model = self._normalize_model_name("sensenova/6.7-flash-lite")
+1358 fallback_payload["model"] = fallback_model
+1361 return await self._reply(event, f"�?备用模型（{fallback_model}）可用�?)
+1367 return await self._reply(event, "�?备用模型也失败�?)
+1369 return await self._reply(event, f"�?备用模型也不可用：{str(fallback_exc)[:100]}")
+1467 # 插话结果只返回给模型，不再直接发到聊�?

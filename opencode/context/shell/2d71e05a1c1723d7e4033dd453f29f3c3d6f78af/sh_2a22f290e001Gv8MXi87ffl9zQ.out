@@ -1,0 +1,18 @@
+max: (2087, '2026-12-23 09:07:28.995961')
+last 12 stats:
+  (2087, '2026-12-23 09:07:28.995961', 'aborted', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2086, '2026-12-23 09:03:49.584468', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2085, '2026-12-23 09:01:41.265020', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2084, '2026-12-23 08:58:06.349606', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2083, '2026-12-23 07:53:08.677661', 'aborted', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2082, '2026-12-23 07:53:07.492627', 'aborted', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2081, '2026-12-23 07:18:17.054019', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2080, '2026-12-23 07:00:09.046709', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2079, '2026-12-23 06:05:16.310968', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2078, '2026-12-23 06:01:42.956461', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2077, '2026-12-23 05:56:10.880159', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+  (2076, '2026-12-23 05:13:54.837775', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+today by provider (UTC):
+  ('openai-responses_1/sensenova-6.8-flash-lite', 65, '2026-12-22 14:06:59.379644', '2026-12-23 09:07:28.995961')
+  ('zhipu/glm-4-flash-250414', 1, '2026-12-23 00:52:45.174812', '2026-12-23 00:52:45.174812')
+  ('zhipu/glm-z1-flash', 1, '2026-12-23 01:03:47.263657', '2026-12-23 01:03:47.263657')

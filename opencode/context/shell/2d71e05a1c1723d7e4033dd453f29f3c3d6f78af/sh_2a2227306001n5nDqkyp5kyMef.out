@@ -1,0 +1,5 @@
+12-22 13:17:04 | main= openai-responses_1/sensenova-6.8-flash-lite | fallback= ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash'] | legacy_default= None | C:\Users\Administrator\Documents\默认项目\data\cmd_config.json
+12-21 16:26:52 | main= openai-responses_1/sensenova-6.8-flash-lite | fallback= ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash'] | legacy_default= None | C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+12-07 14:36:19 | main=  | fallback= [] | legacy_default= None | C:\Users\Administrator\Documents\默认项目\data\plugins\data\cmd_config.json
+12-23 12:06:02 | main= openai-responses_1/sensenova-6.8-flash-lite | fallback= ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash'] | legacy_default= None | C:\Users\Administrator\Documents\keeplive\astrbot\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+12-23 12:06:03 | main=  | fallback= [] | legacy_default= None | C:\Users\Administrator\Documents\keeplive\astrbot\plugins\data\cmd_config.json

@@ -1,0 +1,111 @@
+
+Name                                      Length  LastWriteTime      
+----                                      ------  -------------      
+.venv                                             2026/11/26 23:25:30
+backup                                            2026/12/23 1:18:44 
+backups                                           2026/12/10 8:57:56 
+cards_split                                       2026/12/17 11:10:39
+cards_split_txt                                   2026/12/18 8:02:34 
+data                                              2026/12/23 1:18:44 
+FModel                                            2026/12/22 12:05:28
+kards_engine                                      2026/12/16 14:16:41
+local_embedding                                   2026/12/14 15:47:11
+logs                                              2026/12/19 2:29:59 
+plugin_backups                                    2026/11/27 11:07:21
+SnowCatQQ                                         2026/12/19 2:13:29 
+temp                                              2026/12/14 20:13:18
+.astrbot                                  0       2026/11/26 10:02:19
+.keepalive_heartbeat                      58      2026/12/23 17:11:46
+astrbot.err.log                           506     2026/12/23 14:30:33
+astrbot.lock                              0       2026/11/26 10:02:26
+astrbot.log                               2253004 2026/12/23 17:07:29
+astrbot.log.allhits.txt                   0       2026/12/4 16:51:51 
+astrbot.log.hits.txt                      7476    2026/12/4 16:50:01 
+astrbot_last100.log                       41579   2026/11/26 17:37:16
+astrbot_last100.log.allhits.txt           0       2026/12/4 16:51:51 
+astrbot_last100.log.hits.txt              33189   2026/12/4 16:50:01 
+batch_download_cards.py                   4794    2026/11/26 23:25:19
+batch_download_with_progress.py           5926    2026/11/26 23:36:45
+bilikards_pick_report.txt                 6906    2026/11/28 15:53:56
+bilikards_report.txt                      4656    2026/11/26 16:50:19
+bilikards_report_v2.txt                   9479    2026/11/28 15:53:56
+bilikards_search_report.txt               10503   2026/11/28 15:53:56
+bilikards_sole_report.txt                 4597    2026/11/28 15:53:56
+bilikards_ttl_report.txt                  4151    2026/11/28 15:54:04
+bilikards_webdbl_report.txt               6629    2026/11/28 16:01:11
+bili_qr.png                               1033    2026/12/12 10:19:12
+bili_qr2.png                              1601    2026/12/12 11:33:40
+bili_qr_big.png                           4009    2026/12/12 10:19:54
+bili_qr_local.png                         3820    2026/12/12 10:31:11
+bot_persona.txt                           2852    2026/11/30 20:45:08
+cards.json                                522852  2026/12/17 10:45:59
+cards_text.txt                            437485  2026/12/17 11:10:39
+card_ids.txt                              6593    2026/11/26 23:25:03
+congling_alias.db                         1708032 2026/12/18 20:07:18
+data_v4.db                                0       2026/12/20 0:18:43 
+diy_cleanup_report.txt                    748     2026/11/28 18:58:15
+download_missing_cards.py                 5862    2026/12/6 22:47:39 
+error_log.txt                             13293   2026/11/26 22:38:19
+error_log.txt.allhits.txt                 0       2026/12/4 16:51:51 
+error_log.txt.hits.txt                    1743    2026/12/4 16:50:01 
+extract_card_ids.py                       644     2026/11/26 23:24:57
+github_identity.txt                       1248    2026/12/14 0:32:03 
+github_pubkey_clean.txt                   81      2026/11/28 17:47:43
+important_context_checkpoint.txt          29641   2026/11/30 22:44:03
+kards_count_diff_utf8.txt                 555     2026/11/30 22:55:30
+kards_engine_work_log.txt                 3719    2026/12/5 23:54:55 
+keepalive.log                             1246    2026/12/23 11:19:25
+keepalive.pid                             6       2026/11/26 15:51:08
+keepalive_astrbot.ps1                     12344   2026/12/21 9:00:25 
+keepalive_astrbot.ps1.bak_20261216_080500 7575    2026/12/14 0:15:15 
+keepalive_astrbot.ps1.bak_20261221_085942 12575   2026/12/18 22:52:10
+keeplive_backup.ps1                       6692    2026/12/21 12:19:14
+opus_plugin_dump.html                     306039  2026/12/20 0:15:32 
+refill.log                                4464    2026/12/18 19:36:25
+refill_card_cache.py                      3616    2026/12/18 19:30:19
+render_test_board.py                      2638    2026/12/18 19:53:51
+render_test_board.py.bak_20261218_195500  2586    2026/12/18 19:49:46
+restart_astrbot.log                       612     2026/12/23 11:16:38
+restart_astrbot.ps1                       7604    2026/12/23 9:29:21 
+restart_marker.log                        125     2026/12/14 16:29:35
+rotate-logs.log                           887241  2026/12/13 23:50:28
+rotate-logs.log.hits.txt                  0       2026/12/4 16:50:01 
+rotate-logs.ps1                           7886    2026/11/27 23:33:50
+sanitize_repo.py                          4752    2026/12/21 12:15:20
+scan_result.txt                           8310    2026/12/4 16:49:11 
+simple_batch_download.py                  3386    2026/11/26 23:42:42
+simple_test.py                            926     2026/11/26 17:36:29
+start_astrbot.ps1                         202     2026/11/28 8:14:36 
+test_101_infantry_regiment.webp           41558   2026/12/5 15:49:37 
+test_batch_download.py                    3181    2026/11/26 23:32:51
+test_board.png                            599884  2026/12/18 19:54:05
+test_card_download.py                     1970    2026/11/26 22:34:00
+test_deck_image.py                        1193    2026/11/26 17:04:09
+test_download_strategy.py                 4276    2026/11/26 23:09:31
+test_font.py                              1453    2026/11/26 17:35:28
+test_image_render.py                      1623    2026/11/26 17:37:28
+test_ktd_mode.py                          8936    2026/12/5 14:48:58 
+test_qq_bridge_images.py                  3577    2026/12/5 15:44:22 
+test_render_detailed.py                   2249    2026/11/26 22:37:03
+test_search.py                            1258    2026/11/26 22:27:03
+test_vision_candidates.py                 2889    2026/12/7 14:39:28 
+test_wrapper.py                           2539    2026/11/26 22:38:10
+_import_diag.log                          0       2026/12/20 19:35:43
+_news_test_marker.txt                     18      2026/12/12 9:24:43 
+_restart_stderr.txt                       0       2026/12/23 10:06:14
+_restart_stdout.txt                       183     2026/12/23 10:06:17
+_smoke_backfill2.py                       6096    2026/12/5 10:38:25 
+_smoke_backfill3.py                       4252    2026/12/9 16:25:25 
+_smoke_bridge_restart.py                  2143    2026/12/5 11:14:34 
+_smoke_marks.py                           2388    2026/12/5 10:56:03 
+_smoke_qq_board.py                        2518    2026/12/5 11:28:38 
+保活并入日志轮转日志_20261214.txt                   1589    2026/12/14 0:11:29 
+修复日志_handler绑定_20261213.txt               1314    2026/12/13 15:22:42
+修复日志_单位up编号_20261213.txt                  1902    2026/12/13 22:35:04
+卡图样式更新日志_20261213.txt                     1624    2026/12/13 18:34:12
+卡盘样式更新日志_20261213.txt                     1627    2026/12/13 23:18:12
+更新日志_20261213.txt                         2336    2026/12/13 14:45:43
+
+
+
+

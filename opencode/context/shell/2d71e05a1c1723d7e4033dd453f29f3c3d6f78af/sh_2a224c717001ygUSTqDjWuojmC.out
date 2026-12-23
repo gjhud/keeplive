@@ -1,0 +1,33 @@
+== index-B2wxV3Ox.js defaultModelSubtitle @ 10953
+グインと、プラグイン管理ページで無効になっているプラグインは表示されません�?,selectedPluginsLabel:"選択したプラグイン：",allPluginsLabel:"すべてのプラグイ�?},gt={allSources:"すべてのソー�?,filterSource:"プロバイダーソースで絞り込む",notSelected:"未選�?,defaultModel:"デフォルトモデル",defaultModelSubtitle:"選択した設定プロファイルのデフォルトモデルを使用",model:"モデ�?,searchPlaceholder:"モデルを検索",buttonText:"プロバイダーを選択�?,dialogTitle:"プロバイダーを選択",loading:"読み込み中�?,noProviders:"利用可能なプロバイダーがありませ�?,confirmSelection:"選択を確�?,cancelSelection:"キャンセ�?,clearSelection:"選択しな�?,clearSelectionSubtitle:"現在の選択を解除",unknownTyp
+
+== index-Bs76R583.js 默认配置文件 @ 41291
+的即时聊天软件协议。可接入 NapCat 等第三方服务来对接即时聊天软件�?,weixin_oc:"微信官方提供的微信机器人接入方式，仅支持私聊。一键扫码创建�?},configFileTitle:"配置文件",optional:"可�?,configHint:"想如何配置机器人？配置文件包含了聊天模型、人格、知识库、插件范围等丰富的机器人配置项�?,configDefaultHint:"默认使用默认配置文件 “default”。您也可以稍后配置�?,useExistingConfig:"使用现有配置文件",selectConfigLabel:"选择配置文件",createNewConfig:"创建新配置文�?,newConfigNameLabel:"新配置文件名�?,newConfigTitle:"使用新的配置文件",newConfigLoadFailed:"无法加载默认配置模板",addRouteRule:"添加路由规则",viewMode:"查看",editMode:"编辑",noRouteRules:"该平台暂无路由规则，将使用默认配置文�?,sessionIdPlacehol
+
+== index-Bs76R583.js 默认配置文件 @ 41566
+"选择配置文件",createNewConfig:"创建新配置文�?,newConfigNameLabel:"新配置文件名�?,newConfigTitle:"使用新的配置文件",newConfigLoadFailed:"无法加载默认配置模板",addRouteRule:"添加路由规则",viewMode:"查看",editMode:"编辑",noRouteRules:"该平台暂无路由规则，将使用默认配置文�?,sessionIdPlaceholder:"会话ID�?",routeSource:{selectPlaceholder:"选择会话来源",noData:"暂无与该机器人的统一会话来源，在对应的消息平台与该机器人产生一次对话后才会显示在这里�?,switchToKnown:"切换为从已有来源选择",switchToManual:"切换为手动输�?},allSessions:"全部会话",configMissing:"配置文件不存�?,routeHint:"*消息下发时，根据会话来源按顺序从上到下匹配首个符合条件的配置文件。使�?* 表示匹配所有。使�?/sid 指令获取会话 I
+
+== index-Bs76R583.js defaultModelSubtitle @ 8978
+ription:"无描�?,notActivated:"未激�?,note:"*不显示系统插件和已经在插件管理页禁用的插件�?,selectedPluginsLabel:"已选择的插件：",allPluginsLabel:"所有插�?},nt={allSources:"全部�?,filterSource:"筛选提供商�?,notSelected:"未选择",defaultModel:"默认模型",defaultModelSubtitle:"跟随配置文件默认模型",model:"模型",searchPlaceholder:"搜索模型",buttonText:"选择提供�?..",dialogTitle:"选择提供�?,loading:"加载�?..",noProviders:"暂无可用的提供商",confirmSelection:"确认选择",cancelSelection:"取消",clearSelection:"不选择",clearSelectionSubtitle:"清除当前选择",unknownType:"未知类型",createProvider:"创建提供�?,managePr
+
+== index-Bs76R583.js 默认模型 @ 8972
+noDescription:"无描�?,notActivated:"未激�?,note:"*不显示系统插件和已经在插件管理页禁用的插件�?,selectedPluginsLabel:"已选择的插件：",allPluginsLabel:"所有插�?},nt={allSources:"全部�?,filterSource:"筛选提供商�?,notSelected:"未选择",defaultModel:"默认模型",defaultModelSubtitle:"跟随配置文件默认模型",model:"模型",searchPlaceholder:"搜索模型",buttonText:"选择提供�?..",dialogTitle:"选择提供�?,loading:"加载�?..",noProviders:"暂无可用的提供商",confirmSelection:"确认选择",cancelSelection:"取消",clearSelection:"不选择",clearSelectionSubtitle:"清除当前选择",unknownType:"未知类型",createProvider:"创建提供�?,ma
+
+== index-Bs76R583.js 默认模型 @ 9006
+未激�?,note:"*不显示系统插件和已经在插件管理页禁用的插件�?,selectedPluginsLabel:"已选择的插件：",allPluginsLabel:"所有插�?},nt={allSources:"全部�?,filterSource:"筛选提供商�?,notSelected:"未选择",defaultModel:"默认模型",defaultModelSubtitle:"跟随配置文件默认模型",model:"模型",searchPlaceholder:"搜索模型",buttonText:"选择提供�?..",dialogTitle:"选择提供�?,loading:"加载�?..",noProviders:"暂无可用的提供商",confirmSelection:"确认选择",cancelSelection:"取消",clearSelection:"不选择",clearSelectionSubtitle:"清除当前选择",unknownType:"未知类型",createProvider:"创建提供�?,manageProviders:"提供商管�?,selectProvid
+
+== index-Bs76R583.js 对话模型 @ 35439
+okenHelp:"如何获取 ModelScope 访问令牌？点击右侧按钮查看说�?}},Zi={title:Oi,subtitle:Wi,tooltip:qi,tabs:Gi,mcpServers:Vi,functionTools:ji,marketplace:Qi,dialogs:Ji,messages:Xi,syncProvider:Yi},eo="模型提供�?,to="可以在“对话”中配置对话模型。此外，“Agent 执行器”包含了 Dify、Coze、阿里云百炼应用等第三方服务的集成�?,io={title:"模型提供�?,settings:"设置",addProvider:"新增模型提供�?,deleteProvider:"删除模型提供�?,selectHint:"请选择一个模型提供商",providerType:"提供商类�?,tabs:{all:"全部",chatCompletion:"对话",decision:"判断",speechToText:"语音转文�?,textToSpeech:"文字转语�?,embedding:"嵌入",rerank:"重排�?},empt
+
+== index-Bs76R583.js 对话模型 @ 46067
+启用 AI",more:"更多操作",changeRunner:"更换执行方式",localSettingsTitle:"AstrBot 内置 AI",settingsSuffix:"设置",tabs:{model:"模型",persona:"人格",capabilities:"能力",advanced:"高级"},groups:{model:"模型",modelHint:"选择内置 AI 使用的对话模型和失败重试策略�?,execution:"执行设置",executionHint:"配置工具调用循环和执行过程�?,media:"图像与语�?,mediaHint:"配置图片理解、语音识别和语音合成�?,behavior:"消息处理",behaviorHint:"这些设置适用于当前配置文件中的所有执行方式�?},common:{title:"通用设置",subtitle:"这些设置不随执行方式切换�?},disabled:{title:"AI 已停�?,subtitle:"启用后才会处理需要模型参与的消息�?},runnerDialog:{title:"更换执行方式",subtitle
+
+== index-BuNqbOFW.js defaultModelSubtitle @ 14369
+",selectedPluginsLabel:"Selected Plugins:",allPluginsLabel:"All Plugins"},Et={allSources:"All sources",filterSource:"Filter by provider source",notSelected:"Not selected",defaultModel:"Default model",defaultModelSubtitle:"Follow the selected profile's default model",model:"Model",searchPlaceholder:"Search models",buttonText:"Select Provider...",dialogTitle:"Select Provider",loading:"Loading...",noProviders:"No providers available",confirmSelection:"Confirm Selection",cancelSelection:"Cancel",cle
+
+== index-C_6nve1l.js defaultModelSubtitle @ 15289
+uginsLabel:"Выбранные плагины:",allPluginsLabel:"Все плагины"},Ft={allSources:"Все источники",filterSource:"Фильтр по источнику провайдера",notSelected:"Не выбрано",defaultModel:"Модель по умолчанию",defaultModelSubtitle:"Использовать модель по умолчанию выбранного профиля",model:"Модель",searchPlaceholder:"Поиск моделей",buttonText:"Выбрать провайдера...",dialogTitle:"Выбор провайдера",loading:"Загрузка...",noProviders:"Доступных провайдеров нет",confirmSelection:"ОК",cancelSelection:"Отмена",c
+
+== ProviderSelectMenu-QxxHJoZl.js defaultModelSubtitle @ 228470
+on"):i(n)("providerSelector.defaultModel")),1)]),_:1}),l(Ze,{class:"provider-subtitle"},{default:a(()=>[y(c(q.variant==="config"?i(n)("providerSelector.clearSelectionSubtitle"):i(n)("providerSelector.defaultModelSubtitle")),1)]),_:1})]),_:1},8,["active"])):O("",!0),v("div",{style:Mt({height:`${((ie=Ue.value[0])==null?void 0:ie.top)||0}px`}),"aria-hidden":"true"},null,4),(d(!0),I(me,null,ye(Ue.value,xe=>(d(),I("div",{key:xe.id,class:"provider-source-group"},[l(io,{class:"provider-source-header"},
+

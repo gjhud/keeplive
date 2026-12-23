@@ -1,0 +1,46 @@
+lines 26837
+23377 [14:33:12.245] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+23394 [14:33:13.085] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+23408 [14:33:13.137] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+23433 [14:33:28.296] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+23447 [14:33:28.360] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+23924             provider_id, _, model_id = override.partition("/")
+23926                 return {"providerID": provider_id, "id": model_id}
+23933             provider_id, _, model_id = value.partition("/")
+23934             if provider_id and model_id:
+23935                 return {"providerID": provider_id, "id": model_id}
+23997 [14:46:33.801] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24011 [14:46:33.898] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24028 [14:46:34.939] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24042 [14:46:34.977] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24064 [14:47:37.546] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24078 [14:47:37.658] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24095 [14:47:37.830] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24109 [14:47:37.867] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24136 [14:48:01.878] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24150 [14:48:01.933] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24308 [14:53:45.374] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24322 [14:53:45.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24339 [14:53:46.054] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24353 [14:53:46.105] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24371 [14:53:55.177] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24385 [14:53:55.209] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+24765 [15:11:15.282] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+24988 [15:15:12.779] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_write_tool，参数：{'content': '# -*- coding: utf-8 -*-\n"""qw 命令报错根治：tool_mode 彻底移出星命令签名。\n\n原因：星命令签名里的非 event 参数会被框架当命令行参数解析，\nbool 收到字符串就报"参数类型错误"。做法照抄 open
+25003 [15:16:24.058] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_file_write_tool，参数：{'content': '# -*- coding: utf-8 -*-\n"""qw 命令报错根治：tool_mode 彻底移出星命令签名。\n\n星命令签名里的非 event 参数都会被框架当命令行参数解析，\nbool 型 tool_mode 收到字符串就报"参数类型错误"
+25173 [15:17:31.709] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_oc_switch from plugin opencode_bridge (84)
+25372 [15:17:40.680] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_switch
+25384 [15:17:40.826] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+25418 [15:35:23.849] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 千问桥接（我 = 本机千问办公 QwenWork） #qw <内容> 把内容交给我处理，完成后自动推送回复 --"内容" 插话：不等当前任务结束，立刻把内容插到我的下一步（私聊直发或 #qw --"内容"） #qw result 重发最近一次结果 #qw status 查看
+25812 [15:43:40.321] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+25826 [15:43:40.386] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+25843 [15:43:41.113] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+25857 [15:43:41.162] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+25882 [15:43:54.552] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+25896 [15:43:54.598] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+26048 [15:48:16.539] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+26062 [15:48:16.632] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+26085 [15:48:37.574] [Core] [INFO] [star.star_manager:1817]: Removed handler tool_qw_switch from plugin qwenwork_bridge (146)
+26099 [15:48:37.622] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+26584 [16:09:24.915] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 先报进度，然后我发现了个更要紧的事 **exe 扫描结果**：153MB 的 kards-Win64-Shipping.exe 里只有 2 个 64 位 hex 字面量，正是摘要里那两把错的 key，相距 80 字节。这两把是 UE 引擎内置的 fallback key表，
+26646 [16:19:49.073] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 用户让我继续。我把摘要给的验证方法推翻了——密文的 MD5、SHA1、SHA256 前 20 全部不匹配 IndexHash。但 MD5 假设还没死：IndexHash 很可能是**明文**的哈希，那就得先解出明文才谈得上验 在死磕算法之前，我先查有没有更省事的路——官方 

@@ -29,7 +29,15 @@ qwen_subagent = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(qwen_subagent)
 del _ilu, _os, _spec
 
+import contextvars
+
+# 工具模式标记。星命令签名里的非 event 参数都会被框架当命令行参数解析，
+# bool 型 tool_mode 收到字符串会报"参数类型错误"，因此从签名中移除，
+# 改用 ContextVar 区分"llm_tool 调用"与"用户发指令"。做法同 opencode_bridge。
+_QW_TOOL_MODE = contextvars.ContextVar("qw_tool_mode", default=False)
+
 DEFAULT_SERVICE_URL = "http://127.0.0.1:4096"
+
 DEFAULT_LOCATION = r"C:\Users\Administrator\Documents\默认项目"
 DEFAULT_ALLOWED = ["9409958429924D11CEF91CC938C59FE5"]
 DEFAULT_TITLE = "AstrBot ↔ 千问"
@@ -173,6 +181,15 @@ def _location_dir(item: dict) -> str:
     "v1.0.2",
 )
 class QwenWorkBridge(Star):
+    def _id_probe(self, tag):
+        import time as _t, os as _o
+        try:
+            with open('C:\\Users\\Administrator\\Documents\\默认项目\\data\\temp\\qw_id_probe.log', "a", encoding="utf-8") as _f:
+                _f.write("%s [%s] id(self)=%d id(cls)=%d cls=%s pid=%d\n" % (
+                    _t.strftime("%H:%M:%S"), tag, id(self),
+                    id(type(self)), type(self).__name__, _o.getpid()))
+        except Exception:
+            pass
     def __init__(self, context, config=None):
         super().__init__(context, config)
         self.config = config or {}
@@ -193,6 +210,7 @@ class QwenWorkBridge(Star):
         self._tasks = set()
         self._service_url_cache = None
         self._restore_queue()
+        self._id_probe("init")
 
     # ---------- config / state ----------
 
@@ -234,6 +252,7 @@ class QwenWorkBridge(Star):
     # ---------- service discovery ----------
 
     async def _resolve_service_url(self) -> str:
+        self._id_probe("resolve")
         """按可靠性从高到低：固定配置 → launch-config 自带的 baseURL → 扫描进程端口。
 
         健康探针见 _probe_health：401 也算"活着"（路径存在只是要认证），
@@ -597,6 +616,7 @@ class QwenWorkBridge(Star):
         return groups
 
     async def _list_sessions(self) -> list:
+        self._id_probe("list_sessions")
         """拉取顶层会话（排除子代理），按最近更新排序并缓存为序号列表。"""
         result = await self._api("GET", "/api/session", timeout=20)
         data = (result or {}).get("data")
@@ -1461,7 +1481,9 @@ class QwenWorkBridge(Star):
         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
     )
     @filter.command("qw")
-    async def qw(self, event: AstrMessageEvent, args: GreedyStr, tool_mode: bool = False):
+    async def qw(self, event: AstrMessageEvent, args: GreedyStr = GreedyStr("")):
+        self._id_probe("qw_enter")
+        tool_mode = _QW_TOOL_MODE.get()
         if not self._enabled():
             return await self._reply(event, "千问桥接已关闭。", tool_mode=tool_mode)
             return
@@ -1651,12 +1673,21 @@ class QwenWorkBridge(Star):
     @llm_tool(name="qw_status")
     async def tool_qw_status(self, event: AstrMessageEvent):
         """查看千问桥接会话、排队数量、当前进度和最近结果。"""
-        return await self.qw(event, GreedyStr("status"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("status"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_sessions")
     async def tool_qw_sessions(self, event: AstrMessageEvent):
         """列出可切换的千问会话（序号、标题、最近更新时间）。"""
-        return await self.qw(event, GreedyStr("list"), tool_mode=True)
+        self._id_probe("tool_sessions")
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("list"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_switch")
     async def tool_qw_switch(self, event: AstrMessageEvent, target: str):
@@ -1665,27 +1696,47 @@ class QwenWorkBridge(Star):
         Args:
             target(string): 会话序号（如 2）或标题关键字。
         """
-        return await self.qw(event, GreedyStr(f"switch {target}"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr(f"switch {target}"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_result")
     async def tool_qw_result(self, event: AstrMessageEvent):
         """把最近一次千问结果重新推送到当前会话。"""
-        return await self.qw(event, GreedyStr("result"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("result"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_new")
     async def tool_qw_new(self, event: AstrMessageEvent):
         """新建千问会话，清空当前上下文与排队任务。"""
-        return await self.qw(event, GreedyStr("new"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("new"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_stop")
     async def tool_qw_stop(self, event: AstrMessageEvent):
         """中断千问正在执行的任务并清空排队任务。"""
-        return await self.qw(event, GreedyStr("stop"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("stop"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_help")
     async def tool_qw_help(self, event: AstrMessageEvent):
         """查看千问桥接命令用法。"""
-        return await self.qw(event, GreedyStr("help"), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr("help"))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_ask")
     async def tool_qw_ask(self, event: AstrMessageEvent, message: str):
@@ -1694,7 +1745,11 @@ class QwenWorkBridge(Star):
         Args:
             message(string): 要交给千问处理的任务内容。
         """
-        return await self.qw(event, GreedyStr(message), tool_mode=True)
+        token = _QW_TOOL_MODE.set(True)
+        try:
+            return await self.qw(event, args=GreedyStr(message))
+        finally:
+            _QW_TOOL_MODE.reset(token)
 
     @llm_tool(name="qw_interject")
     async def tool_qw_interject(self, event: AstrMessageEvent, message: str):

@@ -1,0 +1,8 @@
+12-22 13:17:04 | C:\Users\Administrator\Documents\默认项目\data\cmd_config.json
+    main= openai-responses_1/sensenova-6.8-flash-lite fb= ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash'] nprov= 16 first= openai-responses/Agents-A1
+12-21 16:26:52 | C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+    main= openai-responses_1/sensenova-6.8-flash-lite fb= ['zhipu/glm-4-flash-250414', 'zhipu/glm-z1-flash'] nprov= 0 first= None
+12-15 16:59:23 | C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\tests\data\cmd_config.json
+    main=  fb= [] nprov= 0 first= None
+12-07 14:36:19 | C:\Users\Administrator\Documents\默认项目\data\plugins\data\cmd_config.json
+    main=  fb= [] nprov= 0 first= None

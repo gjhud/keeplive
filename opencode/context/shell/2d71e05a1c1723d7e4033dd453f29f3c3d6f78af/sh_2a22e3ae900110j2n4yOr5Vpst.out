@@ -1,0 +1,41 @@
+== cmd_config agent_runner.config.model ==
+runner_type: local
+model: {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash"], "request_max_retries": 2}
+compression.provider_id: openai-responses_1/sensenova-6.8-flash-lite
+provider_settings keys: ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+default_image_caption_provider_id: openai-responses_1/sensenova-6.8-flash-lite
+
+== providers ==
+ 0 | id=openai-responses/Agents-A1                 | src=openai-responses       | api=https://discovery-api.intern-ai.org.cn/v1 | enable=True
+ 1 | id=openai-responses/Sage-S2.1-Flash           | src=openai-responses       | api=https://discovery-api.intern-ai.org.cn/v1 | enable=True
+ 2 | id=openai-responses/deepseek-v4.1-flash-1017  | src=openai-responses       | api=https://discovery-api.intern-ai.org.cn/v1 | enable=True
+ 3 | id=openai-responses_1/sensenova-6.8-flash-lite | src=openai-responses_1     | api=https://token.sensenova.cn/v1/ | enable=True
+ 4 | id=openai-responses_1/sensenova-6.8-flash     | src=openai-responses_1     | api=https://token.sensenova.cn/v1/ | enable=True
+ 5 | id=openai-responses_1/glm-5.3                 | src=openai-responses_1     | api=https://token.sensenova.cn/v1/ | enable=True
+ 6 | id=openai_embedding                           | src=None                   | api=None | enable=True
+ 7 | id=openai-responses/glm-5.3                   | src=openai-responses       | api=https://discovery-api.intern-ai.org.cn/v1 | enable=True
+ 8 | id=openai-responses/Atria-Dawn                | src=openai-responses       | api=https://discovery-api.intern-ai.org.cn/v1 | enable=True
+ 9 | id=zhipu/glm-4.7-flash                        | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+10 | id=zhipu/glm-4-flash-250414                   | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+11 | id=zhipu/glm-z1-flash                         | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+12 | id=zhipu/glm-4.6v-flash                       | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+13 | id=zhipu/glm-4v-flash                         | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+14 | id=zhipu/glm-4.1v-thinking-flash              | src=zhipu                  | api=https://open.bigmodel.cn/api/paas/v4 | enable=True
+15 | id=openai-responses_1/sensenova-u1.6-lite     | src=openai-responses_1     | api=https://token.sensenova.cn/v1/ | enable=True
+
+== abconf files ==
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json | keys: ['config_version', 'platform_settings', 'provider_sources', 'provider', 'provider_settings', 'agent_runner', 'subagent_orchestrator', 'provider_stt_settings', 'provider_tts_settings', 'provider_ltm_settings', 'content_safety', 'admins_id']
+   model: {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash"], "request_max_retries": 2} | runner_type: local
+   has provider list: True | provider_settings keys: ['enable', 'default_image_caption_provider_id', 'image_caption_prompt', 'provider_pool', 'wake_prefix', 'web_search', 'websearch_provider', 'websearch_tavily_key', 'websearch_bocha_key', 'websearch_brave_key', 'websearch_baidu_app_builder_key', 'websearch_firecrawl_key', 'websearch_exa_key', 'websearch_anysearch_key', 'websearch_deepseek_key', 'websearch_serpapi_key', 'web_search_link', 'display_reasoning_text', 'identifier', 'group_name_display', 'datetime_system_prompt', 'persona_pool', 'prompt_prefix', 'streaming_response', 'show_tool_use_status', 'show_tool_call_result', 'buffer_intermediate_messages', 'max_quoted_fallback_images', 'quoted_message_parser', 'unsupported_streaming_strategy', 'reachability_check', 'file_extract', 'proactive_capability', 'computer_use_runtime', 'computer_use_local_permissions', 'computer_use_require_admin', 'sandbox', 'image_compress_options']
+
+== DB prefs ==
+session_groups = {"val": {}}
+umop_config_routing = {"val": {"default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5": "c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca"}}
+abconf_mapping = {"val": {"c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca": {"path": "abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json", "name": "111111"}}}
+-- provider_perf rows --
+
+== congling config llm fields ==
+memory.embedding_provider_id = ""
+memory.llm_provider_id = "zhipu/glm-4-flash-250414"
+diary.llm_provider_id = ""
+proactive.llm_provider_id = ""

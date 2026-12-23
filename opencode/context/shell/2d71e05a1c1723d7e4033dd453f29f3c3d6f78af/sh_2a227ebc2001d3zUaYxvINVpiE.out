@@ -1,0 +1,34 @@
+CHANGELOG.md 969 **「每 15 秒两条数据库报错，记忆抽取停摆�?*
+main.py 1027 """查当前会话主模型的账户余额；/余额 all 看全部已启用�?""
+_conf_schema.json 369 "llm_provider_id": {
+_conf_schema.json 370 "description": "记忆抽取模型 ID",
+_conf_schema.json 371 "hint": "用于抽取原子记忆与生成摘要，留空用默认模�?,
+_conf_schema.json 1650 "llm_provider_id": {
+_conf_schema.json 1652 "hint": "留空用默认模�?,
+_conf_schema.json 1807 "llm_provider_id": {
+_conf_schema.json 1809 "hint": "留空用默认模�?,
+更新日志.md 62 **「每 15 秒两条数据库报错，记忆抽取停摆�?*
+更新日志.md 232 可记忆抽取是延后批量的，永远判不中，结果面板看得见但检索不到�?
+admin\__init__.py 134 return "当前会话没配主模�?
+core\config.py 78 "llm_provider_id": "",
+core\config.py 286 "llm_provider_id": "",
+core\config.py 301 "llm_provider_id": "",
+core\modelhub.py 25 "chat": "主回复、记忆抽取、反�?,
+memory\extractor.py 1 """记忆抽取：把一段聊天压成几条能长期用的事实�?
+memory\extractor.py 100 logger.warning(f"[congling] 记忆抽取调用失败: {exc_brief(exc)}")
+memory\extractor.py 160 provider_id = self.config.str("memory.llm_provider_id", "")
+memory\extractor.py 220 logger.warning("[congling] 记忆抽取返回不是合法 JSON")
+memory\maintenance.py 318 provider_id = self.config.str("memory.llm_provider_id", "")
+memory\profile.py 528 provider_id = self.config.str("memory.llm_provider_id", "")
+memory\service.py 245 provider_id = str(self.config.str("memory.llm_provider_id", "") or "")
+memory\service.py 630 logger.warning(f"[congling] 记忆抽取失败: {exc_brief(exc)}")
+night\state.py 640 记忆抽取是延后批量的，等它跑的时候人早就醒了，靠实时状态判�?
+night\state.py 650 # 记忆抽取时按区间判「这条是不是睡着时记的」就会重复算
+pages\fromling\app.1029c.js 3596 kind === "embedding" ? "（不走向量检索）" : "（用默认模型�?
+pages\fromling\app.1029c.js 3946 item("发现并修复「每 15 秒两条数据库报错，记忆抽取停摆」的问题",
+pages\fromling\app.js 3596 kind === "embedding" ? "（不走向量检索）" : "（用默认模型�?
+pages\fromling\app.js 3946 item("发现并修复「每 15 秒两条数据库报错，记忆抽取停摆」的问题",
+page_api\admin.py 189 "desc": "查当前会话主模型账户还剩多少钱；/余额 all 看全部提供商",
+qqext\qzone_autoreply.py 20 - 模型：跟 ``QzoneDaily.compose`` 一样的取法，先 ``memory.llm_provider_id``�?
+qqext\qzone_autoreply.py 465 provider_id = self.config.str("memory.llm_provider_id", "")
+qqext\qzone_daily.py 358 provider_id = self.config.str("memory.llm_provider_id", "")

@@ -1,0 +1,54 @@
+now 2026-12-23 16:59:32
+--- agent_runner: {"runner_type": "local", "config": {"model": {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["zhipu/glm-4-flash-250414", "zhipu/glm-z1-flash"], "request_max_retries": 2}, "persona": {"persona_id": "default", "safety_mode": true, "safety_mode_strategy": "system_prompt"}, "compression": {"max_turns": -1, "trim_turns": 1, "overflow_strategy": "llm_compress", "instruction": "", "keep_recent_ratio": 0.15, "provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_max_tokens": 128000}, "misc": {"max_steps": 128, "tool_schema_mode": "full", "tool_call_timeout": 120, "sanitize_context_by_modalities": false}}}
+--- subagent_orchestrator: {"main_enable": true, "remove_main_duplicate_tools": false, "router_system_prompt": "You are a task router. Your job is to chat naturally, recognize user intent, and delegate work to the most suitable subagent using transfer_to_* tools. Do not try to use domain tools yourself. If no subagent fits, respond directly.", "agents": []}
+--- persona (len 2): []
+--- db tables: ['platform_stats', 'provider_stats', 'conversations', 'persona_folders', 'personas', 'cron_jobs', 'preferences', 'platform_message_history', 'webchat_threads', 'platform_sessions', 'umo_aliases', 'umo_senders', 'attachments', 'api_keys', 'dashboard_trusted_devices', 'chatui_projects', 'session_project_relations', 'command_configs', 'command_conflicts', 'button_callbacks', 'sqlite_stat1']
+table conversations rows 15 cols ['created_at', 'updated_at', 'inner_conversation_id', 'conversation_id', 'platform_id', 'user_id', 'content', 'title', 'persona_id', 'token_usage']
+table preferences rows 21 cols ['created_at', 'updated_at', 'id', 'scope', 'scope_id', 'key', 'value']
+table platform_sessions rows 3 cols ['created_at', 'updated_at', 'inner_id', 'session_id', 'platform_id', 'creator', 'display_name', 'is_group']
+table session_project_relations rows 0 cols ['id', 'session_id', 'project_id']
+table command_configs rows 0 cols ['created_at', 'updated_at', 'handler_full_name', 'plugin_name', 'module_path', 'original_command', 'resolved_command', 'enabled', 'keep_original_alias', 'conflict_key', 'resolution_strategy', 'note', 'extra_data', 'auto_managed']
+--- rows of preferences
+[cron_jobs] 2026-12-17 01:42:04.882927 | 2026-12-23 04:08:07.542254 | 1 | a0736983-6064-44ff-93ff-ce67e5bbae00 | 灾变备份 | 将本地文件脱敏同步至github.com/gjhud/keeplive仓库 | active_agent | 0 12 * * * | Asia/Shanghai | {"session": "default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5", "note": "\u5c06\u672c\u5730\u6587\u4ef6\u8131\u654f\u540c\u6b65\u81f3github.com/gjhud/keeplive\u4ed3\u5e93", "persona_id": null, "provider_id": null, "run_at": "", "origin": "api"} | 1 | 1 | 0 | completed | 2026-12-23 04:00:00.112848 | 2026-12-24 04:00:00.000000 | None
+[sqlite_stat1] provider_stats | ix_provider_stats_provider_id | 11 11
+--- log lines 26837 size 2248043 mtime 16:58:42
+LOG [15:43:54.644] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+LOG [15:43:54.647] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+LOG [15:43:54.664] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+LOG [15:43:54.664] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+LOG [15:48:16.613] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_status
+LOG [15:48:16.623] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_sessions
+LOG [15:48:16.632] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+LOG [15:48:16.639] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_result
+LOG [15:48:16.649] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_new
+LOG [15:48:16.658] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_stop
+LOG [15:48:16.664] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+LOG [15:48:16.672] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+LOG [15:48:16.681] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+LOG [15:48:16.685] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+LOG [15:48:37.606] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_status
+LOG [15:48:37.617] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_sessions
+LOG [15:48:37.622] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+LOG [15:48:37.622] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_result
+LOG [15:48:37.643] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_new
+LOG [15:48:37.643] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_stop
+LOG [15:48:37.658] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+LOG [15:48:37.669] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+LOG [15:48:37.673] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+LOG [15:48:37.673] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+LOG _fmodel_src_CUE4ParseViewModel.cs   87035 2026/12/22 20:30:26
+LOG _fmodel_src_AesManagerViewModel.cs   4100 2026/12/22 20:30:24
+LOG   直接搜 "kards pak aes key" 或 "KARDS FModel key"
+LOG   FModel 4.4.4.0 对 KARDS 没有任何特判（已验证 FModel.exe 里
+LOG [16:24:44.522] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 复杂运算交给脚本。你是模型，不是计算器
+LOG 1. 复杂运算交给脚本。你是模型，不是计算器
+LOG [16:43:07.091] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+LOG [16:43:11.281] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+LOG [16:43:28.194] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+LOG [16:44:11.395] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：web_search_tavily，参数：{'query': 'KARDS pak file AES key FModel kards-Windows.pak encryption key', 'search_depth': 'advanced', 'max_results': 10}
+LOG [16:44:12.835] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：web_search_tavily，参数：{'query': '"kards" unreal pak "aes" key hex 64 FModel decrypt', 'max_results': 10}
+LOG [16:55:01.249] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我卡在这里了：IndexOffset + IndexSize 算出来越界 65331 字节，说明我对 footer 字段的解析粒度还不对。摘要提到桌面有份 24KB 的 `_compat.md` 和 FModel 源码，那里面应该有 UE pak 结构的
+LOG [16:57:46.667] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我先停下手里的解析，因为桌面正好有 FModel 的源码（`_fmodel_src_CUE4ParseViewModel .cs` 和 `_fmodel_src_AesManagerViewModel.cs`）。FModel 4.4.4.0 能解 KAR
+LOG [16:57:48.455] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'-i': 'true', 'path': 'C:\\Users\\Administrator\\Desktop\\_fmodel_src_AesManagerViewModel.cs', 'pattern': '0x6BA2E25A|TrailerSize|Index
+LOG [16:57:49.830] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_grep_tool，参数：{'-i': 'true', 'path': 'C:\\Users\\Administrator\\Desktop\\_fmodel_src_CUE4ParseViewModel.cs', 'pattern': 'TrailerSize|IndexHash|KeyVeri
+LOG [16:58:42.253] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] oc 怎么默认配置文件的主聊天模型是那个智谱**免费模型？

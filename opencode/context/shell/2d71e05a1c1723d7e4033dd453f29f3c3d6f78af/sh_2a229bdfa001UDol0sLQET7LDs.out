@@ -1,0 +1,32 @@
+providers)(
+---- 模型下拉：AstrBot 自带�?select
+provider 只会列对话模�?
+向量模型得自己取 ----
+function providerKind(path)
+/provider
+await get("page/providers")
+function providerSelectHtml(item)
+providerKind(item
+"（不走向量检索）" : "（用默认模型�?
+if (providerKind(item
+return providerSelectHtml(item)
+模型输出称谓被当作主�?
+修复后仅推进至实际送入模型的行
+route() 并启�?provider
+�?all 时面板会提示模型可能复述他人私密内容
+里面混着模型调用、用户消息解析、密钥读�?
+模型照着写成
+模型会同时收�?
+模型只会照着复述
+"模型需要知道现在几�?
+独立显卡最�?· 无显卡走模型 · 手机递减
+模型认不出是自己说的
+于是模型�?
+模型照抄�?
+这类句子模型只会照着复述
+�?6 小时内、访客每天一次、评�?id 不外泄给模型、点赞评论只能对动态流里的条目
+计划接三路：表情包库按文案检索、生图模型按语义现画、以及一个收集图�?
+真实模型的措辞、真�?QQ 的发布链路、厂商侧的缓存命中率
+------------------------ 模型
+"语音识别、语音合成、看图缺 provider 时会自动用它"
+同一个人的不同叫法（QQ �?/ 群名�?/ 模型抽出来的称呼）会各算一个主�?

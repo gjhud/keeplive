@@ -1,0 +1,16 @@
+copied data_v4.db 14950400
+copied data_v4.db-wal 15882632
+copied data_v4.db-shm 32768
+--- pref hits:
+count 0
+--- provider_stats max: (2085, '2026-12-23 09:01:41.265020')
+--- last 8 stats:
+(2085, '2026-12-23 09:01:41.265020', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2084, '2026-12-23 08:58:06.349606', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2083, '2026-12-23 07:53:08.677661', 'aborted', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2082, '2026-12-23 07:53:07.492627', 'aborted', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2081, '2026-12-23 07:18:17.054019', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2080, '2026-12-23 07:00:09.046709', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2079, '2026-12-23 06:05:16.310968', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+(2078, '2026-12-23 06:01:42.956461', 'completed', 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'openai-responses_1/sensenova-6.8-flash-lite', 'sensenova-6.8-flash-lite')
+--- stats since 2026-12-23 11:00 by provider:

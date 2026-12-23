@@ -1,0 +1,66 @@
+
+Directory                                          Name                         Length LastWriteTime      
+---------                                          ----                         ------ -------------      
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork check_plugin_data_cfg.py       1532 2026/12/23 17:09:49
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork scan_ui_labels.py               707 2026/12/23 17:09:34
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_user_all.py               1173 2026/12/23 17:08:36
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_conv_roles.py             1040 2026/12/23 17:05:16
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork show_backups.py                1094 2026/12/23 17:05:06
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork check_stats_now.py             1080 2026/12/23 17:04:34
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork scan_glm_refs.py               1484 2026/12/23 17:04:34
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_user_msgs.py              1352 2026/12/23 17:03:58
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork show_full_config.py            1200 2026/12/23 17:03:43
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_conv_tail.py               989 2026/12/23 17:03:22
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork search_conv_model.py           1431 2026/12/23 17:02:55
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork check_db_wal.py                1476 2026/12/23 17:02:03
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork scan_model_configs.py          1411 2026/12/23 17:01:34
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork scan_provider_log.py           1119 2026/12/23 17:01:22
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork inspect_abconf.py              1529 2026/12/23 16:59:56
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork inspect_provider_use.py        2747 2026/12/23 16:59:28
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork inspect_config.py              1296 2026/12/23 16:59:05
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork restart_clean_astrbot.py       4962 2026/12/23 11:18:50
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork smoke_clicker_fix.py           4191 2026/12/23 9:15:33 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork list_astr_users.py              871 2026/12/23 9:13:34 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork astr_conv_120_160.txt         67331 2026/12/23 9:12:27 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_astr_mid.py               2508 2026/12/23 9:12:24 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork astr_conv_tail.txt            30214 2026/12/23 9:08:16 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_astr_tail.py              2008 2026/12/23 9:08:12 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork scan_astr_conv.py              1330 2026/12/23 9:07:53 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork astr_conv_dump.txt           598240 2026/12/23 9:07:47 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_astr_conv.py              1188 2026/12/23 9:07:43 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork query_astr_convs.py             834 2026/12/23 9:07:25 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork check_v4db.py                   982 2026/12/23 9:07:03 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork flatten_recovered.py            697 2026/12/23 9:05:23 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork rawcheck.py                     689 2026/12/23 9:03:11 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork show_edit.py                    778 2026/12/23 9:02:59 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_recovered.out.txt        42056 2026/12/23 9:02:04 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork dump_recovered.py              1019 2026/12/23 9:01:58 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork show_34050.py                   734 2026/12/23 9:01:41 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork extract_timeline.py            1188 2026/12/23 9:01:14 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork grep_recovered.py              1069 2026/12/23 9:00:00 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork recover_oldtool.py             1431 2026/12/23 8:59:09 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_content.py       1893 2026/12/23 8:58:56 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_range.py         1513 2026/12/23 8:58:50 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_early.py         2038 2026/12/23 8:58:40 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_parts2.py        1552 2026/12/23 8:58:30 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_parts.py         1219 2026/12/23 8:58:23 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_tables.py         679 2026/12/23 8:58:14 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_session.py        870 2026/12/23 8:58:08 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_msgs.py           979 2026/12/23 8:58:00 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_opencode_db.py             414 2026/12/23 8:57:49 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork test_lineno.py                  577 2026/12/23 8:57:24 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork find_bilikards_snapshots.py    1567 2026/12/23 8:56:45 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_line.py          547 2026/12/23 8:54:12 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_dump.py          609 2026/12/23 8:53:16 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_count.py        1388 2026/12/23 8:52:02 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_err.py           990 2026/12/23 8:51:09 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_log5.py         1083 2026/12/23 8:49:18 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_log4.py         1319 2026/12/23 8:48:56 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_log3.py         2015 2026/12/23 8:48:00 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_log2.py         1435 2026/12/23 8:47:21 
+C:\Users\Administrator\AppData\Local\Temp\2\wbwork diag_bilikards_reload_log.py   1160 2026/12/23 8:46:54 
+                                                   recovered_flat                      2026/12/23 9:05:27 
+                                                   recovered                           2026/12/23 8:59:10 
+
+
+

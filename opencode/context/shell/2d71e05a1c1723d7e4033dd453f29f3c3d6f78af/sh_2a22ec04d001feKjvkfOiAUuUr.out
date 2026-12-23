@@ -1,0 +1,17 @@
+== kv ==
+KEY: models-dev:v7:catalog:meta | len 169 | {"updatedAt":1798017245515,"version":"2.5.1","digest":"600f62d42f609afa4d2a96fb28b9768c82e3fb892807288dc6e83e3b95b35332","etag":"W/\"600f62d42f609afa4d2a96fb28b9768c\""}
+KEY: models-dev:v7:catalog | len 865058 | {"updatedAt":1798010327818,"digest":"600f62d42f609afa4d2a96fb28b9768c82e3fb892807288dc6e83e3b95b35332","version":"2.5.1","base":"H4sIAAAAAAAACux9a3PcRpLgX0HokybOAFGFtz8tKcu2wqSsEWXN7m1sTIBNiMSxG+hBo2lxNvzfLwrPKnRVASi8m7iI2zEaWdlNZVa+H//9v2/84Fv45sf/fePfv/nxjR9
+KEY: migration.v1-v2 | len 21 | {"phase":"completed"}
+KEY: websearch:provider | len 8 | "random"
+
+== session models ==
+   (None, 3)
+   ('{"id":"intern-s2","providerID":"duanyan"}', 1)
+   ('{"id":"deepseek-v4.1-flash-free","providerID":"opencode"}', 1)
+
+== recent sessions ==
+   ses_dea84a78bffeUB5ab3SeSAqGMV | {"id":"deepseek-v4.1-flash-free","providerID":"opencode"} | AstrBot 部署
+   ses_dbfc4a168ffekRerW4hSASPPd0 | {"id":"intern-s2","providerID":"duanyan"} | Inference exceeds tpm/rpm limit
+   ses_db1e15ee5ffeVG8RFrJtbIlcjf | None | AstrBot ↔ OpenCode
+   ses_de8092807fferAIUgutoQdaxMW | None | AstrBot ↔ OpenCode
+   ses_de80f59d6ffeZ18hdqaeiWxi7c | None | AstrBot Bridge Test

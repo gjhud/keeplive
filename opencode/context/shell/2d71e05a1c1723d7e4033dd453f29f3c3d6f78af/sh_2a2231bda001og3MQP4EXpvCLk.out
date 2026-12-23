@@ -1,0 +1,21 @@
+== index-B2wxV3Ox.js fallback_provider_ids @ 61436
+:{"description":"プロキシアドレス"}}}},"ai":{"description":"モデ�?,"hint":"組み込みエージェントが使用する会話モデルと、共通の画像説明モデル・音声モデルを設定します�?,"agent_runner":{"config":{"model":{"provider_id":{"description":"デフォルト会話モデル","hint":"空欄の場合は最初のモデルを使用します�?},"fallback_provider_ids":{"description":"フォールバック会話モデル一�?,"hint":"メインの会話モデルへのリクエストが失敗した場合、これらの会話モデルへ順番に切り替えます�?},"request_max_retries":{"description":"リクエストの最大再試行回数","hint":"1 回のモデルリクエストで再試行可能なエラーが発生した場合の最大試行回数です�?}}}},"provider_settings":{"default_image_caption_provider_id":{"descri
+
+== index-Bs76R583.js fallback_provider_ids @ 51011
+description":"超时时间（秒�?},"proxy":{"description":"代理地址"}}}},"ai":{"description":"模型","hint":"配置内置 Agent 使用的对话模型，以及通用的图片转述、语音模型�?,"agent_runner":{"config":{"model":{"provider_id":{"description":"对话模型","hint":"留空时使用第一个模�?},"fallback_provider_ids":{"description":"回退对话模型","hint":"主对话模型请求失败时，按顺序切换到这些对话模型�?},"request_max_retries":{"description":"异常重试次数","hint":"单次模型请求遇到可重试错误时的最大尝试次数�?}}}},"provider_settings":{"default_image_caption_provider_id":{"description":"图片转述模型","hint":"当对话模型不支持图片输入时，调用图片转述模型来获得图片描
+
+== index-Bs76R583.js 对话模型 @ 35439
+or:"同步失败: {error}",tokenHelp:"如何获取 ModelScope 访问令牌？点击右侧按钮查看说�?}},Zi={title:Oi,subtitle:Wi,tooltip:qi,tabs:Gi,mcpServers:Vi,functionTools:ji,marketplace:Qi,dialogs:Ji,messages:Xi,syncProvider:Yi},eo="模型提供�?,to="可以在“对话”中配置对话模型。此外，“Agent 执行器”包含了 Dify、Coze、阿里云百炼应用等第三方服务的集成�?,io={title:"模型提供�?,settings:"设置",addProvider:"新增模型提供�?,deleteProvider:"删除模型提供�?,selectHint:"请选择一个模型提供商",providerType:"提供商类�?,tabs:{all:"全部",chatCompletion:"对话",decision:"判断",speechToText:"语音转文�?,textToSpeech:"文字转语
+
+== index-Bs76R583.js 回退对话模型 @ 51050
+iption":"代理地址"}}}},"ai":{"description":"模型","hint":"配置内置 Agent 使用的对话模型，以及通用的图片转述、语音模型�?,"agent_runner":{"config":{"model":{"provider_id":{"description":"对话模型","hint":"留空时使用第一个模�?},"fallback_provider_ids":{"description":"回退对话模型","hint":"主对话模型请求失败时，按顺序切换到这些对话模型�?},"request_max_retries":{"description":"异常重试次数","hint":"单次模型请求遇到可重试错误时的最大尝试次数�?}}}},"provider_settings":{"default_image_caption_provider_id":{"description":"图片转述模型","hint":"当对话模型不支持图片输入时，调用图片转述模型来获得图片描述。留空代表不使用�?},"image_capt
+
+== index-BuNqbOFW.js fallback_provider_ids @ 81145
+hint":"Configure the built-in Agent's chat models and shared image caption and speech models.","agent_runner":{"config":{"model":{"provider_id":{"description":"Chat Model","hint":"Uses the first model when left empty"},"fallback_provider_ids":{"description":"Fallback Chat Models","hint":"Try these chat models in order when the primary model request fails."},"request_max_retries":{"description":"Retries on Error","hint":"Maximum attempts for a single model request when retryable errors occur."}}}}
+
+== index-C_6nve1l.js fallback_provider_ids @ 82642
+аботать напрямую, но некоторые плагины всё равно зависят от этих настроек.","agent_runner":{"config":{"model":{"provider_id":{"description":"Модель чата","hint":"Если поле пустое, используется первая доступная модель"},"fallback_provider_ids":{"description":"Резервные модели чата","hint":"Если запрос к основной модели завершится ошибкой, эти модели будут использоваться по порядку."},"request_max_retries":{"description":"Повторы при ошибках","hint":"Максимальное число попыток одного запроса модели
+
+== ProviderSelectMenu-QxxHJoZl.js select_provider @ 120921
+._special)==="sender_id"?(d(),R(qo,{key:1,"model-value":e.modelValue,readonly:!!((B=e.itemMeta)!=null&&B.readonly),"onUpdate:modelValue":p},null,8,["model-value","readonly"])):((E=e.itemMeta)==null?void 0:E._special)==="select_provider"?(d(),R(Dt,{key:2,"model-value":e.modelValue,"onUpdate:modelValue":p,"provider-type":"chat_completion"},null,8,["model-value"])):((w=e.itemMeta)==null?void 0:w._special)==="select_provider_stt"?(d(),R(Dt,{key:3,"model-value":e.modelValue,"onUpdate:modelValue"
+

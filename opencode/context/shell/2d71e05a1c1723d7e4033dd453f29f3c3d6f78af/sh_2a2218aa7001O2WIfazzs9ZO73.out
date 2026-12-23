@@ -1,0 +1,24 @@
+61     def _provider_line_safe(text: str) -> str:
+65     async def _account_of(self, provider: Any) -> Any:
+66         """�?AstrBot �?provider 快照出一�?Account�?
+71             config = getattr(provider, "provider_config", {}) or {}
+74                 model = str(provider.get_model() or "")
+77             provider_id = str(config.get("id") or model or "提供�?)
+78             client = getattr(provider, "client", None)
+79             base_url = str(getattr(client, "base_url", None) or config.get("api_base") or "")
+81                 key = provider.get_current_key()
+85                 provider_id=provider_id,
+89                 headers=dict(getattr(provider, "request_headers", {}) or {}),
+90                 proxy=config.get("proxy") or None,
+108                 providers = context.get_all_providers() or []
+110                 providers = []
+111             for provider in providers:
+112                 account = await self._account_of(provider)
+117                     lines.append(f"{account.provider_id}：{self._provider_line_safe(result.text)}")
+119                     lines.append(f"{account.provider_id}：查询失�?)
+123             resolver = getattr(context, "get_using_provider_async", None)
+126                 provider = await resolver(umo=umo)
+128                 provider = context.get_using_provider(
+133         if provider is None:
+136         account = await self._account_of(provider)
+143         return f"{account.provider_id}：{self._provider_line_safe(result.text)}"

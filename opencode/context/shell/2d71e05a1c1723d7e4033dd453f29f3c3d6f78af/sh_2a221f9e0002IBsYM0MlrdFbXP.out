@@ -1,0 +1,7 @@
+所在位置 行:2 字符: 72
++ ... ecute(\"select id,updated_at,scope,scope_id,key,substr(value,1,300) f ...
++                                                                 ~
+参数列表中缺少参量。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+ 
