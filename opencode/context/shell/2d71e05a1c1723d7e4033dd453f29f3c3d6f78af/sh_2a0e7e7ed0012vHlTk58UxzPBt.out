@@ -1,0 +1,15 @@
+
+ProcessId ParentProcessId Name           Cmd                                                                                                                                                             
+--------- --------------- ----           ---                                                                                                                                                             
+     5496            7100 python.exe     "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.
+     4472            5496 python.exe     "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe"  C:\Users\Administrator\Documents\默认项目\local_embedding\server.py 
+    16348           16340 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\Users\Administrator\Documents\默认项目\k
+    17480           16348 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -Version 5.1 -s -NoLogo -NoProfile                                                                  
+    15376           16348 astrbot.exe    "C:\Users\Administrator\.local\bin\astrbot.exe" run                                                                                                             
+    12600           15376 python.exe     "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run                                
+     5368           12600 python.exe     "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run           
+     7416            5380 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name 
+     4132            5380 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-ChildItem \"C:\Users\Administrator\Documents\默认项目\d
+
+
+

@@ -1,0 +1,39 @@
+now 2026-12-23 11:18:14
+main 181889 12-23 09:23:10
+bilikards main.py compile OK
+pycache under plugins:
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__ 4 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\src\driver\__pycache__ 4 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\src\__pycache__ 9 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\admin\__pycache__ 5 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\capability\__pycache__ 4 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\commands\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\core\__pycache__ 23 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\humanize\__pycache__ 6 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\memory\__pycache__ 19 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\night\__pycache__ 12 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\page_api\__pycache__ 10 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\__pycache__ 7 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\qqext\__pycache__ 13 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_life\tools\search\search_toolkit\__pycache__ 8 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_life\__pycache__ 29 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\adapts\__pycache__ 5 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\api\__pycache__ 3 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\core\readers\__pycache__ 5 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\core\__pycache__ 6 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\tools\handlers\__pycache__ 5 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\tools\__pycache__ 3 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\__pycache__ 1 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_vote\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__pycache__ 14 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\kards_match\__pycache__ 3 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__ 2 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\qwenwork_bridge\__pycache__ 3 files
+  C:\Users\Administrator\Documents\默认项目\data\plugins\watchmode\__pycache__ 3 files
+log lines 195 mtime 11:17:49
+71 [11:16:58.844] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+72 [11:16:59.282] [Core] [INFO] [bilikards.main:34]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=181889
+79 [11:16:59.336] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search

@@ -1,0 +1,21 @@
+now 11:19:31
+log lines 189
+plugins loaded: 13 | failed/import errors: 0 | ERRO lines: 0
+--- last 6 lines
+[11:19:23.239] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[11:19:25.266] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\
+[11:19:25.266] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[11:19:25.281] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[11:19:26.090] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[11:19:28.113] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4480 LLMs from https://models.dev/api.json.
+bilikards 181889 12-23 09:23:10
+clicker 13168 12-23 09:15:18
+[2026-12-23 11:19:02] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:19:02] [INFO] 已拉起 AstrBot，PID=3776
+[2026-12-23 11:19:25] [INFO] AstrBot 启动成功，WebUI 端口可用
+
+ProcessId CreationDate       
+--------- ------------       
+     3776 2026/12/23 11:19:02
+
+

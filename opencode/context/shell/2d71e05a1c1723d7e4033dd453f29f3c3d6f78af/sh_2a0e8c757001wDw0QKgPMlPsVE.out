@@ -1,0 +1,51 @@
+now: 2026-12-23 11:19:00
+keepalive pids: ['16348']
+before astrbot pids: [15376, 12600, 5368]
+taskkill 15376 rc= 0
+taskkill 12600 rc= 128
+taskkill 5368 rc= 128
+after kill pids: []
+removed: C:\Users\Administrator\Documents\默认项目\__pycache__ files= 1
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker\__pycache__ files= 4
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\src\__pycache__ files= 9
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_computer_use\src\driver\__pycache__ files= 4
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\admin\__pycache__ files= 5
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\capability\__pycache__ files= 4
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\commands\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\core\__pycache__ files= 23
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\humanize\__pycache__ files= 6
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\memory\__pycache__ files= 19
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\night\__pycache__ files= 12
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\page_api\__pycache__ files= 10
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\__pycache__ files= 7
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\qqext\__pycache__ files= 13
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_life\__pycache__ files= 29
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_life\tools\search\search_toolkit\__pycache__ files= 8
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\__pycache__ files= 1
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\adapts\__pycache__ files= 5
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\api\__pycache__ files= 3
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\core\__pycache__ files= 6
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\core\readers\__pycache__ files= 5
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\tools\__pycache__ files= 3
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_playwright_tools\tools\handlers\__pycache__ files= 5
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_vote\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__pycache__ files= 14
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\kards_match\__pycache__ files= 3
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__ files= 2
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\qwenwork_bridge\__pycache__ files= 3
+removed: C:\Users\Administrator\Documents\默认项目\data\plugins\watchmode\__pycache__ files= 3
+cleaned pycache dirs=32 files=217
+remaining pycache dirs after clean: 0
+waiting for keepalive relaunch ...
+relaunch ok=True pids=[3776, 13252, 15332] port6185=True elapsed_check=11:19:25
+new log lines: 188
+  16 [11:19:15.661] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+  17 [11:19:15.693] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+  71 [11:19:20.159] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+  72 [11:19:20.744] [Core] [INFO] [bilikards.main:34]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=181889
+  79 [11:19:20.805] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+new pycache dirs after relaunch: 29
+DONE 2026-12-23 11:19:26

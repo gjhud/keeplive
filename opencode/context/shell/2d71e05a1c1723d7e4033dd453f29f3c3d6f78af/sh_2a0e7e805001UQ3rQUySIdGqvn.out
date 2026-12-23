@@ -1,0 +1,88 @@
+
+Directory                                                                 Name                                        Length LastWriteTime      
+---------                                                                 ----                                        ------ -------------      
+                                                                          .git                                               2026/12/23 9:15:00 
+                                                                          assets                                             2026/12/13 18:33:39
+                                                                          backups                                            2026/12/22 16:39:36
+                                                                          data                                               2026/12/20 0:48:14 
+                                                                          diag_out                                           2026/12/20 19:35:43
+                                                                          fonts                                              2026/11/28 19:50:49
+                                                                          tests                                              2026/12/13 14:43:04
+                                                                          tools                                              2026/11/26 15:46:17
+                                                                          update_log                                         2026/11/26 15:46:17
+                                                                          views                                              2026/11/28 19:26:49
+                                                                          __pycache__                                        2026/12/23 11:09:53
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              .gitignore                                  76     2026/11/26 15:46:17
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              bili_fetch.py                               5402   2026/11/26 15:46:17
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              card_adversarial_search.py                  42152  2026/12/23 8:59:02 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              card_art_source.py                          2888   2026/12/22 0:58:17 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              card_crop.py                                22756  2026/11/28 14:56:19
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              card_template.py                            45491  2026/12/18 16:12:18
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              CHANGELOG.md                                35587  2026/12/12 16:18:03
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              CHANGELOG_return.txt                        942    2026/12/14 9:23:07 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              data_paths.py                               4308   2026/12/16 8:00:44 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_cards.json                             328010 2026/12/18 9:29:15 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_cards.json.bak.zouaves_20261214_085925 441887 2026/12/9 9:33:41  
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_code.py                                18468  2026/12/13 14:40:45
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_image.py                               49113  2026/12/18 22:09:55
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_image.py.bak_deckimg_20261215          43192  2026/12/13 18:33:48
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              deck_image.py.bak_workspace_20261215        43192  2026/12/13 18:33:48
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              diy_card.py                                 11219  2026/12/7 14:22:49 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              dynamic_fetch.py                            35471  2026/12/12 12:52:35
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              dynamic_render.py                           4706   2026/11/26 15:46:17
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              help.txt                                    12057  2026/11/28 23:39:57
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              main.py                                     181889 2026/12/23 9:23:10 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              main.py.bak_deckimg_20261215                130844 2026/12/14 9:24:59 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              manual_deck.py                              59942  2026/12/17 10:21:51
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              media_cache.py                              10266  2026/11/26 15:46:17
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              metadata.yaml                               625    2026/11/28 23:10:39
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              README.md                                   34541  2026/11/30 14:48:09
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              rebuild_art_cache.py                        3728   2026/12/22 1:03:07 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              rebuild_cache.py                            978    2026/12/20 16:19:55
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              requirements.txt                            36     2026/11/26 15:46:17
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              test_adversarial.py                         6850   2026/12/22 8:06:51 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              UPDATE_LOG_20261221.txt                     5509   2026/12/21 1:34:54 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              web_api.py                                  45073  2026/12/7 14:25:39 
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              _conf_schema.json                           1293   2026/11/26 18:12:30
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards              __init__.py                                 41     2026/11/26 15:46:17
+                                                                          __pycache__                                        2026/12/23 11:09:48
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker FIRED_LOG.md                                5537   2026/12/22 11:03:54
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py                                     13168  2026/12/23 9:15:18 
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_asyncfix_20261222_211140        8513   2026/12/22 14:47:53
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_docfix_20261222_144747          8501   2026/12/22 9:57:34 
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_fallback_20261222_213235        10753  2026/12/22 21:28:48
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_inject_20261222_222039          12506  2026/12/22 21:55:07
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_keep_20261222_212817            10714  2026/12/22 21:24:38
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_shotfix_20261222_212359         8519   2026/12/22 21:11:41
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_shotpath_20261222_215426        11841  2026/12/22 21:52:44
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_shotpos_20261223_091502         12881  2026/12/22 22:22:10
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker main.py.bak_toolmode_20261222_215235        11156  2026/12/22 21:32:59
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker metadata.yaml                               444    2026/12/22 9:53:07 
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker shot.py                                     9619   2026/12/22 21:28:24
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker shot.py.bak_keep_20261222_212817            9397   2026/12/22 21:24:21
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker shot.py.bak_shotfix_20261222_212359         5714   2026/12/22 10:32:54
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker uia.py                                      9331   2026/12/22 10:40:38
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker winui.py                                    17017  2026/12/23 9:15:08 
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker winui.py.bak_fallback_20261222_213235       11866  2026/12/22 10:11:05
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker winui.py.bak_inject_20261222_222039         13007  2026/12/22 21:32:50
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker winui.py.bak_shotpos_20261223_091502        16474  2026/12/22 22:23:35
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker _conf_schema.json                           2      2026/12/22 10:12:44
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_clicker __init__.py                                 24     2026/12/22 9:57:44 
+
+
+
+[2026-12-23 08:53:41] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 08:53:41] [INFO] 已拉起 AstrBot，PID=1436
+[2026-12-23 08:54:18] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 09:31:39] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 09:31:39] [INFO] 已拉起 AstrBot，PID=3268
+[2026-12-23 09:32:09] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 10:06:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 10:06:26] [INFO] 已拉起 AstrBot，PID=8440
+[2026-12-23 10:07:06] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:09:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:09:26] [INFO] 已拉起 AstrBot，PID=8344
+[2026-12-23 11:10:00] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:16:43] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:16:43] [INFO] 已拉起 AstrBot，PID=15376
+[2026-12-23 11:17:04] [INFO] AstrBot 启动成功，WebUI 端口可用

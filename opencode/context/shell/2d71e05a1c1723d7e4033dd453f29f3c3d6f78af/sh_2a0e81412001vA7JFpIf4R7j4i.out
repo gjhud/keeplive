@@ -1,0 +1,20 @@
+
+
+ProcessId   : 16348
+CommandLine : "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPoli
+              cy Bypass -File C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1 
+
+
+
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         6185          5368
+
+
+[2026-12-23 11:09:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:09:26] [INFO] 已拉起 AstrBot，PID=8344
+[2026-12-23 11:10:00] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:16:43] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:16:43] [INFO] 已拉起 AstrBot，PID=15376
+[2026-12-23 11:17:04] [INFO] AstrBot 启动成功，WebUI 端口可用
