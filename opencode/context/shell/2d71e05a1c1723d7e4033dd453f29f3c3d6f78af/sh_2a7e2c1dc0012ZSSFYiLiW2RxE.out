@@ -1,0 +1,18 @@
+listening=False logsize=4081 mtime=12/24/2026 19:50:04
+
+  Id       CPU WorkingSet64
+  --       --- ------------
+7364 11.109375    231137280
+
+
+
+now 19:50:05 bytes 4081
+02.881] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_congling ...
+[19:50:03.654] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+[19:50:03.662] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+[19:50:03.662] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+[19:50:03.824] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by ��ˮ & ��ɽ: �����԰桿�ٷ�Ⱥ 577084969 / 951213204����籿�ʼ�����ѡ������졹�������ˡ����˻�������־���ࡢ��ּ��ᵭ���ĳ��ڼ��䣨�������� / �øж� / �û����� / �����ϵ����������Ϣ�������ϲ�ת��/����/��Ƭ/����������ҹ���Σ����ۻ�˯������˯�߽׶Ρ�ֻ�� REM ���Σ����ռǣ��ز�ֻ������ʵ�������Σ����������ˣ��������㣩��ʵ�ò�ѯ���߼���QQ ��չ���ռ�˵˵��ͼ / ���Ѷ�̬ / ���۵��� / ǩ�� / ���Ͽ� / ��ͷ�񣩣���һ���׿��ӻ�������塣���ж��������������ͼ���ɰѼ��仭����ͼ�����汾��ַ������ٷ�Ⱥ��ȡ��
+[19:50:03.824] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[19:50:03.864] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[19:50:04.493] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+

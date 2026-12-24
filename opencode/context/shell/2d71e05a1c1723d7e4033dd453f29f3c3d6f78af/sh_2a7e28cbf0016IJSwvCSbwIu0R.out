@@ -1,0 +1,28 @@
+log size=571 mtime=12/24/2026 19:48:13
+
+  Id ProcessName      CPU WorkingSet64 StartTime           Responding
+  -- -----------      --- ------------ ---------           ----------
+5604 astrbot            0      3878912 2026/12/24 19:47:40       True
+7364 python      7.421875    146571264 2026/12/24 19:47:42       True
+7432 python      0.015625      3186688 2026/12/24 19:47:41       True
+
+
+
+
+  Id      CPU WorkingSet64
+  --      --- ------------
+5604        0      3878912
+7364      8.5    168165376
+7432 0.015625      3186688
+
+
+
+
+LocalAddress LocalPort RemoteAddress RemotePort       State
+------------ --------- ------------- ----------       -----
+0.0.0.0          51049 0.0.0.0                0       Bound
+127.0.0.1        51049 127.0.0.1          51048 Established
+127.0.0.1        51048 127.0.0.1          51049 Established
+
+
+

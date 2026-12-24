@@ -1,0 +1,34 @@
+now=19:51:33 listening=True
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         6185          4060
+
+
+
+
+  Id StartTime          
+  -- ---------          
+9116 2026/12/24 19:50:09
+
+
+
+log bytes 20108 lines 189 mtime 19:51:32
+[19:51:23.920] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+[19:51:23.921] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+[19:51:23.922] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+[19:51:23.924] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+[19:51:23.924] [bilikards] [INFO] [bilikards.deck_image:1134]: ͼƬ������ɨ��ɾ�� 5 ���ļ����ͷ� 1.0 MB
+[19:51:24.070] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\Ĭ����Ŀ\data\knowledge_base\kb.db
+[19:51:28.186] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[19:51:28.238] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[19:51:28.291] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\
+[19:51:29.242] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[19:51:31.329] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stack
+[19:51:31.329] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[19:51:31.372] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[19:51:32.902] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+--- markers ---
+loading plugins 13 | failed/traceback/ERRO: 0
+   [19:51:29.242] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+   [19:51:31.329] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.

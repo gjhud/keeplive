@@ -1,0 +1,24 @@
+now 19:49:25
+===== astrbot.log size 571 mtime 19:48:13
+
+     ___           _______.___________..______      .______     ______   .___________.
+    /   \         /       |           ||   _  \     |   _  \   /  __  \  |           |
+   /  ^  \       |   (----`---|  |----`|  |_)  |    |  |_)  | |  |  |  | `---|  |----`
+  /  /_\  \       \   \       |  |     |      /     |   _  <  |  |  |  |     |  |
+ /  _____  \  .----)   |      |  |     |  |\  \----.|  |_)  | |  `--'  |     |  |
+/__/     \__\ |_______/       |__|     | _| `._____||______/   \______/      |__|
+
+Welcome to AstrBot CLI!
+AstrBot CLI version: 4.29.4
+
+===== astrbot.err.log size 0 mtime 19:47:39
+
+
+ProcessId ParentProcessId Name        Cmd                                                                                                                                                   
+--------- --------------- ----        ---                                                                                                                                                   
+     5604            4344 astrbot.exe "C:\Users\Administrator\.local\bin\astrbot.exe" run                                                                                                   
+     7432            5604 python.exe  "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run                      
+     7364            7432 python.exe  "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+

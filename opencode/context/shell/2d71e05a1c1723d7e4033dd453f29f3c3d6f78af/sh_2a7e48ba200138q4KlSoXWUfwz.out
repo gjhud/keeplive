@@ -1,0 +1,31 @@
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                         
+--------- --------------- ----           ------------        ---                                                                                                                                         
+     4344            1440 powershell.exe 2026/12/24 19:43:59 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\Ĭ����Ŀ\keepalive_astrbot.ps1" 
+     9116            4344 astrbot.exe    2026/12/24 19:50:09 "C:\Users\Administrator\.local\bin\astrbot.exe" run                                                                                         
+     8812            9116 python.exe     2026/12/24 19:50:09 "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run            
+     4060            8812 python.exe     2026/12/24 19:50:09 "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot
+     7264            6208 powershell.exe 2026/12/24 19:51:42 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-CimInstance Win32_Process -Filt
+
+
+
+--- keepalive tail ---
+[2026-12-24 19:49:40] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+[2026-12-24 19:49:40] [WARN] 初始拉起 AstrBot 未成功
+[2026-12-24 19:50:05] [WARN] WebUI 端口 6185 连续 3 次无响应，强制重启...
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=5604
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=7432
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=7364
+[2026-12-24 19:50:09] [INFO] 已拉起 AstrBot，PID=9116
+[2026-12-24 19:51:34] [INFO] AstrBot 启动成功，WebUI 端口可用
+--- astrbot log tail (bytes 20357) ---
+[19:51:28.291] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\
+[19:51:29.242] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[19:51:31.329] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stack
+[19:51:31.329] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[19:51:31.372] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[19:51:32.902] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[19:51:36.037] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4485 LLMs from https://models.dev/api.json.
+[19:51:42.534] [astrbot_plugin_congling] [INFO] [memory.maintenance:72]: [congling] ����ͼƬ���� 3 �������� 7 �죩
+ERRO/fail: 0
+Selected default chat model: ['[19:51:23.582] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider']
