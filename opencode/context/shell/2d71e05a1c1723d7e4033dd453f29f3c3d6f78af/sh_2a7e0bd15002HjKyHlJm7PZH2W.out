@@ -1,0 +1,52 @@
+===== keepalive.log (mtime 12/24/2026 19:47:33)
+[2026-12-23 10:06:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 10:06:26] [INFO] 已拉起 AstrBot，PID=8440
+[2026-12-23 10:07:06] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:09:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:09:26] [INFO] 已拉起 AstrBot，PID=8344
+[2026-12-23 11:10:00] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:16:43] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:16:43] [INFO] 已拉起 AstrBot，PID=15376
+[2026-12-23 11:17:04] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:19:02] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:19:02] [INFO] 已拉起 AstrBot，PID=3776
+[2026-12-23 11:19:25] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 15:46:41] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-24 15:46:41] [INFO] 已拉起 AstrBot，PID=3996
+[2026-12-24 15:47:22] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 17:53:17] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-24 17:53:18] [INFO] 已拉起 AstrBot，PID=8
+[2026-12-24 17:54:03] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 19:47:08] [ERROR] 注册自重启任务失败：任务 XML 包含格式不正确或超出范围的值。
+
+(7,27):Interval:PT30S
+[2026-12-24 19:47:14] [INFO] 后台心跳作业已启动
+[2026-12-24 19:47:14] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-24 19:47:14] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-24 19:47:33] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+===== restart_astrbot.log (mtime 12/23/2026 11:16:38)
+[09:31:36] 已备份 bilikards -> C:\Users\Administrator\Desktop\备份\bilikards_bak_20261223_093133
+[09:31:36] 待清理 pycache 目录：11 个
+[09:31:36] 停止 AstrBot 进程：1436, 10612, 15428
+[10:06:16] 已备份 bilikards -> C:\Users\Administrator\Desktop\备份\bilikards_bak_20261223_100615
+[10:06:16] 待清理 pycache 目录：11 个
+[10:06:17] 停止 AstrBot 进程：3268, 12764, 7308
+[11:16:38] 已备份 bilikards -> C:\Users\Administrator\Desktop\备份\bilikards_bak_20261223_111637
+[11:16:38] 待清理 pycache 目录：11 个
+[11:16:38] 停止 AstrBot 进程：8344, 9080, 5656
+===== astrbot.err.log (mtime 12/24/2026 17:54:01)
+[2026-12-24 17:54:01 +0800] [9980] [INFO] Running on http://127.0.0.1:6185 (CTRL + C to quit)
+===== astrbot.log tail (raw gbk)
+lines 189
+[17:53:57.122] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+[17:53:57.123] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+[17:53:57.169] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\榛樿椤圭洰\data\knowledge_base\kb.db
+[17:53:59.041] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[17:53:59.057] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[17:53:59.072] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\dist
+[17:53:59.652] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[17:54:01.675] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be written to C:\Users\
+[17:54:01.675] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[17:54:01.691] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[17:54:02.548] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[17:54:05.031] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4485 LLMs from https://models.dev/api.json.

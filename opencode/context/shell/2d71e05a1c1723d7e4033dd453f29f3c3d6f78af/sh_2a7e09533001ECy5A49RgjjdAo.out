@@ -1,0 +1,25 @@
+
+  Id ProcessName StartTime           Path                                                                                        
+  -- ----------- ---------           ----                                                                                        
+2444 powershell  2026/12/24 19:43:59 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe                                   
+4000 powershell  2026/12/24 19:43:59 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe                                   
+4344 powershell  2026/12/24 19:43:59 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe                                   
+5648 powershell  2026/12/24 19:47:13 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe                                   
+6464 powershell  2026/12/24 19:47:23 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE                                   
+5256 python      2026/12/24 19:47:06 C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+6156 python      2026/12/24 19:44:09 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe              
+6240 python      2026/12/24 19:44:09 C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+8384 python      2026/12/24 19:47:06 C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe              
+
+
+
+
+.keepalive_heartbeat | 12/24/2026 19:47:20 | heartbeat=2026-12-24T19:47:19.8822870+08:00 pid=5648
+keepalive.pid | 11/26/2026 15:51:08 | 1388
+不能对 Null 值表达式调用方法。
+所在位置 行:1 字符: 559
++ ... t-Path $p){ "$f | " + (Get-Item $p).LastWriteTime + " | " + (Get-Cont ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []，RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 

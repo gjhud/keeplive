@@ -1,0 +1,44 @@
+now 2026-12-24 19:47:51
+3 09:31:39] [INFO] 已拉起 AstrBot，PID=3268
+[2026-12-23 09:32:09] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 10:06:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 10:06:26] [INFO] 已拉起 AstrBot，PID=8440
+[2026-12-23 10:07:06] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:09:26] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:09:26] [INFO] 已拉起 AstrBot，PID=8344
+[2026-12-23 11:10:00] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:16:43] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:16:43] [INFO] 已拉起 AstrBot，PID=15376
+[2026-12-23 11:17:04] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-23 11:19:02] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-23 11:19:02] [INFO] 已拉起 AstrBot，PID=3776
+[2026-12-23 11:19:25] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 15:46:41] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-24 15:46:41] [INFO] 已拉起 AstrBot，PID=3996
+[2026-12-24 15:47:22] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 17:53:17] [INFO] 未检测到 AstrBot 进程，正在拉起...
+[2026-12-24 17:53:18] [INFO] 已拉起 AstrBot，PID=8
+[2026-12-24 17:54:03] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-24 19:47:08] [ERROR] 注册自重启任务失败：任务 XML 包含格式不正确或超出范围的值。
+
+(7,27):Interval:PT30S
+[2026-12-24 19:47:14] [INFO] 后台心跳作业已启动
+[2026-12-24 19:47:14] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-24 19:47:14] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-24 19:47:33] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+[2026-12-24 19:47:40] [INFO] 已拉起 AstrBot，PID=5604
+
+astrbot.log mtime 12-24 19:47:39 size 0
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                                                                
+--------- --------------- ----           ------------        ---                                                                                                                                                                                
+     4344            1440 powershell.exe 2026/12/24 19:43:59 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\Ĭ����Ŀ\keepalive_astrbot.ps1"                                        
+     5604            4344 astrbot.exe    2026/12/24 19:47:40 "C:\Users\Administrator\.local\bin\astrbot.exe" run                                                                                                                                
+     7432            5604 python.exe     2026/12/24 19:47:41 "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run                                                   
+     7364            7432 python.exe     2026/12/24 19:47:42 "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run                              
+     7052            6208 powershell.exe 2026/12/24 19:47:49 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "$env:PYTHONIOENCODING=\"utf-8\"; & \"C:\Users\Administrator\AppData\Roamin
+                                                             g                                                                                                                                                                                  
+
+
+
+

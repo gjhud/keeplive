@@ -1,0 +1,16 @@
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                                                                                    
+--------- --------------- ----           ------------        ---                                                                                                                                                                                                    
+     2444            1440 powershell.exe 2026/12/24 19:43:59 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\local_embedding\keepalive_embedding.ps1"                                          
+     4000            1440 powershell.exe 2026/12/24 19:43:59 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keeplive_backup.ps1"                                                              
+     4344            1440 powershell.exe 2026/12/24 19:43:59 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"                                                            
+     5648            4344 powershell.exe 2026/12/24 19:47:13 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -Version 5.1 -s -NoLogo -NoProfile                                                                                                         
+     4188            6208 powershell.exe 2026/12/24 19:47:33 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='powershell.exe' OR Name='as
+                                                             trbot.exe'\" | Select-Object ProcessId,Pa                                                                                                                                                              
+     6156            2444 python.exe     2026/12/24 19:44:09 "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup                 
+     6240            6156 python.exe     2026/12/24 19:44:09 "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup   
+     8384            2444 python.exe     2026/12/24 19:47:06 "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup                 
+     5256            8384 python.exe     2026/12/24 19:47:06 "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" C:\Users\Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup   
+
+
+

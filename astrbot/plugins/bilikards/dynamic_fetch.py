@@ -11,7 +11,6 @@ import aiohttp
 
 logger = logging.getLogger(__name__)
 
-HTML_CARD_RE = re.compile(r'class="bili-dyn-list__item[^"]*"(.*?)class="bili-dyn-list__item', re.S)
 OPUS_LINK_RE = re.compile(r'(?:(?:https?:)?//)?(?:www\.bilibili\.com/opus|t\.bilibili\.com)/(\d+)')
 
 UA = (
@@ -755,11 +754,14 @@ class DynamicClient:
 
     @staticmethod
     def _title_fallback(items):
+        PLACEHOLDER = '（无标题动态）'
         for it in items:
-            if not (it.get('title') or '').strip():
-                body = (it.get('body') or '').strip().split(chr(10), 1)[0]
-                body = _re.sub(r'\s+', ' ', body).strip()
-                it['title'] = (body[:28] + ('…' if len(body) > 28 else '')) or '（无标题动态）'
+            cur = (it.get('title') or '').strip()
+            if cur and cur != PLACEHOLDER:
+                continue
+            body = (it.get('body') or '').strip().split(chr(10), 1)[0]
+            body = re.sub(r'\s+', ' ', body).strip()
+            it['title'] = (body[:28] + ('…' if len(body) > 28 else '')) or PLACEHOLDER
         return items
 
     async def fetch(self, limit=5):
@@ -898,7 +900,6 @@ class DynamicClient:
         if not pairs:
             return
         self.cookie = "; ".join(pairs)
-        self.logger = logger
         logger.info("已从共享浏览器同步 %s 条 B 站 Cookie 到动态客户端", len(pairs))
 
     async def _get_browser_page(self):
@@ -915,9 +916,13 @@ class DynamicClient:
         if service is None:
             return None
         try:
-            await service.wait_ready(timeout=20)
+            _t1 = time.time()
+            await service.wait_ready(timeout=90)
+            logger.info("bilikards 浏览器 wait_ready 耗时 %.2fs", time.time() - _t1)
+            _t2 = time.time()
             b_ctx = await service.get_browser_context(self.browser_plugin)
             page = await b_ctx.new_page()
+            logger.info("bilikards 浏览器建页耗时 %.2fs（含 camoufox 冷启动）", time.time() - _t2)
         except Exception as exc:
             logger.warning("Camoufox 浏览器不可用，退回 API 抓取：%s", exc)
             return None
@@ -926,13 +931,14 @@ class DynamicClient:
 
     async def _browser_fetch(self, limit):
         """Fetch the dynamics list via the Camoufox browser. Returns [] on failure."""
+        _t0 = time.time()
         page = await self._get_browser_page()
         if page is None:
             return []
         # 图文列表页比动态页渲染稳定，动态卡片常被风控页吞掉。
         url = f"https://space.bilibili.com/{self.uid}/upload/opus"
         try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            await page.goto(url, wait_until="domcontentloaded", timeout=45000)
             await page.wait_for_timeout(4000)
             # 首次访问常触发 412 风控页，等它自行识别放行。
             for _ in range(4):
@@ -975,5 +981,6 @@ class DynamicClient:
                 it["id_str"] = it.get("id") or ""
             if not it.get("modules"):
                 it["modules"] = {"module_dynamic": {"major": {"opus": {"title": it.get("title") or ""}}}}
+        logger.info("bilikards 浏览器通道取回 %d 条，总耗时 %.2fs", len(items), time.time() - _t0)
         return items
 
