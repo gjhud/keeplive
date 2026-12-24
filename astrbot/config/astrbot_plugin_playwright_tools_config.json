@@ -10,14 +10,14 @@
         "context_mode": "personal",
         "idle_timeout_minutes": 10,
         "browser_idle_timeout_minutes": 5,
-        "tool_execution_timeout_seconds": 45,
+        "tool_execution_timeout_seconds": 120,
         "enable_close_tool": true,
         "system_prompt_injection": "",
         "content_extraction_mode": "inline_markdown",
         "page_chunk_char_limit": 4000
     },
     "browser": {
-        "browser_adapter": "camoufox",
+        "browser_adapter": "playwright",
         "playwright_browser_type": "chromium",
         "browser_executable_path": "",
         "camoufox_geoip": false,
