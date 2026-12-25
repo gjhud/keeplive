@@ -1,7 +1,0 @@
-rendered: C:\Users\Administrator\Documents\默认项目\test_board.png exists: True bytes: 596827
-image size: (1520, 960)
-current_player: p1
-  u1 owner=p1 第 25 装甲掷弹兵团 [infantry] 1/4 line=friendly_support slot=0 abilities=['伏击', '守护', '重甲', '奋战'] concealed=False
-  u3 owner=p1 第 33 装甲掷弹兵团 [infantry] 1/4 line=friendly_support slot=1 abilities=['收缴', '触发', '被动效果'] concealed=False
-  u2 owner=p2 KV-1 1939 [tank] 2/5 line=friendly_support slot=0 abilities=['烟幕', '隐蔽', '动员'] concealed=True
-  u4 owner=p2 76 毫米榴弹炮 1939 [artillery] 1/3 line=friendly_support slot=1 abilities=[] concealed=False

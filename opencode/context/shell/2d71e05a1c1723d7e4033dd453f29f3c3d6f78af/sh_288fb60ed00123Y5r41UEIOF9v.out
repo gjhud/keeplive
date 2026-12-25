@@ -1,3 +1,0 @@
-lens Counter({13: 1742, 19: 27})
-types [('order', 692), ('infantry', 573), ('tank', 146), ('fighter', 143), ('bomber', 98), ('artillery', 57), ('countermeasure', 54), ('HQ', 6)]
-facs [('USA', 301), ('Germany', 294), ('Soviet', 294), ('Britain', 283), ('Japan', 281), ('France', 68), ('Italy', 65), ('Poland', 63), ('Finland', 47), ('Neutral', 37), ('Anzac', 36)]
