@@ -1,0 +1,80 @@
+===== astrbot.log bytes 368066 lines 3355 mtime 23:03:58
+hits 515
+3159     do = await self.iter(retry_state=self._retry_state)
+3160                ��    ��                ��    �� <RetryCallState 1680291852896: attempt #1; slept for 0.0; last result: failed (APITimeoutError Request timed out.)>
+3161                ��    ��                �� <AsyncRetrying object at 0x1873932f0e0 (stop=<tenacity.stop.stop_after_attempt object at 0x000001873932F560>, wait=<tenacity....
+3162                ��    �� <function AsyncRetrying.iter at 0x0000018721D7C180>
+3163                �� <AsyncRetrying object at 0x1873932f0e0 (stop=<tenacity.stop.stop_after_attempt object at 0x000001873932F560>, wait=<tenacity....
+3165     result = await action(retry_state)
+3166                    ��      �� <RetryCallState 1680291852896: attempt #1; slept for 0.0; last result: failed (APITimeoutError Request timed out.)>
+3171            ��     �� (<RetryCallState 1680291852896: attempt #1; slept for 0.0; last result: failed (APITimeoutError Request timed out.)>,)
+3172            �� <function BaseRetrying._post_retry_check_actions.<locals>.<lambda> at 0x000001872C45E340>
+3176                                  ��   ��  �� <Future at 0x18739287050 state=finished raised APITimeoutError>
+3177                                  ��   �� <RetryCallState 1680291852896: attempt #1; slept for 0.0; last result: failed (APITimeoutError Request timed out.)>
+3178                                  �� <RetryCallState 1680291852896: attempt #1; slept for 0.0; last result: failed (APITimeoutError Request timed out.)>
+3185   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py", line 621, in _iter_llm_responses_with_fallback
+3200            �� <Task finished name='Task-5044' coro=<ProviderOpenAIOfficial.text_chat() done, defined at C:\Users\Administrator\AppData\Roam...
+3202     ) = await self._handle_api_error(
+3203               ��    �� <function ProviderOpenAIResponses._handle_api_error at 0x000001872C5DBBA0>
+3205   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_responses_source.py", line 759, in _handle_api_error
+3206     result = await super()._handle_api_error(
+3207   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_source.py", line 1190, in _handle_api_error
+3209           �� APITimeoutError('Request timed out.')
+3215     response = await retry_provider_request(
+3216                      �� <function retry_provider_request at 0x000001872C5D9B20>
+3217   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 125, in retry_provider_request
+3218     async for attempt in retrying:
+3219               ��          �� <AsyncRetrying object at 0x1873932d280 (stop=<tenacity.stop.stop_after_attempt object at 0x000001873932EB70>, wait=<tenacity....
+3222     do = await self.iter(retry_state=self._retry_state)
+3223                ��    ��                ��    �� <RetryCallState 1680291848528: attempt #2; slept for 1.0; last result: failed (APITimeoutError Request timed out.)>
+3224                ��    ��                �� <AsyncRetrying object at 0x1873932d280 (stop=<tenacity.stop.stop_after_attempt object at 0x000001873932EB70>, wait=<tenacity....
+3225                ��    �� <function AsyncRetrying.iter at 0x0000018721D7C180>
+3226                �� <AsyncRetrying object at 0x1873932d280 (stop=<tenacity.stop.stop_after_attempt object at 0x000001873932EB70>, wait=<tenacity....
+3228     result = await action(retry_state)
+3229                    ��      �� <RetryCallState 1680291848528: attempt #2; slept for 1.0; last result: failed (APITimeoutError Request timed out.)>
+3234            ��     �� (<RetryCallState 1680291848528: attempt #2; slept for 1.0; last result: failed (APITimeoutError Request timed out.)>,)
+3235            �� <function BaseRetrying._post_stop_check_actions.<locals>.exc_check at 0x0000018725E8BCE0>
+3237     raise retry_exc.reraise()
+3238           ��         �� <function RetryError.reraise at 0x0000018721D61580>
+3239           �� RetryError(<Future at 0x18739f3b8f0 state=finished raised APITimeoutError>)
+3243           ��    �� <Future at 0x18739f3b8f0 state=finished raised APITimeoutError>
+3244           �� RetryError(<Future at 0x18739f3b8f0 state=finished raised APITimeoutError>)
+3251   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 127, in retry_provider_request
+3267     raise APITimeoutError(request=request) from err
+3269           �� <class 'openai.APITimeoutError'>
+3271 openai.APITimeoutError: Request timed out.
+3272 [22:52:06.598] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/glm-4-flash-250414
+3274 [22:52:23.667] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_python��������{'code': "import struct\nfrom Crypto.Cipher import AES\n\nK = bytes.fromhex('C257932734957B6D467FA16FCF728D5A16A5BDD07F6F20EE6E3155E898305CC0')\nPAK = r'D:
+3275 [22:52:24.294] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+3276 [22:52:25.974] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+3278 NameError: name 'd' is not defined. Did you mean: 'id'?
+3289 [22:52:43.668] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_python��������{'code': "import struct\nfrom Crypto.Cipher import AES\n\nK = bytes.fromhex('C257932734957B6D467FA16FCF728D5A16A5BDD07F6F20EE6E3155E898305CC0')\nPAK = r'D:
+3290 [22:52:45.717] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+3292 NameError: name 'd' is not defined. Did you mean: 'id'?
+3300 [22:53:01.548] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_python��������{'code': "import struct\nfrom Crypto.Cipher import AES\n\nK = bytes.fromhex('C257932734957B6D467FA16FCF728D5A16A5BDD07F6F20EE6E3155E898305CC0')\nPAK = r'D:
+3301 [22:53:03.156] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: error: Traceback (most recent call last):
+3303 FileNotFoundError: [Errno 2] No such file or directory: 'D:\\KARDS\\default\\game\\k32\\kards-Windows.pak'
+3305 [22:53:23.904] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �������ṩ����Ϣ��ִ�н�������ǿ��Եó����½��ۣ�1. **�ļ�ĩβ 320 �ֽ�**���ļ�ĩβ 320 �ֽڵ����ݰ����� `EPakSignature` ��ֵ `0x0F475402`������ζ���ҵ�����ȷ�Ľ��ܷ�ʽ��2. **���ܷ�ʽ**�
+3306 [23:03:20.243] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��
+3307 [23:03:40.990] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+3315 [23:03:55.708] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_python��������{'code': "import struct\nfrom Crypto.Cipher import AES\n\nPAK = r'D:\\KARDS\\default\\game\\kards\\Content\\Paks\\kards-Windows.pak'\nf=open(PAK,'rb'); sz=
+3316 [23:03:57.797] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ����Ϊʲô����ģ�ͻ�����
+3317 [23:03:57.862] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+--- tail 12 ---
+  sz-040                     0  0x0000000000000000  ��
+  sz-048   6516447943422115840  0x5A6F12E101000000  
+  sz-056    379283231855345675  0x05437C170000000B  
+  sz-064      2360651464835074  0x0008630000000002  
+  sz-072    774141118932582400  0x0ABE4D3F00000000  
+  sz-080    219225191328227497  0x030AD82666EFA0A9  
+  sz-088  -5608137390772341174  0xB22BE4C19B6DB64A  
+  sz-096                     0  0x0000000000000000  ��
+  sz-104                     0  0x0000000000000000  ��
+  sz-112                     0  0x0000000000000000  ��
+  sz-120                     0  0x0000000000000000  ��
+
+===== astrbot.err.log bytes 463 lines 2 mtime 21:30:32
+hits 0
+--- tail 12 ---
+[2026-12-24 19:51:31 +0800] [4060] [INFO] Running on http://127.0.0.1:6185 (CTRL + C to quit)
+[botpy] �ӿ������쳣����������: https://api.sgroup.qq.com/v2/groups/AE1CFC665B75D11A217A4BDB2DBC057A/messages, �������: 400, ��������: {'message': '��Ϣ����ʧ�ܣ�Ⱥ��������Ϣ��ҪȺ����Ⱥ���������Ͽ��д�"������������Ⱥ���ڷ���"����', 'c

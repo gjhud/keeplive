@@ -1,7 +1,7 @@
 """动态配图本地缓存。
 
 原图按动态 ID 归档到插件数据目录下的 picture/<动态ID>/，
-同一张图只下载一次。缓存只增不删，永久归档。
+同一张图只下载一次。缓存受磁盘预算约束，超出后按最久未用淘汰。
 发送前可选把多条动态的配图合并成少量长图，减少刷屏。
 """
 
@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from urllib.parse import urlparse
 
 import aiohttp
@@ -31,6 +32,8 @@ UA = (
 SUPPORTED_EXT = {"jpg", "jpeg", "png", "gif", "webp", "bmp", "heic"}
 INDEX_NAME = "index.json"
 ALBUMS_DIR = "_albums"
+# 动态缓存的磁盘预算。单条多图动态实测能到 11 MB，20 MB 约可容纳 7 条近期动态。
+DEFAULT_MAX_BYTES = 20 * 1024 * 1024
 EXT_BY_HEAD = {
     b"\xff\xd8\xff": "jpg",
     b"\x89PNG\r\n\x1a\n": "png",
@@ -163,9 +166,11 @@ def _guess_ext(url, blob):
 class ImageCache:
     """把动态配图下载到本地，返回本地绝对路径。"""
 
-    def __init__(self, timeout=30, max_images=9):
+    def __init__(self, timeout=30, max_images=9, max_bytes=DEFAULT_MAX_BYTES):
         self.timeout = aiohttp.ClientTimeout(total=max(5, int(timeout)))
         self.max_images = max(0, int(max_images))
+        # 动态配图缓存的磁盘预算：超出后按最久未用淘汰。
+        self.max_bytes = max(0, int(max_bytes))
         # 长图拼接参数：宽度上限 720，单张长图高度上限 10000
         self.sheet_width = 720
         self.sheet_max_height = 10000
@@ -195,8 +200,12 @@ class ImageCache:
     def lookup(self, url):
         """已归档则直接返回本地路径，否则返回空。"""
         key = hashlib.md5(str(url).encode()).hexdigest()
-        entry = self._load_index().get(key) or {}
+        index = self._load_index()
+        entry = index.get(key) or {}
         path = entry.get("path") or ""
+        if path and os.path.isfile(path):
+            entry["at"] = time.time()
+            index[key] = entry
         return path if path and os.path.isfile(path) else ""
 
     async def _ensure_session(self):
@@ -247,10 +256,63 @@ class ImageCache:
             "path": path,
             "dynamic_id": str(dynamic_id or ""),
             "bytes": len(blob),
+            "at": time.time(),
         }
         self._index = index
         self._save_index()
         return path
+
+    def used_bytes(self):
+        """已归档图片占用的磁盘字节数。"""
+        total = 0
+        for entry in self._load_index().values():
+            path = str(entry.get("path") or "")
+            if path and os.path.isfile(path):
+                try:
+                    total += os.path.getsize(path)
+                except Exception:
+                    continue
+        return total
+
+    def evict_to_budget(self):
+        """按最久未用淘汰到预算内，返回 (删除文件数, 释放字节数)。
+
+        刚下载的那张是最新访问的，天然排在最后，不会被误删。
+        """
+        if self.max_bytes <= 0:
+            return 0, 0
+        index = self._load_index()
+        total = self.used_bytes()
+        removed = 0
+        freed = 0
+        if total <= self.max_bytes or not index:
+            return removed, freed
+        ordered = sorted(
+            index.items(),
+            key=lambda kv: float((kv[1] or {}).get("at") or 0),
+        )
+        for key, entry in ordered:
+            if total <= self.max_bytes:
+                break
+            path = str((entry or {}).get("path") or "")
+            if not path or not os.path.isfile(path):
+                index.pop(key, None)
+                continue
+            try:
+                size = os.path.getsize(path)
+            except Exception:
+                continue
+            try:
+                os.remove(path)
+                total -= size
+                freed += size
+                removed += 1
+                index.pop(key, None)
+            except Exception:
+                continue
+        self._index = index
+        self._save_index()
+        return removed, freed
 
     async def cache_item(self, item):
         """缓存一条动态的全部配图，返回本地路径列表。"""
@@ -263,6 +325,7 @@ class ImageCache:
             return []
         async with self._lock:
             results = await asyncio.gather(*tasks)
+            self.evict_to_budget()
         return [p for p in results if p]
 
     def purge_all(self):

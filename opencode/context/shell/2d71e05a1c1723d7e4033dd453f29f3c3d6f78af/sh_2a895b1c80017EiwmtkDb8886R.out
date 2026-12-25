@@ -1,0 +1,44 @@
+== all timestamps 20:40-21:00 & 21:44-21:57 & 22:42-22:53 (filtered key lines) ==
+1176 [20:48:26.930] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutE
+1177 [20:48:45.866] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: scan128 �����ˡ�ͬʱ������֤һ����Ӳ�Ķ���������� key 
+1910 [21:44:30.128] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����
+1911 [21:44:47.953] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1936 [21:45:59.719] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: SHA1 �оݡ����ǹؼ�����IndexHash �� 20 �ֽڣ����� SHA
+1963 [21:46:37.212] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ����Ҫͣ������һ�θɾ��ĺ��顣��֮ǰһֱ�ڼ����ֶδ�С��IndexHa
+1999 [21:51:41.989] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutE
+2001 [21:56:43.345] [Core] [ERRO] [v4.29.4] [utils.network_utils:86]: [OpenAI] Network connection failed (APITimeoutError): Request timed out.
+2002 [21:56:43.345] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Req
+2368 [21:56:44.417] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback cha
+2369 [21:57:45.266] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI] Request failed with retryable error; retrying (2/2): InternalServerError: 
+2842 [22:42:01.117] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ұ�֮ǰ�Ķ�λ����ˣ����ڴ�ͷ��ȷ��һ�� �ؼ��ɵ㣺sz-208 �� s
+2898 [22:47:05.083] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutE
+2903 [22:49:19.499] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����
+2905 [22:52:06.277] [Core] [ERRO] [v4.29.4] [utils.network_utils:86]: [OpenAI] Network connection failed (APITimeoutError): Request timed out.
+2906 [22:52:06.277] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Req
+3272 [22:52:06.598] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback cha
+3305 [22:53:23.904] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �������ṩ����Ϣ��ִ�н�������ǿ��Եó����½��ۣ�1. **�ļ�
+
+== config streaming / timeout related ==
+streaming_response: False | unsupported_streaming_strategy: realtime_segmenting | reachability_check: False
+openai-responses_1 timeout: 300 custom_headers keys: []
+provider entry keys: {'id': 'openai-responses_1/sensenova-6.8-flash-lite', 'enable': True, 'provider_source_id': 'openai-responses_1', 'model': 'sensenova-6.8-flash-lite', 'max_context_tokens': 128000}
+
+== DB latest provider_stats + conversation sizes ==
+-- latest 8 stats --
+  (2165, '2026-12-24 14:53:25.262136', 'completed', 'zhipu/glm-4-flash-250414', 93600, 487424, 24874) dur=1481.9s
+  (2164, '2026-12-24 14:27:14.285855', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 161208, 0, 3919) dur=226.0s
+  (2163, '2026-12-24 13:59:02.880695', 'completed', 'zhipu/glm-z1-flash', 41466, 199680, 5817) dur=869.4s
+  (2162, '2026-12-24 13:34:02.057369', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 44342, 571392, 16244) dur=532.3s
+  (2161, '2026-12-24 13:19:00.078574', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 33972, 562176, 21263) dur=504.4s
+  (2160, '2026-12-24 13:10:00.435377', 'aborted', 'openai-responses_1/sensenova-6.8-flash-lite', 48355, 135168, 4504) dur=352.5s
+  (2159, '2026-12-24 13:03:51.916553', 'aborted', 'openai-responses_1/sensenova-6.8-flash-lite', 0, 0, 0) dur=0.0s
+  (2158, '2026-12-24 13:03:48.462070', 'aborted', 'openai-responses_1/sensenova-6.8-flash-lite', 96254, 1448960, 42779) dur=1973.8s
+-- since 12:00 UTC by provider --
+  ('openai-responses_1/sensenova-6.8-flash-lite', 'aborted', 5, '2026-12-24 12:07:01.033690', '2026-12-24 13:10:00.435377')
+  ('openai-responses_1/sensenova-6.8-flash-lite', 'completed', 5, '2026-12-24 12:09:01.183833', '2026-12-24 14:27:14.285855')
+  ('zhipu/glm-z1-flash', 'completed', 1, '2026-12-24 13:59:02.880695', '2026-12-24 13:59:02.880695')
+  ('zhipu/glm-4-flash-250414', 'completed', 1, '2026-12-24 14:53:25.262136', '2026-12-24 14:53:25.262136')
+-- conversation sizes --
+  msgs: 143 | chars: 827040 | updated: 2026-12-24 14:53:25.262136
+  roles tail: [('tool', 1590), ('assistant', 5586), ('tool', 2128), ('assistant', 4), ('tool', 471), ('assistant', 4), ('tool', 200), ('assistant', 4), ('tool', 188), ('assistant', 1299)]
+now=23:05:13

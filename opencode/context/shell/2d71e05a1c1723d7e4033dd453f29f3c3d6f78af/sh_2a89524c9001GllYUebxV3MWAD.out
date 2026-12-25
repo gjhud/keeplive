@@ -1,0 +1,156 @@
+== all WARN/ERRO/retry lines in current log ==
+51 [19:51:19.445] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [astrbot_plugin_playwright_tools.main:171]: [PlaywrightTool] ��ǰ�����ԴΪ AstrBot �ٷ��г�Դ, ��Ϊ�ٷ�����г��ڲ����˹����ж���ԭ���޸������ĵķ�ʽ������ͬ, �ʹٷ�����г�Դ���޷�ʹ��������ѹ������. �������������ĵ��޸ĶԻ����Ӱ��, ����ȥ GITHUB �ֿ�����ԭʼ�汾.
+193 [19:51:46.366] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+195 [19:51:49.372] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+197 [19:52:16.217] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+501 [20:19:37.809] [astrbot_plugin_playwright_tools] [ERRO] [v4.29.4] [handlers.base_handler:592]: [PlaywrightTool] open_url �쳣: Page.goto: net::ERR_CONNECTION_RESET at https://github.com/search?q=KARDS+unpack+pak&type=repositories
+535 [20:20:03.215] [astrbot_plugin_playwright_tools] [ERRO] [v4.29.4] [handlers.base_handler:592]: [PlaywrightTool] open_url �쳣: Page.goto: net::ERR_CONNECTION_RESET at https://github.com/search?q=KARDS+unpack&type=repositories
+1016 [20:33:45.133] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1018 [20:34:56.236] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [adapts.playwright_adapter:77]: [PlaywrightAdapter] ��⵽�ײ�����������ѶϿ�/����
+1019 [20:34:56.245] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [core.context_manager:209]: [ContextManager] �յ��ײ�������Ͽ�/����֪ͨ������ʧЧ���� 0 ��������Ծ������
+1020 [20:34:56.333] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [adapts.playwright_adapter:99]: [PlaywrightAdapter] ֹͣ Playwright ����ʱʧ��: 'PlaywrightContextManager' object has no attribute 'stop'
+1025 [20:35:03.512] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1031 [20:39:02.979] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:1482]: Traceback (most recent call last):
+1176 [20:48:26.930] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutError: Request timed out.
+1389 [20:59:57.370] [Core] [WARN] [v4.29.4] [booters.local:479]: Managed local shell session timed out: session_id=sh_9e887ee490b846e8 pid=5632
+1483 [21:10:11.055] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1572 [21:16:11.489] [Core] [WARN] [v4.29.4] [booters.local:479]: Managed local shell session timed out: session_id=sh_d3a49e355c2c44fb pid=8996
+1629 [21:17:31.342] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1631 [21:18:17.180] [Core] [WARN] [v4.29.4] [booters.local:479]: Managed local shell session timed out: session_id=sh_01469e27871f4b3b pid=6420
+1688 [21:27:50.194] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1690 [21:27:53.067] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1852 [21:30:32.596] [watchmode] [WARN] [v4.29.4] [watchmode.main:432]: �ֱ�ģʽ����ͼƬʧ��: ��Ϣ����ʧ�ܣ�Ⱥ��������Ϣ��ҪȺ����Ⱥ���������Ͽ��д�"������������Ⱥ���ڷ���"����
+1998 [21:47:56.044] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1999 [21:51:41.989] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutError: Request timed out.
+2001 [21:56:43.345] [Core] [ERRO] [v4.29.4] [utils.network_utils:86]: [OpenAI] Network connection failed (APITimeoutError): Request timed out.
+2002 [21:56:43.345] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Request timed out.
+2368 [21:56:44.417] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/glm-4-flash-250414
+2369 [21:57:45.266] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI] Request failed with retryable error; retrying (2/2): InternalServerError: Error code: 500 - ������󣬴���id 202612242156445d8fe76f3d424965 �����Ժ����ԡ�
+2370 [21:58:46.570] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model zhipu/glm-4-flash-250414 request error: Error code: 500 - ������󣬴���id 20261224215746cfcd18ad36b74dd1 �����Ժ����ԡ�
+2599 [21:58:46.667] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from zhipu/glm-4-flash-250414 to fallback chat provider: zhipu/glm-z1-flash
+2601 [22:13:46.453] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:F0DB355F50042AE8CBE56468DFBAA72F has no speech-to-text provider configured.
+2602 [22:13:50.364] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:F0DB355F50042AE8CBE56468DFBAA72F has no speech-to-text provider configured.
+2894 [22:46:21.167] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 has no speech-to-text provider configured.
+2896 [22:46:37.807] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 has no speech-to-text provider configured.
+2898 [22:47:05.083] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI Responses] Request failed with retryable error; retrying (2/2): APITimeoutError: Request timed out.
+2900 [22:47:57.083] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+2902 [22:47:59.142] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+2905 [22:52:06.277] [Core] [ERRO] [v4.29.4] [utils.network_utils:86]: [OpenAI] Network connection failed (APITimeoutError): Request timed out.
+2906 [22:52:06.277] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Request timed out.
+3272 [22:52:06.598] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/glm-4-flash-250414
+
+== context around each Switched line ==
+
+---- line 2368 ----
+2342     return self.__get_result()
+2343            �� None
+2344   File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+2345     raise self._exception
+2346           �� None
+2347   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 127, in retry_provider_request
+2348     return await request_factory()
+2349                  �� <function ProviderOpenAIResponses._query.<locals>.<lambda> at 0x000001872C32EDE0>
+2350   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\resources\responses\responses.py", line 3390, in create
+2351     return await self._post(
+2352                  ��    �� <bound method AsyncAPIClient.post of <openai.AsyncOpenAI object at 0x000001872C88CE00>>
+2353                  �� <openai.resources.responses.responses.AsyncResponses object at 0x000001872C88D010>
+2354   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 2085, in post
+2355     return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+2356                  ��    ��       ��        ��            ��                  �� openai.AsyncStream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, o...
+2357                  ��    ��       ��        ��            �� False
+2358                  ��    ��       ��        �� FinalRequestOptions(method='post', url='/responses', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4c51-9bc...
+2359                  ��    ��       �� <class 'openai.types.responses.response.Response'>
+2360                  ��    �� <function AsyncAPIClient.request at 0x0000018722845080>
+2361                  �� <openai.AsyncOpenAI object at 0x000001872C88CE00>
+2362   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1823, in request
+2363     raise APITimeoutError(request=request) from err
+2364           ��                       �� <Request('POST', 'https://token.sensenova.cn/v1/responses')>
+2365           �� <class 'openai.APITimeoutError'>
+2366 
+2367 openai.APITimeoutError: Request timed out.
+2368 [21:56:44.417] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/glm-4-flash-250414
+2369 [21:57:45.266] [Core] [WARN] [v4.29.4] [sources.request_retry:69]: [OpenAI] Request failed with retryable error; retrying (2/2): InternalServerError: Error code: 500 - ������󣬴���id 202612242156445d8fe76f3d424965 �����Ժ����ԡ�
+2370 [21:58:46.570] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model zhipu/glm-4-flash-250414 request error: Error code: 500 - ������󣬴���id 20261224215746cfcd18ad36b74dd1 �����Ժ����ԡ�
+
+---- line 2599 ----
+2573     return self.__get_result()
+2574            �� None
+2575   File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+2576     raise self._exception
+2577           �� None
+2578   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 127, in retry_provider_request
+2579     return await request_factory()
+2580                  �� <function ProviderOpenAIOfficial._query.<locals>.<lambda> at 0x000001872B21A3E0>
+2581   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\resources\chat\completions\completions.py", line 3420, in create
+2582     return await self._post(
+2583                  ��    �� <bound method AsyncAPIClient.post of <openai.AsyncOpenAI object at 0x000001872C955220>>
+2584                  �� <openai.resources.chat.completions.completions.AsyncCompletions object at 0x000001872C88D430>
+2585   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 2085, in post
+2586     return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+2587                  ��    ��       ��        ��            ��                  �� openai.AsyncStream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]
+2588                  ��    ��       ��        ��            �� False
+2589                  ��    ��       ��        �� FinalRequestOptions(method='post', url='/chat/completions', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4...
+2590                  ��    ��       �� <class 'openai.types.chat.chat_completion.ChatCompletion'>
+2591                  ��    �� <function AsyncAPIClient.request at 0x0000018722845080>
+2592                  �� <openai.AsyncOpenAI object at 0x000001872C955220>
+2593   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1870, in request
+2594     raise self._make_status_error_from_response(err.response) from None
+2595           ��    �� <function BaseClient._make_status_error_from_response at 0x00000187228391C0>
+2596           �� <openai.AsyncOpenAI object at 0x000001872C955220>
+2597 
+2598 openai.InternalServerError: Error code: 500 - ������󣬴���id 20261224215746cfcd18ad36b74dd1 �����Ժ����ԡ�
+2599 [21:58:46.667] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from zhipu/glm-4-flash-250414 to fallback chat provider: zhipu/glm-z1-flash
+2600 [22:12:15.170] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+2601 [22:13:46.453] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:F0DB355F50042AE8CBE56468DFBAA72F has no speech-to-text provider configured.
+
+---- line 3272 ----
+3246     return self.__get_result()
+3247            �� None
+3248   File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+3249     raise self._exception
+3250           �� None
+3251   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\request_retry.py", line 127, in retry_provider_request
+3252     return await request_factory()
+3253                  �� <function ProviderOpenAIResponses._query.<locals>.<lambda> at 0x000001872C45E5C0>
+3254   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\resources\responses\responses.py", line 3390, in create
+3255     return await self._post(
+3256                  ��    �� <bound method AsyncAPIClient.post of <openai.AsyncOpenAI object at 0x000001872C88CE00>>
+3257                  �� <openai.resources.responses.responses.AsyncResponses object at 0x000001872C88D010>
+3258   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 2085, in post
+3259     return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+3260                  ��    ��       ��        ��            ��                  �� openai.AsyncStream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, o...
+3261                  ��    ��       ��        ��            �� False
+3262                  ��    ��       ��        �� FinalRequestOptions(method='post', url='/responses', params={}, headers={'x-astrbot-conversation-id': 'd3617f2a-7f43-4c51-9bc...
+3263                  ��    ��       �� <class 'openai.types.responses.response.Response'>
+3264                  ��    �� <function AsyncAPIClient.request at 0x0000018722845080>
+3265                  �� <openai.AsyncOpenAI object at 0x000001872C88CE00>
+3266   File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\openai\_base_client.py", line 1823, in request
+3267     raise APITimeoutError(request=request) from err
+3268           ��                       �� <Request('POST', 'https://token.sensenova.cn/v1/responses')>
+3269           �� <class 'openai.APITimeoutError'>
+3270 
+3271 openai.APITimeoutError: Request timed out.
+3272 [22:52:06.598] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: zhipu/glm-4-flash-250414
+3273 [22:52:23.667] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_python']
+3274 [22:52:23.667] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_python��������{'code': "import struct\nfrom Crypto.Cipher import AES\n\nK = bytes.fromhex('C257932734957B6D467FA16FCF728D5A16A5BDD07F6F20EE ...
+
+== timeline of user messages / prepare-to-send / tool call lines 21:40-23:05 ==
+1910 21:44:30 [21:44:30.128] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����
+1911 21:44:47 [21:44:47.953] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1936 21:45:59 [21:45:59.719] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: SHA1 �оݡ����ǹؼ�����IndexHash �� 20 �ֽڣ����� SHA
+1963 21:46:37 [21:46:37.212] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ����Ҫͣ������һ�θɾ��ĺ��顣��֮ǰһֱ�ڼ����ֶδ�С��IndexHa
+2603 22:23:23 [22:23:23.933] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��
+2604 22:25:04 [22:25:04.009] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+2630 22:28:41 [22:28:41.178] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����
+2631 22:29:58 [22:29:58.359] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+2708 22:31:37 [22:31:37.466] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ش��֣�PakFile ��Դ���ַ���**����û���õ�**�����ϴν��
+2768 22:33:42 [22:33:42.584] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ش�ͻ�ơ�����֮ǰ�жϴ��ˡ�PakFile ��**��׼����Դ���ַ���
+2783 22:37:20 [22:37:20.501] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ��һ�¡�����©��һ�������Բ��ԡ��ҰѲ������¶����ˡ��ļ�β�
+2809 22:40:48 [22:40:48.838] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ����һ�����Զ�����ƫ�ơ���sz-96 �������������ܵ�ȫ��
+2842 22:42:01 [22:42:01.117] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ұ�֮ǰ�Ķ�λ����ˣ����ڴ�ͷ��ȷ��һ�� �ؼ��ɵ㣺sz-208 �� s
+2903 22:49:19 [22:49:19.499] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ����
+3305 22:53:23 [22:53:23.904] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �������ṩ����Ϣ��ִ�н�������ǿ��Եó����½��ۣ�1. **�ļ�
+3306 23:03:20 [23:03:20.243] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] ��
+3307 23:03:40 [23:03:40.990] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+3316 23:03:57 [23:03:57.797] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc �
+3317 23:03:57 [23:03:57.862] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ�

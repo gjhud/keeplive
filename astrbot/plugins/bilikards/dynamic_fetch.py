@@ -279,15 +279,16 @@ def _paragraph_text(para):
     return _node_text(para).strip()
 
 
-def _detail_content(item):
-    """Extract full text and inline image urls from an opus detail item.
+def _detail_blocks(item):
+    """Extract paragraphs in their original order from an opus detail item.
 
     Args:
         item: The ``data.item`` object returned by the opus detail endpoint.
 
     Returns:
-        ``(text, pic_urls)``. Text keeps the original paragraph order; tiny
-        decorative separator images (e.g. 592x9 lines) are skipped.
+        A list of blocks, each ``{"text": str, "pics": [url, ...]}``, keeping
+        the exact order a picture sits in the post. Tiny decorative separator
+        images (e.g. 592x9 lines) are skipped.
     """
     modules = item.get("modules")
     if isinstance(modules, dict):
@@ -301,27 +302,51 @@ def _detail_content(item):
             content = module.get("module_content") or {}
             break
     if not isinstance(content, dict):
-        return "", []
+        return []
 
-    lines = []
-    pics = []
+    blocks: list[dict] = []
+    seen: set[str] = set()
     for para in content.get("paragraphs") or []:
         if not isinstance(para, dict):
             continue
         text = _paragraph_text(para)
-        if text:
-            lines.append(text)
+        urls: list[str] = []
         pic = para.get("pic")
-        if not isinstance(pic, dict):
-            continue
-        for entry in pic.get("pics") or []:
-            if not isinstance(entry, dict) or not entry.get("url"):
-                continue
-            width = int(entry.get("width") or 0)
-            height = int(entry.get("height") or 0)
-            if (width and width < 32) or (height and height < 32):
-                continue
-            url = str(entry["url"]).replace("http://", "https://")
+        if isinstance(pic, dict):
+            for entry in pic.get("pics") or []:
+                if not isinstance(entry, dict) or not entry.get("url"):
+                    continue
+                width = int(entry.get("width") or 0)
+                height = int(entry.get("height") or 0)
+                if (width and width < 32) or (height and height < 32):
+                    continue
+                url = str(entry["url"]).replace("http://", "https://")
+                if url in seen:
+                    continue
+                seen.add(url)
+                urls.append(url)
+        if text or urls:
+            blocks.append({"text": text, "pics": urls})
+    return blocks
+
+
+def _detail_content(item):
+    """Extract full text and inline image urls from an opus detail item.
+
+    Args:
+        item: The ``data.item`` object returned by the opus detail endpoint.
+
+    Returns:
+        ``(text, pic_urls)``. Text keeps the original paragraph order; tiny
+        decorative separator images (e.g. 592x9 lines) are skipped.
+    """
+    blocks = _detail_blocks(item)
+    pics: list[str] = []
+    lines: list[str] = []
+    for block in blocks:
+        if block["text"]:
+            lines.append(block["text"])
+        for url in block["pics"]:
             if url not in pics:
                 pics.append(url)
     return "\n".join(lines).strip(), pics
@@ -565,7 +590,8 @@ class DynamicClient:
             opus_id: The dynamic/opus id.
 
         Returns:
-            ``(text, pic_urls)``; empty values when the detail is unavailable.
+            ``(text, pic_urls, blocks)``; empty values when the detail is
+            unavailable. ``blocks`` keeps each picture at its original spot.
         """
         data = await self._json(
             OPUS_DETAIL,
@@ -573,12 +599,13 @@ class DynamicClient:
             f"https://www.bilibili.com/opus/{opus_id}",
         )
         if not isinstance(data, dict) or data.get("code") != 0:
-            return "", []
+            return "", [], []
         item = (data.get("data") or {}).get("item")
         if not isinstance(item, dict):
-            return "", []
+            return "", [], []
+        blocks = _detail_blocks(item)
         text, pics = _detail_content(item)
-        return _clean(text), pics
+        return _clean(text), pics, blocks
 
     async def _video_desc(self, bvid):
         """Fetch the full description of one video."""
@@ -615,8 +642,9 @@ class DynamicClient:
             item: A raw item from the space feed.
 
         Returns:
-            ``(text, pic_urls)``; empty when the feed payload is already all
-            that the source provides (live, music, plain text, etc.).
+            ``(text, pic_urls, blocks)``; empty when the feed payload is
+            already all that the source provides (live, music, plain text,
+            etc.). ``blocks`` is ``[]`` for those non-opus types.
         """
         modules = item.get("modules") or {}
         if isinstance(modules, list):
@@ -634,13 +662,13 @@ class DynamicClient:
         archive = major.get("archive")
         if isinstance(archive, dict) and archive.get("bvid"):
             desc = await self._video_desc(str(archive["bvid"]))
-            return (desc, []) if desc else ("", [])
+            return (desc, [], []) if desc else ("", [], [])
 
         article = major.get("article")
         if isinstance(article, dict) and article.get("id"):
             text = await self._article_text(str(article["id"]))
-            return (text, []) if text else ("", [])
-        return "", []
+            return (text, [], []) if text else ("", [], [])
+        return "", [], []
 
     async def _fill_full(self, raw_item, info):
         """Replace an item's feed summary with the full text when available."""
@@ -652,7 +680,7 @@ class DynamicClient:
             origin = raw_item.get("orig")
             if not isinstance(origin, dict):
                 return
-            origin_text, origin_pics = await self._full_text(origin)
+            origin_text, origin_pics, origin_blocks = await self._full_text(origin)
             if not origin_text:
                 return
             origin_dynamic = (origin.get("modules") or {}).get("module_dynamic") or {}
@@ -661,8 +689,18 @@ class DynamicClient:
                 origin_text = origin_title + "\n" + origin_text
             own = _clean(_node_text(module_dynamic.get("desc")))
             candidate = (own + "\n\n↪ 转发原文：\n" + origin_text).strip()
+            origin_blocks = list(origin_blocks or [])
+            if own.strip():
+                origin_blocks.insert(0, {"text": str(own).strip(), "pics": []})
+            if not origin_blocks:
+                origin_blocks = [
+                    {"text": line, "pics": []}
+                    for line in str(candidate).split("\n")
+                    if line.strip()
+                ]
             if len(candidate) >= len(body) or body.endswith("..."):
                 info["body"] = candidate
+                info["blocks"] = origin_blocks
             if origin_pics:
                 merged = list(info.get("pics") or [])
                 for url in origin_pics:
@@ -671,9 +709,10 @@ class DynamicClient:
                 info["pics"] = merged
             return
 
-        text, pics = await self._full_text(raw_item)
+        text, pics, blocks = await self._full_text(raw_item)
         if text and (len(text) >= len(body) or body.endswith("...")):
             info["body"] = text
+            info["blocks"] = blocks
         if pics:
             merged = list(info.get("pics") or [])
             for url in pics:

@@ -28,6 +28,18 @@
     "type": "int",
     "default": 9
   },
+  "news_as_docx": {
+    "description": "动态是否整包导出为 docx 发送",
+    "hint": "开启后动态连同配图按原位置排进一个 docx 文件发送；私聊开了手表模式的会话仍走图片直发",
+    "type": "bool",
+    "default": true
+  },
+  "max_cache_bytes": {
+    "description": "动态配图缓存的磁盘预算（字节）",
+    "hint": "超出后按最久未用淘汰，默认 20971520 即 20MB",
+    "type": "int",
+    "default": 20971520
+  },
   "deck_image": {
     "description": "卡组代码是否生成卡组图片",
     "hint": "关闭后只发送文字卡表",

@@ -4,6 +4,8 @@
   "cache_ttl": 300,
   "send_pics": true,
   "max_pics_per_item": 9,
+  "news_as_docx": true,
+  "max_cache_bytes": 20971520,
   "deck_image": true,
   "vision_provider_id": "openai-responses/deepseek-v4.1-flash-1017"
 }

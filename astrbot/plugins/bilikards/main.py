@@ -26,6 +26,7 @@ from . import bili_fetch as bf
 from . import data_paths, deck_code, deck_image, diy_card, manual_deck, web_api
 from . import dynamic_fetch as df
 from . import dynamic_render as dr
+from . import dynamic_docx as ddx
 from . import card_adversarial_search as cas
 from .media_cache import ImageCache
 
@@ -876,6 +877,9 @@ class BiliKards(Star):
             max_images=_int_option(
                 self.config, "max_pics_per_item", DEFAULT_MAX_PICS, minimum=0
             ),
+            max_bytes=_int_option(
+                self.config, "max_cache_bytes", 20 * 1024 * 1024, minimum=0
+            ),
         )
         try:
             web_api.register(self.context, self.config)
@@ -912,6 +916,81 @@ class BiliKards(Star):
     def _send_pics(self):
         value = self.config.get("send_pics", True) if self.config else True
         return value not in (False, 0, "false", "False", "0", "")
+
+    def _send_as_docx(self):
+        """动态是否走 docx 整包发送。私聊开了手表模式的会话仍走图片直发。"""
+        if not ddx.available():
+            return False
+        value = self.config.get("news_as_docx", True) if self.config else True
+        return value not in (False, 0, "false", "False", "0", "")
+
+    def _watch_on(self, session_id):
+        """该会话是不是私聊且开了手表模式。
+
+        手表模式把纯文本合并成白底图，动态本来就长，再叠一层会把内容压扁。
+        所以私聊开了手表的仍走图片直发，只有非手表会话才收 docx。
+        直接读 watchmode 的 state 文件，不依赖插件加载顺序。
+        """
+        try:
+            sid = str(session_id or "").strip()
+            if not sid:
+                return False
+            state_dir = data_paths.DATA_DIR.parent  # data/plugin_data
+            for name in ("watchmode", "watch_mode"):
+                path = state_dir / name / "state.json"
+                if not path.is_file():
+                    continue
+                try:
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not data.get("enabled"):
+                    continue
+                sessions = {str(x) for x in (data.get("enabled_sessions") or [])}
+                # 只拦私聊：手表模式的会话 key 形如 default_<bot>:FriendMessage:<uid>
+                for key in sessions:
+                    if "FriendMessage" not in key:
+                        continue
+                    tail = key.split(":", 1)[1] if ":" in key else key
+                    if sid in (key, tail):
+                        return True
+            return False
+        except Exception:
+            return False
+
+    def _blocks_local(self, item, url_to_local):
+        """把动态 blocks 里的远程图地址换成已下载的本地路径。
+
+        blocks 是 dynamic_fetch 从 B 站原文段落里还原的图文顺序，
+        pics 存的是原 URL；这里查缓存索引换成磁盘路径，查不到的丢弃。
+        """
+        out = []
+        for block in item.get("blocks") or []:
+            text = str(block.get("text") or "").strip()
+            pics = [url_to_local.get(u) for u in (block.get("pics") or [])]
+            pics = [p for p in pics if p]
+            if text or pics:
+                out.append({"text": text, "pics": pics})
+        return out
+
+    def _docx_dir(self):
+        """docx 输出目录。顺手清掉 24 小时前的旧文档，避免越攒越多。"""
+        path = data_paths.DATA_DIR / "news_docx"
+        path.mkdir(parents=True, exist_ok=True)
+        try:
+            now = time.time()
+            for file in path.iterdir():
+                if file.suffix.lower() != ".docx":
+                    continue
+                try:
+                    if now - file.stat().st_mtime < 86400:
+                        continue
+                    file.unlink()
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        return str(path)
 
     async def sess_get(self):
         if self.sess is None or self.sess.closed:
@@ -3189,6 +3268,7 @@ class BiliKards(Star):
             for offset, item in enumerate(items):
                 index = start_index + offset
                 head, body = _dynamic_text(index, item)
+
                 paths = []
                 if with_pics:
                     try:
@@ -3197,6 +3277,32 @@ class BiliKards(Star):
                         self.logger.warning("配图缓存失败: %s", exc)
                         paths = []
                 paths = [q for q in paths if q]
+                # URL -> 本地路径。blocks 里存的是原 URL，发 docx 前要换成磁盘文件。
+                url_to_local = {
+                    url: local
+                    for url in item.get("pics") or []
+                    if (local := self.images.lookup(url))
+                }
+
+                use_docx = self._send_as_docx() and not self._watch_on(
+                    event.get_session_id()
+                )
+                docx_path = ""
+                if use_docx:
+                    item = dict(item)
+                    item["blocks"] = self._blocks_local(item, url_to_local)
+                    docx_path = ddx.build_docx(item, self._docx_dir())
+                if use_docx and not docx_path:
+                    self.logger.warning(
+                        "动态文档生成失败，退回图片直发：%s",
+                        ddx.reason() or "无可用内容",
+                    )
+
+                if docx_path:
+                    yield event.file_result(docx_path, os.path.basename(docx_path))
+                    sent += 1
+                    continue
+
                 sheets = []
                 if paths:
                     try:

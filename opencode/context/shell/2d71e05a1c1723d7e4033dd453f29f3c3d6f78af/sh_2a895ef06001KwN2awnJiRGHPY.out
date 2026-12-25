@@ -1,0 +1,8 @@
+now 23:05:29 bytes 368066 lines 3355
+3316 [23:03:57.797] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc ����Ϊʲô����ģ�ͻ�����
+3317 [23:03:57.862] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ѽ��� OpenCode��AstrBot ���𣨡�AqGMV��������ɺ��Զ����ͻظ������ȿ��� #oc status �鿴 [ͼƬ]
+3318 [23:03:58.051] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_python` Result: �ļ��ܴ�С sz = 8680727652
+stat (2165, '2026-12-24 14:53:25.262136', 'completed', 'zhipu/glm-4-flash-250414', 93600, 487424, 24874, 1798122521.983395, 1798124003.8950934)
+stat (2164, '2026-12-24 14:27:14.285855', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 161208, 0, 3919, 1798122206.6944954, 1798122432.6639738)
+stat (2163, '2026-12-24 13:59:02.880695', 'completed', 'zhipu/glm-z1-flash', 41466, 199680, 5817, 1798119871.4295835, 1798120740.8659668)
+stat (2162, '2026-12-24 13:34:02.057369', 'completed', 'openai-responses_1/sensenova-6.8-flash-lite', 44342, 571392, 16244, 1798118708.0666573, 1798119240.3497148)
