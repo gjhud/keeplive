@@ -1,0 +1,22 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+now=18:06:32
+task_state=Running
+
+
+LastRunTime    : 2026/12/26 18:06:06
+LastTaskResult : 2147946720
+NextRunTime    : 2026/12/26 18:07:07
+
+
+
+
+Get-CimInstance : 无效查询 
+所在位置 行:1 字符: 274
++ ...  "process=$(Get-CimInstance Win32_Process -Filter \"Name='powershell. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-CimInstance]，CimException
+    + FullyQualifiedErrorId : HRESULT 0x80041017,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+ 
+process=
+heartbeat=heartbeat=2026-12-26T18:06:31.2591210+08:00 pid=9036
+

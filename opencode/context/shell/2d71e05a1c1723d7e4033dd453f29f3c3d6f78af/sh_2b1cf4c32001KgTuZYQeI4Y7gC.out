@@ -1,0 +1,54 @@
+³¢ÊÔ¶Ô¡°FileSystem¡±Ìá¹©³ÌĞòÖ´ĞĞ InitializeDefaultDrives ²Ù×÷Ê§°Ü¡£
+now=18:04:50
+heartbeat=heartbeat=2026-12-26T18:04:46.2110383+08:00 pid=9036
+
+heartbeat_mtime=18:04:46
+duplicate_smoke_exit=1
+duplicate_smoke_output=Id Name PSJobTypeName State HasMoreData Location Command -- ---- ------------- ----- ----------- -------- ------- 1 PowerShell.E... NotStarted False ... AstrBot ±£»î½Å±¾Æô¶¯ (PID=3036) ...
+--- log tail after smoke ---
+[2026-12-26 17:57:18] [INFO] å·²æ‹‰èµ· AstrBotï¼ŒPID=9608
+[2026-12-26 17:58:27] [INFO] AstrBot å¯åŠ¨æˆåŠŸï¼ŒWebUI ç«¯å£å¯ç”¨
+[2026-12-26 18:04:29] [INFO] åå°å¿ƒè·³ä½œä¸šå·²å¯åŠ¨ (ä¸»è¿›ç¨‹ PID=9036)
+[2026-12-26 18:04:29] [INFO] ä¿æ´»è„šæœ¬å¯åŠ¨ï¼Œæ£€æŸ¥é—´éš” 10s
+[2026-12-26 18:04:29] [INFO] æ—¥å¿—è½®è½¬å·²å¹¶å…¥ï¼šé˜ˆå€¼ 536870912ï¼Œåˆ†ç‰‡ 536870912ï¼Œæ¯ 30 åˆ†é’Ÿæ‰«æ
+[2026-12-26 18:04:31] [INFO] å¯åŠ¨æ—¶æ£€æµ‹åˆ° AstrBot æ­£åœ¨è¿è¡Œï¼Œè·³è¿‡è‡ªåŠ¨æ‹‰èµ·
+[2026-12-26 18:04:51] [WARN] æ£€æµ‹åˆ°ä¿æ´»è„šæœ¬å·²è¿è¡Œ (PID=9036)
+[2026-12-26 18:04:51] [INFO] ä¿æ´»è„šæœ¬é€€å‡º
+--- processes/task ---
+
+ProcessId ParentProcessId CreationDate       
+--------- --------------- ------------       
+     9036            1440 2026/12/26 18:04:27
+
+
+
+
+  Id StartTime          
+  -- ---------          
+9608 2026/12/26 17:57:17
+
+
+
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         6185          8956
+
+
+
+task_state=Running
+
+
+LastRunTime        : 2026/12/26 18:04:04
+LastTaskResult     : 267009
+NextRunTime        : 2026/12/26 18:05:05
+NumberOfMissedRuns : 0
+
+
+
+
+--- astrbot.log checks ---
+utf8 len=0 started=0 errors=0 plugins=0
+gbk len=0 started=0 errors=0 plugins=0
+old_error_line: [2026-12-24 19:47:08] [ERROR] ×¢²á×ÔÖØÆôÈÎÎñÊ§°Ü£ºÈÎÎñ XML °üº¬¸ñÊ½²»ÕıÈ·»ò³¬³ö·¶Î§µÄÖµ¡£
+old_error_line: [2026-12-26 17:57:13] [ERROR] ×¢²á×ÔÖØÆôÈÎÎñÊ§°Ü£ºÈÎÎñ XML °üº¬¸ñÊ½²»ÕıÈ·»ò³¬³ö·¶Î§µÄÖµ¡£

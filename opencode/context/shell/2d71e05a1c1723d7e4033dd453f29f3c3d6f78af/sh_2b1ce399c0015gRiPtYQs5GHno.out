@@ -1,0 +1,39 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+now=2026-12-26 18:03:32
+
+
+ProcessId       : 5104
+ParentProcessId : 1440
+CreationDate    : 2026/12/26 17:57:11
+Cmd             : "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"
+
+
+
+
+
+  Id StartTime          
+  -- ---------          
+9608 2026/12/26 17:57:17
+
+
+
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         6185          8956
+
+
+
+task_state=Running
+
+
+LastRunTime        : 2026/12/26 17:57:57
+LastTaskResult     : 267009
+NextRunTime        : 2026/12/26 18:04:04
+NumberOfMissedRuns : 0
+
+
+
+
+heartbeat=heartbeat=2026-12-26T18:03:33.5535214+08:00 pid=8648
+

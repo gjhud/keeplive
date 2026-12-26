@@ -1,0 +1,39 @@
+���Զԡ�FileSystem���ṩ����ִ�� InitializeDefaultDrives ����ʧ�ܡ�
+now=17:58:29 listening=True
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         6185          8956
+
+
+
+
+  Id StartTime          
+  -- ---------          
+9608 2026/12/26 17:57:17
+
+
+
+astrbot.log size=20003 mtime=17:58:26
+keepalive.log size=3478 mtime=17:58:27
+--- keepalive tail ---
+(7,27):Interval:PT30S
+[2026-12-26 17:57:15] [INFO] 后台心跳作业已启动
+[2026-12-26 17:57:15] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-26 17:57:15] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-26 17:57:17] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+[2026-12-26 17:57:17] [INFO] 已归档旧日志 C:\Users\Administrator\Documents\默认项目\astrbot-20261226-175717.log
+[2026-12-26 17:57:18] [INFO] 已拉起 AstrBot，PID=9608
+[2026-12-26 17:58:27] [INFO] AstrBot 启动成功，WebUI 端口可用
+--- astrbot.log bytes 20003 lines 188 ---
+[17:58:19.805] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+[17:58:19.874] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\默认项目\data\knowledge_base\kb.db
+[17:58:23.366] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[17:58:23.374] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[17:58:23.416] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\
+[17:58:23.797] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[17:58:25.842] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stack
+[17:58:25.842] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[17:58:25.858] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[17:58:26.898] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+markers: loading plugins 13 | ERRO/Failed/Traceback 0

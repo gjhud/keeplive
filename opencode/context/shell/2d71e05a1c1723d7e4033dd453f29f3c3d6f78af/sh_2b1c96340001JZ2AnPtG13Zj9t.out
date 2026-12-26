@@ -1,0 +1,39 @@
+���Զԡ�FileSystem���ṩ����ִ�� InitializeDefaultDrives ����ʧ�ܡ�
+decoded as gbk
+bytes 7901 lines 71
+HEAD 1 
+HEAD 2      ___           _______.___________..______      .______     ______   .___________.
+HEAD 3     /   \         /       |           ||   _  \     |   _  \   /  __  \  |           |
+HEAD 4    /  ^  \       |   (----`---|  |----`|  |_)  |    |  |_)  | |  |  |  | `---|  |----`
+HEAD 5   /  /_\  \       \   \       |  |     |      /     |   _  <  |  |  |  |     |  |
+HEAD 6  /  _____  \  .----)   |      |  |     |  |\  \----.|  |_)  | |  `--'  |     |  |
+--- tail 25 ---
+[17:58:08.702] [astrbot_plugin_life] [INFO] [astrbot_plugin_life.api:1420]: [life] 面板接口已注册 55/55 条
+[17:58:08.707] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_playwright_tools ...
+[17:58:13.425] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_playwright_tools (v1.6.1) by SmileYik: 给大模型用的网页浏览器插件。支持打开网页、阅读文章与点击填表。采用元素编号避免乱点并减少 Token 消耗，支持双水位线工具历史消减与副 AI 压缩，自带防网站拦截与后台管理控制台。
+[17:58:13.426] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_playwright_tools log level: INFO.
+[17:58:13.463] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [astrbot_plugin_playwright_tools.main:171]: [PlaywrightTool] 当前插件来源为 AstrBot 官方市场源, 因为官方插件市场在插件审核过程中对于原地修改上下文的方式并不赞同, 故官方插件市场源中无法使用上下文压缩功能. 若不在意上下文的修改对缓存的
+[17:58:13.518] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_page
+[17:58:13.518] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_read
+[17:58:13.520] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_interact
+[17:58:13.520] [Core] [INFO] [star.context:765]: plugin(module_path data.plugins.astrbot_plugin_playwright_tools.main) added LLM tool: pw_media
+[17:58:13.526] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_vote ...
+[17:58:13.551] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_new
+[17:58:13.561] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_add_option
+[17:58:13.572] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_start
+[17:58:13.580] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_cast
+[17:58:13.589] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_status
+[17:58:13.604] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_end
+[17:58:13.613] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_close
+[17:58:13.633] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_list
+[17:58:13.653] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_vote (1.0.0) by AstrBot: 群聊投票插件。发起人用 /vote new <标题> 创建投票，用 /vote add <选项> 逐个添加
+选项（最多 10 个），/vote start 开始投票，群成员用 /vote <序号> 或 <选项文本> 投票，
+/vote result 查看实时结果，发起人 /vote end 提前结束，/vote close 删除投票。
+支持多投票并行，按会话隔离。数据持久化到 plugin_data/astrbot_plugin_vote/votes.json。
+
+[17:58:13.655] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_vote log level: INFO.
+[17:58:13.675] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+--- lines containing 00:09/00:10/00:11 on 12-26? timestamps lack date; find first timestamp after midnight? ---
+--- any 16:5x lines ---
+err.log size=0 mtime=12-26 17:57:17
+

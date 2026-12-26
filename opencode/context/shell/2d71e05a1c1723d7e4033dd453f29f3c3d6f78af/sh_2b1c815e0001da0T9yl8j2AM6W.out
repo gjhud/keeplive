@@ -1,0 +1,13 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+2026-12-26 17:56:51
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                                   
+--------- --------------- ----           ------------        ---                                                                                                                                                   
+     4160            6208 powershell.exe 2026/12/26 17:56:49 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'; Get-C
+
+
+
+
+astrbot.log | size=5525311 | mtime=12-26 16:53:26
+keepalive.log | size=2762 | mtime=12-24 19:51:34
+.keepalive_heartbeat | size=57 | mtime=12-26 00:10:04

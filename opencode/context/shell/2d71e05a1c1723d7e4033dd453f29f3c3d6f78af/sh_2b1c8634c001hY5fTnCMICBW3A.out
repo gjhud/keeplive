@@ -1,0 +1,33 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+
+
+Execute   : powershell.exe
+Arguments : -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"
+
+
+
+
+
+
+LastRunTime        : 2026/12/24 19:43:43
+LastTaskResult     : 4294967295
+NextRunTime        : 
+NumberOfMissedRuns : 0
+
+
+
+
+
+
+State : Running
+
+
+
+
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                        
+--------- --------------- ----           ------------        ---                                                                                                                                        
+     5104            1440 powershell.exe 2026/12/26 17:57:11 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"
+
+
+

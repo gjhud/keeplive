@@ -1,0 +1,96 @@
+���Զԡ�FileSystem���ṩ����ִ�� InitializeDefaultDrives ����ʧ�ܡ�
+
+2026��12��24�� 18:52:19
+
+TaskName                 State TaskPath
+--------                 ----- --------
+AstrBot-KeepAlive        Ready \       
+LocalEmbedding-KeepAlive Ready \       
+
+
+
+[2026-12-24 19:47:14] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-24 19:47:14] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-24 19:47:33] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+[2026-12-24 19:47:40] [INFO] 已拉起 AstrBot，PID=5604
+[2026-12-24 19:49:40] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+[2026-12-24 19:49:40] [WARN] 初始拉起 AstrBot 未成功
+[2026-12-24 19:50:05] [WARN] WebUI 端口 6185 连续 3 次无响应，强制重启...
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=5604
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=7432
+[2026-12-24 19:50:06] [INFO] 已停止 AstrBot 进程 PID=7364
+[2026-12-24 19:50:09] [INFO] 已拉起 AstrBot，PID=9116
+[2026-12-24 19:51:34] [INFO] AstrBot 启动成功，WebUI 端口可用
+script lines 297
+# 主程序入口
+Write-Host "AstrBot 保活脚本启动 (PID=$PID) ..." -ForegroundColor Green
+
+# 检查重复实例
+$existing = Get-AllKeepAlivePids | Where-Object { $_ -ne $PID }
+if ($existing) {
+    Write-KeepAliveLog "检测到保活脚本已运行 (PID=$existing)" 'WARN'
+    exit 1
+}
+
+# 注册自重启
+Register-SelfRestart
+
+# 启动心跳
+Start-HeartbeatJob
+
+Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s"
+Write-KeepAliveLog "日志轮转已并入：阈值 $LogRotateThreshold，分片 $LogRotateChunk，每 30 分钟扫描"
+
+# 检查 AstrBot 初始状态
+$StartTime = Get-Date
+if (Test-PortListening) {
+    Write-KeepAliveLog "启动时检测到 AstrBot 正在运行，跳过自动拉起" 'INFO'
+    $script:UnhealthyCount = 0
+} else {
+    Write-KeepAliveLog "启动时未检测到 AstrBot 进程，尝试拉起" 'INFO'
+    $result = Start-Astrbot
+    if (-not $result) {
+        Write-KeepAliveLog "初始拉起 AstrBot 未成功" 'WARN'
+    }
+}
+
+# 主循环
+while ($true) {
+    try {
+        # 每 30 分钟做一轮日志轮转扫描
+        $now = [DateTime]::UtcNow.Ticks
+        if (($now - $LogRotateLast) -gt ([TimeSpan]::FromMinutes(30).Ticks)) {
+            $script:LogRotateLast = $now
+            $rotated = Invoke-LogRotate
+            if ($rotated -gt 0) {
+                Write-KeepAliveLog "本轮轮转完成，处理 $rotated 个文件" 'INFO'
+            }
+        }
+
+        $procs = Get-AstrbotProcesses
+        if ($procs.Count -eq 0) {
+            Write-KeepAliveLog '未检测到 AstrBot 进程，正在拉起...' 'INFO'
+            Start-Astrbot
+            $script:UnhealthyCount = 0
+            Start-Sleep -Seconds 15
+        } elseif (-not (Test-PortListening)) {
+            $script:UnhealthyCount++
+            if ($script:UnhealthyCount -ge $UnhealthyMax) {
+                Write-KeepAliveLog "WebUI 端口 6185 连续 $UnhealthyMax 次无响应，强制重启..." 'WARN'
+                Stop-AstrbotProcesses
+                Start-Astrbot
+                $script:UnhealthyCount = 0
+                Start-Sleep -Seconds 15
+            }
+        } else {
+            $script:UnhealthyCount = 0
+        }
+
+    } catch {
+        Write-KeepAliveLog "检查异常：$($_.Exception.Message)" 'ERROR'
+        Write-KeepAliveLog "堆栈: $($_.ScriptStackTrace)" 'DEBUG'
+    }
+    Start-Sleep -Seconds $CheckInterval
+}
+
+

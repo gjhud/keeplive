@@ -138,7 +138,7 @@ function Start-Astrbot {
             -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
             -WindowStyle Hidden -PassThru
         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
-        $deadline = (Get-Date).AddSeconds(120)
+        $deadline = (Get-Date).AddSeconds(180)
         while ((Get-Date) -lt $deadline) {
             Start-Sleep -Seconds 2
             if (Test-PortListening) {
@@ -169,38 +169,21 @@ function Get-AllKeepAlivePids {
     } catch { return @() }
 }
 
-function Register-SelfRestart {
-    try {
-        $taskName = 'astrbot_keepalive_self'
-        if (-not (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue)) {
-            $taskAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
-            $taskTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Seconds 30)
-            $taskSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
-            $user = [Environment]::UserName
-            $pass = $null
-            Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Settings $taskSettings -User $user -Force -ErrorAction Stop | Out-Null
-            Write-KeepAliveLog "自重启任务已注册：$taskName" 'INFO'
-        }
-    } catch {
-        Write-KeepAliveLog "注册自重启任务失败：$($_.Exception.Message)" 'ERROR'
-    }
-}
-
 function Start-HeartbeatJob {
     try {
         $jobName = "astrbot_heartbeat_" + $PID
         Start-Job -ScriptBlock {
-            param($file, $interval)
+            param($file, $interval, $mainPid)
             while ($true) {
                 try {
-                    Set-Content -Path $file -Value "heartbeat=$(Get-Date -Format 'o') pid=$PID" -Encoding UTF8 -ErrorAction SilentlyContinue
+                    Set-Content -Path $file -Value "heartbeat=$(Get-Date -Format 'o') pid=$mainPid" -Encoding UTF8 -ErrorAction SilentlyContinue
                     Start-Sleep -Seconds $interval
                 } catch {
                     Start-Sleep -Seconds 5
                 }
             }
-        } -ArgumentList $HeartbeatFile, $HeartbeatInterval -Name $jobName -ErrorAction SilentlyContinue
-        Write-KeepAliveLog "后台心跳作业已启动" 'INFO'
+        } -ArgumentList $HeartbeatFile, $HeartbeatInterval, $PID -Name $jobName -ErrorAction SilentlyContinue
+        Write-KeepAliveLog "后台心跳作业已启动 (主进程 PID=$PID)" 'INFO'
         return $true
     } catch {
         Write-KeepAliveLog "后台心跳作业启动失败：$($_.Exception.Message)" 'WARN'
@@ -235,10 +218,7 @@ if ($existing) {
     exit 1
 }
 
-# 注册自重启
-Register-SelfRestart
-
-# 启动心跳
+# 启动心跳（自恢复由计划任务 AstrBot-KeepAlive 的每分钟重复触发负责）
 Start-HeartbeatJob
 
 Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s"

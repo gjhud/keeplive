@@ -1,0 +1,20 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+=== Security log 12-26 00:00-00:25 (4624/4634/4647/4778/4779/4672) ===
+
+TimeCreated          Id M                                                                                                                                                     
+-----------          -- -                                                                                                                                                     
+2026/12/26 0:21:10 4624 已成功登录账户。 使用者: 安全 ID: S-1-5-18 账户名称: IZ3Y7WJWBRVLROZ$ 账户域: WORKGROUP 登录 ID: 0x3E7 登录信息: 登录类型: 5 受限制的管理员模式: - 虚拟账户: 否 提升的令牌: 是 模拟级别: 模拟 新登录: 安全 ID: S-1-
+2026/12/26 0:21:10 4672 为新登录分配了特殊权限。 使用者: 安全 ID: S-1-5-18 账户名: SYSTEM 账户域: NT AUTHORITY 登录 ID: 0x3E7 特权: SeAssignPrimaryTokenPrivilege SeTcbPrivilege SeSecurityPrivilege SeTa
+
+
+
+=== Security log 12-26 16:45-17:05 (4624/4634/4647/4688) ===
+
+TimeCreated           Id M                                                                                                                                                     
+-----------           -- -                                                                                                                                                     
+2026/12/26 16:52:32 4624 已成功登录账户。 使用者: 安全 ID: S-1-5-18 账户名称: IZ3Y7WJWBRVLROZ$ 账户域: WORKGROUP 登录 ID: 0x3E7 登录信息: 登录类型: 5 受限制的管理员模式: - 虚拟账户: 否 提升的令牌: 是 模拟级别: 模拟 新登录: 安全 ID: S-1-
+2026/12/26 16:52:33 4624 已成功登录账户。 使用者: 安全 ID: S-1-5-18 账户名称: IZ3Y7WJWBRVLROZ$ 账户域: WORKGROUP 登录 ID: 0x3E7 登录信息: 登录类型: 5 受限制的管理员模式: - 虚拟账户: 否 提升的令牌: 是 模拟级别: 模拟 新登录: 安全 ID: S-1-
+2026/12/26 16:54:35 4624 已成功登录账户。 使用者: 安全 ID: S-1-5-18 账户名称: IZ3Y7WJWBRVLROZ$ 账户域: WORKGROUP 登录 ID: 0x3E7 登录信息: 登录类型: 5 受限制的管理员模式: - 虚拟账户: 否 提升的令牌: 是 模拟级别: 模拟 新登录: 安全 ID: S-1-
+
+
+

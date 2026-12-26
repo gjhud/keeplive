@@ -134,8 +134,7 @@
       "model": {
         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
         "fallback_provider_ids": [
-          "zhipu/glm-4-flash-250414",
-          "zhipu/glm-z1-flash"
+          "openai-responses_1/sensenova-6.8-flash"
         ],
         "request_max_retries": 2
       },

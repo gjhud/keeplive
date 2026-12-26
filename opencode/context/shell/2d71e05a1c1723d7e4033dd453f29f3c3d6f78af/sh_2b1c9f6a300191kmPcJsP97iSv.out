@@ -1,0 +1,44 @@
+���Զԡ�FileSystem���ṩ����ִ�� InitializeDefaultDrives ����ʧ�ܡ�
+total lines 56251
+=== last 6 lines (full) ===
+---LEN 107 ---
+[16:51:30.890] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+---LEN 760 ---
+[16:51:30.894] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '\'=== ���� dotnet ���� ===\'\nGet-Process -Name dotnet -ErrorAction SilentlyContinue |\n  Select-Object Id,@{n=\'CPU(s)\';e={"{0:N1}" -f $_.CPU}},@{n=\'MB\';e={"{0:N0}" -f ($_.WorkingSet64/1MB)}},StartTime |\n  Format-Table -AutoSize\n\'=== ���� python ���� ===\'\nGet-Process -Name python -ErrorAction SilentlyContinue |\n  Select-Object Id,@{n=\'CPU(s)\';e={"{0:N1}" -f $_.CPU}},@{n=\'MB\';e={"{0:N0}" -f ($_.WorkingSet64/1MB)}} |\n  Format-Table -AutoSize\n\'=== D �� .nuget Ŀ¼ ===\'\nGet-ChildItem \'D:\\kards_keytool\\.nuget\' -Recurse -Depth 2 -ErrorAction SilentlyContinue |\n  Select-Object FullName -First 10', 'yield_time_ms': 30000}
+---LEN 1643 ---
+[16:52:02.477] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_81d9cbd6cad34021", "pid": 9772, "status": "running", "stdout": "=== ���� dotnet ���� ===\n\n   Id CPU(s) MB  StartTime          \n   -- ------ --  ---------          \n  200 0.4    30  2026/12/26 16:51:09\n  420 6.5    126 2026/12/26 16:48:44\n  960 0.4    35  2026/12/26 16:50:56\n 1276 0.4    35  2026/12/26 16:50:50\n 1464 0.2    30  2026/12/26 16:51:17\n 2696 0.2    31  2026/12/26 16:51:14\n 3036 0.3    31  2026/12/26 16:51:08\n 3680 0.4    35  2026/12/26 16:50:53\n 5276 0.5    35  2026/12/26 16:51:00\n 5328 0.4    35  2026/12/26 16:50:52\n 5368 0.5    35  2026/12/26 16:50:49\n 5808 0.0    21  2026/12/26 16:51:20\n 6424 0.1    21  2026/12/26 16:51:21\n 6600 0.3    30  2026/12/26 16:51:15\n 6796 0.4    35  2026/12/26 16:50:55\n 8776 0.4    35  2026/12/26 16:50:48\n 9296 0.5    35  2026/12/26 16:50:59\n 9408 0.1    21  2026/12/26 16:51:22\n 9492 0.5    35  2026/12/26 16:50:54\n 9544 0.2    31  2026/12/26 16:51:06\n 9628 0.6    34  2026/12/26 16:50:47\n 9640 0.2    31  2026/12/26 16:51:10\n 9644 0.1    21  2026/12/26 16:51:18\n 9652 0.5    35  2026/12/26 16:50:57\n 9792 0.1    21  2026/12/26 16:51:18\n10048 0.2    31  2026/12/26 16:51:13\n10220 0.5    35  2026/12/26 16:50:51\n\n\n=== ���� python ���� ===\n\n  Id CPU(s)  MB\n  -- ------  --\n4060 1,162.7 81\n4616 0.1     0 \n6156 0.0     0 \n6212 0.0     3 \n6240 5.7     3 \n8536 0.0     0 \n8812 0.0     0 \n9868 0.1     8 \n\n\n=== D �� .nuget Ŀ¼ ===\n", "stderr": "", "exit_code": null, "cursor": 1373, "has_more": false, "session_closed": false}
+---LEN 170 ---
+[16:53:16.488] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 28 �� dotnet ��ʬ�����ڶѻ��������ҷ������� restore ���µġ���ȫ����� [ͼƬ]
+---LEN 107 ---
+[16:53:25.625] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+---LEN 1105 ---
+[16:53:26.445] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': '\'=== ������н�ʬ dotnet / ��� python ===\'\n$before = (Get-Process -Name dotnet -ErrorAction SilentlyContinue | Measure-Object).Count\n"����ǰ dotnet ������: $before"\nStop-Process -Name dotnet -Force -ErrorAction SilentlyContinue\nforeach ($id in @(\'4060\',\'6212\',\'6240\',\'4616\',\'6156\',\'8536\',\'8812\',\'9868\')) {\n  Stop-Process -Id $id -Force -ErrorAction SilentlyContinue\n}\nStop-Process -Name MSBuild -Force -ErrorAction SilentlyContinue\nStop-Process -Name VBCSCompiler -Force -ErrorAction SilentlyContinue\nStart-Sleep -Seconds 3\n$after = (Get-Process -Name dotnet -ErrorAction SilentlyContinue | Measure-Object).Count\n"������ dotnet ������: $after"\n\'=== ��� NuGet ���棨������״̬��===\'\nRemove-Item "$env:USERPROFILE\\.nuget\\packages" -Recurse -Force -ErrorAction SilentlyContinue\nRemove-Item "$env:USERPROFILE\\.nuget\\http-cache" -Recurse -Force -ErrorAction SilentlyContinue\n"D �� nuget Ŀ¼: " + (Test-Path \'D:\\kards_keytool\\.nuget\')', 'yield_time_ms': 30000}
+
+=== timestamps around last 00:10 occurrence ===
+occurrences 12 indices last 3 [33866, 33867, 33868]
+33857 [00:10:13.486] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �Ǽ��� PID ����֮ǰ���������ؽ��̣�terminate �Ự������ˡ���ͣ�����ǣ��������
+33858 [00:10:14.957] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+33859 [00:10:14.970] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "foreach ($id in 2444,4344,5648) {\n  try { Stop-Proce
+33860 [00:10:20.525] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 4.01s).
+33861 Output:
+33862 ��ͣ PID 2444
+33863 ��ͣ PID 4344
+33864 ��ͣ PID 5648
+33865 �������
+33866 
+33867 [00:10:24.610] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: ������ɣ����̶�ͣ�ˡ����������������ؽű� [ͼƬ]
+33868 [00:10:25.760] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_execute_shell']
+33869 [00:10:25.762] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_execute_shell��������{'command': "& 'D:\\FModel\\dl_dev.ps1'", 'yield_time_ms': 30000}
+33870 [00:11:21.838] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: �ĸ�����ͬʱ�������ˣ��� 2 ������ѵ� 0.59MB���Ƚ�� [ͼƬ]
+33871 [00:11:23.401] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_shell_session']
+33872 [00:11:23.417] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'poll', 'session_id': 'sh_6aeed81fa9ad49cb', 'yield_tim
+33873 [00:11:24.706] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_6aeed81fa9ad49cb", "pid": 7672, "status": "run
+33874 [00:11:32.963] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 2 �ź� 3 �ſ���ʧ�ܣ�2 �ţ�gh-proxy.com����죬�ѵ� 3.57MB���������� [ͼƬ]
+33875 [00:11:34.465] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_shell_session']
+33876 [00:11:34.465] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'poll', 'session_id': 'sh_6aeed81fa9ad49cb', 'yield_tim
+33877 [00:11:35.837] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_6aeed81fa9ad49cb", "pid": 7672, "status": "run
+33878 [00:11:40.406] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 2 �������ܣ�4.88MB / 22.4MB��0 �ţ�ghproxy.net������û������ 2 �� [ͼƬ]
+33879 [00:11:41.855] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_shell_session']
+33880 [00:11:41.871] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_shell_session��������{'action': 'poll', 'session_id': 'sh_6aeed81fa9ad49cb', 'yield_tim
+33881 [00:11:50.064] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_6aeed81fa9ad49cb", "pid": 7672, "status": "run
+33882 [00:11:54.314] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 

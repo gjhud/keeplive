@@ -1,0 +1,17 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+
+
+ExecutionTimeLimit         : PT72H
+DisallowStartIfOnBatteries : True
+StopIfGoingOnBatteries     : True
+MultipleInstances          : IgnoreNew
+RestartCount               : 0
+RestartInterval            : 
+
+
+
+
+2026-12-26 18:00:18
+2026-12-26 18:00:03
+heartbeat=2026-12-26T18:00:03.1894495+08:00 pid=8648
+

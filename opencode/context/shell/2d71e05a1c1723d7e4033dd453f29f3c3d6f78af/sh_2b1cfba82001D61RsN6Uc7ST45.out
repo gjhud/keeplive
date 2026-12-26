@@ -1,0 +1,76 @@
+尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
+  File "<string>", line 1
+    import sys,os,re; sys.stdout.reconfigure(encoding='utf-8'); b=r'C:\Users\Administrator\Documents\榛樿椤圭洰'; p=os.path.join(b,'astrbot.log'); print('astrbot.log exists', os.path.exists(p), 'size', os.path.getsize(p) if os.path.exists(p) else None); raw=open(p,'rb').read() if os.path.exists(p) else b''; txt=''\nfor enc in ('utf-8','gbk'):\n    try: txt=raw.decode(enc); print('decoded', enc); break\n    except Exception: pass\nif not txt: txt=raw.decode('utf-8','replace')\nprint('started', len(re.findall(r'AstrBot started\\.', txt)), 'erro/failed/traceback', len(re.findall(r'\\[ERRO\\]|Failed|Traceback', txt)), 'loading_plugin', len(re.findall(r'Loading plugin', txt)))\nprint('tail:'); print('\\n'.join(txt.splitlines()[-4:]))\nkp=os.path.join(b,'keepalive.log'); kt=open(kp,'rb').read().decode('utf-8','replace'); tail=kt.splitlines()[-13:]; print('--- keepalive tail ---'); print('\\n'.join(tail)); print('errors_after_180429', [l for l in kt.splitlines() if l.startswith('[2026-12-26 18:04:') and '[ERROR]' in l])
+                                                                                                                                                                                                                                                                                                                      ^
+SyntaxError: unexpected character after line continuation character
+--- script top-level order ---
+    }
+}
+
+function Stop-HeartbeatJob {
+    $jobs = Get-Job -Name "astrbot_heartbeat_*" -ErrorAction SilentlyContinue
+    if ($jobs) {
+        Stop-Job $jobs -ErrorAction SilentlyContinue
+        Remove-Job $jobs -Force -ErrorAction SilentlyContinue
+        Write-KeepAliveLog "已停止心跳作业" 'INFO'
+    }
+}
+
+# 清理处理
+$originalExitHandler = $NULL
+$originalExitHandler = LastExitCode
+Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action {
+    Stop-HeartbeatJob
+    Write-KeepAliveLog "保活脚本退出" 'INFO'
+} -ErrorAction SilentlyContinue
+
+# 主程序入口
+Write-Host "AstrBot 保活脚本启动 (PID=$PID) ..." -ForegroundColor Green
+
+# 检查重复实例
+$existing = Get-AllKeepAlivePids | Where-Object { $_ -ne $PID }
+if ($existing) {
+    Write-KeepAliveLog "检测到保活脚本已运行 (PID=$existing)" 'WARN'
+    exit 1
+}
+
+# 启动心跳（自恢复由计划任务 AstrBot-KeepAlive 的每分钟重复触发负责）
+Start-HeartbeatJob
+
+Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s"
+Write-KeepAliveLog "日志轮转已并入：阈值 $LogRotateThreshold，分片 $LogRotateChunk，每 30 分钟扫描"
+
+# 检查 AstrBot 初始状态
+$StartTime = Get-Date
+if (Test-PortListening) {
+    Write-KeepAliveLog "启动时检测到 AstrBot 正在运行，跳过自动拉起" 'INFO'
+    $script:UnhealthyCount = 0
+} else {
+    Write-KeepAliveLog "启动时未检测到 AstrBot 进程，尝试拉起" 'INFO'
+    $result = Start-Astrbot
+    if (-not $result) {
+        Write-KeepAliveLog "初始拉起 AstrBot 未成功" 'WARN'
+    }
+}
+
+# 主循环
+while ($true) {
+    try {
+        # 每 30 分钟做一轮日志轮转扫描
+        $now = [DateTime]::UtcNow.Ticks
+        if (($now - $LogRotateLast) -gt ([TimeSpan]::FromMinutes(30).Ticks)) {
+            $script:LogRotateLast = $now
+            $rotated = Invoke-LogRotate
+            if ($rotated -gt 0) {
+                Write-KeepAliveLog "本轮轮转完成，处理 $rotated 个文件" 'INFO'
+            }
+        }
+
+        $procs = Get-AstrbotProcesses
+        if ($procs.Count -eq 0) {
+            Write-KeepAliveLog '未检测到 AstrBot 进程，正在拉起...' 'INFO'
+            Start-Astrbot
+            $script:UnhealthyCount = 0
+            Start-Sleep -Seconds 15
+        } elseif (-not (Test-PortListening)) {
+            $script:UnhealthyCount++
