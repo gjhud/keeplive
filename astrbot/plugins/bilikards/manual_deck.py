@@ -1044,11 +1044,157 @@ def _matches_id_filter(id_filter: set[str], import_id: str, info) -> bool:
     return bool(id_filter & used)
 
 
+# Negated and range search tokens.  A token wrapped in dashes (``-闪击-`` or
+# ``-1-8K-``) keeps every card that fails the inner expression, while a
+# ``1-8K`` style token is an inclusive range on one stat.
+#
+# A range must carry a unit suffix, and the suffix belongs to the trailing
+# number (``1-8K``, not ``1K-8``).  A suffix after the opening number is also
+# accepted, so ``1K-8K`` works too.  Bare digits are deliberately left to the
+# attack/defense writer: 74% of the table has attack below defense, so
+# ``3-4`` overwhelmingly means attack 3 / defense 4 rather than cost 3 to 4.
+# Reassigning it to a cost range would silently turn ``3-4`` from 64 cards
+# into 674 and would kill descending forms such as ``5-4`` and ``6-4``, which
+# would match nothing as a cost range.  Hence: no suffix, no range.
+_RANGE_LABELS = {
+    "attack": "攻|攻击|攻击力|atk|attack",
+    "defense": "防|防御|防御力|血|def|defense",
+    "operation": "行动|行动费用|op|operation|operationcost",
+}
+
+
+def _split_negation(token: str) -> tuple[bool, str]:
+    """Split a negation wrapper off one token.
+
+    ``-闪击-`` and ``-闪击`` both mean "not 闪击"; the closing dash is optional.
+    Tokens without a leading dash are returned untouched.
+    """
+    if not token.startswith("-"):
+        return False, token
+    body = token[1:]
+    if body.endswith("-") and len(body) > 1:
+        body = body[:-1]
+    return (True, body) if body else (False, token)
+
+
+def _parse_range_token(token: str) -> list[tuple[str, int, int]]:
+    """Parse one inclusive stat range token.
+
+    Supported forms:
+        ``1-8K`` / ``1-8k`` / ``1K-8K`` / ``1-8费用``: cost 1 to 8.
+        ``5-8攻`` / ``5-8atk``: attack 5 to 8.
+        ``5-8防``: defense 5 to 8.
+        ``1-3行动``: operation cost 1 to 3.
+
+    The unit suffix is required and attaches to the trailing number: ``1-8K``
+    and ``5-8攻`` parse, while ``1-8``, ``5-8`` and ``1K-8`` do not.  This is
+    what keeps ``5-4`` (attack 5, defense 4) readable; see the note above
+    ``_RANGE_LABELS`` for the numbers behind that choice.
+
+    Args:
+        token: One whitespace-free search token.
+
+    Returns:
+        A single ``(field, low, high)`` tuple, or an empty list.
+    """
+    text = token.strip().lower()
+    if not text:
+        return []
+    field = "cost"
+    match = re.fullmatch(r"(\d+)\s*-\s*(\d+)\s*(k|费用|花费|费)", text)
+    if not match:
+        match = re.fullmatch(r"(\d+)\s*k\s*-\s*(\d+)\s*k", text)
+        if not match:
+            for candidate, labels in _RANGE_LABELS.items():
+                match = re.fullmatch(r"(\d+)\s*-\s*(\d+)\s*(?:" + labels + ")", text)
+                if match:
+                    field = candidate
+                    break
+    if not match:
+        return []
+    low, high = int(match.group(1)), int(match.group(2))
+    if low > high:
+        low, high = high, low
+    return [(field, low, high)]
+
+
+def _condition_from_token(token: str):
+    """Turn one non-negated token into a single search condition.
+
+    Returns ``("range", field, low, high)``, ``("eq", [(field, value), ...])``
+    or ``("free", token, compact)``; ``None`` for an unusable token.
+    """
+    if not token:
+        return None
+    ranges = _parse_range_token(token)
+    if ranges:
+        return ("range", *ranges[0])
+    pairs = _parse_stat_token(token)
+    if pairs:
+        return ("eq", pairs)
+    compact = compact_text(token)
+    if not compact:
+        return None
+    return ("free", token, compact)
+
+
+def _search_conditions(text: str) -> list[tuple]:
+    """Positive conditions; every one of them must hold."""
+    conds = []
+    for token in text.split():
+        negated, body = _split_negation(token)
+        if negated or not body:
+            continue
+        cond = _condition_from_token(body)
+        if cond:
+            conds.append(cond)
+    return conds
+
+
+def _search_negations(text: str) -> list[tuple]:
+    """Negated conditions; every one of them must fail."""
+    conds = []
+    for token in text.split():
+        negated, body = _split_negation(token)
+        if not negated:
+            continue
+        cond = _condition_from_token(body)
+        if cond:
+            conds.append(cond)
+    return conds
+
+
+def _condition_pass(cond: tuple, info: list, compact_tags: str) -> bool:
+    """Evaluate one condition against a card row and its compact tag text."""
+    kind = cond[0]
+    if kind == "range":
+        value = _card_stat(info, _STAT_INDEX[cond[1]])
+        return cond[2] <= value <= cond[3]
+    if kind == "eq":
+        return all(
+            _card_stat(info, _STAT_INDEX[field]) == value
+            for field, value in cond[1]
+        )
+    return cond[2] in compact_tags
+
+
 def search_cards(query: str, limit: int = 10) -> list[str]:
     """Search cards by space-separated tags and stat filters.
 
-    Every token must match (AND). Free tokens are substring-matched against
+    Every token must match (AND).  Free tokens are substring-matched against
     :func:`card_tag_text`; stat tokens are compared exactly.
+
+    A token wrapped in dashes is negated, e.g. ``-闪击-`` keeps cards that do
+    not carry the keyword, and ``-1-8K-`` keeps cards outside the cost range,
+    so with costs 0 through 12 present it returns the 0-cost and 9-cost-and-up
+    cards.  A closing dash is optional, so ``-闪击`` works too.
+
+    Range tokens need a unit suffix attached to the trailing number, so
+    ``1-8K``, ``1K-8K``, ``1-8费用``, ``5-8攻``, ``5-8def`` and ``1-3行动``
+    are inclusive low-to-high bounds on one stat.  A bare ``1-8`` is not a
+    range: it stays the attack/defense writer, since most cards have attack
+    below defense and ``1K-8`` (suffix without the trailing unit) matches
+    nothing.
 
     Args:
         query: Search expression, e.g. ``德国 坦克 6K/5/4 闪击``.
@@ -1062,14 +1208,10 @@ def search_cards(query: str, limit: int = 10) -> list[str]:
     text = text.lower()
     if not text and not id_filter:
         return []
-    stats: list[tuple[str, int]] = []
-    free: list[str] = []
-    for token in text.split():
-        parsed = _parse_stat_token(token)
-        if parsed:
-            stats.extend(parsed)
-        else:
-            free.append(token)
+    conditions = _search_conditions(text)
+    negations = _search_negations(text)
+    free = [cond[1] for cond in conditions if cond[0] == "free"]
+    first = compact_text(free[0]) if free else ""
 
     aliases = load_aliases()
     hits: list[tuple[int, int, int, str, str]] = []
@@ -1078,12 +1220,11 @@ def search_cards(query: str, limit: int = 10) -> list[str]:
             continue
         if not _matches_id_filter(id_filter, import_id, info):
             continue
-        if any(_card_stat(info, _STAT_INDEX[field]) != value for field, value in stats):
-            continue
         card_aliases = aliases.get(import_id, [])
-        tags = card_tag_text(import_id, info, card_aliases)
-        compact_tags = compact_text(tags)
-        if any(compact_text(token) not in compact_tags for token in free):
+        compact_tags = compact_text(card_tag_text(import_id, info, card_aliases))
+        if any(not _condition_pass(cond, info, compact_tags) for cond in conditions):
+            continue
+        if any(_condition_pass(cond, info, compact_tags) for cond in negations):
             continue
         name_zh = str(info[1] or "").lower()
         name_en = str(info[2] or "").lower()

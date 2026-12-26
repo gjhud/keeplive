@@ -1,0 +1,65 @@
+备份清理清单（删除前留档）
+生成时间：2026-12-26 09:13:00
+范围：C:\Users\Administrator\Desktop\备份 下全部内容
+共 48 项（目录与散落文件各计一项）
+
+删除依据：
+  - 10 个 bilikards_* 为历史快照，插件代码已迭代至 182 个文件
+  - FModel_4.4.4.0_backup_20261225 已被 D:\FModel 新构建 57495402 字节取代
+  - 程序_* 原件仍在 Documents\默认项目\程序
+  - kards_findkey 系列为解 key 任务临时脚本，任务已定论包未加密
+
+唯一副本提示（删除后不可恢复，均为上述临时脚本）：
+  kards_findkey_v3.py / v3.bat / v4.bat / run_scan.bat / kards_findkey.log
+
+==============================================================
+逐项清单：名称 | 类型 | 字节 | 文件数 | SHA256(首16，仅单文件)
+==============================================================
+  C_disk_cleanup_20261224                  目录          2980 字节      2 文件
+  D_KARDS_cleanup_20261224                 目录         44139 字节      7 文件
+  FModel_4.4.4.0_backup_20261225           目录     136125570 字节     41 文件
+  KARDS_findkey_20261223                   目录         46825 字节      5 文件
+  KARDS_findkey_20261223b                  目录         35021 字节      2 文件
+  KARDS_findkey_20261224c                  目录         30992 字节      2 文件
+  aliases                                  目录           118 字节      1 文件
+  bilikards_20261222_005753                目录        284824 字节      6 文件
+  bilikards_20261225_013122                目录        232696 字节      4 文件
+  bilikards_20261225_07docxfix             目录          4484 字节      1 文件
+  bilikards_20261225_08detail              目录        234509 字节      4 文件
+  bilikards_bak_20261223_093133            目录      16654843 字节    320 文件
+  bilikards_bak_20261223_100615            目录      16654843 字节    320 文件
+  bilikards_bak_20261223_111637            目录      16589739 字节    317 文件
+  bilikards_bare_range_20261226_085152     目录        251473 字节      2 文件
+  bilikards_cfix_20261224                  目录        217360 字节      2 文件
+  bilikards_docs_bare_range_20261226_090426 目录        279632 字节      5 文件
+  bilikards_search_negate_20261226_012724  目录         59942 字节      1 文件
+  card_adversarial_search.py.20261221_190442.bak 文件         30339 字节  sha256=b0545efe9fd01ca4
+  card_adversarial_search.py.20261223_081300 文件         39485 字节  sha256=fc4ed5cea90826f2
+  data_txt_20261225_1229                   目录         23856 字节      2 文件
+  kards_findkey.bat.bak_20261223           文件          2362 字节  sha256=08ed7c80bcf9a811
+  kards_findkey.log.bak_20261223_122500    文件          6135 字节  sha256=9cebbb4710c7f71f
+  kards_findkey.py.bak_20261223            文件          7758 字节  sha256=a2a8b50a34ec4240
+  kards_findkey.py.orig_20261222           文件          7758 字节  sha256=a2a8b50a34ec4240
+  kards_findkey_v2.bat.bak_20261223_094817 文件          3420 字节  sha256=4b22387290995db3
+  kards_findkey_v2.py.bak_20261223_094817  文件         15595 字节  sha256=681f6245a68719fa
+  kards_findkey_v2.py.v3.20261223          文件         15595 字节  sha256=681f6245a68719fa
+  kards_findkey_v3.bat.bak_20261223_123500 文件          3420 字节  sha256=9ce12e7bc8bd2bca
+  kards_findkey_v3.py.bak_20261223_123500  文件         15595 字节  sha256=8082caa3baf23770
+  keeplive_card_adversarial_search.py.bak_20261223 文件         39485 字节  sha256=fc4ed5cea90826f2
+  keeplive_main.py.bak_20261223            文件        175383 字节  sha256=03f5d5ef43c97d34
+  main.py.bak_idprobe_20261223_153800      文件         79521 字节  sha256=57395a6dd5bf081f
+  main.py.bak_qw_args_20261223_140900      文件         76484 字节  sha256=f04430a7936ba12b
+  main.py.bak_qw_ctxvar_20261223_150700    文件         78352 字节  sha256=9b4d1b7f8fbfe921
+  main.py.bak_qw_diag_20261223_142500      文件         78350 字节  sha256=500e14464ab07d17
+  opencode_bridge_main.py.bak_toolmode_20261222_222551 文件         63894 字节  sha256=92430c465b143d0c
+  playwright_config_20261224b.json         文件          2235 字节  sha256=94d64dc1f0ec4b98
+  qwenwork_bridge_config.json.bak_url_20261223_143800 文件          1660 字节  sha256=06455f433dac6802
+  qwenwork_bridge_config.json.bak_url_20261223_145200 文件          1660 字节  sha256=06455f433dac6802
+  qwenwork_bridge_main.py.bak_toolmode_20261223_001842 文件         77055 字节  sha256=00592d0e0b9faf2c
+  qwenwork_bridge_main.py.bak_toolmode_fix_20261223_004705 文件         78647 字节  sha256=b1338cf87afc6f96
+  v4bat_fix_20261224d                      目录          4527 字节      1 文件
+  程序_20261223                              目录      38124550 字节     49 文件
+  程序_20261223b                             目录         21107 字节     13 文件
+  程序_20261223c                             目录         17738 字节     11 文件
+  程序_20261223d                             目录         19810 字节     12 文件
+  程序_20261223e                             目录         20030 字节     11 文件
