@@ -1,0 +1,37 @@
+enabled_state=Ready
+start_requested=True
+task_state=Running
+
+
+LastRunTime    : 2026/12/27 15:38:38
+LastTaskResult : 267009
+NextRunTime    : 2026/12/27 15:38:38
+
+
+
+
+heartbeat=heartbeat=2026-12-27T15:34:09.5845043+08:00 pid=492
+
+--- keepalive processes (Get-Process) ---
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=1404
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=7084
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=8312
+[2026-12-27 15:28:57] [INFO] 已拉起 AstrBot，PID=7808
+[2026-12-27 15:31:59] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+[2026-12-27 15:33:10] [WARN] WebUI 端口 6185 连续 3 次无响应，强制重启...
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=7808
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=2748
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=4084
+[2026-12-27 15:33:16] [INFO] 已拉起 AstrBot，PID=8384
+--- astrbot netstat ---
+
+  TCP    127.0.0.1:6185         0.0.0.0:0              LISTENING       8296
+
+  Id StartTime          
+  -- ---------          
+6016 2026/12/27 15:34:23
+
+
+
+
+

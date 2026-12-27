@@ -1,0 +1,36 @@
+now=15:33:38
+
+  Id ProcessName StartTime                 CPU
+  -- ----------- ---------                 ---
+8384 astrbot     2026/12/27 15:33:16    0.0625
+ 492 powershell  2026/12/27 15:18:56 11.484375
+
+
+
+--- netstat ---
+--- keepalive tail ---
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=8312
+[2026-12-27 15:28:57] [INFO] 已拉起 AstrBot，PID=7808
+[2026-12-27 15:31:59] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+[2026-12-27 15:33:10] [WARN] WebUI 端口 6185 连续 3 次无响应，强制重启...
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=7808
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=2748
+[2026-12-27 15:33:11] [INFO] 已停止 AstrBot 进程 PID=4084
+[2026-12-27 15:33:16] [INFO] 已拉起 AstrBot，PID=8384
+--- task ---
+
+
+State : Running
+
+
+
+
+
+
+LastRunTime    : 2026/12/27 15:33:33
+LastTaskResult : 2147946720
+NextRunTime    : 2026/12/27 15:34:34
+
+
+
+

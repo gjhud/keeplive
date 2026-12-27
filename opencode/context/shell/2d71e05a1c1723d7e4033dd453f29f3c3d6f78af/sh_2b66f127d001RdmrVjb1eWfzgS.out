@@ -1,0 +1,36 @@
+astrbot.log bytes: 19354 lines: 184 mtime: 2026-12-27 15:36:33
+AstrBot started: 1
+Loading plugin: 13
+selected model lines:
+   [15:36:12.524] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+   [15:36:12.528] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+   [15:36:12.530] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+   [15:36:13.136] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+QQ official lines:
+   [15:36:22.500] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+   [15:36:28.324] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+error marker count: 0
+tail 6:
+   [15:36:26.970] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+   [15:36:27.002] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+   [15:36:27.336] [Core] [INFO] [hypercorn.logging:107]: Running on http://127.0.0.1:6185 (CTRL + C to quit)
+   [15:36:27.530] [astrbot_plugin_congling] [INFO] [memory.maintenance:72]: [congling] ����ͼƬ���� 5 �������� 7 �죩
+   [15:36:28.324] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+   [15:36:33.187] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4537 LLMs from https://models.dev/api.json.
+--- current 6185 ---
+
+  TCP    127.0.0.1:6185         0.0.0.0:0              LISTENING       8296
+--- process ---
+
+  Id ProcessName StartTime                 CPU WorkingSet64
+  -- ----------- ---------                 --- ------------
+6016 astrbot     2026/12/27 15:34:23  0.046875      3870720
+4872 python      2026/12/27 15:34:24  0.015625      3182592
+8296 python      2026/12/27 15:34:24 57.609375    367890432
+
+
+
+--- task ---
+Disabled
+
+

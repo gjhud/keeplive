@@ -1,0 +1,32 @@
+poll_end=15:36:31 port_listening=True
+TCP    127.0.0.1:6185         0.0.0.0:0              LISTENING       8296
+manual_pid6016_alive=True
+
+  Id StartTime                CPU WorkingSet64
+  -- ---------                --- ------------
+6016 2026/12/27 15:34:23 0.046875      3870720
+
+
+
+--- logs state ---
+
+Name            Length Mtime   
+----            ------ -----   
+astrbot.err.log      0 15:34:23
+astrbot.log          0 15:34:23
+
+
+
+astrbot.log bytes 19354 lines 184
+[15:36:13.465] [Core] [INFO] [knowledge_base.kb_mgr:64]: KnowledgeBase database initialized: C:\Users\Administrator\Documents\Ĭ����Ŀ\data\knowledge_base\kb.db
+[15:36:22.500] [Core] [INFO] [platform.manager:144]: Loading IM platform adapter qq_official(default_1905724871) ...
+[15:36:22.519] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+[15:36:22.652] [Core] [INFO] [core.dashboard_assets:226]: Using bundled dashboard dist: C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\dashboard\
+[15:36:24.849] [Core] [INFO] [dashboard.server:662]: Starting WebUI at http://127.0.0.1:6185
+[15:36:26.970] [Core] [INFO] [utils.event_loop_diagnostics:239]: Event loop watchdog enabled: timeout=30.000s interval=5.000s. If the loop is blocked, Python thread stacks will be 
+[15:36:26.970] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[15:36:27.002] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[15:36:27.336] [Core] [INFO] [hypercorn.logging:107]: Running on http://127.0.0.1:6185 (CTRL + C to quit)
+[15:36:27.530] [astrbot_plugin_congling] [INFO] [memory.maintenance:72]: [congling] ����ͼƬ���� 5 �������� 7 �죩
+[15:36:28.324] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[15:36:33.187] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4537 LLMs from https://models.dev/api.json.

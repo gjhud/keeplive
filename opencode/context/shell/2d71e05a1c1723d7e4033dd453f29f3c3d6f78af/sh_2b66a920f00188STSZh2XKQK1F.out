@@ -1,0 +1,43 @@
+now=15:32:50
+
+  Id StartTime              CPU WorkingSet64
+  -- ---------              --- ------------
+7808 2026/12/27 15:28:56 0.0625      3866624
+
+
+
+
+
+Name                 Length Mtime   
+----                 ------ -----   
+.keepalive_heartbeat     56 15:32:52
+astrbot.log            3667 15:32:18
+keepalive.log          5322 15:31:59
+
+
+
+--- keepalive (utf8) ---
+[2026-12-27 15:25:12] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+[2026-12-27 15:25:14] [INFO] 已拉起 AstrBot，PID=1404
+[2026-12-27 15:28:16] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+[2026-12-27 15:28:16] [WARN] 初始拉起 AstrBot 未成功
+[2026-12-27 15:28:46] [WARN] WebUI 端口 6185 连续 3 次无响应，强制重启...
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=1404
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=7084
+[2026-12-27 15:28:49] [INFO] 已停止 AstrBot 进程 PID=8312
+[2026-12-27 15:28:57] [INFO] 已拉起 AstrBot，PID=7808
+[2026-12-27 15:31:59] [WARN] 警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理
+--- astrbot tail timestamps ---
+bytes 3667 lines 37
+[15:32:14.120] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+[15:32:14.159] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+[15:32:14.195] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+[15:32:14.442] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by ��ˮ & ��ɽ: �����԰桿�ٷ�Ⱥ 577084969 / 951213204����籿�ʼ�����ѡ������졹�������ˡ����˻������
+[15:32:14.444] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+[15:32:14.537] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] ʱ����Դ������ʱ�䣨UTC+8��
+[15:32:15.505] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] ����ģ�����
+[15:32:17.849] [astrbot_plugin_congling] [INFO] [night.state:81]: [congling] ��ҹ����δ����
+[15:32:17.915] [astrbot_plugin_congling] [INFO] [capability.registry:46]: [congling] ����ע����ɣ�12 ��
+[15:32:18.019] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:317]: [congling] Ⱥ�ܾ��������� / ���� / ��Ⱥ��ӭ / ���
+[15:32:18.541] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:162]: [congling] ���������˸�=AstrBot ��ǰ�˸� ģʽ=auto | �ⲿ������ޣ���λ����
+[15:32:18.543] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_life ...

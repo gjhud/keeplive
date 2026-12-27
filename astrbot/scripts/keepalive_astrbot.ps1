@@ -11,6 +11,7 @@ $OutLog        = Join-Path $Root 'astrbot.log'
 $ErrLog        = Join-Path $Root 'astrbot.err.log'
 $CheckInterval = 10   # 检查间隔（秒）
 $UnhealthyMax  = 3    # 进程在但端口连续不监听多少次后强制重启
+$StartupWaitSeconds = 600   # 启动等待上限（秒），避免冷启动慢时被误杀
 $HeartbeatInterval = 15
 
 # 日志轮转配置
@@ -38,23 +39,24 @@ function Write-KeepAliveLog {
 }
 
 function Get-AstrbotProcesses {
-    $results = @()
     try {
-        $procList = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
-        foreach ($proc in $procList) {
-            $cmdline = $proc.CommandLine
-            if ($cmdline -like '*astrbot.exe*' -and $cmdline -match '\brun\b') {
-                $results += $proc
-            }
-        }
+        return @(Get-Process -Name 'astrbot' -ErrorAction SilentlyContinue)
     } catch {
         Write-KeepAliveLog "获取 AstrBot 进程列表失败：$($_.Exception.Message)" 'WARN'
+        return @()
     }
-    return $results
 }
 
 function Test-PortListening {
-    [bool](Get-NetTCPConnection -LocalPort 6185 -State Listen -ErrorAction SilentlyContinue)
+    try {
+        $listeners = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+        foreach ($ep in $listeners) {
+            if ($ep.Port -eq 6185) { return $true }
+        }
+        return $false
+    } catch {
+        return $false
+    }
 }
 
 function Invoke-LogRotate {
@@ -105,12 +107,18 @@ function Invoke-LogRotate {
 }
 
 function Stop-AstrbotProcesses {
-    foreach ($p in (Get-AstrbotProcesses)) {
+    foreach ($p in @(Get-AstrbotProcesses)) {
+        $procId = $p.Id
         try {
-            Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
-            Write-KeepAliveLog "已停止 AstrBot 进程 PID=$($p.ProcessId)" 'INFO'
+            & taskkill.exe /PID $procId /T /F 2>$null | Out-Null
+            Start-Sleep -Milliseconds 800
+            if (Get-Process -Id $procId -ErrorAction SilentlyContinue) {
+                Stop-Process -Id $procId -Force -ErrorAction Stop
+            }
+            Write-KeepAliveLog "已停止 AstrBot 进程树 PID=$procId" 'INFO'
         } catch {
-            Write-KeepAliveLog "停止 AstrBot 进程 PID=$($p.ProcessId) 失败：$($_.Exception.Message)" 'ERROR'
+            Write-KeepAliveLog "停止 AstrBot 进程树 PID=$procId 失败：$($_.Exception.Message)" 'ERROR'
+            try { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue } catch {}
         }
     }
     Start-Sleep -Seconds 3
@@ -138,35 +146,33 @@ function Start-Astrbot {
             -RedirectStandardOutput $OutLog -RedirectStandardError $ErrLog `
             -WindowStyle Hidden -PassThru
         Write-KeepAliveLog "已拉起 AstrBot，PID=$($proc.Id)" 'INFO'
-        $deadline = (Get-Date).AddSeconds(180)
+        $startedAt = Get-Date
+        $deadline = $startedAt.AddSeconds($StartupWaitSeconds)
+        $lastNotice = $startedAt
         while ((Get-Date) -lt $deadline) {
             Start-Sleep -Seconds 2
             if (Test-PortListening) {
-                Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用" 'INFO'
+                Write-KeepAliveLog "AstrBot 启动成功，WebUI 端口可用（耗时 $([int]((Get-Date) - $startedAt).TotalSeconds)s）" 'INFO'
                 return $true
             }
-            try { if ($proc.HasExited) { break } } catch {}
+            try {
+                if ($proc.HasExited) {
+                    Write-KeepAliveLog "AstrBot 启动进程已退出，PID=$($proc.Id)，ExitCode=$($proc.ExitCode)" 'WARN'
+                    break
+                }
+            } catch {}
+            if (((Get-Date) - $lastNotice).TotalSeconds -ge 60) {
+                $waited = [int]((Get-Date) - $startedAt).TotalSeconds
+                Write-KeepAliveLog "AstrBot 启动中，PID=$($proc.Id)，已等待 ${waited}s / ${StartupWaitSeconds}s" 'INFO'
+                $lastNotice = Get-Date
+            }
         }
-        Write-KeepAliveLog "警告：AstrBot 启动后 WebUI 端口长时间不可用，交由主循环处理" 'WARN'
+        Write-KeepAliveLog "警告：AstrBot 未能在 ${StartupWaitSeconds}s 内就绪（PID=$($proc.Id)），交由主循环处理" 'WARN'
         return $false
     } catch {
         Write-KeepAliveLog "拉起 AstrBot 失败：$($_.Exception.Message)" 'ERROR'
         return $false
     }
-}
-
-function Get-AllKeepAlivePids {
-    try {
-        $pids = @()
-        Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID } | ForEach-Object {
-            $cl = $_.CommandLine
-            # 只认真实以 -File 方式加载本脚本的实例，避免把命令行里提到脚本名的其他进程算成重复
-            if ($cl -and $cl -match '-File\s+"?[^"]*keepalive_astrbot\.ps1') {
-                $pids += $_.ProcessId
-            }
-        }
-        return $pids
-    } catch { return @() }
 }
 
 function Start-HeartbeatJob {
@@ -200,35 +206,60 @@ function Stop-HeartbeatJob {
     }
 }
 
-# 清理处理
-$originalExitHandler = $NULL
-$originalExitHandler = LastExitCode
-Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action {
-    Stop-HeartbeatJob
-    Write-KeepAliveLog "保活脚本退出" 'INFO'
-} -ErrorAction SilentlyContinue
-
 # 主程序入口
 Write-Host "AstrBot 保活脚本启动 (PID=$PID) ..." -ForegroundColor Green
 
-# 检查重复实例
-$existing = Get-AllKeepAlivePids | Where-Object { $_ -ne $PID }
-if ($existing) {
-    Write-KeepAliveLog "检测到保活脚本已运行 (PID=$existing)" 'WARN'
+# 单实例互斥锁（替代耗时的 WMI 命令行扫描）
+$script:KeepAliveMutex = $null
+try {
+    $createdNew = $false
+    $script:KeepAliveMutex = [System.Threading.Mutex]::new($true, 'Local\AstrBot-KeepAlive-Mutex', [ref]$createdNew)
+    if (-not $createdNew) {
+        Write-KeepAliveLog "检测到保活脚本已运行，本实例 (PID=$PID) 退出" 'WARN'
+        exit 1
+    }
+} catch {
+    Write-KeepAliveLog "保活单实例锁初始化失败：$($_.Exception.Message)" 'ERROR'
     exit 1
 }
+
+# 清理处理
+Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action {
+    Stop-HeartbeatJob
+    Write-KeepAliveLog "保活脚本退出" 'INFO'
+} -ErrorAction SilentlyContinue | Out-Null
 
 # 启动心跳（自恢复由计划任务 AstrBot-KeepAlive 的每分钟重复触发负责）
 Start-HeartbeatJob
 
-Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s"
+Write-KeepAliveLog "保活脚本启动，检查间隔 ${CheckInterval}s，启动等待上限 ${StartupWaitSeconds}s"
 Write-KeepAliveLog "日志轮转已并入：阈值 $LogRotateThreshold，分片 $LogRotateChunk，每 30 分钟扫描"
 
 # 检查 AstrBot 初始状态
 $StartTime = Get-Date
+$initialProcs = @(Get-AstrbotProcesses)
 if (Test-PortListening) {
     Write-KeepAliveLog "启动时检测到 AstrBot 正在运行，跳过自动拉起" 'INFO'
     $script:UnhealthyCount = 0
+} elseif ($initialProcs.Count -gt 0) {
+    Write-KeepAliveLog "启动时检测到 AstrBot 进程 (PID=$($initialProcs[0].Id)) 但端口未就绪，等待其完成启动..." 'INFO'
+    $adoptDeadline = (Get-Date).AddSeconds($StartupWaitSeconds)
+    $adoptedNotice = Get-Date
+    while ((Get-Date) -lt $adoptDeadline) {
+        Start-Sleep -Seconds 2
+        if (Test-PortListening) { break }
+        if (@(Get-AstrbotProcesses).Count -eq 0) { break }
+        if (((Get-Date) - $adoptedNotice).TotalSeconds -ge 60) {
+            Write-KeepAliveLog "等待已有 AstrBot 进程完成启动，已等待 $([int]((Get-Date) - $StartTime).TotalSeconds)s / ${StartupWaitSeconds}s" 'INFO'
+            $adoptedNotice = Get-Date
+        }
+    }
+    if (Test-PortListening) {
+        Write-KeepAliveLog "已有 AstrBot 未重启即完成启动，WebUI 端口可用" 'INFO'
+        $script:UnhealthyCount = 0
+    } else {
+        Write-KeepAliveLog "已有 AstrBot 进程在等待期内未就绪，交由主循环处理" 'WARN'
+    }
 } else {
     Write-KeepAliveLog "启动时未检测到 AstrBot 进程，尝试拉起" 'INFO'
     $result = Start-Astrbot
@@ -250,7 +281,7 @@ while ($true) {
             }
         }
 
-        $procs = Get-AstrbotProcesses
+        $procs = @(Get-AstrbotProcesses)
         if ($procs.Count -eq 0) {
             Write-KeepAliveLog '未检测到 AstrBot 进程，正在拉起...' 'INFO'
             Start-Astrbot

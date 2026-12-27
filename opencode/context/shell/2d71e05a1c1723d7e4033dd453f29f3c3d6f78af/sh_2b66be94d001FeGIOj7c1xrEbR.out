@@ -1,0 +1,19 @@
+task_disabled=Running
+keepalive_492_stopped=True
+stopping_astrbot_pid=8384
+成功: 已终止 PID 5800 (属于 PID 3424 子进程)的进程。
+成功: 已终止 PID 4864 (属于 PID 8384 子进程)的进程。
+成功: 已终止 PID 3424 (属于 PID 8384 子进程)的进程。
+成功: 已终止 PID 8384 (属于 PID 492 子进程)的进程。
+
+astrbot_left=0
+port6185_before=False
+manual_astrbot_pid=6016
+manual_start=15:34:23
+
+  Id StartTime                CPU WorkingSet64
+  -- ---------                --- ------------
+6016 2026/12/27 15:34:23 0.046875      3899392
+
+
+

@@ -1,0 +1,37 @@
+now=15:29:24
+--- processes ---
+
+  Id ProcessName StartTime                CPU WorkingSet64
+  -- ----------- ---------                --- ------------
+8684 python      2026/12/27 15:24:44 0.046875      3870720
+8916 python      2026/12/27 15:24:52 10.46875    126869504
+7808 astrbot     2026/12/27 15:28:56   0.0625      3891200
+2748 python      2026/12/27 15:28:57 0.046875      3203072
+4084 python      2026/12/27 15:28:57  5.53125     68067328
+5616 python      2026/12/27 15:29:15  0.53125     11108352
+
+
+
+--- port ---
+
+--- logs ---
+  File "<string>", line 1
+    import sys,os; sys.stdout.reconfigure(encoding='utf-8'); b=r'C:\Users\Administrator\Documents\榛樿椤圭洰'; t=open(os.path.join(b,'keepalive.log'),'rb').read().decode('utf-8-sig','replace'); print('--- keepalive tail 12 ---'); print('\n'.join(t.splitlines()[-12:])); p=os.path.join(b,'astrbot.log'); raw=open(p,'rb').read(); print('--- astrbot.log bytes',len(raw),'---'); txt=''\nfor enc in ('utf-8','gbk'):\n    try: txt=raw.decode(enc); break\n    except Exception: pass\nif not txt: txt=raw.decode('utf-8','replace')\nprint('\n'.join(txt.splitlines()[-15:]))
+                                                                                                                                                                                                                                                                                                                                                                                        ^
+SyntaxError: unexpected character after line continuation character
+--- wmic 1404 ---
+WMIC.exe : 没有可用实例。
+所在位置 行:1 字符: 1165
++ ...  1404 ---"; & wmic.exe process where "ProcessId=1404" get ProcessId,P ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (没有可用实例。:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+
+
+
+
+
+
