@@ -1,0 +1,80 @@
+--- keepalive.log tail 25 ---
+[2026-12-24 19:50:09] [INFO] 已拉起 AstrBot，PID=9116
+[2026-12-24 19:51:34] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-26 17:57:13] [ERROR] 注册自重启任务失败：任务 XML 包含格式不正确或超出范围的值。
+
+(7,27):Interval:PT30S
+[2026-12-26 17:57:15] [INFO] 后台心跳作业已启动
+[2026-12-26 17:57:15] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-26 17:57:15] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-26 17:57:17] [INFO] 启动时未检测到 AstrBot 进程，尝试拉起
+[2026-12-26 17:57:17] [INFO] 已归档旧日志 C:\Users\Administrator\Documents\默认项目\astrbot-20261226-175717.log
+[2026-12-26 17:57:18] [INFO] 已拉起 AstrBot，PID=9608
+[2026-12-26 17:58:27] [INFO] AstrBot 启动成功，WebUI 端口可用
+[2026-12-26 18:04:29] [INFO] 后台心跳作业已启动 (主进程 PID=9036)
+[2026-12-26 18:04:29] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-26 18:04:29] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-26 18:04:31] [INFO] 启动时检测到 AstrBot 正在运行，跳过自动拉起
+[2026-12-26 18:04:51] [WARN] 检测到保活脚本已运行 (PID=9036)
+[2026-12-26 18:04:51] [INFO] 保活脚本退出
+[2026-12-26 18:07:29] [INFO] 后台心跳作业已启动 (主进程 PID=7204)
+[2026-12-26 18:07:29] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-26 18:07:29] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+[2026-12-26 18:07:31] [INFO] 启动时检测到 AstrBot 正在运行，跳过自动拉起
+[2026-12-27 15:25:00] [INFO] 后台心跳作业已启动 (主进程 PID=492)
+[2026-12-27 15:25:01] [INFO] 保活脚本启动，检查间隔 10s
+[2026-12-27 15:25:01] [INFO] 日志轮转已并入：阈值 536870912，分片 536870912，每 30 分钟扫描
+--- process 492 ---
+
+
+Id           : 492
+StartTime    : 2026/12/27 15:18:56
+CPU          : 4.734375
+WorkingSet64 : 113106944
+Path         : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Threads      : 18
+Responding   : True
+
+
+
+
+cmdline_full="powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\Ĭ����Ŀ\keepalive_astrbot.ps1"
+executable=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+owner_error=��������ʧ�ܣ���Ϊ [Microsoft.Management.Infrastructure.CimInstance] ��������Ϊ��GetOwner���ķ�����
+parent=1476
+--- powershell/astrbot processes via Get-Process ---
+
+  Id ProcessName StartTime                CPU MainWindowTitle
+  -- ----------- ---------                --- ---------------
+2964 powershell  2026/12/27 15:18:56  2.96875                
+4428 powershell  2026/12/27 15:18:56 2.828125                
+ 492 powershell  2026/12/27 15:18:56   5.0625                
+8684 python      2026/12/27 15:24:44 0.046875                
+8916 python      2026/12/27 15:24:52 1.984375                
+9036 powershell  2026/12/27 15:24:54 1.546875                
+6620 powershell  2026/12/27 15:25:04 1.671875                
+
+
+
+--- files ---
+
+Name                                       Length LastWriteTime      
+----                                       ------ -------------      
+keepalive.log                                4557 2026/12/27 15:25:01
+.keepalive_heartbeat                           56 2026/12/27 15:25:01
+astrbot.log                                927630 2026/12/27 14:15:47
+astrbot.err.log                               831 2026/12/27 8:30:12 
+keepalive_astrbot.ps1                       11298 2026/12/26 18:03:02
+astrbot-20261226-175717.log               5525311 2026/12/26 16:53:26
+keepalive_astrbot.ps1.bak_20261221_085942   12575 2026/12/18 22:52:10
+keepalive_astrbot.ps1.bak_20261216_080500    7575 2026/12/14 0:15:15 
+astrbot_last100.log.allhits.txt                 0 2026/12/4 16:51:51 
+astrbot.log.allhits.txt                         0 2026/12/4 16:51:51 
+astrbot_last100.log.hits.txt                33189 2026/12/4 16:50:01 
+astrbot.log.hits.txt                         7476 2026/12/4 16:50:01 
+astrbot_last100.log                         41579 2026/11/26 17:37:16
+keepalive.pid                                   6 2026/11/26 15:51:08
+astrbot.lock                                    0 2026/11/26 10:02:26
+
+
+

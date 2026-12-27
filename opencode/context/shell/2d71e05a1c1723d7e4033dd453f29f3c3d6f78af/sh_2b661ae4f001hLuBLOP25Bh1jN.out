@@ -1,0 +1,30 @@
+now=2026-12-27 15:23:32
+boot=2026-12-27 14:50:20
+--- keepalive/astrbot processes ---
+
+ProcessId ParentProcessId Name           CreationDate        Cmd                                                                                                                                        
+--------- --------------- ----           ------------        ---                                                                                                                                        
+      492            1476 powershell.exe 2026/12/27 15:18:56 "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿\keepalive_astrbot.ps1"
+
+
+
+--- port 6185 ---
+
+--- scheduled task ---
+task_state=Running
+
+
+LastRunTime        : 2026/12/27 15:24:24
+LastTaskResult     : 2147946720
+NextRunTime        : 2026/12/27 15:25:25
+NumberOfMissedRuns : 0
+
+
+
+
+--- files ---
+astrbot.log size=927630 mtime=12-27 14:15:47
+keepalive.log size=4299 mtime=12-26 18:07:31
+.keepalive_heartbeat size=57 mtime=12-27 14:49:42
+heartbeat=heartbeat=2026-12-27T14:49:42.6716000+08:00 pid=7204
+
