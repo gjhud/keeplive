@@ -27,10 +27,37 @@ NORM_KEYS = {
     "webhooksecret", "clientsecret", "totp", "passphrase", "cookie",
 }
 
+# 原始字段名片段：用于在 JSON 之外的文本（日志、shell 输出）里按字面匹配。
+# 匹配后再用 norm() 校验归一化名是否在 NORM_KEYS，避免误伤
+# "tokens_count"、"token_bucket" 这类非凭据字段。
+KEY_FRAGMENTS = {
+    "password", "passwd", "secret", "token", "cookie", "passphrase",
+    "api_key", "apiKey", "access_key", "accessKey", "client_secret",
+    "clientSecret", "private_key", "privateKey", "master_key",
+    "masterKey", "auth_token", "authToken", "access_token",
+    "accessToken", "webhook_secret", "webhookSecret", "jwt_secret",
+    "jwtSecret", "pbkdf2_password", "totp",
+}
+
+# 文本匹配用：按长度降序拼 alternation，长键名优先命中
+_KEY_ALT = "|".join(re.escape(k) for k in
+                    sorted(KEY_FRAGMENTS, key=len, reverse=True))
+_TEXT_KEY_RE = re.compile(
+    r'"(' + _KEY_ALT + r')"\s*:\s*"([^"]{8,200})"'
+)
+
 # 只处理这些文本扩展名；二进制/大文件跳过
 TEXT_EXT = (".json", ".jsonc", ".json.bak", ".ps1", ".py", ".md",
-            ".yaml", ".yml", ".conf", ".cfg", ".ini", ".toml", ".txt")
+            ".yaml", ".yml", ".conf", ".cfg", ".ini", ".toml", ".txt",
+            ".out")
 MAX_SIZE = 5 * 1024 * 1024
+
+# 额外纳入的文件名模式：形如 xxx.json.bak_20261214_002006 的配置备份。
+# 背景事故：sanitize_repo.py 原先只用 endswith 匹配扩展名，
+# ".json.bak_20261214_002006" 这种带时间戳后缀的备份不以 ".json.bak" 结尾，
+# 于是整类 abconf_*.json.bak_* 被跳过，dashboard 明文密码连推了两周远端。
+# 这里改用"名字里含 .json 且其后为 . 或 _ 或结尾"的模式，覆盖任意后缀。
+BAK_PAT = re.compile(r"\.json([._].*)?$", re.I)
 
 
 def norm(name):
@@ -38,27 +65,38 @@ def norm(name):
 
 
 def sensitive_values(path):
-    """收集该文件里所有敏感字段的真实字符串值（长度 >= 8 才处理）。"""
+    """收集该文件里所有敏感字段的真实字符串值（长度 >= 8 才处理）。
+
+    优先 JSON 解析（结构化，最准）；解析失败时回落正则按字段名抽取，
+    覆盖日志、shell 输出、配置文件片段等非 JSON 文本。
+    """
     raw = read_text(path)
+    data = None
     try:
         data = json.loads(raw)
     except Exception:
-        return []
+        pass
+
     vals = []
-
-    def walk(obj):
-        if isinstance(obj, dict):
-            for k, v in obj.items():
-                if isinstance(v, (dict, list)):
+    if isinstance(data, (dict, list)):
+        def walk(obj):
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    if isinstance(v, (dict, list)):
+                        walk(v)
+                    elif (isinstance(v, str) and len(v) >= 8
+                          and norm(k) in NORM_KEYS):
+                        vals.append(v)
+            elif isinstance(obj, list):
+                for v in obj:
                     walk(v)
-                elif (isinstance(v, str) and len(v) >= 8
-                      and norm(k) in NORM_KEYS):
-                    vals.append(v)
-        elif isinstance(obj, list):
-            for v in obj:
-                walk(v)
 
-    walk(data)
+        walk(data)
+    else:
+        # 非 JSON 文本：按 "字段名": "值" 形态抽取，再用 norm 校验归一化名
+        for m in _TEXT_KEY_RE.finditer(raw):
+            if norm(m.group(1)) in NORM_KEYS:
+                vals.append(m.group(2))
     return vals
 
 
@@ -67,6 +105,17 @@ def read_text(path):
     with open(path, "rb") as f:
         raw = f.read()
     return raw.decode("utf-8-sig", "replace")
+
+
+def is_text_target(fn):
+    """判断文件名是否应被脱敏扫描。
+
+    除固定扩展名外，形如 xxx.json.bak_20261214_002006 的配置备份也一律纳入。
+    """
+    low = fn.lower()
+    if low.endswith(TEXT_EXT):
+        return True
+    return bool(BAK_PAT.search(fn))
 
 
 def sanitize_file(path):
@@ -116,7 +165,7 @@ def main(argv):
         dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
         for fn in files:
             p = os.path.join(root, fn)
-            if not fn.lower().endswith(TEXT_EXT):
+            if not is_text_target(fn):
                 continue
             try:
                 if os.path.getsize(p) > MAX_SIZE:

@@ -84,7 +84,7 @@ class Fixture(unittest.IsolatedAsyncioTestCase):
         for key, value in {"night.dreams": [{"text": "梦的正文"}],
                            "persona:ling": {"name": "原来设定"},
                            "persona:ling:versions": [{"identity": "历史版本"}],
-                           "qzone:auth": {"token": "test-only"},
+                           "qzone:auth": {"token": "<REDACTED>"},
                            "memory_extract_cursor": 20, "unrelated": "保留"}.items():
             await self.store.kv_set(key, value)
         await self.p.night.dreamer.load()

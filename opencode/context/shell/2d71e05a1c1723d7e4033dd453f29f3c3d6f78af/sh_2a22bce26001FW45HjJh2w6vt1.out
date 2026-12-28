@@ -16,7 +16,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://token.sensenova.cn/v1",
-        "apiKey": "{file:C:/Users/Administrator/.config/opencode/sensenova.key}"
+        "apiKey": "<REDACTED>"
       },
       "models": {
         "sensenova-u1.5-lite": {
