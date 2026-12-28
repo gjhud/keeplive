@@ -1,4 +1,0 @@
-conversations cols: ['created_at', 'updated_at', 'inner_conversation_id', 'conversation_id', 'platform_id', 'user_id', 'content', 'title', 'persona_id', 'token_usage']
-Traceback (most recent call last):
-  File "<stdin>", line 7, in <module>
-sqlite3.OperationalError: no such column: cid
