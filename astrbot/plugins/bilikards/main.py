@@ -3,6 +3,7 @@ import aiofiles
 from aiofiles import os as aios
 import asyncio
 import base64
+import difflib
 import json
 import importlib
 import os
@@ -633,6 +634,13 @@ _TYPE_VALUE_ALIASES = {
     "轰炸": "bomber", "反制牌": "countermeasure", "指令牌": "order",
 }
 
+# Canonical field names that the renderer actually understands.  Anything
+# outside this set lands in the spec silently and is then dropped by the
+# renderer, which is what made ``稀有:a`` look like a success.
+_DIY_KNOWN_KEYS = frozenset(
+    set(DIY_FIELD_ALIASES.values()) | {"art", "art_pos"}
+)
+
 
 def _diy_enum_value(value, cn_map, aliases=None):
     """Return the canonical English key for a Chinese label or English key."""
@@ -645,6 +653,92 @@ def _diy_enum_value(value, cn_map, aliases=None):
     if aliases and text in aliases:
         return aliases[text]
     return text
+
+
+def _diy_bad_values(spec):
+    """Return a human message for recognised fields whose value is out of range.
+
+    Previously an unresolvable value was returned as-is by
+    ``_diy_enum_value`` and the renderer silently swallowed it, so
+    ``稀有:a`` produced a card with the wrong rarity and no warning.
+    """
+    problems = []
+
+    def guess(text, valid):
+        got = difflib.get_close_matches(text, list(valid), n=1, cutoff=0.6)
+        return f"（你是不是想写：{got[0]}）" if got else ""
+
+    factions = str(spec.get("faction") or "").strip()
+    if factions and factions not in deck_code.FACTION_CN:
+        problems.append(f"阵营「{factions}」无法识别{guess(factions, deck_code.FACTION_CN)}")
+    kinds = str(spec.get("card_type") or "").strip()
+    if kinds and kinds not in deck_code.TYPE_CN:
+        problems.append(f"类型「{kinds}」无法识别{guess(kinds, deck_code.TYPE_CN)}")
+    rarity = str(spec.get("rarity") or "").strip()
+    if rarity and rarity not in deck_code.RARITY_CN:
+        problems.append(f"稀有度「{rarity}」无法识别{guess(rarity, deck_code.RARITY_CN)}")
+    for field in ("fontsize", "art_x", "art_y", "art_scale", "line_spacing"):
+        raw = spec.get(field)
+        if raw is None or str(raw).strip() == "":
+            continue
+        try:
+            float(raw)
+        except (TypeError, ValueError):
+            problems.append(f"{field} 需要数字，收到「{raw}」")
+    for field in ("cost", "attack", "defense", "operation_cost"):
+        raw = spec.get(field)
+        if raw is None or str(raw).strip() == "":
+            continue
+        try:
+            int(str(raw).strip())
+        except (TypeError, ValueError):
+            problems.append(f"{field} 需要整数，收到「{raw}」")
+    unknown = [k for k in spec if str(k).lower() not in _DIY_KNOWN_KEYS]
+    if unknown:
+        # 候选必须是中文别名本身，否则「稀读度」永远猜不出「稀有度」
+        cand = sorted(set(DIY_FIELD_ALIASES))
+        pairs = []
+        for k in unknown[:3]:
+            hit = difflib.get_close_matches(str(k).lower(), cand, n=1, cutoff=0.6)
+            if hit:
+                pairs.append(f"{k}→{hit[0]}")
+        problems.append(
+            "「" + "、".join(str(k) for k in unknown[:3]) + "」不是字段"
+            + (f"，你是不是想写：{'、'.join(pairs)}" if pairs else "")
+        )
+    return "；".join(problems)
+
+
+def _diy_unknown_hint(raw):
+    """Point at the words that were not a field name, and guess what was meant.
+
+    The old failure message only said ``没识别到字段`` plus the whole help
+    text, so the user had to scan 20 lines to work out which word broke.
+    """
+    keys = []
+    for m in re.finditer(r"[=＝:：]", str(raw or "")):
+        head = str(raw or "")[:m.start()].rstrip()
+        tok = re.findall(r"[\w\u4e00-\u9fff\-.]+", head)
+        if tok:
+            keys.append(tok[-1].strip("\"'“”‘’([{"))
+    if not keys:
+        return ""
+    shown, near = [], {}
+    for tok in keys:
+        low = tok.lower()
+        if low in DIY_FIELD_ALIASES:
+            continue
+        shown.append(tok)
+        guess = difflib.get_close_matches(low, list(DIY_FIELD_ALIASES), n=1, cutoff=0.55)
+        if guess:
+            near.setdefault(guess[0], tok)
+    if not shown:
+        return ""
+    out = "这些词不是字段：" + "、".join(shown[:8])
+    if near:
+        pairs = "、".join(f"{v}→{k}" for k, v in list(near.items())[:4])
+        out += "｜你是不是想写：" + pairs
+    return out
 
 
 def _diy_parse_fields(text):
@@ -678,7 +772,9 @@ def _diy_parse_fields(text):
     )
     pairs = [(m.group("key"), m.group("value")) for m in pair_re.finditer(raw)]
     if not pairs:
-        return {}, "没识别到字段，发送 kards diy 查看用法"
+        hint = _diy_unknown_hint(raw)
+        msg = "没识别到字段" + ("：" + hint if hint else "")
+        return {}, msg + "。发「kards diy help」看全部字段"
     spec: dict = {}
     for raw_key, raw_value in pairs:
         key = DIY_FIELD_ALIASES.get(str(raw_key).lower(), str(raw_key).lower())
@@ -694,7 +790,7 @@ def _diy_parse_fields(text):
         elif key == "card_type":
             value = _diy_enum_value(value, deck_code.TYPE_CN, _TYPE_VALUE_ALIASES)
         elif key == "rarity":
-            value = _diy_enum_value(value, deck_code.RARITY_CN)
+            value = _diy_enum_value(value, deck_code.RARITY_CN, deck_code.RARITY_ALIASES)
         elif key in ("cost", "attack", "defense", "operation_cost"):
             try:
                 value = int(value)
@@ -713,7 +809,9 @@ def _diy_parse_fields(text):
         elif key == "keywords":
             value = [item for item in re.split(r"[,，、\s]+", value) if item]
         spec[key] = value
-    return spec, ""
+    bad = _diy_bad_values(spec)
+    # 校验放在解析之后：键名未识别、枚举值越界、数字字段非数字都在这里拦下
+    return spec, (bad + "。发「kards diy help」看全部字段" if bad else "")
 
 
 def _diy_art_image(art):
@@ -2385,11 +2483,15 @@ class BiliKards(Star):
             "新建另一张：kards diy new"
         )
 
-    async def _manual_diy(self, event: AstrMessageEvent, kw):
+    async def _manual_diy(self, event: AstrMessageEvent, kw, readonly: bool = False):
         """Chat entry point for the DIY card editor.
 
         One mode session edits exactly one saved card.  Every change is
         written to diy_cards.json immediately so nothing is lost on exit.
+
+        ``readonly=True`` is for the LLM tool path: it renders a card
+        without binding the caller's chat session to the DIY edit mode,
+        so a model call never hijacks the owner's normal conversation.
         """
         text = (kw or "").strip()
         parts = text.split(None, 1)
@@ -2405,7 +2507,8 @@ class BiliKards(Star):
         if (not sub and not rest) or sub in {"new", "新建", "create"}:
             card_id = _diy_next_id(designs)
             _diy_save_card({"id": card_id})
-            _diy_enter_mode(event, card_id)
+            if not readonly:
+                _diy_enter_mode(event, card_id)
             tail = (
                 f"继续编辑上次的卡：kards diy last\n" if designs else ""
             )
@@ -2464,10 +2567,14 @@ class BiliKards(Star):
             card_id = str(hit.get("id") or "")
             spec = {k: v for k, v in hit.items() if k not in ("id", "art")}
             art = str(hit.get("art") or "")
-            caption = f"继续编辑：{card_id}\n" + DIY_MODE_TIP
+            caption = f"{'查看' if readonly else '继续编辑'}：{card_id}"
+            if not readonly:
+                caption += "\n" + DIY_MODE_TIP
             async for result in self._diy_render(event, spec, art, caption=caption):
                 yield result
-            _diy_enter_mode(event, card_id, spec, art)
+            # `show` 是预览：不该把调用者的聊天会话绑进连续编辑模式
+            if not readonly:
+                _diy_enter_mode(event, card_id, spec, art)
             return
 
         if sub in {"load", "读取", "载入", "加载", "读卡", "from"} and rest:
@@ -2495,18 +2602,21 @@ class BiliKards(Star):
             )
             caption = (
                 f"已从本地卡表载入「{loaded['name']}」（{loaded['import_id']}）"
-                f"→ {card_id}\n{art_note}\n" + DIY_MODE_TIP
+                f"→ {card_id}\n{art_note}"
+                + ("" if readonly else "\n" + DIY_MODE_TIP)
             )
             async for result in self._diy_render(event, spec, art, caption=caption):
                 yield result
-            _diy_enter_mode(event, card_id, spec, art)
+            if not readonly:
+                _diy_enter_mode(event, card_id, spec, art)
             return
 
         save = sub in {"save", "保存", "存"}
         payload = rest if save else text
         spec, error = _diy_parse_fields(payload)
         if error:
-            yield event.plain_result(error + "\n" + DIY_HELP_TEXT)
+            # 错误信息本身已带定位与「kards diy help」指引，不再甩整屏帮助
+            yield event.plain_result(error)
             return
         if not spec:
             yield event.plain_result(DIY_HELP_TEXT)
@@ -2522,10 +2632,13 @@ class BiliKards(Star):
             entry["art"] = art
         _diy_save_card(entry)
         save_note = f"已保存 DIY 卡：{card_id}" if save else f"已新建并保存：{card_id}"
-        caption = save_note + "\n" + DIY_MODE_TIP + f" 当前：{card_id}"
+        caption = save_note + f" 当前：{card_id}"
+        if not readonly:
+            caption += "\n" + DIY_MODE_TIP
         async for result in self._diy_render(event, spec, art, caption=caption):
             yield result
-        _diy_enter_mode(event, card_id, spec, art)
+        if not readonly:
+            _diy_enter_mode(event, card_id, spec, art)
 
     async def _diy_update(self, event: AstrMessageEvent):
         """Import the current DIY card into the local card table.
@@ -2962,7 +3075,7 @@ class BiliKards(Star):
         if text:
             delta, error = _diy_parse_fields(text)
             if error:
-                yield event.plain_result(error + "\n" + DIY_HELP_TEXT)
+                yield event.plain_result(error)
                 return
             if not delta and not attached_art:
                 yield event.plain_result(DIY_HELP_TEXT)
@@ -3936,7 +4049,7 @@ class BiliKards(Star):
             spec(string): 如“名=测试卡 阵营=美国 费=3”；list 列出已保存；show <ID> 渲染；save 字段=值 保存并渲染。
         """
         results = []
-        async for result in self._manual_diy(event, spec):
+        async for result in self._manual_diy(event, spec, readonly=True):
             results.append(result)
         return self._collect_tool_text(results) or "完成"
 
