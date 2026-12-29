@@ -1,0 +1,61 @@
+=== TEXT SEARCH ===
+HIT astrbot-20261226-175717.log 雷霆 1 12-26 16:53:26
+HIT astrbot.log 雷霆思考 1 12-29 12:29:25
+HIT astrbot.log 雷霆 1 12-29 12:29:25
+HIT data\plugins.json 雷霆 2 12-26 19:37:36
+HIT data\plugin_data\opencode_bridge\state.json 雷霆思考 1 12-29 12:29:25
+HIT data\plugin_data\opencode_bridge\state.json 雷霆 1 12-29 12:29:25
+HIT data\plugins.json 雷霆 2 12-26 19:37:36
+HIT data\plugin_data\opencode_bridge\state.json 雷霆思考 1 12-29 12:29:25
+HIT data\plugin_data\opencode_bridge\state.json 雷霆 1 12-29 12:29:25
+=== bridge state.json 6197 ===
+{
+  "last_request": "看看我机器人输出的雷霆思考内容",
+  "last_request_at": 1798518565,
+  "last_result_at": 1798124797,
+  "session_epoch": 4,
+  "session_choices": [
+    {
+      "id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+      "title": "AstrBot 部署",
+      "updated": 1796986362610,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_dbfc4a168ffekRerW4hSASPPd0",
+      "title": "Inference exceeds tpm/rpm limit",
+      "updated": 1796982403018,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796607004532,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_de8092807fferAIUgutoQdaxMW",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796370322319,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    }
+  ],
+  "session_choices_total": 4,
+  "session_choices_at": 1796988794,
+  "session_id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+  "last_result": "**结论先行**：配置没有变，这是一次由运行时的临时回退造成的。主聊天模型 `openai-responses_1/sensenova-6.8-flash-lite` 在 21:51 和 22:47 两次请求都连续 2 次各等满 300 秒后超时，AstrBot 按 `fallback_provider_ids` 把当轮聊天切到了 `zhipu/glm-4-flash-250414`（21:56、22:52 各一次）；21:56 那次智谱 4-flash 又连续返回 500，继续切到 `zhipu/glm-z1-flash`。22:53 那条质量差的回复就是回退到 `glm-4-flash-250414` 后生成的。回退只影响那一轮，下一轮会重新从主模型开始；23:03 那轮没有回退。\n\n**做了什么**\n- 只读核对了 `data\\cmd_config.json`、`data\\config\\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json`、`astrbot.log`（当前 368066 字节）、`data\\data_v4.db` 的 `provider_stats` 和主会话 `d3617f2a-...`，未改任何文件、未重启。\n\n**发现了什么**\n1. **配置未变**：`cmd_config.json`（mtime 12-22 13:17:04）与 `abconf_...json`（mtime 12-21 16:26:52）仍然都是主模型 `openai-responses_1/sensenova-6.8-flash-lite`，回退链 `[\"zhipu/glm-4-flash-250414\", \"zhipu/glm-z1-flash\"]`，`request_max_retries=2`。\n2. **触发原因**：`openai-responses_1` 的 provider source 配置是 `timeout=300`，且 `provider_settings.streaming_response=false`（非流式）。`request_retry.py` 把 `request_max_retries=2` 当作最多尝试 2 次，因此主模型一次失败要等约 5+5 分钟才会切换。完整时间线（本地时间）：\n   - 20:48:26 第一次超时，重试第 2 次成功，没有回退。\n   - 21:46:37→21:51:41 第 1 次超时（304 秒）→ 21:56:43 第 2 次超时（302 秒），`Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Request timed out.` → 21:56:44 `Switched ... to fallback chat provider: zhipu/glm-4-flash-250414`。\n   - 21:57:45 `zhipu/glm-4-flash-250414` 返回 HTTP 500，重试 2/2 后 21:58:46 再报 500 → 21:58:46 `Switched ... to fallback chat provider: zhipu/glm-z1-flash`；21:59:02 这轮完成，`provider_stats` 2163 记为 `zhipu/glm-z1-flash`。\n   - 22:23:23→22:27:14 下一轮回到 `sensenova-6.8-flash-lite` 并成功（226 秒）。\n   - 22:42:01 后主模型请求再次无响应：22:47:05 第 1 次超时（304 秒）→ 22:52:06 第 2 次超时（301 秒）→ 22:52:06 `Switched ... to fallback chat provider: zhipu/glm-4-flash-250414`；这轮 22:53:23 完成，`provider_stats` 2165 记为 `zhipu/glm-4-flash-250414`（`token_input_other=93600`、`token_input_cached=487424`、`token_output=24874`，持续 1481.9 秒）。\n   - 22:53:23 那条回复正是回退模型 `glm-4-flash-250414` 生成的；主代理在 23:03:40 自己
+=== bridge queue.json 88 ===
+{
+  "version": 1,
+  "saved_at": 1798518565,
+  "pending_count": 0,
+  "pending": []
+}
+--- data\logs ---
+
+FullName                                                                Length LastWriteTime      
+--------                                                                ------ -------------      
+C:\Users\Administrator\Documents\Ĭ����Ŀ\data\logs\event_loop_watchdog.log  17410 2026/12/25 22:01:01
+
+
+

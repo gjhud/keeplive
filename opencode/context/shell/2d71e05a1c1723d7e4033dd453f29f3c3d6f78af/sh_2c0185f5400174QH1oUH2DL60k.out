@@ -1,0 +1,3 @@
+astrbot\core\db\sqlite.py:291: async def insert_provider_stat(
+astrbot\core\db\__init__.py:114: async def insert_provider_stat(
+astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py:630: await db_helper.insert_provider_stat(

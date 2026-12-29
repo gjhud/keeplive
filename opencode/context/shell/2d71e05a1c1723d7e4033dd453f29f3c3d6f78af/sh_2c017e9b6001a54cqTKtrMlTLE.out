@@ -1,0 +1,52 @@
+17: from astrbot.core.cron.events import CronMessageEvent
+21: from astrbot.core.platform.astr_message_event import event_context
+22: from astrbot.core.platform.message_session import MessageSession
+24: from astrbot.core.provider.entites import ProviderRequest
+201: job_type="active_agent",
+398: elif job.job_type == "active_agent":
+399: await self._run_active_agent_job(job, start_time=start_time)
+437: async def _run_active_agent_job(self, job: CronJob, start_time: datetime) -> None:
+439: delivery_session_str = str(payload.get("session") or "").strip()
+440: session_str = delivery_session_str or str(
+441: MessageSession(
+444: session_id=job.job_id,
+461: "session": delivery_session_str,
+468: session_str=session_str,
+470: delivery_session_str=delivery_session_str,
+477: session_str: str,
+479: delivery_session_str: str = "",
+484: _get_session_conv,
+488: PROACTIVE_AGENT_CRON_WOKE_SYSTEM_PROMPT,
+489: PROACTIVE_AGENT_CRON_WOKE_USER_PROMPT,
+494: session = (
+495: session_str
+496: if isinstance(session_str, MessageSession)
+497: else MessageSession.from_str(session_str)
+500: logger.error(f"Invalid session for cron job: {e}")
+503: cron_event = CronMessageEvent(
+505: session=session,
+508: message_type=session.message_type,
+512: log_context(cron_event.get_platform_id(), cron_event.get_platform_name()),
+513: event_context(cron_event),
+514: trace_execution(cron_event.trace),
+517: umo = cron_event.unified_msg_origin
+520: cron_event.plugins_name = (
+527: cron_event.role = "admin" if sender_id in admin_ids else "member"
+529: cron_event.role = "admin"
+531: provider_settings = cfg.get("provider_settings", {}) or {}
+532: persona_config = (
+533: cfg.get("agent_runner", {}).get("config", {}).get("persona", {})
+552: fallback_provider_ids=cfg.get("agent_runner", {})
+555: .get("fallback_provider_ids", []),
+559: llm_safety_mode=persona_config.get("safety_mode", True),
+560: safety_mode_strategy=persona_config.get(
+564: computer_use_runtime=provider_settings.get(
+567: sandbox_cfg=provider_settings.get("sandbox", {}),
+568: provider_settings=provider_settings,
+570: req = ProviderRequest()
+571: conv = await _get_session_conv(event=cron_event, plugin_context=self.ctx)
+575: req.system_prompt += PROACTIVE_AGENT_CRON_WOKE_SYSTEM_PROMPT
+577: req.prompt = PROACTIVE_AGENT_CRON_WOKE_USER_PROMPT.format(
+580: if delivery_session_str:
+590: event=cron_event, plugin_context=self.ctx, config=config, req=req
+621: event=cron_event,

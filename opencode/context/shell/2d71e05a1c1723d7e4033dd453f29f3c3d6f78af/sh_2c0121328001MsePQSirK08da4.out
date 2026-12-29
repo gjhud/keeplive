@@ -1,0 +1,221 @@
+total sends: 27
+#01 line=348 time=06:56:31.278 len=33 resp_tags=0 img_end=False
+#02 line=406 time=06:57:06.292 len=180 resp_tags=0 img_end=True
+#03 line=432 time=06:57:30.159 len=1955 resp_tags=0 img_end=True
+#04 line=438 time=06:57:42.207 len=208 resp_tags=0 img_end=True
+#05 line=442 time=06:58:19.446 len=2409 resp_tags=0 img_end=True
+#06 line=450 time=06:58:38.005 len=199 resp_tags=0 img_end=True
+#07 line=454 time=06:58:52.868 len=758 resp_tags=0 img_end=True
+#08 line=468 time=06:59:45.172 len=2749 resp_tags=0 img_end=True
+#09 line=490 time=07:00:43.454 len=4775 resp_tags=0 img_end=True
+#10 line=506 time=07:01:10.261 len=2201 resp_tags=0 img_end=True
+#11 line=537 time=07:01:29.403 len=1327 resp_tags=0 img_end=True
+#12 line=553 time=07:02:25.470 len=554 resp_tags=0 img_end=True
+#13 line=569 time=07:02:38.944 len=1192 resp_tags=0 img_end=True
+#14 line=618 time=07:02:48.043 len=548 resp_tags=0 img_end=True
+#15 line=671 time=07:02:56.042 len=406 resp_tags=0 img_end=True
+#16 line=720 time=07:03:04.811 len=440 resp_tags=0 img_end=True
+#17 line=836 time=07:03:45.498 len=4086 resp_tags=0 img_end=True
+#18 line=845 time=07:06:07.499 len=27767 resp_tags=0 img_end=True
+#19 line=1423 time=12:27:05.433 len=163 resp_tags=0 img_end=False
+#20 line=1457 time=12:27:38.909 len=845 resp_tags=0 img_end=True
+#21 line=1483 time=12:27:51.740 len=566 resp_tags=0 img_end=True
+#22 line=1523 time=12:28:02.477 len=234 resp_tags=0 img_end=True
+#23 line=1538 time=12:28:18.023 len=206 resp_tags=0 img_end=True
+#24 line=1544 time=12:28:32.952 len=721 resp_tags=0 img_end=True
+#25 line=1550 time=12:28:43.749 len=234 resp_tags=0 img_end=True
+#26 line=1556 time=12:28:56.749 len=999 resp_tags=0 img_end=True
+#27 line=1558 time=12:29:25.931 len=67 resp_tags=0 img_end=True
+
+=== WARN / ERRO lines ===
+44 [01:33:48.450] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [astrbot_plugin_playwright_tools.main:171]: [PlaywrightTool] 当前插件来源为 AstrBot 官方市场源, 因为官方插件市场在插件审核过程中对于原地修改上下文的方式并不赞同, 故官方插件市场源中无法使用上下文压缩功能. 若不在意上下文的修改对缓存的影响, 可以去 GITHUB 仓库下载原始版本.
+231 [06:00:01.272] [Core] [ERRO] [asyncio.base_events:1833]: Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+847 [07:19:10.742] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 has no speech-to-text provider configured.
+851 [08:09:38.179] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+853 [08:09:39.982] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+855 [08:14:33.845] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+857 [08:14:51.228] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+859 [08:19:03.243] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+861 [08:20:05.256] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+864 [08:30:32.100] [watchmode] [WARN] [v4.29.4] [watchmode.main:432]: 手表模式发送图片失败: 消息发送失败，群聊主动消息需要群主在群机器人资料卡中打开"机器人主动在群聊内发言"开关
+865 [09:00:01.139] [Core] [ERRO] [asyncio.base_events:1833]: Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+966 [11:04:10.124] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+968 [11:04:11.408] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+970 [11:04:13.116] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+972 [11:04:20.212] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+975 [11:33:04.354] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+977 [11:33:22.375] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+979 [11:33:24.835] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+981 [11:38:18.300] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+983 [11:38:28.705] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+985 [11:38:30.283] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+986 [12:00:01.209] [Core] [ERRO] [asyncio.base_events:1833]: Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+1409 [12:15:59.752] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1411 [12:16:06.111] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1413 [12:16:06.557] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1415 [12:16:08.024] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1417 [12:16:24.568] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1419 [12:16:34.858] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1421 [12:16:36.403] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+
+=== model / provider / persona info lines ===
+13 [01:33:37.569] [Core] [INFO] [core.persona_mgr:64]: Loaded 2 personas.
+17 [01:33:37.714] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+26 [01:33:38.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+27 [01:33:38.281] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+28 [01:33:38.290] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+42 [01:33:48.450] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_playwright_tools (v1.6.1) by SmileYik: 给大模型用的网页浏览器插件。支持打开网页、阅读文章与点击填表。采用元素编号避免乱点并减少 Token 消耗，支持双水位线工具历史消减与副 AI 压缩，自带防网站拦截与后台管理控制台。
+50 [01:33:48.579] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_new
+51 [01:33:48.579] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_add_option
+52 [01:33:48.595] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_start
+53 [01:33:48.599] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_cast
+54 [01:33:48.612] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_status
+55 [01:33:48.612] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_end
+56 [01:33:48.628] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_close
+57 [01:33:48.628] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: vote_list
+66 [01:33:50.225] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+67 [01:33:50.241] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+68 [01:33:50.241] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+69 [01:33:50.257] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+70 [01:33:50.262] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+71 [01:33:50.274] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+72 [01:33:50.274] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+73 [01:33:50.290] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+74 [01:33:50.290] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+75 [01:33:50.306] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+76 [01:33:50.313] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+77 [01:33:50.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+78 [01:33:50.322] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+79 [01:33:50.339] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+80 [01:33:50.347] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+81 [01:33:50.355] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+82 [01:33:50.372] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+83 [01:33:50.372] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+84 [01:33:50.386] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+85 [01:33:50.391] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+86 [01:33:50.405] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+87 [01:33:50.405] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+88 [01:33:50.419] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+89 [01:33:50.419] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+90 [01:33:50.435] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+91 [01:33:50.443] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+92 [01:33:50.451] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+93 [01:33:50.451] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+94 [01:33:50.469] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+95 [01:33:50.483] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+96 [01:33:50.483] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+97 [01:33:50.499] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+98 [01:33:50.499] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+99 [01:33:50.515] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+100 [01:33:50.524] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+101 [01:33:50.532] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+102 [01:33:50.549] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+109 [01:33:50.679] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+116 [01:33:50.731] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_status
+117 [01:33:50.731] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_sessions
+118 [01:33:50.747] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_switch
+119 [01:33:50.747] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_result
+120 [01:33:50.757] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_new
+121 [01:33:50.757] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_stop
+122 [01:33:50.772] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_help
+123 [01:33:50.782] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_ask
+124 [01:33:50.789] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: oc_interject
+128 [01:33:50.901] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_status
+129 [01:33:50.911] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_sessions
+130 [01:33:50.918] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_switch
+131 [01:33:50.918] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_result
+132 [01:33:50.937] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_new
+133 [01:33:50.946] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_stop
+134 [01:33:50.950] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_help
+135 [01:33:50.963] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_ask
+136 [01:33:50.966] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_interject
+137 [01:33:50.966] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: qw_subagent
+141 [01:33:51.096] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_status
+142 [01:33:51.112] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_on
+143 [01:33:51.118] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_off
+144 [01:33:51.128] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_toggle
+145 [01:33:51.128] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: watch_help
+155 [01:33:51.716] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Agents-A1) ...
+156 [01:33:52.286] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Sage-S2.1-Flash) ...
+157 [01:33:52.286] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/deepseek-v4.1-flash-1017) ...
+158 [01:33:52.286] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash-lite) ...
+159 [01:33:52.291] [Core] [INFO] [provider.manager:833]: Selected openai_responses(openai-responses_1/sensenova-6.8-flash-lite) as default chat model provider
+160 [01:33:52.291] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-6.8-flash) ...
+161 [01:33:52.291] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/glm-5.3) ...
+162 [01:33:52.291] [Core] [INFO] [provider.manager:728]: Loading model openai_embedding(openai_embedding) ...
+164 [01:33:52.518] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/glm-5.3) ...
+165 [01:33:52.518] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses/Atria-Dawn) ...
+166 [01:33:52.518] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.7-flash) ...
+167 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4-flash-250414) ...
+168 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-z1-flash) ...
+169 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.6v-flash) ...
+170 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4v-flash) ...
+171 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model zhipu_chat_completion(zhipu/glm-4.1v-thinking-flash) ...
+172 [01:33:52.551] [Core] [INFO] [provider.manager:728]: Loading model openai_responses(openai-responses_1/sensenova-u1.6-lite) ...
+847 [07:19:10.742] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:D5A12AC4F1FFE33A5472686CD476AAE6 has no speech-to-text provider configured.
+851 [08:09:38.179] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+853 [08:09:39.982] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+855 [08:14:33.845] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+857 [08:14:51.228] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+859 [08:19:03.243] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+861 [08:20:05.256] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+966 [11:04:10.124] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+968 [11:04:11.408] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+970 [11:04:13.116] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+972 [11:04:20.212] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+975 [11:33:04.354] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+977 [11:33:22.375] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+979 [11:33:24.835] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+981 [11:38:18.300] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+983 [11:38:28.705] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+985 [11:38:30.283] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1143 bot_persona.txt                 2026/12/19 22:01:36
+1409 [12:15:59.752] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1411 [12:16:06.111] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1413 [12:16:06.557] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1415 [12:16:08.024] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1417 [12:16:24.568] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1419 [12:16:34.858] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1421 [12:16:36.403] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+
+=== first 40 lines of log ===
+1 
+2      ___           _______.___________..______      .______     ______   .___________.
+3     /   \         /       |           ||   _  \     |   _  \   /  __  \  |           |
+4    /  ^  \       |   (----`---|  |----`|  |_)  |    |  |_)  | |  |  |  | `---|  |----`
+5   /  /_\  \       \   \       |  |     |      /     |   _  <  |  |  |  |     |  |
+6  /  _____  \  .----)   |      |  |     |  |\  \----.|  |_)  | |  `--'  |     |  |
+7 /__/     \__\ |_______/       |__|     | _| `._____||______/   \______/      |__|
+8 
+9 Welcome to AstrBot CLI!
+10 AstrBot CLI version: 4.29.4
+11 Dashboard is bundled with the package – skipping download.
+12 [01:33:36.924] [Core] [INFO] [core.core_lifecycle:167]: AstrBot v4.29.4
+13 [01:33:37.569] [Core] [INFO] [core.persona_mgr:64]: Loaded 2 personas.
+14 [01:33:37.650] [Core] [INFO] [star.star_manager:306]: Plugin data has neither main.py nor data.py; skipping it.
+15 [01:33:37.650] [Core] [INFO] [star.star_manager:306]: Plugin web_access has neither main.py nor web_access.py; skipping it.
+16 [01:33:37.666] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_clicker ...
+17 [01:33:37.714] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: clicker
+18 [01:33:37.746] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_clicker (1.0.0) by AstrBot: 通过 ctypes 调用 Win32 user32 实现点击、移动、按键、滚动、输入文本、
+19 找窗口与激活窗口，无第三方依赖。
+20 指令 /clicker <子命令>，同时暴露为 LLM 工具 clicker。
+21 
+22 [01:33:37.762] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_clicker log level: INFO.
+23 [01:33:37.762] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_computer_use ...
+24 [01:33:37.999] [Core] [INFO] [star.star_manager:1249]: Plugin astrbot_plugin_computer_use is disabled.
+25 [01:33:37.999] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_congling ...
+26 [01:33:38.265] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: query_api_balance
+27 [01:33:38.281] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: mute_group_member
+28 [01:33:38.290] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: recall_my_messages
+29 [01:33:38.347] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_congling (1.4.9) by 洛水 & 望山: 【测试版】官方群 577084969 / 951213204。从绫开始——把「会聊天」做到像人。拟人化表达与分句节奏、会分级会淡忘的长期记忆（遗忘曲线 / 好感度 / 用户画像 / 人物关系）、特殊消息解析（合并转发/引用/卡片/语音）、长夜如梦（会累会睡、四种睡眠阶段、只在 REM 做梦）、日记（素材只来自真实记忆与梦）、主动找人（会想起你）、实用查询工具集、QQ 扩展（空间说说带图
+30 [01:33:38.360] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_congling log level: INFO.
+31 [01:33:38.367] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:135]: [congling] 时间来源：北京时间（UTC+8）
+32 [01:33:38.445] [astrbot_plugin_congling] [INFO] [memory.service:82]: [congling] 记忆模块就绪
+33 [01:33:38.571] [astrbot_plugin_congling] [INFO] [night.state:81]: [congling] 长夜如梦未启用
+34 [01:33:38.604] [astrbot_plugin_congling] [INFO] [capability.registry:46]: [congling] 能力注册完成：12 项
+35 [01:33:38.627] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:317]: [congling] 群管就绪：禁言 / 撤回 / 进群欢迎 / 余额
+36 [01:33:38.684] [astrbot_plugin_congling] [INFO] [astrbot_plugin_congling.main:162]: [congling] 已启动：人格=AstrBot 当前人格 模式=auto | 外部插件：无；让位：无
+37 [01:33:38.684] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_life ...
+38 [01:33:44.626] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_life (0.4.0) by Codex: 【测试版】独处唤醒、可恢复的牵挂、日程与生活记忆。默认暂停。（含完整图册 96 张）
+39 [01:33:44.626] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_life log level: INFO.
+40 [01:33:44.998] [astrbot_plugin_life] [INFO] [astrbot_plugin_life.api:1420]: [life] 面板接口已注册 55/55 条

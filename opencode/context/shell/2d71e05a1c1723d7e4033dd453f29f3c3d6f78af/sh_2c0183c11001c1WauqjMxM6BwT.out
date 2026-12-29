@@ -1,0 +1,40 @@
+128: normalize_model_image_max_size,
+223: llm_compress_provider_id: str = ""
+231: """Fallback max context tokens. When max_context_tokens is 0 and the model is not in LLM_METADATAS, use this value."""
+241: provider_settings: dict = field(default_factory=dict)
+242: fallback_provider_ids: list[str] = field(default_factory=list)
+287: provider = plugin_context.get_provider_by_id(sel_provider)
+595: provider_settings=cfg,
+738: provider_id: str,
+747: provider_id: Caption provider ID.
+759: prov = plugin_context.get_provider_by_id(provider_id)
+762: f"Cannot get image caption because provider `{provider_id}` is not exist.",
+766: f"Cannot get image caption because provider `{provider_id}` is not a valid Provider, it is {type(prov)}.",
+782: logger.debug("Processing image caption with provider: %s", provider_id)
+886: provider_settings: dict[str, object] | None,
+888: if not isinstance(provider_settings, dict):
+890: overrides = provider_settings.get("quoted_message_parser")
+915: main_provider_supports_image: Whether the main model can see images.
+962: prov = plugin_context.get_provider_by_id(img_cap_prov_id)
+1056: cfg = config.provider_settings or plugin_context.get_config(
+1058: ).get("provider_settings", {})
+1065: img_cap_prov_id: str = cfg.get("default_image_caption_provider_id") or ""
+1285: prov_settings = cfg.get("provider_settings", {})
+1357: if config.llm_compress_provider_id:
+1358: provider = plugin_context.get_provider_by_id(config.llm_compress_provider_id)
+1363: config.llm_compress_provider_id,
+1381: "Agent Runner fallback_provider_ids is not a list, skip fallback providers."
+1385: provider_id = str(provider.provider_config.get("id", ""))
+1386: seen_provider_ids: set[str] = {provider_id} if provider_id else set()
+1392: if fallback_id in seen_provider_ids:
+1394: fallback_provider = plugin_context.get_provider_by_id(fallback_id)
+1406: seen_provider_ids.add(fallback_id)
+1425: provider_id = provider.provider_config.get("id", "<unknown>")
+1432: provider_id,
+1439: provider_id,
+1476: """Collect raw attachments without applying model image policy.
+1527: if sel_model := event.get_extra("selected_model"):
+1528: req.model = sel_model
+1600: config.provider_settings
+1785: cfg = config.provider_settings or plugin_context.get_config(
+1787: ).get("provider_settings", {})

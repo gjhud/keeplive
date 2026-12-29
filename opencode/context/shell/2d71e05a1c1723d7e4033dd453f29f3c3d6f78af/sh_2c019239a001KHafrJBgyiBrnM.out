@@ -1,0 +1,5 @@
+named runner_type= local
+named model= {"provider_id": "openai-responses_1/sensenova-6.8-flash-lite", "fallback_provider_ids": ["openai-responses_1/sensenova-6.8-flash"], "request_max_retries": 2}
+display_reasoning_text= True streaming_response= False buffer_intermediate_messages= False
+prefs:
+  (4, 'global', 'global', 'umop_config_routing', '{"val": {"default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5": "c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca"}}')

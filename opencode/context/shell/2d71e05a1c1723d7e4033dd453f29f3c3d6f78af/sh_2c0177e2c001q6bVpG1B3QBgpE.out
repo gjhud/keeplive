@@ -1,0 +1,55 @@
+=== log lines 1060..1425 with timestamps (capped 220) ===
+1074 [12:00:02.164] [Core] [INFO] [httpx2._client:1917]: HTTP Request: POST http://127.0.0.1:8788/v1/embeddings "HTTP/1.1 200 OK"
+1075 [12:00:02.603] [Core] [INFO] [httpx2._client:1917]: HTTP Request: POST http://127.0.0.1:8788/v1/embeddings "HTTP/1.1 200 OK"
+1076 [12:00:02.796] [Core] [INFO] [httpx2._client:1917]: HTTP Request: POST http://127.0.0.1:8788/v1/embeddings "HTTP/1.1 200 OK"
+1077 [12:00:03.441] [Core] [INFO] [httpx2._client:1917]: HTTP Request: POST http://127.0.0.1:8788/v1/embeddings "HTTP/1.1 200 OK"
+1078 [12:00:19.341] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1079 [12:00:19.341] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': '$d = Test-Path "D:\\"; $pak = Test-Path "D:\\KARDS\\default\\game\\kards\\Content\\Paks\\kards-Windows.pak"; 
+1080 [12:00:20.226] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.88s).
+1085 [12:00:21.823] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1086 [12:00:21.823] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'Write-Output "=== 查找 keeplive 仓库 ==="; Get-ChildItem "C:\\Users\\Administrator" -Directory -Recurse -Depth 3 
+1087 [12:00:23.105] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 1.28s).
+1107 [12:00:30.951] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1108 [12:00:30.951] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\Users\\Administrator\\Documents\\keeplive; Write-Output "=== 当前目录 ==="; Get-Location; Write-Output "==
+1109 [12:00:39.052] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1110 [12:00:39.052] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\Users\\Administrator\\Documents\\keeplive; Write-Output "=== 仓库文件列表 ==="; Get-ChildItem -Force | Selec
+1111 [12:01:01.628] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1112 [12:01:01.628] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'Write-Output "=== 找备份脚�?==="; Get-ChildItem "C:\\Users\\Administrator\\Documents\\keeplive","C:\\Users\\Admin
+1113 [12:01:21.687] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_9b8d946795f64f1b", "pid": 5012, "status": "running", "stdout": "=== 找备份脚�?===\n\n", "stderr": ""
+1114 [12:01:26.382] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_shell_session']
+1115 [12:01:26.382] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_shell_session，参数：{'action': 'poll', 'session_id': 'sh_9b8d946795f64f1b', 'yield_time_ms': 15000}
+1116 [12:01:41.388] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_9b8d946795f64f1b", "pid": 5012, "status": "running", "stdout": "", "stderr": "", "exit_code": nu
+1117 [12:01:58.444] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_shell_session']
+1118 [12:01:58.444] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_shell_session，参数：{'action': 'terminate', 'session_id': 'sh_9b8d946795f64f1b'}
+1119 [12:01:58.460] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_shell_session` Result: {"session_id": "sh_9b8d946795f64f1b", "pid": 5012, "status": "terminated", "stdout": "", "stderr": "", "exit_code":
+1120 [12:02:04.028] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1121 [12:02:04.028] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\Users\\Administrator\\Documents\\keeplive; Write-Output "=== 仓库顶层文件 ==="; Get-ChildItem -File | Select
+1122 [12:02:11.889] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1123 [12:02:11.889] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'Write-Output "=== astrbot/scripts ==="; Get-ChildItem "C:\\Users\\Administrator\\Documents\\keeplive\\astrbot
+1124 [12:02:12.702] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.81s).
+1238 [12:02:18.963] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1239 [12:02:18.963] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'Get-Content "C:\\Users\\Administrator\\Documents\\默认项目\\keeplive_backup.ps1" -ErrorAction SilentlyContinue', 
+1240 [12:02:19.580] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.59s).
+1393 [12:02:31.444] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+1394 [12:02:31.456] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': '$chk = @{\n  "git" = Test-Path \'C:\\Program Files\\Git\\cmd\\git.exe\'\n  "sanitize" = Test-Path \'C:\\Users
+1395 [12:02:32.357] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.89s).
+1408 [12:15:59.271] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永�?2FCE820D74BC246886D42CDD151C7443: [表情] [图片]
+1409 [12:15:59.752] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1410 [12:16:05.764] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰�?BEF6DFD99478233DD6F37E9B6B08B2D0:  [图片]
+1411 [12:16:06.111] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1412 [12:16:06.323] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰�?BEF6DFD99478233DD6F37E9B6B08B2D0:  [图片]
+1413 [12:16:06.557] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1414 [12:16:07.783] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 橘子小冰�?BEF6DFD99478233DD6F37E9B6B08B2D0:  [图片]
+1415 [12:16:08.024] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1416 [12:16:24.122] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永�?2FCE820D74BC246886D42CDD151C7443: [表情] [图片]
+1417 [12:16:24.568] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1418 [12:16:34.828] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永�?2FCE820D74BC246886D42CDD151C7443: 窝买勒？
+1419 [12:16:34.858] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1420 [12:16:36.248] [Core] [INFO] [core.event_bus:149]: [default] [default_1905724871(qq_official)] 流星不坠，萤火永�?2FCE820D74BC246886D42CDD151C7443: [表情] [图片]
+1421 [12:16:36.403] [Core] [WARN] [v4.29.4] [preprocess_stage.stage:228]: Session default_1905724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A has no speech-to-text provider configured.
+1422 [12:26:46.540] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] �?
+1423 [12:27:05.433] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 你醒了。先跟你说下进展：昨晚到今早我把"标题跑中间、上下卡�?的根因挖出来了，�?render4.py �?down_zoom �?z<=1.0005（每页第 1 帧）分支返回了未缩放�?2880x1620 帧�
+
+=== search log for cron/job markers whole file ===
+1386 # 本地工作区不存在时先从远端拉回（本地仓库灾变备份后删除，用时自动重建�?
+

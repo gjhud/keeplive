@@ -1,0 +1,44 @@
+
+Name          
+----          
+attachments   
+config        
+knowledge_base
+logs          
+plugins       
+plugin_data   
+skills        
+t2i_templates 
+temp          
+webchat       
+workspaces    
+
+
+
+--- logs anywhere recent ---
+
+FullName                                                                                         Length LastWriteTime      
+--------                                                                                         ------ -------------      
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\opencode_bridge\queue.json                    88 2026/12/29 12:29:25
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\opencode_bridge\state.json                  6197 2026/12/29 12:29:25
+C:\Users\Administrator\Documents\默认项目\data\data_v4.db-wal                                      15882632 2026/12/29 12:28:58
+C:\Users\Administrator\Documents\默认项目\data\data_v4.db                                          14950400 2026/12/29 12:27:08
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121636390_e96d.jpg             2779 2026/12/29 12:16:36
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121624554_12da.jpg            23604 2026/12/29 12:16:24
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_congling\congling.db-wal  4152992 2026/12/29 12:16:14
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\astrbot_plugin_congling\congling.db      7290880 2026/12/29 12:16:14
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121608010_a286.jpg           107826 2026/12/29 12:16:07
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121606557_987c.jpg            20742 2026/12/29 12:16:06
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121606084_4367.jpg           107294 2026/12/29 12:16:06
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229121559741_b48d.gif          1927094 2026/12/29 12:15:59
+C:\Users\Administrator\Documents\默认项目\data\knowledge_base\kb.db-wal                                   0 2026/12/29 12:00:03
+C:\Users\Administrator\Documents\默认项目\data\knowledge_base\kb.db-shm                               32768 2026/12/29 12:00:03
+C:\Users\Administrator\Documents\默认项目\data\temp\media_image_20261229113324825_9402.jpg             2779 2026/12/29 11:33:24
+
+
+
+--- data_v4.db schema tables ---
+  File "<string>", line 1
+    import sqlite3,sys; sys.stdout.reconfigure(encoding='utf-8'); p=r'C:\Users\Administrator\Documents\榛樿椤圭洰\data\data_v4.db'; con=sqlite3.connect('file:'+p.replace('\\','/')+'?mode=ro',uri=True); print([r[0] for r in con.execute(" select name from sqlite_master where type=table order by name\)]);
+                                                                                                                                                                                                                                     ^
+SyntaxError: unterminated string literal (detected at line 1)

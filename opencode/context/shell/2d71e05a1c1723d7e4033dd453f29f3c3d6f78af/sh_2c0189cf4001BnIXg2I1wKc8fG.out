@@ -1,0 +1,26 @@
+
+Name                                                                           Length LastWriteTime      
+----                                                                           ------ -------------      
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json                                 8411 2026/12/26 19:05:19
+astrbot_plugin_congling_config.json                                             10740 2026/12/26 18:22:13
+bilikards_config.json                                                             275 2026/12/25 1:48:19 
+astrbot_plugin_playwright_tools_config.json                                      2238 2026/12/24 9:15:38 
+qwenwork_bridge_config.json                                                      1639 2026/12/23 14:53:45
+astrbot_plugin_clicker_config.json                                                  5 2026/12/22 14:48:56
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_litechain_20261221_162652   8253 2026/12/21 16:16:12
+astrbot_plugin_congling_config.json.bak_memprovider_20261222_144747             12249 2026/12/21 16:16:12
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_chain_20261221_161612       8223 2026/12/21 11:06:24
+astrbot_plugin_computer_use_config.json                                           367 2026/12/19 1:27:01 
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json.bak_20261221_110611             8557 2026/12/18 13:49:24
+astrbot_plugin_congling_config.json.bak_platform_20261215                       10693 2026/12/15 20:07:38
+astrbot_plugin_congling_config.json.bak_memprovider_20261221_161612             12622 2026/12/15 20:07:38
+astrbot_plugin_life_config.json                                                   270 2026/12/15 17:14:39
+astrbot_plugin_life_config.json.bak_20261215_enable                               275 2026/12/15 17:14:31
+
+
+
+17: class CronMessageEvent(AstrMessageEvent):
+20: def __init__(
+28: extras: dict[str, Any] | None = None,
+56: if extras:
+57: self._extras.update(extras)

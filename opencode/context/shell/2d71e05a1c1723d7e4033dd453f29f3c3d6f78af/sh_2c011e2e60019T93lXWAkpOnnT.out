@@ -1,0 +1,47 @@
+=== hits in data/plugins.json ===
+decode utf-8-sig
+CTX:     "stars": 7,       "download_count": 134     },     "星见雅/astrbot_plugin_warthunder_stats": {       "author": "星见雅",       "name": "astrbot_plugin_warthunder_stats",       "version": "2.2.0",       "repo": "https://github.com/HSOS6/astrbot_plugin_warthunder_stats",       "desc": "一个用于查询《战争雷霆》(War Thunder) 玩家战绩的 AstrBot 插件。插件内置战雷助手 App 数据源，支持玩家战绩总览、联队信息等，并默认输出战绩卡片图片。注意：本插件不是开箱即用，请遵循文档进行部署。",       "display_name": "战雷战绩查询",       "download_url": "https://astrbot-cloud-test-s3.astrbot.app/plugins/releases/xinjianya/astrbot_plugin_warthunder_stats/2.2.0/astrbot_plugin_warthunder_stats-2.
+CTX: /hsos6-astrbot-plugin-warthunder-stats-9ae8b7f2e4f1d599/changelog.md?version=2.2.0",       "logo": "https://astrbot-cloud-test-s3.astrbot.app/plugins/assets/xinjianya/astrbot_plugin_warthunder_stats/665f9ffd71ee902dc560233cb7608c36de67585dcec3097208595d891eda1506.png",       "tags": [         "战争雷霆",         "战绩查询",         "游戏",         "查询",         "图片渲染"       ],       "category": "game",       "updated_at": "2026-09-10T15:11:01.761166Z",       "commit_sha": "8b487eb0d6d117a1c724b98087b5003fd5009f6e",       "stars": 4,       "download_count": 143     },     "aName2262/astrbot_
+
+=== bridge state.json (full key fields) ===
+last_request = "看看我机器人输出的雷霆思考内容"
+last_request_at = 1798518565
+last_result_at = 1798124797
+session_epoch = 4
+session_choices = [{"id": "ses_dea84a78bffeUB5ab3SeSAqGMV", "title": "AstrBot 部署", "updated": 1796986362610, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_dbfc4a168ffekRerW4hSASPPd0", "title": "Inference exceeds tpm/rpm limit", "updated": 1796982403018, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf", "title": "AstrBot ↔ OpenCode", "updated": 1796607004532, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_de8092807ff...[TRUNC]
+session_choices_total = 4
+session_choices_at = 1796988794
+session_id = "ses_dea84a78bffeUB5ab3SeSAqGMV"
+last_result = "**结论先行**：配置没有变，这是一次由运行时的临时回退造成的。主聊天模型 `openai-responses_1/sensenova-6.8-flash-lite` 在 21:51 和 22:47 两次请求都连续 2 次各等满 300 秒后超时，AstrBot 按 `fallback_provider_ids` 把当轮聊天切到了 `zhipu/glm-4-flash-250414`（21:56、22:52 各一次）；21:56 那次智谱 4-flash 又连续返回 500，继续切到 `zhipu/glm-z1-flash`。22:53 那条质量差的回复就是回退到 `glm-4-flash-250414` 后生成的。回退只影响那一轮，下一轮会重新从主模型开始；23:03 那轮没有回退。\n\n**做了什么**\n- 只读核对了 `data\\cmd_config.json`、`data\\config\\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json`、`astrbot.log`（当前 368066 字节）、`data\\data_v...[TRUNC]
+
+=== bridge queue.json ===
+{
+  "version": 1,
+  "saved_at": 1798518565,
+  "pending_count": 0,
+  "pending": []
+}
+
+=== other opencode_bridge files ===
+12-29 12:29:25 88 queue.json
+12-29 12:29:25 6197 state.json
+
+=== astrbot.log summary ===
+size 207478 lines 1559 mtime 2026-12-29 12:32:05
+first ts 01:33:36.924 last ts 12:32:05.968
+send targets: Counter({'/9409958429924D11CEF91CC938C59FE5': 27})
+respond.stage lines: 27
+   [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 醒了啊。昨晚你睡后我一直在查布局错位，先跟你汇报进展，然后继续修。
+   [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 页面解析逻辑正常：bg 是静态层，blocks 是各卡，acc 累积。y 坐标用 E(it["y"])。 关键在 layer() 函数——它怎么把 item 画到图层。我读 layer()。 之前读到 layer 在 121 行附近。读 118-132
+   [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: layer() 正常：pic 用 draw_pic（alpha_composite 到 E(x),E(y)），text 用 draw_sp。坐标都用 E()。问题可能在 E() 对 y 的缩放。E(v) = v * SW / 12192000 * SS
+   [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 原始渲染帧（未编码）生成了。看标题实际位置。这是关键——如果原始渲染就错位，是 render4 逻辑问题如果原始对 、编码错，是 ffmpeg 问题。 先看原始渲染帧。其实这个 raw_p4_full 是 2880x1620（SS1.5），标题应该用E
+   [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 重大发现！原始渲染帧（raw_p4_full）布局是**完全正确**的：- 标题"想要干什么，说人话"在顶部- 第一排：按条件找卡（左）、解析卡组码（右）- 第二排：DIY 做卡（左）、看最新动态（右）- 底部说明这和 PPT 原始布局一致，顺序正确！
+  kind ('Core', 'INFO') 338
+  kind ('Core', 'WARN') 24
+  kind ('astrbot_plugin_congling', 'INFO') 11
+  kind ('Core', 'ERRO') 3
+  kind ('bilikards', 'INFO') 2
+  kind ('astrbot_plugin_vote', 'INFO') 2
+  kind ('astrbot_plugin_life', 'INFO') 1
+  kind ('astrbot_plugin_playwright_tools', 'WARN') 1
+  kind ('watchmode', 'WARN') 1

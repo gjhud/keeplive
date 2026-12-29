@@ -1,0 +1,36 @@
+
+LineNumber Line                                                                                              
+---------- ----                                                                                              
+        65     queued_at: float = field(default_factory=time.monotonic)                                      
+       137         self.queue_file = self.data_dir / "queue.json"                                            
+       140         self._queue: asyncio.Queue = asyncio.Queue()                                              
+       148         self._restore_queue()                                                                     
+       361     def _queue_groups(self) -> dict[str, int]:                                                    
+       364         for job in list(getattr(self._queue, "_queue", [])):                                      
+       430         groups = self._queue_groups()                                                             
+       567             {"text": self._full_prompt(text), "delivery": "queue"},                               
+       922             self.state["last_result"] = text                                                      
+       923             self.state["last_result_at"] = int(time.time())                                       
+       938     # ---------- background queue ----------                                                      
+       942         """Convert queue metadata (sets/tuples) into JSON-safe values."""                         
+       961             "queued_at": job.queued_at,                                                           
+       972         # monotonic timestamps are process-local; restored pending jobs start a fresh queue age.  
+       979             queued_at=time.monotonic(),                                                           
+       988     def _save_queue(self) -> None:                                                                
+       989         """Atomically persist only pending queue, not `_active_job`, to one local file."""        
+       991             self.queue_file.parent.mkdir(parents=True, exist_ok=True)                             
+       992             pending = [self._job_to_json(job) for job in list(getattr(self._queue, "_queue", []))]
+       999             tmp = self.queue_file.with_name(self.queue_file.name + ".tmp")                        
+      1001             tmp.replace(self.queue_file)                                                          
+      1005     def _restore_queue(self) -> None:                                                             
+      1006         """Restore pending jobs from queue.json; invalid data is ignored safely."""               
+      1008             data = json.loads(self.queue_file.read_text(encoding="utf-8"))                        
+      1014                     self._queue.put_nowait(self._job_from_json(item))                             
+      1031     def _enqueue(self, job: Job) -> int:                                                          
+      1033         self._queue.put_nowait(job)                                                               
+      1034         self._save_queue()                                                                        
+      1035         return self._queue.qsize()                                                                
+      1037     def _clear_queue(self) -> int:                                                                
+
+
+

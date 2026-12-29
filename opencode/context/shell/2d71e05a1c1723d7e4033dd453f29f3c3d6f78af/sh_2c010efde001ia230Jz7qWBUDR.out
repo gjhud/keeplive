@@ -1,0 +1,5 @@
+=== astrbot.log size 207361 mtime 2026-12-29 12:29:25 ===
+lines: 1558
+
+=== DB === C:\Users\Administrator\Documents\默认项目\data\data_v4.db
+tables: ['api_keys', 'attachments', 'button_callbacks', 'chatui_projects', 'command_configs', 'command_conflicts', 'conversations', 'cron_jobs', 'dashboard_trusted_devices', 'persona_folders', 'personas', 'platform_message_history', 'platform_sessions', 'platform_stats', 'preferences', 'provider_stats', 'session_project_relations', 'sqlite_stat1', 'umo_aliases', 'umo_senders', 'webchat_threads']

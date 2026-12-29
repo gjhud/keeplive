@@ -1,0 +1,40 @@
+wrote 02_会话库_msg30_07点06分_31532字.txt 31532
+wrote 03_会话库_msg34_灾变备份_34553字.txt 34553
+wrote 04_会话库_msg36_12点27分_机器人自述.txt 849
+total sends 28 sends log lines: [1556, 1558, 1561]
+files: ['00_时间线.txt', '01_QQ发送记录_全部.txt', '02_会话库_msg30_07点06分_31532字.txt', '03_会话库_msg34_灾变备份_34553字.txt', '04_会话库_msg36_12点27分_机器人自述.txt', 'send_01_065631_278.txt', 'send_02_065706_292.txt', 'send_03_065730_159.txt', 'send_04_065742_207.txt', 'send_05_065819_446.txt', 'send_06_065838_005.txt', 'send_07_065852_868.txt', 'send_08_065945_172.txt', 'send_09_070043_454.txt', 'send_10_070110_261.txt', 'send_11_070129_403.txt', 'send_12_070225_470.txt', 'send_13_070238_944.txt', 'send_14_070248_043.txt', 'send_15_070256_042.txt', 'send_16_070304_811.txt', 'send_17_070345_498.txt', 'send_18_070607_499.txt', 'send_19_122705_433.txt', 'send_20_122738_909.txt', 'send_21_122751_740.txt', 'send_22_122802_477.txt', 'send_23_122818_023.txt', 'send_24_122832_952.txt', 'send_25_122843_749.txt', 'send_26_122856_749.txt', 'send_27_122925_931.txt']
+#01 06:56:31.278 len=33 think_close=0
+#02 06:57:06.292 len=180 think_close=1
+#03 06:57:30.159 len=1955 think_close=1
+#04 06:57:42.207 len=208 think_close=1
+#05 06:58:19.446 len=2409 think_close=1
+#06 06:58:38.005 len=199 think_close=2
+#07 06:58:52.868 len=758 think_close=1
+#08 06:59:45.172 len=2749 think_close=6
+#09 07:00:43.454 len=4775 think_close=5
+#10 07:01:10.261 len=2201 think_close=3
+#11 07:01:29.403 len=1327 think_close=3
+#12 07:02:25.470 len=554 think_close=4
+#13 07:02:38.944 len=1192 think_close=4
+#14 07:02:48.043 len=548 think_close=3
+#15 07:02:56.042 len=406 think_close=2
+#16 07:03:04.811 len=440 think_close=2
+#17 07:03:45.498 len=4086 think_close=7
+#18 07:06:07.499 len=27767 think_close=297
+#19 12:27:05.433 len=163 think_close=0
+#20 12:27:38.909 len=845 think_close=3
+#21 12:27:51.740 len=566 think_close=3
+#22 12:28:02.477 len=234 think_close=3
+#23 12:28:18.023 len=206 think_close=3
+#24 12:28:32.952 len=721 think_close=4
+#25 12:28:43.749 len=234 think_close=3
+#26 12:28:56.749 len=999 think_close=5
+#27 12:29:25.931 len=67 think_close=0
+#28 12:34:23.662 len=53 think_close=0
+
+�Ự����Ϣ����:
+msg[30] role=assistant len=31532
+msg[32] role=assistant len=578
+msg[34] role=assistant len=34553
+msg[36] role=assistant len=849
+msg[50] role=assistant len=1070

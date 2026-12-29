@@ -1,0 +1,13 @@
+285: sel_provider = event.get_extra("selected_provider")
+286: if sel_provider and isinstance(sel_provider, str):
+287: provider = plugin_context.get_provider_by_id(sel_provider)
+289: logger.error("未找到指定的提供商: %s。", sel_provider)
+293: provider=sel_provider,
+310: return await plugin_context.get_using_provider_async(
+964: prov = await plugin_context.get_using_provider_async(
+1368: return await plugin_context.get_using_provider_async(
+1941: selected_provider = _select_image_chat_provider(provider, req, fallback_providers)
+1942: if selected_provider is not provider:
+1943: provider = selected_provider
+follow_up.py
+stage.py
