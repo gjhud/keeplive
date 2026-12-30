@@ -1,0 +1,88 @@
+== rows 2026-12-28 00:00 .. 2026-12-30 02:00 local (start/end local) ==
+2269 completed sensenova-6.8-flash-lite s 12-28 01:23:11 e 12-28 01:40:19 in_other 70390 cached 3955712 out 25372
+2270 completed sensenova-6.8-flash-lite s 12-28 07:25:47 e 12-28 09:02:51 in_other 619404 cached 10420224 out 112792
+2271 completed sensenova-6.8-flash-lite s 12-28 11:57:59 e 12-28 12:04:49 in_other 82442 cached 737280 out 6307
+2272 completed sensenova-6.8-flash-lite s 12-28 12:20:10 e 12-28 12:21:46 in_other 158276 cached 77824 out 1835
+2273 completed sensenova-6.8-flash-lite s 12-28 12:23:17 e 12-28 12:24:43 in_other 18531 cached 306176 out 2350
+2274 completed sensenova-6.8-flash-lite s 12-28 12:25:51 e 12-28 12:26:30 in_other 17206 cached 65536 out 1115
+2275 completed sensenova-6.8-flash-lite s 12-28 12:27:59 e 12-28 12:33:50 in_other 24833 cached 825344 out 3432
+2276 completed sensenova-6.8-flash-lite s 12-28 13:35:06 e 12-28 13:38:22 in_other 94476 cached 616448 out 3211
+2277 completed sensenova-6.8-flash-lite s 12-28 13:39:29 e 12-28 13:47:35 in_other 28260 cached 1504256 out 9675
+2278 completed sensenova-6.8-flash-lite s 12-28 13:47:48 e 12-28 13:48:12 in_other 20647 cached 81920 out 217
+2279 completed sensenova-6.8-flash-lite s 12-28 13:48:53 e 12-28 13:50:48 in_other 7341 cached 408576 out 1274
+2280 completed sensenova-6.8-flash-lite s 12-28 13:57:24 e 12-28 14:02:18 in_other 37784 cached 185344 out 1227
+2281 completed sensenova-6.8-flash-lite s 12-28 17:36:51 e 12-28 18:46:18 in_other 153065 cached 6739968 out 65177
+2282 completed sensenova-6.8-flash-lite s 12-28 18:48:37 e 12-28 19:08:46 in_other 55794 cached 941056 out 13492
+2283 completed sensenova-6.8-flash-lite s 12-28 19:08:53 e 12-28 19:10:13 in_other 41942 cached 177152 out 1299
+2284 completed sensenova-6.8-flash-lite s 12-28 19:12:45 e 12-28 19:16:21 in_other 11657 cached 267264 out 2238
+2285 completed sensenova-6.8-flash-lite s 12-28 19:38:08 e 12-28 19:43:10 in_other 56418 cached 435200 out 5589
+2286 completed sensenova-6.8-flash-lite s 12-28 19:52:36 e 12-28 20:03:25 in_other 57737 cached 2252800 out 10500
+2287 completed sensenova-6.8-flash-lite s 12-28 20:09:55 e 12-28 20:19:18 in_other 99626 cached 2053120 out 12797
+2288 completed sensenova-6.8-flash-lite s 12-28 20:27:31 e 12-28 20:49:05 in_other 346464 cached 3745792 out 27802
+2289 completed sensenova-6.8-flash-lite s 12-28 20:52:45 e 12-28 21:03:53 in_other 65149 cached 1056768 out 9091
+2290 completed sensenova-6.8-flash-lite s 12-28 21:03:56 e 12-28 21:20:22 in_other 128508 cached 2202624 out 17162
+2291 completed sensenova-6.8-flash-lite s 12-28 21:20:25 e 12-28 21:22:19 in_other 26792 cached 269312 out 1171
+2292 completed sensenova-6.8-flash-lite s 12-28 22:24:05 e 12-28 22:38:36 in_other 104572 cached 2194432 out 14282
+2293 completed sensenova-6.8-flash-lite s 12-28 23:43:14 e 12-28 23:55:08 in_other 198193 cached 2848256 out 11984
+2294 completed sensenova-6.8-flash-lite s 12-28 23:56:35 e 12-29 00:07:33 in_other 254279 cached 1453056 out 14807
+2295 completed sensenova-6.8-flash-lite s 12-29 00:12:49 e 12-29 00:25:32 in_other 512985 cached 1697536 out 13751
+2296 completed sensenova-6.8-flash-lite s 12-29 00:36:28 e 12-29 00:37:41 in_other 110024 cached 327168 out 1258
+2297 completed sensenova-6.8-flash-lite s 12-29 00:41:43 e 12-29 00:41:57 in_other 55531 cached 18432 out 64
+2298 completed sensenova-6.8-flash-lite s 12-29 00:42:43 e 12-29 00:42:55 in_other 55730 cached 18432 out 114
+2299 completed sensenova-6.8-flash-lite s 12-29 00:44:27 e 12-29 00:48:44 in_other 251660 cached 922368 out 5707
+2300 completed sensenova-6.8-flash-lite s 12-29 00:48:54 e 12-29 00:49:01 in_other 11235 cached 71680 out 129
+2301 completed sensenova-6.8-flash-lite s 12-29 00:49:52 e 12-29 00:51:52 in_other 140988 cached 372224 out 4548
+2302 completed sensenova-6.8-flash-lite s 12-29 06:56:08 e 12-29 07:06:07 in_other 453135 cached 798976 out 34549
+2303 completed sensenova-6.8-flash-lite s 12-29 12:26:47 e 12-29 12:28:56 in_other 127442 cached 435712 out 4387
+2304 completed sensenova-6.8-flash-lite s 12-29 12:39:38 e 12-29 12:40:35 in_other 124152 cached 24576 out 2315
+2305 completed sensenova-6.8-flash-lite s 12-29 12:41:15 e 12-29 12:41:20 in_other 12147 cached 0 out 85
+2306 completed sensenova-6.8-flash-lite s 12-29 12:42:01 e 12-29 12:42:31 in_other 20485 cached 32512 out 866
+2307 aborted sensenova-6.8-flash-lite s 12-29 12:43:16 e 12-29 12:43:22 in_other 0 cached 0 out 0
+2308 completed sensenova-6.8-flash-lite s 12-29 12:44:02 e 12-29 12:48:39 in_other 76355 cached 222208 out 4947
+2309 completed sensenova-6.8-flash-lite s 12-29 19:00:38 e 12-29 19:01:14 in_other 51846 cached 24576 out 322
+2310 completed sensenova-6.8-flash-lite s 12-29 19:11:09 e 12-29 19:30:55 in_other 493603 cached 3581952 out 43246
+2311 completed sensenova-6.8-flash-lite s 12-29 21:16:01 e 12-29 21:16:30 in_other 55086 cached 103680 out 686
+2312 completed sensenova-6.8-flash-lite s 12-29 21:17:55 e 12-29 21:20:34 in_other 40640 cached 1037312 out 4035
+2313 completed sensenova-6.8-flash-lite s 12-29 21:23:14 e 12-29 21:28:42 in_other 186125 cached 2273024 out 6577
+2314 completed sensenova-6.8-flash-lite s 12-29 21:42:06 e 12-29 21:43:26 in_other 150953 cached 141312 out 1302
+2315 completed sensenova-6.8-flash-lite s 12-29 21:54:17 e 12-29 22:10:41 in_other 641140 cached 2009344 out 11238
+2316 completed sensenova-6.8-flash-lite s 12-29 22:23:41 e 12-29 22:24:53 in_other 58112 cached 65792 out 1033
+2317 error sensenova-6.8-flash s 12-29 22:25:26 e 12-29 22:26:40 in_other 7783 cached 77824 out 2301
+2318 completed sensenova-6.8-flash-lite s 12-29 22:48:07 e 12-29 22:52:04 in_other 259810 cached 604416 out 6161
+2319 error sensenova-6.8-flash s 12-29 22:53:28 e 12-29 23:40:40 in_other 1876068 cached 6693120 out 40193
+2320 error sensenova-6.8-flash s 12-29 23:46:34 e 12-29 23:47:13 in_other 46958 cached 12288 out 1129
+2321 error sensenova-6.8-flash s 12-29 23:58:16 e 12-29 23:59:14 in_other 47388 cached 71424 out 681
+
+== 5h rolling sums at key checkpoints (by run end_time <= T and end_time > T-5h) ==
+12-29 23:40 runs 10 in_other 1945098 cached 9919232 out 76901 total 11941231
+12-29 23:47 runs 11 in_other 3821166 cached 16612352 out 117094 total 20550612
+12-29 23:59 runs 12 in_other 3868124 cached 16624640 out 118223 total 20610987
+12-30 00:55 runs 11 in_other 3370063 cached 13089536 out 75336 total 16534935
+
+== top 5h windows by non-cached input + output (all data) ==
+12-15 19:01 runs 44 in_other 17488930 cached 43146496 out 136657 total 60772083
+12-15 18:54 runs 43 in_other 17467711 cached 38639104 out 133930 total 56240745
+12-15 18:50 runs 42 in_other 17188872 cached 37001152 out 133096 total 54323120
+12-15 18:47 runs 41 in_other 17187660 cached 36729984 out 133079 total 54050723
+12-15 18:42 runs 40 in_other 17187573 cached 36457792 out 133060 total 53778425
+12-15 18:42 runs 39 in_other 17187425 cached 36185728 out 133041 total 53506194
+12-15 18:40 runs 38 in_other 17184364 cached 35916672 out 132986 total 53234022
+12-15 18:38 runs 37 in_other 17180803 cached 35648384 out 132929 total 52962116
+
+== local-day token totals ==
+12-20 runs 84 in_other 9654200 cached 55926250 out 303840
+12-21 runs 68 in_other 4142231 cached 73859072 out 419803
+12-22 runs 89 in_other 5243464 cached 66957312 out 775088
+12-23 runs 92 in_other 4099206 cached 72132608 out 728774
+12-24 runs 41 in_other 2646395 cached 31572992 out 405060
+12-25 runs 48 in_other 3589973 cached 67423232 out 720205
+12-26 runs 32 in_other 2920629 cached 66624512 out 496717
+12-27 runs 19 in_other 1919962 cached 44465152 out 326865
+12-28 runs 26 in_other 2604523 cached 48426496 out 385563
+12-29 runs 28 in_other 6121660 cached 23090944 out 206431
+
+== 7d rolling at 12-29 23:40 and 12-30 00:55 ==
+12-29 23:40 runs 283 in_other 21931934 cached 346959104 out 3227612 total 372118650
+12-29 23:47 runs 284 in_other 23808002 cached 353652224 out 3267805 total 380728031
+12-29 23:59 runs 285 in_other 23854960 cached 353664512 out 3268934 total 380788406
+12-30 00:55 runs 281 in_other 23506529 cached 347668736 out 3215335 total 374390600

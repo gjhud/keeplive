@@ -1,0 +1,11 @@
+所在位置 行:9 字符: 86
++ ... h(r\"^\\[(\\d\\d:\\d\\d:\\d\\d\\.\\d+)\\].*?qq_official\\] ([^:]+): ( ...
++                                                                  ~
+"[" 后面缺少类型名称。
+所在位置 行:9 字符: 193
++ ... h(r\"^\\[(\\d\\d:\\d\\d:\\d\\d\\.\\d+)\\].*?qq_official\\] ([^:]+): ( ...
++                                                                  ~
+"[" 后面缺少类型名称。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingTypename
+ 

@@ -1,0 +1,20 @@
+48 '    error_type_name = type(error).__name__'
+49 '    if error_type_name in {"APIConnectionError", "APITimeoutError"}:'
+50 '        return True'
+51 ''
+52 '    status_code = _get_status_code(error)'
+53 '    if status_code is None:'
+54 '        return False'
+55 ''
+56 '    # 429 ??/??????????????????????? provider'
+57 '    if status_code == 429:'
+58 '        return False'
+59 ''
+60 '    return status_code in REQUEST_RETRY_STATUS_CODES or 500 <= status_code <= 599'
+61 ''
+openai-responses key type list len 1
+ lengths [67]
+openai-responses_1 key type list len 1
+ lengths [35]
+zhipu key type list len 1
+ lengths [49]

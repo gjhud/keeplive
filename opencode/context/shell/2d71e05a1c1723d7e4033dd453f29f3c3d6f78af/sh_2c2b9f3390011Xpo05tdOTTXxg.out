@@ -1,0 +1,210 @@
+--- 1-10 ---
+1: import asyncio
+2: import copy
+3: import inspect
+4: import json
+5: from collections.abc import AsyncGenerator
+6: from typing import Any
+7: 
+8: from openai.types.responses import Response
+9: 
+10: import astrbot.core.message.components as Comp
+--- 80-165 ---
+80:         Returns:
+81:             The field value or the provided default.
+82:         """
+83:         if isinstance(value, dict):
+84:             return value.get(name, default)
+85:         return getattr(value, name, default)
+86: 
+87:     def _read_rate_limit_retries(self) -> int:
+88:         raw_value = self.provider_config.get("rate_limit_retries", 0)
+89:         try:
+90:             return max(0, int(raw_value))
+91:         except (TypeError, ValueError):
+92:             return 0
+93: 
+94:     def _read_rate_limit_retry_delay(self) -> float:
+95:         raw_value = self.provider_config.get("rate_limit_retry_delay", 20)
+96:         try:
+97:             return max(0.0, float(raw_value))
+98:         except (TypeError, ValueError):
+99:             return 20.0
+100: 
+101:     @staticmethod
+102:     def _is_rate_limit_error(error: BaseException) -> bool:
+103:         for attr in ("status_code", "status", "code"):
+104:             if getattr(error, attr, None) == 429:
+105:                 return True
+106:         response = getattr(error, "response", None)
+107:         if getattr(response, "status_code", None) == 429:
+108:             return True
+109:         return "429" in str(error)
+110: 
+111:     async def _request_with_rate_limit_retry(
+112:         self,
+113:         request_factory,
+114:         *,
+115:         request_max_retries: int | None = None,
+116:     ):
+117:         """Run one Responses API request, retrying HTTP 429 with a fixed delay."""
+118:         retry_limit = self._read_rate_limit_retries()
+119:         retry_delay = self._read_rate_limit_retry_delay()
+120:         for retry_index in range(retry_limit + 1):
+121:             try:
+122:                 return await retry_provider_request(
+123:                     "OpenAI Responses",
+124:                     request_factory,
+125:                     max_attempts=request_max_retries,
+126:                 )
+127:             except Exception as error:
+128:                 if retry_index >= retry_limit or not self._is_rate_limit_error(error):
+129:                     raise
+130:                 logger.warning(
+131:                     "模型 %s 触发 HTTP 429 限流，%ss 后重试（第 %s/%s 次重试）。",
+132:                     self.provider_config.get("id", "<unknown>"),
+133:                     retry_delay,
+134:                     retry_index + 1,
+135:                     retry_limit,
+136:                 )
+137:                 await asyncio.sleep(retry_delay)
+138: 
+139:     def _apply_output_token_cap(self, extra_body: dict[str, Any]) -> None:
+140:         """Keep completion budget within the provider's hard context limit."""
+141:         raw_value = extra_body.get("max_output_tokens")
+142:         if raw_value is None:
+143:             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+144:             return
+145:         try:
+146:             value = int(raw_value)
+147:         except (TypeError, ValueError):
+148:             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+149:             return
+150:         if value <= 0 or value > self._MAX_OUTPUT_TOKENS:
+151:             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+152: 
+153:     def _convert_chat_messages_to_response_input(
+154:         self,
+155:         messages: list[dict],
+156:         include_reasoning: bool | None = None,
+157:     ) -> list[dict]:
+158:         """Convert AstrBot's OpenAI chat history to Responses input items.
+159: 
+160:         Function call IDs are always preserved. Serialized reasoning output
+161:         items are only replayed when explicitly enabled for the provider,
+162:         because several Responses-compatible models reject reasoning items in
+163:         the request history.
+164: 
+165:         Args:
+--- 500-610 ---
+500:         extra_body.pop("previous_response_id", None)
+501:         extra_body.pop("conversation", None)
+502:         extra_body.pop("store", None)
+503:         payloads.pop("previous_response_id", None)
+504:         payloads.pop("conversation", None)
+505:         payloads["store"] = False
+506: 
+507:         response = await self._request_with_rate_limit_retry(
+508:             lambda: self.client.responses.create(
+509:                 **payloads,
+510:                 stream=False,
+511:                 extra_body=extra_body,
+512:                 extra_headers=build_conversation_headers(conversation_id),
+513:             ),
+514:             request_max_retries=request_max_retries,
+515:         )
+516:         if not isinstance(response, Response):
+517:             raise TypeError(
+518:                 f"Responses API returned an unexpected type: {type(response)}: "
+519:                 f"{response}."
+520:             )
+521: 
+522:         logger.debug("response: %s", response)
+523:         return await self._parse_response(response, tools)
+524: 
+525:     async def _query_stream(
+526:         self,
+527:         payloads: dict,
+528:         tools: ToolSet | None,
+529:         *,
+530:         request_max_retries: int | None = None,
+531:         conversation_id: str | None = None,
+532:     ) -> AsyncGenerator[LLMResponse, None]:
+533:         """Send a streaming Responses API request.
+534: 
+535:         Args:
+536:             payloads: Prepared Responses API payload.
+537:             tools: Functions available to the model.
+538:             request_max_retries: Maximum transport-level request attempts.
+539: 
+540:         Yields:
+541:             Text/reasoning deltas followed by one complete normalized response.
+542: 
+543:         Raises:
+544:             EmptyModelOutputError: If the stream ends without a terminal event.
+545:         """
+546:         if tools:
+547:             response_tools = []
+548:             for tool in tools.openai_schema():
+549:                 function = tool.get("function", {})
+550:                 response_tools.append({"type": "function", **function})
+551:             if response_tools:
+552:                 payloads["tools"] = response_tools
+553:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+554: 
+555:         extra_body: dict[str, Any] = {}
+556:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+557:         if isinstance(custom_extra_body, dict):
+558:             extra_body.update(custom_extra_body)
+559: 
+560:         for key in list(payloads):
+561:             if key not in self.default_params:
+562:                 extra_body[key] = payloads.pop(key)
+563: 
+564:         max_tokens = extra_body.pop("max_tokens", None)
+565:         if max_tokens is not None and "max_output_tokens" not in extra_body:
+566:             extra_body["max_output_tokens"] = max_tokens
+567:         self._apply_output_token_cap(extra_body)
+568:         reasoning_effort = extra_body.pop("reasoning_effort", None)
+569:         if reasoning_effort is not None and "reasoning" not in extra_body:
+570:             extra_body["reasoning"] = {"effort": reasoning_effort}
+571:         extra_body.pop("previous_response_id", None)
+572:         extra_body.pop("conversation", None)
+573:         extra_body.pop("store", None)
+574:         payloads.pop("previous_response_id", None)
+575:         payloads.pop("conversation", None)
+576:         payloads["store"] = False
+577: 
+578:         stream = await self._request_with_rate_limit_retry(
+579:             lambda: self.client.responses.create(
+580:                 **payloads,
+581:                 stream=True,
+582:                 extra_body=extra_body,
+583:                 extra_headers=build_conversation_headers(conversation_id),
+584:             ),
+585:             request_max_retries=request_max_retries,
+586:         )
+587: 
+588:         response_id: str | None = None
+589:         async for event in stream:
+590:             event_type = self._field(event, "type", "")
+591:             event_response = self._field(event, "response")
+592:             if event_response is not None:
+593:                 response_id = self._field(event_response, "id", response_id)
+594: 
+595:             if event_type == "error":
+596:                 code = self._field(event, "code", "stream_error")
+597:                 message = self._field(event, "message", "Responses stream failed")
+598:                 raise RuntimeError(
+599:                     f"Responses API stream failed: {code}: {message}. "
+600:                     f"response_id={response_id}"
+601:                 )
+602: 
+603:             if event_type in {
+604:                 "response.output_text.delta",
+605:                 "response.refusal.delta",
+606:             }:
+607:                 delta = self._field(event, "delta", "")
+608:                 if delta:
+609:                     yield LLMResponse(
+610:                         "assistant",

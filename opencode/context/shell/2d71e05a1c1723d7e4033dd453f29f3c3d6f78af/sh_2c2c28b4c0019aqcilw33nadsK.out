@@ -1,0 +1,4 @@
+  File "<string>", line 3
+    con = sqlite3.connect(rC:\Users\Administrator\AppData\Local\Temp\2\opencode\dbsnap_429\data_v4.db)
+                            ^
+SyntaxError: invalid syntax

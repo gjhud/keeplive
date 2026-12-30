@@ -1,0 +1,120 @@
+81: 
+82:     if not tool_result:
+83:         tool_result = msg_chain.get_plain_text(with_other_comps_mark=True)
+84:     tool_result = _truncate_tool_result(tool_result, 70)
+85: 
+86:     # 返回结果仅保留在会话追踪 trace 中，不再拼进发给聊天的状态消息
+87:     return f"🔨 调用工具: {tool_name}"
+88: 
+89: 
+90: def _should_buffer_llm_result(
+91:     buffer_intermediate_messages: bool,
+92:     stream_to_general: bool,
+93:     agent_runner: AgentRunner,
+94: ) -> bool:
+95:     return (
+96:         buffer_intermediate_messages
+97:         and not stream_to_general
+98:         and not agent_runner.streaming
+99:     )
+100: 
+101: 
+102: def _merge_buffered_llm_chains(
+103:     buffered_llm_chains: list[MessageChain],
+104: ) -> MessageChain | None:
+105:     if not buffered_llm_chains:
+106:         return None
+107: 
+108:     merged_chain = MessageChain()
+109:     for chain in buffered_llm_chains:
+110:         merged_chain.chain.extend(chain.chain)
+111:     buffered_llm_chains.clear()
+112:     return merged_chain
+113: 
+114: 
+115: async def _continue_after_silence_if_needed(
+116:     agent_runner: AgentRunner,
+117:     astr_event,
+118:     inbound_seq_at_start: int,
+119: ) -> bool:
+120:     """检测“工具调用且已输出文本”后的静默状态，必要时续跑一次。
+121: 
+122:     触发条件（全部满足）：
+123:     - 本轮运行真正调用过工具；
+124:     - 最终文本非空，且不是模型明确的“任务已完成”；
+125:     - 未超过续跑上限。
+126: 
+127:     判定方式：
+128:     - 回执检测：本轮最终回复是否已真正投递（``_has_send_oper``）。没有回执就不等待，
+129:       直接续跑一次，避免消息丢失后无人接管。
+130:     - 模型空闲续跑：有回执时等待 15 秒；窗口内收到新的入站消息（用户回复）则放弃续跑，
+131:       超时仍无回复则续跑一次。
+132: 
+133:     Returns:
+134:         True 表示已安排续跑，调用方应 ``continue`` 继续驱动 runner。
+135:     """
+136:     if not getattr(agent_runner, "SILENCE_CONTINUE_ENABLED", False):
+137:         return False
+138:     if astr_event.is_stopped() or astr_event.get_extra("agent_stop_requested"):
+139:         return False
+140:     if not getattr(agent_runner, "_run_used_tools", False):
+141:         return False
+142: 
+143:     used_rounds = int(getattr(agent_runner, "_silence_continue_rounds", 0) or 0)
+144:     max_rounds = int(getattr(agent_runner, "SILENCE_CONTINUE_MAX_ROUNDS", 0) or 0)
+145:     if max_rounds <= 0 or used_rounds >= max_rounds:
+146:         return False
+147: 
+148:     final_resp = agent_runner.get_final_llm_resp()
+149:     if final_resp is None or final_resp.role == "err":
+150:         return False
+151:     final_text = final_resp.completion_text
+152:     if not (final_text and str(final_text).strip()):
+153:         return False
+154:     if agent_runner._is_explicit_task_end(final_text):
+155:         logger.debug("SILENCE_CONTINUE: 最终文本包含任务完成标记，跳过续跑")
+156:         return False
+157: 
+158:     umo = astr_event.unified_msg_origin
+159:     has_receipt = bool(getattr(astr_event, "_has_send_oper", False))
+160: 
+161:     if has_receipt:
+162:         timeout_s = float(getattr(agent_runner, "SILENCE_CONTINUE_TIMEOUT_S", 15.0))
+163:         deadline = time.monotonic() + max(0.0, timeout_s)
+164:         while time.monotonic() < deadline:
+165:             if astr_event.is_stopped() or astr_event.get_extra("agent_stop_requested"):
+166:                 return False
+167:             if get_inbound_seq(umo) != inbound_seq_at_start:
+168:                 logger.debug("SILENCE_CONTINUE: 等待窗口内收到新回复，跳过续跑")
+169:                 return False
+170:             await asyncio.sleep(0.5)
+171:         if get_inbound_seq(umo) != inbound_seq_at_start:
+172:             return False
+173:     else:
+174:         logger.warning(
+175:             "SILENCE_CONTINUE: 未检测到消息投递回执，立即续跑 (umo=%s)", umo
+176:         )
+177: 
+178:     agent_runner._silence_continue_rounds = used_rounds + 1
+179:     agent_runner.run_context.messages.append(
+180:         Message(
+181:             role="user",
+182:             content=[TextPart(text=agent_runner.SILENCE_CONTINUE_PROMPT)],
+183:         )
+184:     )
+185:     agent_runner._transition_state(AgentState.RUNNING)
+186:     logger.info(
+187:         "SILENCE_CONTINUE: 触发第 %s/%s 次续跑 (umo=%s, receipt=%s)",
+188:         used_rounds + 1,
+189:         max_rounds,
+190:         umo,
+191:         has_receipt,
+192:     )
+193:     return True
+194: 
+195: 
+196: async def run_agent(
+197:     agent_runner: AgentRunner,
+198:     max_step: int = 128,
+199:     show_tool_use: bool = True,
+200:     show_tool_call_result: bool = False,

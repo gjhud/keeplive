@@ -1,0 +1,21 @@
+2026-12-30 01:04:07
+Traceback (most recent call last):
+  File "<string>", line 21, in <module>
+sqlite3.OperationalError: no such column: model
+== provider_stats columns ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'id', 'INTEGER', 1, None, 1)
+(3, 'agent_type', 'VARCHAR', 1, None, 0)
+(4, 'status', 'VARCHAR', 1, None, 0)
+(5, 'umo', 'VARCHAR', 1, None, 0)
+(6, 'conversation_id', 'VARCHAR', 0, None, 0)
+(7, 'provider_id', 'VARCHAR', 1, None, 0)
+(8, 'provider_model', 'VARCHAR', 0, None, 0)
+(9, 'token_input_other', 'INTEGER', 1, None, 0)
+(10, 'token_input_cached', 'INTEGER', 1, None, 0)
+(11, 'token_output', 'INTEGER', 1, None, 0)
+(12, 'start_time', 'FLOAT', 1, None, 0)
+(13, 'end_time', 'FLOAT', 1, None, 0)
+(14, 'time_to_first_token', 'FLOAT', 1, None, 0)
+== last 40 sensenova rows ==

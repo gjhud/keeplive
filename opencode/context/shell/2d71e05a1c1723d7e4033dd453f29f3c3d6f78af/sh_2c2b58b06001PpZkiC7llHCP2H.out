@@ -1,0 +1,45 @@
+len 800
+20 from .request_retry import retry_provider_request
+27 class ProviderOpenAIResponses(ProviderOpenAIOfficial):
+37 def __init__(self, provider_config: dict, provider_settings: dict) -> None:
+52 def _read_bool_setting(self, key: str, default: bool) -> bool:
+71 def _field(value: Any, name: str, default: Any = None) -> Any:
+86 def _apply_output_token_cap(self, extra_body: dict[str, Any]) -> None:
+100 def _convert_chat_messages_to_response_input(
+283 async def _prepare_chat_payload(
+348 def _sanitize_input_call_ids(response_input: list[dict]) -> list[dict]:
+401 async def _query(
+406 request_max_retries: int | None = None,
+414 request_max_retries: Maximum transport-level request attempts.
+454 response = await retry_provider_request(
+462 max_attempts=request_max_retries,
+473 async def _query_stream(
+478 request_max_retries: int | None = None,
+486 request_max_retries: Maximum transport-level request attempts.
+526 stream = await retry_provider_request(
+534 max_attempts=request_max_retries,
+596 async def _parse_response(
+729 async def _handle_api_error(
+736 available_api_keys: list[str],
+737 retry_cnt: int,
+738 max_retries: int,
+739 image_fallback_used: bool = False,
+749 available_api_keys: Remaining API keys available for rotation.
+750 retry_cnt: Current retry index.
+751 max_retries: Maximum provider-level retries.
+752 image_fallback_used: Whether image fallback already ran.
+755 The common retry state tuple with a rebuilt Responses input payload.
+759 result = await super()._handle_api_error(
+765 available_api_keys,
+766 retry_cnt,
+767 max_retries,
+768 image_fallback_used=image_fallback_used,
+774 available_api_keys,
+775 retry_payloads,
+778 image_fallback_used,
+780 retry_payloads.pop("messages", None)
+785 retry_payloads["input"] = self._sanitize_input_call_ids(
+791 retry_payloads["store"] = False
+795 available_api_keys,
+796 retry_payloads,
+799 image_fallback_used,

@@ -1,0 +1,25 @@
+NOW: 2026-12-29 23:55:38 log lines 3823 mtime 23:50:02
+sends: 0 empty skips logged: 31
+
+=== accurate per-send stats (non-empty) ===
+
+=== by bucket ===
+
+=== top 8 longest (accurate) ===
+
+=== tool calls & events count after 22:45 ===
+Agent ä½¿ç”¨å·¥å…· lines: 145 first: [22:48:47.023] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ä½¿ç”¨å·¥å…·:  last: [23:47:08.463] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ä½¿ç”¨å·¥å…·: 
+tool calls in giant run (>=22:53:38): 128
+
+=== QQ inbound after first event line ===
+python.exe : Traceback (most recent call last):
+ËùÔÚÎ»ÖÃ ÐÐ:1 ×Ö·û: 1
++ & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\py ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Administrator\AppData\Local\Temp\2\opencode\export_now.py", line 95, in <module>
+    sm = [s for s in sends if s["line"] == r["line"]][0]
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

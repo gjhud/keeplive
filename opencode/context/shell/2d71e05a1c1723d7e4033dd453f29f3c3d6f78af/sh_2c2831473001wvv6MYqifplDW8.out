@@ -1,0 +1,24 @@
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\builtin_stars\astrbot\skills\documents\scripts\render_docx.py 52 emit_pdf: Whether to retain the intermediate PDF.
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\builtin_stars\astrbot\skills\spreadsheets\scripts\render_workbook.py 52 emit_pdf: Whether to retain the intermediate PDF.
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 91 buffer_intermediate_messages: bool,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 96 buffer_intermediate_messages
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 203 buffer_intermediate_messages: bool = False,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 214 buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 462 buffer_intermediate_messages: bool = False,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 486 buffer_intermediate_messages=buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 519 buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 611 buffer_intermediate_messages: bool,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\astr_agent_run_util.py 623 buffer_intermediate_messages=buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\default.py 164 "buffer_intermediate_messages": False,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\default.py 3138 "buffer_intermediate_messages": {
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\config\default.py 4290 "provider_settings.buffer_intermediate_messages": {
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\cron\manager.py 604 # only intermediate messages (#9980).
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 105 self.buffer_intermediate_messages: bool = settings.get(
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 106 "buffer_intermediate_messages",
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 375 buffer_intermediate_messages=self.buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 406 buffer_intermediate_messages=self.buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 437 buffer_intermediate_messages=self.buffer_intermediate_messages,
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\media_utils.py 718 intermediate_cleanup_paths = list(cleanup_paths)
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\media_utils.py 723 intermediate_cleanup_paths.append(wav_path)
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\media_utils.py 732 _cleanup_paths([*intermediate_cleanup_paths, silk_path])
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\media_utils.py 735 _cleanup_paths(intermediate_cleanup_paths)

@@ -1,0 +1,298 @@
+len 447
+151:             if isinstance(self.content_safe_check_stage, ContentSafetyCheckStage):
+152:                 async for _ in self.content_safe_check_stage.process(
+153:                     event,
+154:                     check_text=text,
+155:                 ):
+156:                     yield
+157: 
+158:         # 发送消息前事件钩子
+159:         handlers = star_handlers_registry.get_handlers_by_event_type(
+160:             EventType.OnDecoratingResultEvent,
+161:             plugins_name=event.plugins_name,
+162:         )
+163:         for handler in handlers:
+164:             try:
+165:                 logger.debug(
+166:                     f"hook(on_decorating_result) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+167:                 )
+168:                 if is_stream:
+169:                     logger.warning(
+170:                         "Plugins that depend on the pre-send event hook may not work "
+171:                         "correctly when streaming output is enabled.",
+172:                     )
+173:                 await handler.handler(event)
+174: 
+175:                 if (result := event.get_result()) is None or not result.chain:
+176:                     logger.debug(
+177:                         "hook(on_decorating_result) -> "
+178:                         f"{star_map[handler.handler_module_path].name} - "
+179:                         f"{handler.handler_name} cleared the message result.",
+180:                     )
+181:             except BaseException:
+182:                 logger.error(traceback.format_exc())
+183: 
+184:             if event.is_stopped():
+185:                 logger.info(
+186:                     f"{star_map[handler.handler_module_path].name} - "
+187:                     f"{handler.handler_name} stopped event propagation.",
+188:                 )
+189:                 return
+190: 
+191:         # 流式输出不执行下面的逻辑
+192:         if is_stream:
+193:             return
+194: 
+195:         # 需要再获取一次。插件可能直接对 chain 进行了替换。
+196:         result = event.get_result()
+197:         if result is None:
+198:             return
+199: 
+200:         if len(result.chain) > 0:
+201:             # 回复前缀
+202:             if self.reply_prefix:
+203:                 for comp in result.chain:
+204:                     if isinstance(comp, Plain):
+205:                         comp.text = self.reply_prefix + comp.text
+206:                         break
+207: 
+208:             # 分段回复
+209:             if self.enable_segmented_reply and event.get_platform_name() not in [
+210:                 "qq_official_webhook",
+211:                 "weixin_official_account",
+212:                 "dingtalk",
+213:             ]:
+214:                 if (
+215:                     self.only_llm_result and result.is_model_result()
+216:                 ) or not self.only_llm_result:
+217:                     new_chain = []
+218:                     for comp in result.chain:
+219:                         if isinstance(comp, Plain):
+220:                             if len(comp.text) > self.words_count_threshold:
+221:                                 # 不分段回复
+222:                                 new_chain.append(comp)
+223:                                 continue
+224: 
+225:                             # 根据 split_mode 选择分段方式
+226:                             if self.split_mode == "words":
+227:                                 split_response = self._split_text_by_words(comp.text)
+228:                             else:  # regex 模式
+229:                                 try:
+230:                                     split_response = re.findall(
+231:                                         self.regex,
+232:                                         comp.text,
+233:                                         re.DOTALL | re.MULTILINE,
+234:                                     )
+235:                                 except re.error:
+236:                                     logger.error(
+237:                                         "Invalid segmented-reply regular expression; "
+238:                                         "using the default segmentation method: "
+239:                                         f"{traceback.format_exc()}",
+240:                                     )
+241:                                     split_response = re.findall(
+242:                                         r".*?[。？！~…]+|.+$",
+243:                                         comp.text,
+244:                                         re.DOTALL | re.MULTILINE,
+245:                                     )
+246: 
+247:                             if not split_response:
+248:                                 new_chain.append(comp)
+249:                                 continue
+250:                             for seg in split_response:
+251:                                 if self.content_cleanup_rule:
+252:                                     try:
+253:                                         seg = re.sub(self.content_cleanup_rule, "", seg)
+254:                                     except re.error:
+255:                                         logger.error(
+256:                                             "The segmented-reply filter expression "
+257:                                             "failed, so the text could not be filtered: "
+258:                                             f"{traceback.format_exc()}"
+259:                                         )
+260:                                         self.content_cleanup_rule = None
+261:                                 seg = seg.strip()
+262:                                 if seg:
+263:                                     new_chain.append(Plain(seg))
+264:                         else:
+265:                             # 非 Plain 类型的消息段不分段
+266:                             new_chain.append(comp)
+267:                     result.chain = new_chain
+268: 
+269:             # TTS
+270:             tts_provider = (
+271:                 await self.ctx.plugin_manager.context.get_using_tts_provider_async(
+272:                     event.unified_msg_origin,
+273:                 )
+274:             )
+275: 
+276:             should_tts = (
+277:                 bool(self.ctx.astrbot_config["provider_tts_settings"]["enable"])
+278:                 and result.is_llm_result()
+279:                 and await SessionServiceManager.should_process_tts_request(event)
+280:                 and random.random() <= self.tts_trigger_probability
+281:                 and tts_provider
+282:             )
+283:             if should_tts and not tts_provider:
+284:                 logger.warning(
+285:                     f"Session {event.unified_msg_origin} has no text-to-speech "
+286:                     "provider configured.",
+287:                 )
+288: 
+289:             show_reasoning = self.show_reasoning
+290:             if (enable_reasoning := event.get_extra("enable_reasoning")) is not None:
+291:                 show_reasoning = bool(enable_reasoning)
+292: 
+293:             if (
+294:                 not should_tts
+295:                 and show_reasoning
+296:                 and event.get_extra("_llm_reasoning_content")
+297:             ):
+298:                 # inject reasoning content to chain
+299:                 reasoning_content = str(event.get_extra("_llm_reasoning_content"))
+300:                 if event.get_platform_name() == "lark":
+301:                     result.chain.insert(
+302:                         0,
+303:                         Json(
+304:                             data={
+305:                                 "type": "lark_collapsible_panel_reasoning",
+306:                                 "title": "💭 Thinking",
+307:                                 "expanded": False,
+308:                                 "content": reasoning_content,
+309:                             },
+310:                         ),
+311:                     )
+312:                 else:
+313:                     result.chain.insert(
+314:                         0, Plain(f"🤔 思考: {reasoning_content}\n\n────\n")
+315:                     )
+316: 
+317:             if should_tts and tts_provider:
+318:                 new_chain = []
+319:                 for comp in result.chain:
+320:                     if isinstance(comp, Plain) and len(comp.text) > 1:
+321:                         try:
+322:                             logger.info(f"TTS request: {comp.text}")
+323:                             audio_path = await tts_provider.get_audio(comp.text)
+324:                             logger.info(f"TTS result: {audio_path}")
+325:                             if not audio_path:
+326:                                 logger.error(
+327:                                     "Failed to convert the message segment to speech "
+328:                                     f"because no TTS audio file was found: {comp.text}",
+329:                                 )
+330:                                 new_chain.append(comp)
+331:                                 continue
+332: 
+333:                             use_file_service = self.ctx.astrbot_config[
+334:                                 "provider_tts_settings"
+335:                             ]["use_file_service"]
+336:                             callback_api_base = self.ctx.astrbot_config[
+337:                                 "callback_api_base"
+338:                             ]
+339:                             dual_output = self.ctx.astrbot_config[
+340:                                 "provider_tts_settings"
+341:                             ]["dual_output"]
+342: 
+343:                             url = None
+344:                             if use_file_service and callback_api_base:
+345:                                 token = await file_token_service.register_file(
+346:                                     audio_path,
+347:                                 )
+348:                                 url = f"{callback_api_base}/api/file/{token}"
+349:                                 logger.debug(f"Registered: {url}")
+350: 
+351:                             new_chain.append(
+352:                                 Record(
+353:                                     file=url or audio_path,
+354:                                     url=url or audio_path,
+355:                                     text=comp.text,
+356:                                 ),
+357:                             )
+358:                             if dual_output:
+359:                                 new_chain.append(comp)
+360:                         except Exception:
+361:                             logger.error(traceback.format_exc())
+362:                             logger.error("TTS failed; sending text instead.")
+363:                             new_chain.append(comp)
+364:                     else:
+365:                         new_chain.append(comp)
+366:                 result.chain = new_chain
+367: 
+368:             # 文本转图片
+369:             elif (
+370:                 result.use_t2i_ is None and self.ctx.astrbot_config["t2i"]
+371:             ) or result.use_t2i_:
+372:                 parts = []
+373:                 for comp in result.chain:
+374:                     if isinstance(comp, Plain):
+375:                         parts.append("\n\n" + comp.text)
+376:                     else:
+377:                         break
+378:                 plain_str = "".join(parts)
+379:                 if plain_str and len(plain_str) > self.t2i_word_threshold:
+380:                     render_start = time.time()
+381:                     try:
+382:                         url = await html_renderer.render_t2i(
+383:                             plain_str,
+384:                             return_url=True,
+385:                             use_network=self.t2i_use_network,
+386:                             template_name=self.t2i_active_template,
+387:                             endpoint=self.ctx.astrbot_config.get("t2i_endpoint")
+388:                             or None,
+389:                         )
+390:                     except BaseException:
+391:                         logger.error(
+392:                             "Text-to-image rendering failed; sending text instead."
+393:                         )
+394:                         return
+395:                     if time.time() - render_start > 3:
+396:                         logger.warning(
+397:                             "Text-to-image rendering took more than 3 seconds. Disable "
+398:                             "text-to-image mode in the WebUI if it is too slow.",
+399:                         )
+400:                     if url:
+401:                         if url.startswith("http"):
+402:                             result.chain = [Image.fromURL(url)]
+403:                         elif (
+404:                             self.ctx.astrbot_config["t2i_use_file_service"]
+405:                             and self.ctx.astrbot_config["callback_api_base"]
+406:                         ):
+407:                             token = await file_token_service.register_file(url)
+408:                             url = f"{self.ctx.astrbot_config['callback_api_base']}/api/file/{token}"
+409:                             logger.debug(f"Registered: {url}")
+410:                             result.chain = [Image.fromURL(url)]
+411:                         else:
+412:                             result.chain = [Image.fromFileSystem(url)]
+413: 
+414:             # 触发转发消息
+415:             if event.get_platform_name() == "aiocqhttp":
+416:                 word_cnt = 0
+417:                 for comp in result.chain:
+418:                     if isinstance(comp, Plain):
+419:                         word_cnt += len(comp.text)
+420:                 if word_cnt > self.forward_threshold:
+421:                     node = Node(
+422:                         uin=event.get_self_id(),
+423:                         name="AstrBot",
+424:                         content=[*result.chain],
+425:                     )
+426:                     result.chain = [node]
+427: 
+428:             # at 回复 / 引用回复仅适用于纯文本或图文消息
+429:             can_decorate = all(
+430:                 isinstance(item, (Plain, Image)) for item in result.chain
+431:             )
+432:             if can_decorate:
+433:                 # at 回复
+434:                 if (
+435:                     self.reply_with_mention
+436:                     and event.get_message_type() != MessageType.FRIEND_MESSAGE
+437:                 ):
+438:                     result.chain.insert(
+439:                         0,
+440:                         At(qq=event.get_sender_id(), name=event.get_sender_name()),
+441:                     )
+442:                     if len(result.chain) > 1 and isinstance(result.chain[1], Plain):
+443:                         result.chain[1].text = "\n" + result.chain[1].text
+444: 
+445:                 # 引用回复
+446:                 if self.reply_with_quote:
+447:                     result.chain.insert(0, Reply(id=event.message_obj.message_id))

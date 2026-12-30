@@ -1,0 +1,82 @@
+959:                 logger.debug(f"[congling] 延时接管跳过: {exc!r}")
+960:             if self.composer is not None:
+961:                 await _note("decorate", {"bubbles": len(getattr(result, "chain", []) or [])})
+962:                 await self.composer.decorate(event, result)
+963:             else:
+964:                 await _note("no_composer")
+965:                 self.guard.clean_chain(result.chain)
+966:         except Exception as exc:
+967:             logger.debug(f"[congling] 表达阶段失败: {exc!r}")
+968: 
+969:     @filter.after_message_sent()
+970:     async def after_sent_hook(self, event: AstrMessageEvent) -> None:
+971:         if not self.enabled_for(event):
+972:             return
+973:         if self.memory is not None:
+974:             try:
+975:                 await self.memory.after_sent(event)
+976:             except Exception as exc:
+977:                 logger.debug(f"[congling] 记忆回写失败: {exc!r}")
+978:         # 收线 / 爬楼：交给长夜模块判断现在该睡还是该先翻消息
+979:         if self.night is not None and not self._fish_owns_sleep():
+980:             try:
+981:                 session_id = ""
+982:                 try:
+983:                     session_id = str(event.get_group_id() or event.get_sender_id() or "")
+984:                 except Exception:
+985:                     session_id = ""
+986:                 await self.night.after_reply(None, session_id=session_id)
+987:             except Exception as exc:
+988:                 logger.debug(f"[congling] 长夜收尾失败: {exc!r}")
+989: 
+990:     # ================================================================ 群管理
+991:     # 这三个原先是独立插件（禁言 / 撤回 / 进群欢迎），现在原生自带。
+992:     # 命令名和 LLM 工具名都保持原样，习惯不用改。
+993:     @filter.command("禁言")
+994:     async def cmd_mute(self, event: AstrMessageEvent):
+995:         """禁言 @某人 秒数（不写默认 60 秒，上限 30 天）"""
+996:         if self.admin is None:
+997:             yield event.plain_result("群管模块没起来，看一眼日志")
+998:             return
+999:         yield event.plain_result(await self.admin.do_mute(event))
+1000: 
+1001:     @filter.command("解禁")
+1002:     async def cmd_unmute(self, event: AstrMessageEvent):
+1003:         """解禁 @某人"""
+1004:         if self.admin is None:
+1005:             yield event.plain_result("群管模块没起来，看一眼日志")
+1006:             return
+1007:         yield event.plain_result(await self.admin.do_unmute(event))
+1008: 
+1009:     @filter.command("撤回")
+1010:     async def cmd_recall(self, event: AstrMessageEvent):
+1011:         """撤回 [条数]：撤自己最近几条；引用一条消息再发就是撤那一条"""
+1012:         if self.admin is None:
+1013:             yield event.plain_result("群管模块没起来，看一眼日志")
+1014:             return
+1015:         yield event.plain_result(await self.admin.do_recall(event))
+1016: 
+1017:     @filter.command("recall")
+1018:     async def cmd_recall_en(self, event: AstrMessageEvent):
+1019:         """英文别名，用法同 /撤回"""
+1020:         if self.admin is None:
+1021:             yield event.plain_result("群管模块没起来，看一眼日志")
+1022:             return
+1023:         yield event.plain_result(await self.admin.do_recall(event))
+1024: 
+1025:     @filter.command("余额")
+1026:     async def cmd_balance(self, event: AstrMessageEvent, scope: str = ""):
+1027:         """查当前会话主模型的账户余额；/余额 all 看全部已启用的"""
+1028:         if self.admin is None:
+1029:             yield event.plain_result("群管模块没起来，看一眼日志")
+1030:             return
+1031:         # 和原插件一样的门禁：私聊或管理员
+1032:         try:
+1033:             allowed = event.is_private_chat() or event.is_admin()
+1034:         except Exception:
+1035:             allowed = False
+1036:         if not allowed:
+1037:             yield event.plain_result("这个要管理员")
+1038:             return
+1039:         yield event.plain_result(await self.admin.query_balance(event, scope))
+1040: 

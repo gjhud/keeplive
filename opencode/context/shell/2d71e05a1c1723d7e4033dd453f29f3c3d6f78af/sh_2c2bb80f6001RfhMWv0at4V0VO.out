@@ -1,0 +1,16 @@
+[00:56:39] 跳过备份（-NoBackup）
+[00:56:39] 待清理 pycache 目录：11 个
+[00:56:39] 停止 AstrBot 进程：1656, 5036, 8568
+[00:56:43] 已清理 69 个 .pyc 文件
+[00:56:43] 等待 keepalive 拉起 AstrBot（最长 180s）...
+[00:57:27] AstrBot 已恢复，WebUI 6185 端口可用
+使用“2”个参数调用“ReadAllLines”时发生异常:“文件“C:\Users\Administrator\Documents\默认项目\astrbot.log”正由另一进程使用
+，因此该进程无法访问此文件。”
+所在位置 C:\Users\Administrator\Documents\默认项目\restart_astrbot.ps1:170 字符: 1
++ $raw = [System.IO.File]::ReadAllLines($Log, [System.Text.Encoding]::G ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : IOException
+ 
+[00:57:27] astrbot.log 里没找到插件加载记录（可能还没加载，或插件名不叫 bilikards）
+[00:57:27] 完成。备份在 C:\Users\Administrator\Desktop\备份

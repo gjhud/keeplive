@@ -1,0 +1,4 @@
+  File "<string>", line 3
+    files = [rC:\Users\Administrator\Documents\默认项目\astrbot.log,
+               ^
+SyntaxError: invalid syntax

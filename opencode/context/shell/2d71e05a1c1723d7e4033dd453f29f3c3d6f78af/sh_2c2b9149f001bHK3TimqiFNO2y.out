@@ -1,0 +1,176 @@
+1: import asyncio
+2: import base64
+3: import contextvars
+4: import hashlib
+5: import hmac
+6: import json
+7: import re
+8: import time
+9: from dataclasses import dataclass, field
+10: from pathlib import Path
+11: 
+12: import aiohttp
+13: 
+14: # 工具调用标记：True 时 _reply 直接返回纯文本给 LLM，不再返回 MessageEventResult
+15: # （后者会被 AstrBot 直接发到聊天，导致工具返回值恒为空）。
+16: _OC_TOOL_MODE = contextvars.ContextVar("oc_tool_mode", default=False)
+17: 
+18: from astrbot.api import llm_tool, logger
+19: from astrbot.api.event import AstrMessageEvent, filter
+20: from astrbot.api.star import Star, register
+21: from astrbot.core.star.filter.command import GreedyStr
+22: 
+23: DEFAULT_SERVICE_URL = "http://127.0.0.1:28894"
+24: DEFAULT_LOCATION = r"C:\Users\Administrator\Documents\默认项目"
+25: DEFAULT_ALLOWED = ["9409958429924D11CEF91CC938C59FE5"]
+26: DEFAULT_TITLE = "AstrBot ↔ OpenCode"
+27: PUSH_LIMIT = 0
+28: QUESTION_MARKER = "【需答复】"
+29: MESSAGE_LOOKBACK = 100
+30: POLL_SECONDS = 2
+31: 
+32: HELP = """OpenCode 桥接（我 = 本机编码助手）
+33: #oc <内容>      把内容交给我处理，完成后自动推送回复
+34: --"内容"        插话：不等当前任务结束，立刻把内容插到我的下一步（私聊直发或 #oc --"内容"）
+35: #oc result      重发最近一次结果
+36: #oc status      查看各对话队列（每个对话单独计数）、当前进度与最近结果
+37: #oc list        列出会话（序号 + 标题），当前会话用 ● 标记
+38: #oc switch <序号|标题>  只切换后续消息的会话，不停止当前任务
+39: #oc stop        中断当前任务并清空排队任务
+40: #oc new         新建会话，清空上下文
+41: #oc 答案 <内容>  答复 OpenCode 提出的阻塞式问题（需开启 question_forward）
+42: #oc help        显示本帮助
+43: 
+44: 交流约定：默认中文；结论先行，再给解释与细节；长任务分多条消息主动汇报进度与下一步，
+45: 不要只在最后回复一次；默认零提问，缺信息自行决策并直接推进。
+46: 开启 question_forward 后，只有必要的阻塞式问题会以「需答复」发到 QQ，答复后任务继续。
+47:  输出图片配色：进度/完成汇报白底黑字，【需答复】问题白底黑字+红色边框提醒，渲染按前缀自动识别。"""
+48: 
+49: 
+50: class StaleSessionError(Exception):
+51:     """任务所属会话已被 #oc new 取代。"""
+52: 
+53: 
+54: class InterruptedError(Exception):
+55:     """任务被 #oc stop 中断。"""
+56: 
+57: 
+58: @dataclass
+59: class Job:
+60:     umo: str
+61:     text: str
+62:     timeout: int
+63:     epoch: int
+64:     sid: str = ""
+65:     queued_at: float = field(default_factory=time.monotonic)
+66:     pushed_ids: set = field(default_factory=set)
+67:     final_pushed: bool = False
+68:     progress_at: float = 0.0
+69:     progress_sig: tuple = None
+70:     progress_total: int = 0
+71:     pushed_forms: set = field(default_factory=set)
+72: 
+73: 
+74: def _b64url(raw: bytes) -> str:
+75:     return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+76: 
+77: 
+78: def _sign_jwt(secret: str, username: str, ttl: int = 3600) -> str:
+79:     header = _b64url(
+80:         json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()
+81:     )
+82:     payload = _b64url(
+83:         json.dumps(
+84:             {"username": username, "exp": int(time.time()) + ttl},
+85:             separators=(",", ":"),
+86:         ).encode()
+87:     )
+88:     signing_input = f"{header}.{payload}".encode("ascii")
+89:     signature = _b64url(
+90:         hmac.new(secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
+91:     )
+92:     return f"{header}.{payload}.{signature}"
+93: 
+94: 
+95: def _duration(seconds: float) -> str:
+96:     seconds = max(0, int(seconds))
+97:     minutes, sec = divmod(seconds, 60)
+98:     return f"{minutes}分{sec}秒" if minutes else f"{sec}秒"
+99: 
+100: 
+101: def _as_bool(value, default=False) -> bool:
+102:     if value is None:
+103:         return default
+104:     return value not in (False, 0, "false", "False", "0", "")
+105: 
+106: 
+107: # 形如 --"内容" / --'内容' / --「内容」 / --内容，表示插话而非新任务。
+108: INTERJECT_RE = re.compile(
+109:     r"^\s*--\s*(?:\"([^\"]*)\"|'([^']*)'|「([^」]*)」|(.*))\s*$", re.S
+110: )
+111: 
+112: 
+113: def _parse_interject(text: str) -> str | None:
+114:     """Extract an interjection payload from --"..." style messages."""
+115:     match = INTERJECT_RE.match(text or "")
+116:     if not match:
+117:         return None
+118:     for group in match.groups():
+119:         if group is not None and group.strip():
+--- around 820-875 ---
+820:                 await self._oc_request(
+821:                     "POST",
+822:                     f"/api/experimental/session/{sid}/wait",
+823:                     timeout=10,
+824:                 )
+825:             except Exception as exc:
+826:                 self.logger.debug("OpenCode wait 返回: %s", exc)
+827: 
+828:             messages = self._new_messages(
+829:                 await self._assistant_messages(sid), baseline_id
+830:             )
+831:             running, total = self._tool_activity(messages)
+832:             self._active_stage = f"第 {total} 步" + (
+833:                 f"（{'、'.join(running[:2])}）" if running else ""
+834:             )
+835:             await self._handle_forms(job, sid)
+836: 
+837:             for message in messages:
+838:                 text = self._extract_text(message)
+839:                 if not text:
+840:                     continue
+841:                 latest_text = text
+842:                 completed = bool((message.get("time") or {}).get("completed"))
+843:                 finish = str(message.get("finish") or "")
+844:                 is_final = completed and finish != "tool-calls"
+845:                 if is_final:
+846:                     final_text = text
+847:                 mid = str(message.get("id") or "")
+848:                 # 不在这里逐条推完成文本；进度由 _progress 统一节流，最终结果由 _deliver 单独推送。
+849:                 if stream_steps and completed and mid not in job.pushed_ids:
+850:                     if await self._safe_push(job.umo, text):
+851:                         job.pushed_ids.add(mid)
+852:                         if is_final:
+853:                             job.final_pushed = True
+854: 
+855:             if final_text:
+856:                 return final_text
+857: 
+858:             signature = (
+859:                 tuple(str(message.get("id") or "") for message in messages),
+860:                 tuple(running),
+861:                 latest_text,
+862:             )
+863:             await self._progress(job, elapsed, signature, messages)
+864:             await asyncio.sleep(POLL_SECONDS)
+865: 
+866:     # ---------- dashboard push ----------
+867: 
+868:     def _dashboard_token(self) -> str:
+869:         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"
+870:         data = json.loads(config_file.read_text(encoding="utf-8-sig"))
+871:         secret = str(data.get("dashboard", {}).get("jwt_secret") or "")
+872:         if not secret:
+873:             raise RuntimeError("cmd_config.json 缺少 dashboard.jwt_secret")
+874:         return _sign_jwt(secret, str(data.get("dashboard", {}).get("username") or "astrbot"))
+875: 

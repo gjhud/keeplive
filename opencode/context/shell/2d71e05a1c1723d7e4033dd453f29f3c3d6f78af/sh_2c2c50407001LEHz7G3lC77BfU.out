@@ -1,0 +1,56 @@
+== conversations schema ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'inner_conversation_id', 'INTEGER', 1, None, 1)
+(3, 'conversation_id', 'VARCHAR(36)', 1, None, 0)
+(4, 'platform_id', 'VARCHAR', 1, None, 0)
+(5, 'user_id', 'VARCHAR', 1, None, 0)
+(6, 'content', 'JSON', 0, None, 0)
+(7, 'title', 'VARCHAR(255)', 0, None, 0)
+(8, 'persona_id', 'VARCHAR', 0, None, 0)
+(9, 'token_usage', 'INTEGER', 1, None, 0)
+count (15,)
+== platform_message_history schema ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'id', 'INTEGER', 1, None, 1)
+(3, 'platform_id', 'VARCHAR', 1, None, 0)
+(4, 'user_id', 'VARCHAR', 1, None, 0)
+(5, 'sender_id', 'VARCHAR', 0, None, 0)
+(6, 'sender_name', 'VARCHAR', 0, None, 0)
+(7, 'content', 'JSON', 1, None, 0)
+(8, 'llm_checkpoint_id', 'VARCHAR', 0, None, 0)
+count (18,)
+== platform_stats schema ==
+(0, 'id', 'INTEGER', 1, None, 1)
+(1, 'timestamp', 'DATETIME', 1, None, 0)
+(2, 'platform_id', 'VARCHAR', 1, None, 0)
+(3, 'platform_type', 'VARCHAR', 1, None, 0)
+(4, 'count', 'INTEGER', 1, None, 0)
+count (496,)
+
+== search conversations for entitlement / 429 ==
+needle %entitlement% rows 0
+needle %429% rows 9
+None 2026-11-26 06:53:43.550678 12-29 16:00:24.708560', 'inner_conversation_id': 1, 'conversation_id': 'd3617f2a-7f43-4c51-9bcb-4bce58b88c34', 'platform_id': 'default_1905724871', 'user_id': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'content': '[{"role": "user", "content": "Our previous history conversation summary: # \\u5bf9\\u8bdd\\u5386\\u53f2\\u603b\\u7ed3\\n\\n## \\u521d\\u59cb\\u76ee\\u6807\\n\\u5236\\u4f5c KARDS \\u673a\\u5668\\u4eba\\uff08\\u5c0f\\u7231\\uff09\\u4ecb\\u7ecd\\u89c6\\u9891\\u30
+None 2026-11-27 04:24:29.909976 -12-06 15:45:47.197407', 'inner_conversation_id': 3, 'conversation_id': 'bd9f21e8-051f-4ff3-b8b3-7255001ea7b8', 'platform_id': 'default_1905724871', 'user_id': 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_9A79758D5129175188235DCDB1354AD5', 'content': '[{"role": "user", "content": [{"type": "text", "text": "\\u5e9f\\u7269"}, {"type": "text", "text": "<system_reminder>User ID: 9409958429924D11CEF91CC938C59FE5, Nickname: F~ma\\nCurrent datetime: 2026-12-06 23:45 (CST), Weekday:
+None 2026-11-27 08:08:25.285666 -11-27 14:20:49.279906', 'inner_conversation_id': 6, 'conversation_id': '151c4d62-23c8-41d3-afe6-9b2dd64be7f5', 'platform_id': 'default_1905724871', 'user_id': 'default_1905724871:GroupMessage:9409958429924D11CEF91CC938C59FE5_AE1CFC665B75D11A217A4BDB2DBC057A', 'content': '[]', 'title': None, 'persona_id': None, 'token_usage': 0}
+None 2026-11-29 05:50:47.011477 7jy5rCfn9jOzrZ0OD9qfeRK4TOfAUUK2njVy3P78Hsf2ve//wPb2tqQakm72bWXL/Z9TgipHRKslHQg6NK1YLaEv9SpLS4tWalUktNDrV6Vtx7djUgqqd0Zq4U4v7joVJcJItlL8ujqjftKtsZpH+9AhAd9enR8JJsiqi1g8VR+rHOBidIpOzk8t2anbju714KgtBc2M429P3ID/fNgwAiJ173ffWboThy0cpn9pUHWhUNEG3EyLYUFhI1BxuUQitAjXoUo45XAIAcwh0ewPYfLwqYTSdPty+EPtKotPZ/mNxKtJXr2rDei75jX8FPVjjTa/cNGgp3/cY/XfjMggZhBISYpxGLcB+SZdN5ak0srz83ZnTtvS9+qhe9Vnv420iVwizB17dmD+4803L62c80GzH1sYjduXBc09Le/+Z09ebYPjlyun6qYcIflGg0d7hn5WCEc6VI7Sckt8bMoG5DZLSwt2MJ51bZ2b9iNW7dsYW4hmD32Z
+None 2026-12-11 07:53:45.580796 \\u5206\\u3002\\\\n\\", \\"type\\": \\"reasoning_text\\"}], \\"status\\": \\"completed\\"}]}"}, {"type": "text", "text": "\\n\\n"}], "tool_calls": [{"type": "function", "id": "call_77eb7afc48fb4083bf842982", "function": {"name": "astrbot_file_read_tool", "arguments": "{\\"path\\": \\"C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Documents\\\\\\\\\\\\u9ed8\\\\u8ba4\\\\u9879\\\\u76ee\\\\\\\\data\\\\\\\\attachments\\\\\\\\20261211155314218_76a0_main.log\\", \\"limit\\": 100, \\"offset\\": -100}"}}]},
+None 2026-12-12 16:08:56.843118 724871:GroupMessage:AE1CFC665B75D11A217A4BDB2DBC057A', 'content': '[{"role": "user", "content": [{"type": "text", "text": "\\u4f60\\u597d"}, {"type": "text", "text": "<system_reminder>User ID: 9409958429924D11CEF91CC938C59FE5, Nickname: F~ma\\nCurrent datetime: 2026-12-25 15:02 (CST), Weekday: Friday</system_reminder>"}]}, {"role": "assistant", "content": [{"type": "think", "think": "I\'m caught between my persona as \\u7231\\u6cfc\\u65af\\u5766 and a greeting in the group chat where someone men
+None 2026-12-13 04:05:56.714467 724871:GroupMessage:9A79758D5129175188235DCDB1354AD5', 'content': '[{"role": "user", "content": [{"type": "text", "text": "\\u8bf4\\u8bdd"}, {"type": "text", "text": "<system_reminder>User ID: 9409958429924D11CEF91CC938C59FE5, Nickname: F~ma\\nCurrent datetime: 2026-12-13 12:06 (CST), Weekday: Sunday</system_reminder>"}]}, {"role": "assistant", "content": [{"type": "think", "think": "The user just said \\"\\u8bf4\\u8bdd\\" (speak/talk). They want me to say something. I\'m a KARDS assistant bot. 
+None 2026-12-13 04:35:22.690040 67AE', 'content': '[{"role": "user", "content": [{"type": "text", "text": "%%5a|bEcGDHEdEeEqEuh7j9jysHsJv7vUxcxWxYy5;d4daDOEvohyt;EjpErc;"}, {"type": "text", "text": "<system_reminder>User ID: 9409958429924D11CEF91CC938C59FE5, Nickname: F~ma\\nCurrent datetime: 2026-12-13 18:18 (CST), Weekday: Sunday</system_reminder>"}]}, {"role": "assistant", "content": [{"type": "think", "think": "The user sent what looks like a KARDS deck code starting with %%. I should use the kards_deck_parse tool to parse
+None 2026-12-20 11:59:08.456233 GroupMessage:F0DB355F50042AE8CBE56468DFBAA72F', 'content': '[{"role": "user", "content": [{"type": "text", "text": "\\u6cd5\\u56fd 1K 1-3"}, {"type": "text", "text": "<system_reminder>User ID: 9409958429924D11CEF91CC938C59FE5, Nickname: F~ma\\nCurrent datetime: 2026-12-20 19:59 (CST), Weekday: Sunday</system_reminder>"}]}, {"role": "assistant", "content": [{"type": "think", "think": "The user is talking about card game decks, specifically \\"\\u6cd5\\u56fd 1K 1-3\\" which seems to refer to Franc
+
+== children / sub tables? ==
+
+== platform_message_history columns ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'id', 'INTEGER', 1, None, 1)
+(3, 'platform_id', 'VARCHAR', 1, None, 0)
+(4, 'user_id', 'VARCHAR', 1, None, 0)
+(5, 'sender_id', 'VARCHAR', 0, None, 0)
+(6, 'sender_name', 'VARCHAR', 0, None, 0)
+(7, 'content', 'JSON', 1, None, 0)
+(8, 'llm_checkpoint_id', 'VARCHAR', 0, None, 0)

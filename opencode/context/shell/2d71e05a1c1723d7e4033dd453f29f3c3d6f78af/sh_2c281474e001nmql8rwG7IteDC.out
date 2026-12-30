@@ -1,0 +1,4 @@
+  File "<string>", line 1
+    import sys; sys.stdout.reconfigure(encoding='utf-8'); import sqlite3, json, os; tmp=r'C:\Users\Administrator\AppData\Local\Temp\2\opencode\dbsnap_leiting\data_v4.db'; con=sqlite3.connect(tmp); ms=json.loads(con.execute(" select content from conversations where conversation_id like d3617f2a% \).fetchone()[0]);
+                                                                                                                                                                                                                               ^
+SyntaxError: unterminated string literal (detected at line 1)

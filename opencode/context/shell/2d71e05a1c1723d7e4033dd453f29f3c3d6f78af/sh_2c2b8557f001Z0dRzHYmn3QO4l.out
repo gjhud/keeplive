@@ -1,0 +1,7 @@
+C:\Users\Administrator\Documents\默认项目\data\cmd_config.json hits 2
+   'okens": 128000\n    },\n    {\n      "id": "openai-responses_1/sensenova-6.8-flash",\n      "enable": true,\n      "provider_source_id": "openai-'
+   '"provider_source_id": "openai-responses_1",\n      "model": "sensenova-6.8-flash",\n      "modalities": [\n        "text",\n        "image",\n   '
+C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json hits 1
+   '   "fallback_provider_ids": [\n          "openai-responses_1/sensenova-6.8-flash"\n        ],\n        "request_max_retries": 2\n      },\n      '
+C:\Users\Administrator\Documents\默认项目\data\plugin_data\opencode_bridge\state.json hits 1
+   'h-lite` 返回 429，原因是 token plan 额度耗尽；回退模型 `openai-responses_1/sensenova-6.8-flash` 返回 404，原因是模型不存在。\\n\\n**下一步**\\n- 维持现状：只做只读检查，不改配置、不重启；等你说“更新/'

@@ -1,0 +1,55 @@
+== all error rows ==
+85 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 16:51:59 -> 11-27 16:52:02
+92 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 17:11:40 -> 11-27 17:11:43
+93 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 17:17:09 -> 11-27 17:17:12
+95 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 17:39:43 -> 11-27 17:39:46
+100 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 20:49:13 -> 11-27 20:49:19
+101 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 21:02:06 -> 11-27 21:02:11
+121 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-27 23:38:10 -> 11-27 23:38:53
+152 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-28 09:47:27 -> 11-28 09:53:39
+154 openai-responses/Sage-S2.1-Flash Sage-S2.1-Flash 0 0 0 11-28 09:54:30 -> 11-28 10:00:55
+1168 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 74611 0 428 12-14 10:26:01 -> 12-14 10:26:51
+1169 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 75064 149440 780 12-14 10:27:36 -> 12-14 10:28:10
+1212 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite 796475 3665024 6622 12-14 20:08:54 -> 12-14 20:14:48
+1213 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite 0 0 0 12-14 20:15:41 -> 12-14 20:17:11
+1297 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite 37532 2634624 481 12-15 21:25:09 -> 12-15 21:28:00
+1299 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite 0 0 0 12-15 21:51:47 -> 12-15 21:52:43
+1705 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:06:07 -> 12-18 20:07:05
+1706 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:07:09 -> 12-18 20:08:07
+1708 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:08:11 -> 12-18 20:09:09
+1709 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:09:11 -> 12-18 20:10:09
+1710 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:10:13 -> 12-18 20:11:13
+1714 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:25:10 -> 12-18 20:26:06
+1716 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 20:53:18 -> 12-18 20:54:14
+1729 openai-responses/deepseek-v4.1-flash-1017 deepseek-v4.1-flash-1017 0 0 0 12-18 23:20:55 -> 12-18 23:21:52
+1884 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite 17411 146432 1114 12-21 08:23:14 -> 12-21 08:48:47
+1913 openai-responses/Agents-A1 Agents-A1 51080 1763328 3231 12-21 16:03:27 -> 12-21 16:09:12
+2317 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash 7783 77824 2301 12-29 22:25:26 -> 12-29 22:26:40
+2319 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash 1876068 6693120 40193 12-29 22:53:28 -> 12-29 23:40:40
+2320 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash 46958 12288 1129 12-29 23:46:34 -> 12-29 23:47:13
+2321 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash 47388 71424 681 12-29 23:58:16 -> 12-29 23:59:14
+
+== 5h rolling at 22:20, 22:25, 22:48, 22:53, 23:40:40, 23:47:13, 23:59:14, 00:55, 01:04 ==
+2026-12-29 22:20:00 runs 7 in_other 1619393 cached 9171200 out 67406 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315]
+2026-12-29 22:25:30 runs 8 in_other 1677505 cached 9236992 out 68439 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316]
+2026-12-29 22:48:00 runs 9 in_other 1685288 cached 9314816 out 70740 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2317]
+2026-12-29 22:53:00 runs 10 in_other 1945098 cached 9919232 out 76901 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318]
+2026-12-29 23:40:45 runs 11 in_other 3821166 cached 16612352 out 117094 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318, 2319]
+2026-12-29 23:47:20 runs 12 in_other 3868124 cached 16624640 out 118223 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318, 2319, 2320]
+2026-12-29 23:59:20 runs 13 in_other 3915512 cached 16696064 out 118904 ids [2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318, 2319, 2320, 2321]
+2026-12-30 00:55:00 runs 11 in_other 3370063 cached 13089536 out 75336 ids [2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318, 2319, 2320, 2321]
+2026-12-30 01:04:00 runs 11 in_other 3370063 cached 13089536 out 75336 ids [2311, 2312, 2313, 2314, 2315, 2316, 2317, 2318, 2319, 2320, 2321]
+
+== runs ending in 5h window at 23:47:20 ==
+2309 completed 12-29 19:00:38 -> 12-29 19:01:14 51846 24576 322
+2310 completed 12-29 19:11:09 -> 12-29 19:30:55 493603 3581952 43246
+2311 completed 12-29 21:16:01 -> 12-29 21:16:30 55086 103680 686
+2312 completed 12-29 21:17:55 -> 12-29 21:20:34 40640 1037312 4035
+2313 completed 12-29 21:23:14 -> 12-29 21:28:42 186125 2273024 6577
+2314 completed 12-29 21:42:06 -> 12-29 21:43:26 150953 141312 1302
+2315 completed 12-29 21:54:17 -> 12-29 22:10:41 641140 2009344 11238
+2316 completed 12-29 22:23:41 -> 12-29 22:24:53 58112 65792 1033
+2317 error 12-29 22:25:26 -> 12-29 22:26:40 7783 77824 2301
+2318 completed 12-29 22:48:07 -> 12-29 22:52:04 259810 604416 6161
+2319 error 12-29 22:53:28 -> 12-29 23:40:40 1876068 6693120 40193
+2320 error 12-29 23:46:34 -> 12-29 23:47:13 46958 12288 1129

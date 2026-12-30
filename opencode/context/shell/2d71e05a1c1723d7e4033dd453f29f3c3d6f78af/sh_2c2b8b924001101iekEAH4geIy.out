@@ -1,0 +1,118 @@
+DECODED utf-8-sig 6047
+       $cl = $_.CommandLine
+        if (-not $cl) { return }
+        # 排除 powershell / cmd：它们的命令行里经常引用 astrbot.exe 路径
+        # （比如查询进程、跑脚本本身），不算 AstrBot 本体。
+        # 实测不加这条会把执行查询的那个 shell 自己匹配进来。
+        if ($_.Name -in @('powershell.exe','pwsh.exe','cmd.exe','conhost.exe')) { return }
+        # 只认 astrbot run 本体及其 python 子进程，
+        # 不误杀 keepalive / 本地 embedding 服务
+        if ($cl -match '\\astrbot\.exe"\s+run' -or `
+            ($cl -match 'astrbot\\Scripts\\python\.exe' -and $cl -match '\\astrbot\.exe"')) {
+            $pids += $_.ProcessId
+        }
+    }
+    return $pids
+}
+
+function Get-KeepaliveAlive {
+    [bool](Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match '-File\s+"?[^\"]*keepalive_astrbot\.ps1' })
+}
+
+# ---------- 1. 备份插件 ----------
+if (-not $NoBackup) {
+    New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null
+    foreach ($name in $Plugins) {
+        $src = Join-Path $PluginRoot $name
+        if (-not (Test-Path $src)) { Write-Err "插件目录不存在：$src"; continue }
+        $dst = Join-Path $BackupRoot ("{0}_bak_{1}" -f $name, $Stamp)
+        Copy-Item -Path $src -Destination $dst -Recurse -Force
+        Write-Step "已备份 $name -> $dst"
+    }
+} else {
+    Write-Step "跳过备份（-NoBackup）"
+}
+
+# ---------- 2. 清 __pycache__ ----------
+# 必须在停进程之前做吗？不必。停进程后 pyc 不会被新进程重新写，
+# 但停之前清掉最干净：确保进程退出时没有写锁。
+# 顺序上先停再清更稳，见下方步骤。这里只做目录预检。
+$targets = @()
+if ($ClearPycache.Count -gt 0) {
+    foreach ($name in $ClearPycache) {
+        $pc = Join-Path $PluginRoot "$name\__pycache__"
+        if (Test-Path $pc) { $targets += $pc }
+    }
+} else {
+    Get-ChildItem -Path $PluginRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+        $pc = Join-Path $_.FullName '__pycache__'
+        if (Test-Path $pc) { $targets += $pc }
+    }
+}
+Write-Step "待清理 pycache 目录：$($targets.Count) 个"
+
+# ---------- 3. 停 AstrBot ----------
+if (-not (Get-KeepaliveAlive)) {
+    Write-Err "未检测到 keepalive_astrbot.ps1 在运行。"
+    Write-Err "本脚本只负责停，不负责启。请先确认保活脚本已启动，否则停完不会自己起来。"
+    $a = Read-Host "仍要继续吗？(y/N)"
+    if ($a -notmatch '^[Yy]') { Write-Step '已取消'; exit 1 }
+}
+
+$pids = Get-AstrbotPids
+if ($pids.Count -eq 0) {
+    Write-Step '未发现运行中的 AstrBot 进程，无需停止'
+} else {
+    Write-Step "停止 AstrBot 进程：$(($pids | ForEach-Object { "$_" }) -join ', ')"
+    foreach ($p in $pids) {
+        try {
+            Stop-Process -Id $p -Force -ErrorAction Stop
+        } catch {
+            Write-Err "停止 PID=$p 失败：$($_.Exception.Message)"
+        }
+    }
+    Start-Sleep -Seconds 3
+}
+
+# ---------- 4. 清 pycache（进程已退出，没有写锁） ----------
+$cleared = 0
+foreach ($pc in $targets) {
+    if (-not (Test-Path $pc)) { continue }
+    Get-ChildItem -Path $pc -Filter '*.pyc' -File -ErrorAction SilentlyContinue | ForEach-Object {
+        try { Remove-Item $_.FullName -Force; $script:cleared++ } catch {}
+    }
+}
+Write-Step "已清理 $cleared 个 .pyc 文件"
+
+# ---------- 5. 等 keepalive 拉起 ----------
+Write-Step "等待 keepalive 拉起 AstrBot（最长 ${Timeout}s）..."
+$deadline = (Get-Date).AddSeconds($Timeout)
+$ok = $false
+while ((Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 3
+    if ((Get-AstrbotPids).Count -gt 0 -and (Test-Port6185)) {
+        $ok = $true; break
+    }
+}
+if ($ok) {
+    Write-Step "AstrBot 已恢复，WebUI 6185 端口可用"
+} else {
+    Write-Err "超时：AstrBot 未恢复。请手动检查 keepalive.log"
+    exit 2
+}
+
+# ---------- 6. 确认新代码真的加载了 ----------
+# 读 astrbot.log 里最新的插件加载记录，打印出来给人看一眼。
+# 这是判断"跑的是哪份代码"的唯一可靠依据——
+# 行号和 API 返回 200 都骗人，只有加载日志骗不了。
+$raw = [System.IO.File]::ReadAllLines($Log, [System.Text.Encoding]::GetEncoding('gbk'))
+$recent = $raw | Where-Object { $_ -match '\[诊断\] bilikards\.main 已加载' } | Select-Object -Last 3
+if ($recent) {
+    Write-Step '最新的插件加载记录：'
+    foreach ($r in $recent) { Write-Host "    $r" }
+} else {
+    Write-Step 'astrbot.log 里没找到插件加载记录（可能还没加载，或插件名不叫 bilikards）'
+}
+
+Write-Step "完成。备份在 $BackupRoot"

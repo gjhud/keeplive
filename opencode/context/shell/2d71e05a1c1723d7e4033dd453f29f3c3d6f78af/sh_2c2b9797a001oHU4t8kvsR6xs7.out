@@ -1,0 +1,224 @@
+
+==== C:\Users\Administrator\Documents\默认项目\data\cmd_config.json lines 584
+131:       "custom_extra_body": {
+132:         "max_output_tokens": 16384
+133:       },
+134:       "max_context_tokens": 1048576
+135:     },
+136:     {
+137:       "id": "openai-responses_1/sensenova-6.8-flash-lite",
+138:       "enable": true,
+139:       "provider_source_id": "openai-responses_1",
+140:       "model": "sensenova-6.8-flash-lite",
+141:       "modalities": [
+142:         "text",
+143:         "image",
+144:         "tool_use"
+145:       ],
+146:       "custom_extra_body": {},
+147:       "max_context_tokens": 128000
+148:     },
+149:     {
+---
+134:       "max_context_tokens": 1048576
+135:     },
+136:     {
+137:       "id": "openai-responses_1/sensenova-6.8-flash-lite",
+138:       "enable": true,
+139:       "provider_source_id": "openai-responses_1",
+140:       "model": "sensenova-6.8-flash-lite",
+141:       "modalities": [
+142:         "text",
+143:         "image",
+144:         "tool_use"
+145:       ],
+146:       "custom_extra_body": {},
+147:       "max_context_tokens": 128000
+148:     },
+149:     {
+150:       "id": "openai-responses_1/sensenova-6.8-flash",
+151:       "enable": true,
+152:       "provider_source_id": "openai-responses_1",
+---
+144:         "tool_use"
+145:       ],
+146:       "custom_extra_body": {},
+147:       "max_context_tokens": 128000
+148:     },
+149:     {
+150:       "id": "openai-responses_1/sensenova-6.8-flash",
+151:       "enable": true,
+152:       "provider_source_id": "openai-responses_1",
+153:       "model": "sensenova-6.8-flash",
+154:       "modalities": [
+155:         "text",
+156:         "image",
+157:         "audio",
+158:         "tool_use"
+159:       ],
+160:       "custom_extra_body": {},
+161:       "max_context_tokens": 128000
+162:     },
+---
+147:       "max_context_tokens": 128000
+148:     },
+149:     {
+150:       "id": "openai-responses_1/sensenova-6.8-flash",
+151:       "enable": true,
+152:       "provider_source_id": "openai-responses_1",
+153:       "model": "sensenova-6.8-flash",
+154:       "modalities": [
+155:         "text",
+156:         "image",
+157:         "audio",
+158:         "tool_use"
+159:       ],
+160:       "custom_extra_body": {},
+161:       "max_context_tokens": 128000
+162:     },
+163:     {
+164:       "id": "openai-responses_1/glm-5.3",
+165:       "enable": true,
+---
+302:       "custom_extra_body": {},
+303:       "max_context_tokens": 128000
+304:     }
+305:   ],
+306:   "provider_settings": {
+307:     "enable": true,
+308:     "default_image_caption_provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+309:     "image_caption_prompt": "Please describe the image using Chinese.",
+310:     "provider_pool": [
+311:       "*"
+312:     ],
+313:     "wake_prefix": "",
+314:     "web_search": false,
+315:     "websearch_provider": "tavily",
+316:     "websearch_tavily_key": [],
+317:     "websearch_bocha_key": [],
+318:     "websearch_brave_key": [],
+319:     "websearch_baidu_app_builder_key": "",
+320:     "websearch_firecrawl_key": [],
+---
+388:     }
+389:   },
+390:   "agent_runner": {
+391:     "runner_type": "local",
+392:     "config": {
+393:       "model": {
+394:         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+395:         "fallback_provider_ids": [
+396:           "zhipu/glm-4-flash-250414",
+397:           "zhipu/glm-z1-flash"
+398:         ],
+399:         "request_max_retries": 2
+400:       },
+401:       "persona": {
+402:         "persona_id": "default",
+403:         "safety_mode": true,
+404:         "safety_mode_strategy": "system_prompt"
+405:       },
+406:       "compression": {
+---
+406:       "compression": {
+407:         "max_turns": -1,
+408:         "trim_turns": 1,
+409:         "overflow_strategy": "llm_compress",
+410:         "instruction": "",
+411:         "keep_recent_ratio": 0.15,
+412:         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+413:         "fallback_max_tokens": 128000
+414:       },
+415:       "misc": {
+416:         "max_steps": 128,
+417:         "tool_schema_mode": "full",
+418:         "tool_call_timeout": 120,
+419:         "sanitize_context_by_modalities": false
+420:       }
+421:     }
+422:   },
+423:   "subagent_orchestrator": {
+424:     "main_enable": true,
+---
+
+==== C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json lines 313
+43:     "ignore_at_all": false
+44:   },
+45:   "provider_sources": [],
+46:   "provider": [],
+47:   "provider_settings": {
+48:     "enable": true,
+49:     "default_image_caption_provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+50:     "image_caption_prompt": "Please describe the image using Chinese.",
+51:     "provider_pool": [
+52:       "*"
+53:     ],
+54:     "wake_prefix": "",
+55:     "web_search": true,
+56:     "websearch_provider": "tavily",
+57:     "websearch_tavily_key": [],
+58:     "websearch_bocha_key": [],
+59:     "websearch_brave_key": [],
+60:     "websearch_baidu_app_builder_key": "",
+61:     "websearch_firecrawl_key": [],
+---
+129:     }
+130:   },
+131:   "agent_runner": {
+132:     "runner_type": "local",
+133:     "config": {
+134:       "model": {
+135:         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+136:         "fallback_provider_ids": [
+137:           "openai-responses_1/sensenova-6.8-flash"
+138:         ],
+139:         "request_max_retries": 2
+140:       },
+141:       "persona": {
+142:         "persona_id": "11111",
+143:         "safety_mode": true,
+144:         "safety_mode_strategy": "system_prompt"
+145:       },
+146:       "compression": {
+147:         "max_turns": -1,
+---
+131:   "agent_runner": {
+132:     "runner_type": "local",
+133:     "config": {
+134:       "model": {
+135:         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+136:         "fallback_provider_ids": [
+137:           "openai-responses_1/sensenova-6.8-flash"
+138:         ],
+139:         "request_max_retries": 2
+140:       },
+141:       "persona": {
+142:         "persona_id": "11111",
+143:         "safety_mode": true,
+144:         "safety_mode_strategy": "system_prompt"
+145:       },
+146:       "compression": {
+147:         "max_turns": -1,
+148:         "trim_turns": 1,
+149:         "overflow_strategy": "llm_compress",
+---
+146:       "compression": {
+147:         "max_turns": -1,
+148:         "trim_turns": 1,
+149:         "overflow_strategy": "llm_compress",
+150:         "instruction": "",
+151:         "keep_recent_ratio": 0.15,
+152:         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
+153:         "fallback_max_tokens": 128000
+154:       },
+155:       "misc": {
+156:         "max_steps": 999,
+157:         "tool_schema_mode": "full",
+158:         "tool_call_timeout": 120,
+159:         "sanitize_context_by_modalities": false
+160:       }
+161:     }
+162:   },
+163:   "subagent_orchestrator": {
+164:     "main_enable": false,
+---

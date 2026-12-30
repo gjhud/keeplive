@@ -1,0 +1,9 @@
+3: === user/event_bus + QQ inbound lines after 22:45 ===
+46: === all non-Prepare lines with WARN/ERRO or key switches/retries 22:45- ===
+382: === 23:40:30-23:40:45 ===
+393: === 23:46:30-23:47:20 (short lines only) ===
+405: === 23:49:50-end ===
+433: === log 180-195 ===
+452: === all conversations ===
+464: === msg counts / roles for d3617f2a ===
+483: === provider_stats 2315-2320 with CST times ===

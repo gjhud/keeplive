@@ -1,0 +1,9 @@
+provider\manager.py 49 self.provider_sources_config: list = config.get("provider_sources", [])
+provider\manager.py 644 provider_source_id = pc.get("provider_source_id", "")
+provider\manager.py 645 if provider_source_id:
+provider\manager.py 647 for ps in self.provider_sources_config:
+provider\manager.py 648 if ps.get("id") == provider_source_id:
+provider\manager.py 713 # 如果 provider_source_id 存在且不为空，则从 provider_sources 中找到对应的配置并合并
+provider\manager.py 894 self.provider_sources_config = astrbot_config.get("provider_sources", [])
+provider\manager.py 991 self, provider_id: str | None = None, provider_source_id: str | None = None
+provider\manager.py 1001 if prov.get("provider_source_id") == provider_source_id:

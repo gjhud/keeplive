@@ -1,0 +1,44 @@
+
+Name       Length LastWriteTime     
+----       ------ -------------     
+queue.json     88 2026/12/30 0:49:26
+state.json   2081 2026/12/30 0:49:26
+
+
+
+{
+  "last_request": "把回退模型的6.8改成6.9，另外主模型报429时应间隔20s重试3次",
+  "last_request_at": 1798562966,
+  "last_result_at": 1798559835,
+  "session_epoch": 4,
+  "session_choices": [
+    {
+      "id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+      "title": "AstrBot 部署",
+      "updated": 1796986362610,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_dbfc4a168ffekRerW4hSASPPd0",
+      "title": "Inference exceeds tpm/rpm limit",
+      "updated": 1796982403018,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf",
+      "title": "AstrBot ? OpenCode",
+      "updated": 1796607004532,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_de8092807fferAIUgutoQdaxMW",
+      "title": "AstrBot ? OpenCode",
+      "updated": 1796370322319,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    }
+  ],
+  "session_choices_total": 4,
+  "session_choices_at": 1796988794,
+  "session_id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+  "last_result": "明白：`display_reasoning_text=true` 是你自己开启的，属于正常配置；我不会把它列为故障项，也不会改动它。\n\n**做了什么**\n- 我已从本次问题清单中移除“思考内容显示”这一项，后续也不会碰 `display_reasoning_text`。\n\n**发现了什么**\n- 本轮确认的异常只剩两项：\n  1. 在 `buffer_intermediate_messages=false` 时，每一步工具调用的中间旁白都会被单独发到 QQ；22:48–23:40 实际发出了 114 条。\n  2. 主模型 `sensenova-6.8-flash-lite` 返回 429，原因是 token plan 额度耗尽；回退模型 `openai-responses_1/sensenova-6.8-flash` 返回 404，原因是模型不存在。\n\n**下一步**\n- 维持现状：只做只读检查，不改配置、不重启；等你说“更新/测试”后，再按备份→改配置→热重载→QQ 确认的流程处理上面两项。"
+}

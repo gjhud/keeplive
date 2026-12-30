@@ -1,0 +1,53 @@
+astr_main_agent.py 827 req.extra_user_content_parts.append(TextPart(text="[Image Captioning Failed]"))
+astr_main_agent.py 1667 # embedded reply chain only contains placeholders (e.g. [Forward Message], [Image]).
+astr_main_agent.py 1724 image = next((part for part in quote.chain if isinstance(part, Image)), None)
+agent\runners\tool_loop_agent_runner.py 397 content_blocks.append({"type": "text", "text": "[Image]"})
+agent\runners\deerflow\deerflow_content_mapper.py 183 def image_component_from_url(url: Any) -> Comp.Image | None:
+agent\runners\deerflow\deerflow_content_mapper.py 193 return Comp.Image.fromURL(normalized)
+agent\runners\deerflow\deerflow_content_mapper.py 213 return Comp.Image.fromBase64(compact_payload)
+agent\runners\deerflow\deerflow_content_mapper.py 219 image_resolver: Callable[[Any], Comp.Image | None],
+agent\runners\deerflow\deerflow_content_mapper.py 266 image_resolver: Callable[[Any], Comp.Image | None],
+agent\runners\dify\dify_agent_runner.py 324 return Comp.Image(file=item["url"], url=item["url"])
+message\message_event_result.py 103 self.chain.append(Image.fromURL(url))
+message\message_event_result.py 115 self.chain.append(Image.fromFileSystem(path))
+message\message_event_result.py 124 self.chain.append(Image.fromBase64(base64_str))
+pipeline\preprocess_stage\stage.py 215 "Image processing in reply chain failed for %s: %s",
+pipeline\respond\stage.py 54 Comp.Image: lambda comp: bool(comp.file),  # 图片
+pipeline\result_decorate\stage.py 402 result.chain = [Image.fromURL(url)]
+pipeline\result_decorate\stage.py 410 result.chain = [Image.fromURL(url)]
+pipeline\result_decorate\stage.py 412 result.chain = [Image.fromFileSystem(url)]
+pipeline\result_decorate\stage.py 430 isinstance(item, (Plain, Image)) for item in result.chain
+platform\sources\dingtalk\dingtalk_adapter.py 259 abm.message.append(Image.fromFileSystem(f_path))
+platform\sources\dingtalk\dingtalk_adapter.py 300 abm.message.append(Image.fromFileSystem(f_path))
+platform\sources\kook\kook_adapter.py 417 message.append(Image(file=img_url))
+platform\sources\lark\lark_adapter.py 205 elif isinstance(comp, Comp.Image):
+platform\sources\lark\lark_adapter.py 335 components.append(Comp.Image.fromBase64(image_base64))
+platform\sources\lark\lark_event.py 452 def _build_reasoning_card(message_chain: MessageChain) -> dict | None:
+platform\sources\lark\lark_event.py 703 card_json = LarkMessageEvent._build_reasoning_card(message_chain)
+platform\sources\mattermost\client.py 420 components.append(Image.fromFileSystem(str(file_path)))
+platform\sources\misskey\misskey_adapter.py 403 isinstance(comp, Comp.Image)
+platform\sources\misskey\misskey_adapter.py 520 isinstance(comp, Comp.Image)
+platform\sources\misskey\misskey_utils.py 119 if isinstance(component, Comp.Image):
+platform\sources\misskey\misskey_utils.py 307 return Comp.Image(url=file_url, file=file_name), f"图片[{file_name}]"
+platform\sources\qqofficial\qqofficial_platform_adapter.py 802 msg.append(Image.fromURL(url))
+platform\sources\qqofficial\qqofficial_platform_adapter.py 840 msg.append(Image.fromURL(url))
+platform\sources\satori\satori_adapter.py 773 elements.append(Image(file=src))
+platform\sources\slack\slack_adapter.py 189 abm.message.append(Image.fromBase64(base64=file_url))
+platform\sources\telegram\tg_adapter.py 821 message.message.append(Comp.Image(file=file.file_path, url=file.file_path))
+platform\sources\telegram\tg_adapter.py 834 Comp.Image(file=file.file_path, url=file.file_path)
+platform\sources\webchat\message_parts_helper.py 213 components.append(Image.fromFileSystem(file_path_str))
+platform\sources\webchat\message_parts_helper.py 388 components.append(Image.fromFileSystem(file_path_str))
+platform\sources\wecom_ai_bot\wecomai_adapter.py 712 abm.message.append(Image.fromBase64(img_b64))
+provider\modalities.py 97 filtered_parts.append({"type": "text", "text": "[Image]"})
+provider\modalities.py 136 text_parts.append("[Image]")
+provider\sources\anthropic_source.py 1014 content.append({"type": "text", "text": "[Image]"})
+provider\sources\gemini_source.py 633 chain.append(Comp.Plain("这是图片"))
+provider\sources\gemini_source.py 666 chain.append(Comp.Image.fromBytes(part.inline_data.data))
+provider\sources\gemini_source.py 1162 content_blocks.append({"type": "text", "text": "[Image]"})
+provider\sources\openai_source.py 1401 content_blocks.append({"type": "text", "text": "[Image]"})
+tools\message_tools.py 248 components.append(Comp.Image.fromFileSystem(path=local_path))
+tools\message_tools.py 250 components.append(Comp.Image.fromURL(url=url))
+tools\message_tools.py 501 text_parts.append("[Image]")
+utils\quoted_message\chain_parser.py 137 parts.append("[Image]")
+utils\quoted_message\chain_parser.py 285 text_parts.append("[Image]")
+admin\welcome.py 329 parts.append(Image(file=card))

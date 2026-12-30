@@ -1,0 +1,7 @@
+54 class InterruptedError(Exception):
+136 self.state_file = self.data_dir / "state.json"
+148 self._restore_queue()
+212 async def terminate(self):
+817 raise InterruptedError()
+932 except InterruptedError:
+1005 def _restore_queue(self) -> None:

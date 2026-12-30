@@ -1,0 +1,19 @@
+27 PUSH_LIMIT = 0
+36 #oc status      查看各对话队列（每个对话单独计数）、当前进度与最近结果
+44 交流约定：默认中文；结论先行，再给解释与细节；长任务分多条消息主动汇报进度与下一步，
+47 输出图片配色：进度/完成汇报白底黑字，【需答复】问题白底黑字+红色边框提醒，渲染按前缀自动识别。"""
+127 "把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度",
+539 "普通进度与完成汇报使用白底黑字；以【需答复】开头的阻塞式问题使用白底黑字+红色边框提醒；"
+758 # 不逐条推完成文本；只在每进行 progress_steps 步（默认 10 步）时推一条进度，
+759 # 或在 progress_delay 秒后且 progress_seconds 安静期/进度心跳满足且内容有变化时推进度。
+781 prefix = str(self.config.get("progress_prefix") or "【进度】")
+788 # timeout 现在表示"无进度超时时间"（秒）
+793 # 初始化进度时间
+796 # QQ 只收每 progress_steps=10 步/有进度时的进度、最终结果和阻塞式问题。
+808 # 检查无进度超时：15分钟内没有任何进度产生
+848 # 不在这里逐条推完成文本；进度由 _progress 统一节流，最终结果由 _deliver 单独推送。
+877 def _split_text(text: str, limit: int = PUSH_LIMIT) -> list:
+898 chunks = self._split_text(text, self._int_config("push_limit", PUSH_LIMIT))
+1106 return f"已交给 OpenCode（{label}），完成后自动推送回复；进度可用 #oc status 查看。"
+1209 if sub in {"status", "状态", "progress", "进度"}:
+1382 """查看 OpenCode 桥接会话、排队数量、当前进度和最近结果。"""

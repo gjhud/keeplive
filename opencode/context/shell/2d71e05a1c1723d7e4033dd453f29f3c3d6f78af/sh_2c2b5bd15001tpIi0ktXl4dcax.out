@@ -1,0 +1,316 @@
+
+===== openai_source.py 330-480 =====
+330:             "检测到图片请求失败（%s），已移除图片并重试（保留文本内容）。",
+331:             reason,
+332:         )
+333:         new_contexts = await self._remove_image_from_context(context_query)
+334:         payloads["messages"] = new_contexts
+335:         return (
+336:             False,
+337:             chosen_key,
+338:             available_api_keys,
+339:             payloads,
+340:             new_contexts,
+341:             func_tool,
+342:             image_fallback_used,
+343:         )
+344: 
+345:     def _create_http_client(self, provider_config: dict) -> httpx.AsyncClient:
+346:         """创建带代理的 HTTP 客户端"""
+347:         proxy = provider_config.get("proxy", "")
+348:         httpx_module: Any = httpx
+349:         try:
+350:             from openai import _base_client as openai_base_client
+351: 
+352:             httpx_module = getattr(openai_base_client, "httpx", httpx)
+353:         except ImportError:
+354:             pass
+355:         return create_proxy_client("OpenAI", proxy, httpx_module=httpx_module)
+356: 
+357:     def __init__(self, provider_config, provider_settings) -> None:
+358:         super().__init__(provider_config, provider_settings)
+359:         self.chosen_api_key = None
+360:         self.api_keys: list = super().get_keys()
+361:         self.chosen_api_key = self.api_keys[0] if len(self.api_keys) > 0 else None
+362:         self.timeout = provider_config.get("timeout", 120)
+363:         self.custom_headers = self.request_headers
+364:         if isinstance(self.timeout, str):
+365:             self.timeout = int(self.timeout)
+366: 
+367:         if "api_version" in provider_config:
+368:             # Using Azure OpenAI API
+369:             self.client = AsyncAzureOpenAI(
+370:                 api_key=self.chosen_api_key,
+371:                 api_version=provider_config.get("api_version", None),
+372:                 default_headers=self.custom_headers,
+373:                 base_url=provider_config.get("api_base") or None,
+374:                 timeout=self.timeout,
+375:                 # Retry is handled by retry_provider_request(); disable the
+376:                 # SDK built-in retry to avoid stacking request attempts.
+377:                 max_retries=0,
+378:                 http_client=self._create_http_client(provider_config),
+379:             )
+380:         else:
+381:             # Using OpenAI Official API
+382:             self.client = AsyncOpenAI(
+383:                 api_key=self.chosen_api_key,
+384:                 base_url=provider_config.get("api_base") or None,
+385:                 default_headers=self.custom_headers,
+386:                 timeout=self.timeout,
+387:                 # Retry is handled by retry_provider_request(); disable the
+388:                 # SDK built-in retry to avoid stacking request attempts.
+389:                 max_retries=0,
+390:                 http_client=self._create_http_client(provider_config),
+391:             )
+392: 
+393:         self.default_params = inspect.signature(
+394:             self.client.chat.completions.create,
+395:         ).parameters.keys()
+396: 
+397:         model = provider_config.get("model", "unknown")
+398:         self.set_model(model)
+399: 
+400:         self.reasoning_key = "reasoning_content"
+401: 
+402:     def _ollama_disable_thinking_enabled(self) -> bool:
+403:         value = self.provider_config.get("ollama_disable_thinking", False)
+404:         if isinstance(value, str):
+405:             return value.strip().lower() in {"1", "true", "yes", "on"}
+406:         return bool(value)
+407: 
+408:     def _apply_provider_specific_request_overrides(
+409:         self,
+410:         payloads: dict[str, Any],
+411:         extra_body: dict[str, Any],
+412:     ) -> None:
+413:         provider = self.provider_config.get("provider")
+414:         model = str(payloads.get("model", "")).lower()
+415: 
+416:         # NVIDIA's hosted MiniMax M3 endpoint can return empty choices when
+417:         # max_tokens is omitted (#9206). Scope the compatibility default to
+418:         # that model; other NVIDIA models have different token limits.
+419:         if (
+420:             provider == "nvidia"
+421:             and model == "minimaxai/minimax-m3"
+422:             and "max_tokens" not in payloads
+423:             and "max_tokens" not in extra_body
+424:         ):
+425:             payloads["max_tokens"] = 8192
+426: 
+427:         if provider != "ollama":
+428:             return
+429:         if not self._ollama_disable_thinking_enabled():
+430:             return
+431: 
+432:         # Ollama's OpenAI-compatible endpoint reliably maps reasoning_effort=none
+433:         # to think=false, while direct think=false passthrough is not stable.
+434:         extra_body.pop("reasoning", None)
+435:         extra_body.pop("think", None)
+436:         extra_body["reasoning_effort"] = "none"
+437: 
+438:     async def get_models(self):
+439:         try:
+440:             models_str = []
+441:             models = await retry_provider_request(
+442:                 "OpenAI",
+443:                 lambda: self.client.models.list(),
+444:             )
+445:             models = sorted(models.data, key=lambda x: x.id)
+446:             for model in models:
+447:                 models_str.append(model.id)
+448:             return models_str
+449:         except NotFoundError as e:
+450:             raise Exception(f"获取模型列表失败：{e}")
+451: 
+452:     @staticmethod
+453:     def _sanitize_assistant_messages(payloads: dict) -> None:
+454:         """在请求发送前过滤/规范化空的 assistant 消息。
+455: 
+456:         严格 API（Moonshot、DeepSeek Reasoner 等）会在 assistant 消息同时缺少
+457:         ``content`` 和 ``tool_calls`` 时返回 400。把 ``""`` / ``None`` / ``[]``
+458:         都视作空内容：无 tool_calls 时整条过滤掉；有 tool_calls 时将 content
+459:         设为 ``None`` 以符合 OpenAI 规范。就地修改 ``payloads["messages"]``。
+460:         """
+461:         messages = payloads.get("messages")
+462:         if not isinstance(messages, list):
+463:             return
+464: 
+465:         def _is_empty(content: Any) -> bool:
+466:             return content is None or content == "" or content == []
+467: 
+468:         cleaned: list[Any] = []
+469:         for idx, msg in enumerate(messages):
+470:             if not isinstance(msg, dict) or msg.get("role") != "assistant":
+471:                 cleaned.append(msg)
+472:                 continue
+473: 
+474:             content = msg.get("content")
+475:             tool_calls = msg.get("tool_calls")
+476:             reasoning_content = msg.get("reasoning_content")
+477: 
+478:             if _is_empty(content) and not tool_calls:
+479:                 if not reasoning_content:
+480:                     # 三者全空，真正的垃圾消息，丢弃
+
+===== openai_source.py 520-680 =====
+520:                 else:
+521:                     removed_tool_messages += 1
+522:             else:
+523:                 pending_tool_call_ids = set()
+524:                 final.append(msg)
+525:         if removed_tool_messages:
+526:             logger.debug(
+527:                 "Filtered %d orphaned or duplicate tool message(s)",
+528:                 removed_tool_messages,
+529:             )
+530:         payloads["messages"] = final
+531: 
+532:     async def _query(
+533:         self,
+534:         payloads: dict,
+535:         tools: ToolSet | None,
+536:         *,
+537:         request_max_retries: int | None = None,
+538:         conversation_id: str | None = None,
+539:     ) -> LLMResponse:
+540:         if tools:
+541:             model = payloads.get("model", "").lower()
+542:             omit_empty_param_field = "gemini" in model
+543:             tool_list = tools.get_func_desc_openai_style(
+544:                 omit_empty_parameter_field=omit_empty_param_field,
+545:             )
+546:             if tool_list:
+547:                 payloads["tools"] = tool_list
+548:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+549: 
+550:         # 不在默认参数中的参数放在 extra_body 中
+551:         extra_body = {}
+552:         to_del = []
+553:         for key in payloads:
+554:             if key not in self.default_params:
+555:                 extra_body[key] = payloads[key]
+556:                 to_del.append(key)
+557:         for key in to_del:
+558:             del payloads[key]
+559: 
+560:         # 读取并合并 custom_extra_body 配置
+561:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+562:         if isinstance(custom_extra_body, dict):
+563:             extra_body.update(custom_extra_body)
+564:         self._apply_provider_specific_request_overrides(payloads, extra_body)
+565: 
+566:         model = payloads.get("model", "").lower()
+567: 
+568:         self._sanitize_assistant_messages(payloads)
+569: 
+570:         completion = await retry_provider_request(
+571:             "OpenAI",
+572:             lambda: self.client.chat.completions.create(
+573:                 **payloads,
+574:                 stream=False,
+575:                 extra_body=extra_body,
+576:                 extra_headers=build_conversation_headers(conversation_id),
+577:             ),
+578:             max_attempts=request_max_retries,
+579:         )
+580: 
+581:         if not isinstance(completion, ChatCompletion):
+582:             raise Exception(
+583:                 f"API 返回的 completion 类型错误：{type(completion)}: {completion}。",
+584:             )
+585: 
+586:         logger.debug(f"completion: {completion}")
+587: 
+588:         llm_response = await self._parse_openai_completion(completion, tools)
+589: 
+590:         return llm_response
+591: 
+592:     async def _query_stream(
+593:         self,
+594:         payloads: dict,
+595:         tools: ToolSet | None,
+596:         *,
+597:         request_max_retries: int | None = None,
+598:         conversation_id: str | None = None,
+599:     ) -> AsyncGenerator[LLMResponse, None]:
+600:         """流式查询API，逐步返回结果"""
+601:         if tools:
+602:             model = payloads.get("model", "").lower()
+603:             omit_empty_param_field = "gemini" in model
+604:             tool_list = tools.get_func_desc_openai_style(
+605:                 omit_empty_parameter_field=omit_empty_param_field,
+606:             )
+607:             if tool_list:
+608:                 payloads["tools"] = tool_list
+609:                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+610: 
+611:         # 不在默认参数中的参数放在 extra_body 中
+612:         extra_body = {}
+613: 
+614:         # 读取并合并 custom_extra_body 配置
+615:         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+616:         if isinstance(custom_extra_body, dict):
+617:             extra_body.update(custom_extra_body)
+618: 
+619:         to_del = []
+620:         for key in payloads:
+621:             if key not in self.default_params:
+622:                 extra_body[key] = payloads[key]
+623:                 to_del.append(key)
+624:         for key in to_del:
+625:             del payloads[key]
+626:         self._apply_provider_specific_request_overrides(payloads, extra_body)
+627: 
+628:         self._sanitize_assistant_messages(payloads)
+629: 
+630:         stream = await retry_provider_request(
+631:             "OpenAI",
+632:             lambda: self.client.chat.completions.create(
+633:                 **payloads,
+634:                 stream=True,
+635:                 extra_body=extra_body,
+636:                 extra_headers=build_conversation_headers(conversation_id),
+637:                 stream_options={"include_usage": True},
+638:             ),
+639:             max_attempts=request_max_retries,
+640:         )
+641: 
+642:         llm_response = LLMResponse("assistant", is_chunk=True)
+643: 
+644:         state = ChatCompletionStreamState()
+645: 
+646:         async for chunk in stream:
+647:             choice = chunk.choices[0] if chunk.choices else None
+648:             delta = choice.delta if choice else None
+649: 
+650:             if delta and (dtcs := delta.tool_calls):
+651:                 for idx, tc in enumerate(dtcs):
+652:                     # siliconflow workaround
+653:                     if tc.function and tc.function.arguments:
+654:                         tc.type = "function"
+655:                     # Fix for #6661: Add missing 'index' field to tool_call deltas
+656:                     # Gemini and some OpenAI-compatible proxies omit this field
+657:                     if not hasattr(tc, "index") or tc.index is None:
+658:                         tc.index = idx
+659:             # 跳过 delta=None 的 chunk，避免 SDK 内部 _convert_initial_chunk_into_snapshot
+660:             # 第 747 行 choice.delta.to_dict() 抛出 NoneType 错误。
+661:             # refs: AstrBot#6689 / openai-python#5069 / #5047
+662:             # 例外：流末尾的 usage chunk（choices=[]，delta=None 但有 usage 数据）
+663:             # 需要传给 state，否则最终 completion 会丢失 usage 信息
+664:             if delta is not None or chunk.usage:
+665:                 try:
+666:                     state.handle_chunk(chunk)
+667:                 except Exception as e:
+668:                     logger.error("Saving chunk state error: " + str(e))
+669:             # logger.debug(f"chunk delta: {delta}")
+670:             # handle the content delta
+671:             reasoning = self._extract_reasoning_content(chunk)
+672:             _y = False
+673:             llm_response.id = chunk.id
+674:             llm_response.reasoning_content = None
+675:             llm_response.completion_text = ""
+676:             if reasoning is not None:
+677:                 llm_response.reasoning_content = reasoning
+678:                 _y = True
+679:             if delta and delta.content:
+680:                 # Don't strip streaming chunks to preserve spaces between words

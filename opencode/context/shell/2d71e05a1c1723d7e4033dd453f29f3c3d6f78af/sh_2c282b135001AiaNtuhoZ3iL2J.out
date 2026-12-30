@@ -1,0 +1,181 @@
+345:         try:
+346:             instances = list(self.context.platform_manager.platform_insts)
+347:         except Exception as exc:
+348:             self.logger.debug("获取平台实例失败: %s", exc)
+349:             return
+350:         for inst in instances:
+351:             if getattr(inst, "_watch_mode_owner", None) is self:
+352:                 continue
+353:             original = getattr(inst, "_watch_mode_original_send", None)
+354:             if original is None:
+355:                 original = inst.send_by_session
+356:                 try:
+357:                     inst._watch_mode_original_send = original
+358:                 except Exception as exc:
+359:                     self.logger.debug("保存原始发送方法失败: %s", exc)
+360: 
+361:             async def wrapped(session, message_chain, _orig=original):
+362:                 return await self._wrapped_send(session, message_chain, _orig)
+363: 
+364:             try:
+365:                 inst.send_by_session = wrapped
+366:                 inst._watch_mode_owner = self
+367:             except Exception as exc:
+368:                 self.logger.debug("包装平台发送方法失败: %s", exc)
+369: 
+370:     async def _wrapped_send(self, session, message_chain, original) -> None:
+371:         if not self._is_send_on(session) or message_chain is None:
+372:             return await original(session, message_chain)
+373: 
+374:         comps = self._components(message_chain)
+375:         key = str(session)
+376: 
+377:         # 图片/At 等非文本组件原样发送，不能只留下文字去渲染，否则卡图会丢失
+378:         if any(not isinstance(comp, Plain) for comp in comps):
+379:             await self._flush_key(key)
+380:             return await original(session, message_chain)
+381: 
+382:         texts = [comp.text for comp in comps if comp.text and comp.text.strip()]
+383:         if not texts:
+384:             await self._flush_key(key)
+385:             return await original(session, message_chain)
+386: 
+387:         # 阻塞式问题单独合并为图片；先冲刷已有文本，避免问题与普通回复混在一起。
+388:         if any(self._is_question_text(item) for item in texts):
+389:             await self._flush_key(key)
+390:             return await original(
+391:                 session, MessageChain(chain=self._question_chain(texts))
+392:             )
+393: 
+394:         self._pending.setdefault(key, []).extend(texts)
+395:         self._pending_sessions[key] = session
+396:         self._pending_orig[key] = original
+397: 
+398:         task = self._pending_tasks.pop(key, None)
+399:         if task is not None and not task.done():
+400:             task.cancel()
+401:         delay = max(0.2, float(self._cfg("flush_delay_seconds", 1.2)))
+402:         self._pending_tasks[key] = asyncio.create_task(self._flush_after(key, delay))
+403:         return None
+404: 
+405:     async def _flush_after(self, key: str, delay: float) -> None:
+406:         try:
+407:             await asyncio.sleep(delay)
+408:         except asyncio.CancelledError:
+409:             return
+410:         await self._flush_key(key)
+411: 
+412:     async def _flush_key(self, key: str) -> None:
+413:         texts = self._pending.pop(key, None)
+414:         session = self._pending_sessions.pop(key, None)
+415:         original = self._pending_orig.pop(key, None)
+416:         task = self._pending_tasks.pop(key, None)
+417:         if task is not None and task is not asyncio.current_task() and not task.done():
+418:             task.cancel()
+419:         if not texts or session is None or original is None:
+420:             return
+421: 
+422:         # 长文本按行拆成多张图：同一条消息里并列发送，每张保持清晰，绝不截断。
+423:         chunks = self._split_text_chunks("\n".join(texts))
+424:         chain = MessageChain(
+425:             chain=[
+426:                 Image.fromFileSystem(str(self._render(chunk))) for chunk in chunks
+427:             ]
+428:         )
+429:         try:
+430:             await original(session, chain)
+431:         except Exception as exc:
+432:             self.logger.warning("手表模式发送图片失败: %s", exc)
+433: 
+434:     # ---------- command ----------
+435: 
+436:     @filter.event_message_type(
+437:         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+438:     )
+439:     @filter.command("watch")
+440:     async def watch(self, event: AstrMessageEvent, args: GreedyStr):
+441:         if not self._allowed(event):
+442:             yield event.plain_result("你没有权限使用 #watch 命令。")
+443:             return
+444: 
+445:         raw = str(args or "").strip()
+446:         parts = raw.split(None, 1)
+447:         sub = parts[0].lower() if parts else ""
+448: 
+449:         if sub in {"help", "帮助", "?"}:
+450:             yield event.plain_result(HELP)
+451:             return
+452:         if sub in {"status", "状态"}:
+453:             key = self._session_key(event)
+454:             session_on = key in self._sessions_enabled()
+455:             yield event.plain_result(
+456:                 f"手表模式：全局{'开启' if self._on else '关闭'}，本会话{'开启' if session_on else '关闭'}（仅对本会话生效）\n{HELP}"
+457:             )
+458:             return
+459:         if sub in {"on", "开", "开启", "1", "true"}:
+460:             self._set_on(True)
+461:             key = self._session_key(event)
+462:             if key:
+463:                 self._set_session_enabled(key, True)
+464:             yield event.plain_result("手表模式已在本会话开启：纯文本回复将合并为横向 1:5 白底图片（其他会话不受影响）。")
+465:             return
+466:         if sub in {"off", "关", "关闭", "0", "false"}:
+467:             key = self._session_key(event)
+468:             if key:
+469:                 self._set_session_enabled(key, False)
+470:             yield event.plain_result("手表模式已在本会话关闭：回复恢复为纯文本。")
+471:             return
+472:         if raw and sub not in {"toggle", "切换"}:
+473:             yield event.plain_result(f"未知参数：{raw}\n{HELP}")
+474:             return
+475: 
+476:         # toggle：翻转当前会话的开关（全局保持开启）
+477:         self._set_on(True)
+478:         key = self._session_key(event)
+479:         if not key:
+480:             yield event.plain_result("无法识别当前会话，请明确使用 #watch on 或 #watch off。")
+481:             return
+482:         new_value = key not in self._sessions_enabled()
+483:         self._set_session_enabled(key, new_value)
+484:         yield event.plain_result(f"手表模式已在本会话{'开启' if new_value else '关闭'}。")
+485: 
+486:     # ---------- LLM tools ----------
+487: 
+488:     @llm_tool(name="watch_status")
+489:     async def tool_watch_status(self, event: AstrMessageEvent):
+490:         """查看手表模式当前开启还是关闭。"""
+491:         async for result in self.watch(event, GreedyStr("status")):
+492:             yield result
+493: 
+494:     @llm_tool(name="watch_on")
+495:     async def tool_watch_on(self, event: AstrMessageEvent):
+496:         """开启手表模式，把纯文本回复合并成白底图片。"""
+497:         async for result in self.watch(event, GreedyStr("on")):
+498:             yield result
+499: 
+500:     @llm_tool(name="watch_off")
+501:     async def tool_watch_off(self, event: AstrMessageEvent):
+502:         """关闭手表模式，恢复纯文本回复。"""
+503:         async for result in self.watch(event, GreedyStr("off")):
+504:             yield result
+505: 
+506:     @llm_tool(name="watch_toggle")
+507:     async def tool_watch_toggle(self, event: AstrMessageEvent):
+508:         """切换手表模式开关状态。"""
+509:         async for result in self.watch(event, GreedyStr("")):
+510:             yield result
+511: 
+512:     @llm_tool(name="watch_help")
+513:     async def tool_watch_help(self, event: AstrMessageEvent):
+514:         """查看手表模式命令用法。"""
+515:         async for result in self.watch(event, GreedyStr("help")):
+516:             yield result
+517: 
+518:     async def stop(self) -> None:
+519:         for task in list(self._pending_tasks.values()):
+520:             if not task.done():
+521:                 task.cancel()
+522:         self._pending_tasks.clear()
+523:         self._pending.clear()
+524:         self._pending_sessions.clear()
+525:         self._pending_orig.clear()

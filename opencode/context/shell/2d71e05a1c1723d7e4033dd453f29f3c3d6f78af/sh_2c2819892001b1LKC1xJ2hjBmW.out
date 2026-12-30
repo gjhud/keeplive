@@ -1,0 +1,28 @@
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py 936 # 如果 LLM 响应错误，转换到错误状态
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\agent\runners\tool_loop_agent_runner.py 943 f"LLM 响应错误: {llm_resp.completion_text or '未知错误'}"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\respond\stage.py 238 f"Prepare to send - {event.get_sender_name()}/{event.get_sender_id()}: {event._outline_chain(result.chain)}",
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\respond\stage.py 283 fragment = event._outline_chain(chain.chain)
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py 196 def _outline_chain(self, chain: list[BaseMessageComponent] | None) -> str:
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py 205 parts.append("[图片]")
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py 228 除了文本消息外，其他消息类型会被转换为对应的占位符。如图片消息会被转换为 [图片]。
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py 230 return self._outline_chain(getattr(self.message_obj, "message", None))
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\astr_message_event.py 595 message=self._outline_chain(message.chain),
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\misskey\misskey_utils.py 121 return "[图片]"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\slack\slack_event.py 301 parts.append(" [图片] ")
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\wecom\wecom_adapter.py 414 abm.message_str = "[图片]"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 1190 text_parts.append("[图片]")
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\weixin_oc\weixin_oc_event.py 45 return "[图片]"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 449 abm.message_str = "[图片]"
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\entities.py 306 content_blocks.append({"type": "text", "text": "[图片]"})
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\sources\openai_source.py 1370 new_content = [{"type": "text", "text": "[图片]"}]
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py 705 message=event._outline_chain(message_chain.chain),
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\quoted_message\chain_parser.py 257 cleaned = text_content.strip().replace("[图片]", "").strip()
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\forward.py 70 return "[图片]"
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\media.py 39 return "[图片]"
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\media.py 42 return "[图片]"
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\media.py 59 return "[图片]"
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\media.py 156 if block.kind == "image" and block.text in {"", "[图片]"}:
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\render.py 45 return Block(kind="image", text="[图片]", meta={"url": url})
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\perception\service.py 292 if text and text != "[图片]":
+C:\Users\Administrator\Documents\默认项目\data\plugins\astrbot_plugin_congling\tests\test_core.py 102 self.assertIn("[图片]", text)
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 2923 [图片]@name 来自CIA的特工朋友们搞到了一些加密情报，但是这玩意儿加密的有点…你自己看罢

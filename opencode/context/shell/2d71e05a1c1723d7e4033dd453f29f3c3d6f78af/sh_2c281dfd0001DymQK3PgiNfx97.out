@@ -1,0 +1,88 @@
+astrbot_plugin_congling\admin\welcome.py 327 from astrbot.api.message_components import Image
+astrbot_plugin_congling\admin\welcome.py 329 parts.append(Image(file=card))
+astrbot_plugin_congling\commands\handlers.py 81 # 空间模式 + 表情包库：这两个决定「她能不能发、能不能配图」，
+astrbot_plugin_congling\commands\handlers.py 89 sticker = qq.get("sticker") or {}
+astrbot_plugin_congling\commands\handlers.py 90 if sticker.get("text"):
+astrbot_plugin_congling\commands\handlers.py 91 lines.append(str(sticker["text"]))
+astrbot_plugin_congling\core\config.py 44 "sticker_enabled": True,
+astrbot_plugin_congling\core\config.py 282 "use_sticker": False,
+astrbot_plugin_congling\core\contracts.py 75 kind: str = "text"  # text/image/voice/video/file/forward/quote/card/at/face/poke/location/redpacket
+astrbot_plugin_congling\core\contracts.py 182 sticker_tag: str | None = None
+astrbot_plugin_congling\core\log.py 84 "sticker": plan.sticker_tag,
+astrbot_plugin_congling\core\modelhub.py 26 "vision": "看图、表情包内容",
+astrbot_plugin_congling\core\paths.py 77 """图库目录：生活图 / 表情存在这里，跟头像分开放，免得混成一坨。"""
+astrbot_plugin_congling\core\probe.py 26 "astrbot_plugin_stealer": ("sticker",),
+astrbot_plugin_congling\core\probe.py 190 "sticker": self.has_capability("sticker"),
+astrbot_plugin_congling\core\reconciler.py 206 "name": "表情包小偷",
+astrbot_plugin_congling\core\reconciler.py 209 "desc": "表情包库。本插件不重复建库，直接从它那儿取图。",
+astrbot_plugin_congling\core\reconciler.py 210 "gives": ["表情包素材与检索"],
+astrbot_plugin_congling\core\reconciler.py 370 "desc": "分句 / 延时 / 引用 / 表情",
+astrbot_plugin_congling\core\reconciler.py 833 "text": "鱼的主动消息不会走这边的守卫，句末句号和表情会和回复不一致",
+astrbot_plugin_congling\core\rhythm.py 44 sticker_tag: str | None = None,
+astrbot_plugin_congling\core\rhythm.py 84 sticker_tag=sticker_tag,
+astrbot_plugin_congling\perception\forward.py 71 if seg_type == "face":
+astrbot_plugin_congling\perception\forward.py 72 return "[表情]"
+astrbot_plugin_congling\perception\forward.py 73 if seg_type == "mface":
+astrbot_plugin_congling\perception\forward.py 74 return f"[表情 {data.get('summary') or ''}]".strip()
+astrbot_plugin_congling\perception\media.py 17 "若是表情包/梗图，说明它的情绪和梗；若是截图，说明是什么界面。"
+astrbot_plugin_congling\perception\render.py 40 face_id = str(_get(comp, "id", default="") or "")
+astrbot_plugin_congling\perception\render.py 41 return Block(kind="face", text="[表情]", meta={"id": face_id})
+astrbot_plugin_congling\perception\render.py 80 return Block(kind="face", text="[猜拳]")
+astrbot_plugin_congling\perception\render.py 83 return Block(kind="face", text="[骰子]")
+astrbot_plugin_congling\qqext\avatar_pool.py 14 - meme    表情，说说配图用（多从表情包小偷的索引现取，一般不入库）
+astrbot_plugin_congling\qqext\avatar_pool.py 52 """生活图/表情各自的上限。跟头像分开算，否则图一多头像先被挤掉。"""
+astrbot_plugin_congling\qqext\avatar_pool.py 240 """按 kind 分别裁剪：头像、生活图、表情各有各的上限。"""
+astrbot_plugin_congling\qqext\avatar_pool.py 274 kind 默认 avatar。**换脸只能从头像里挑**，生活图和表情图绝不能顶上，
+astrbot_plugin_congling\qqext\avatar_pool.py 324 # 写死 avatar：换脸这件事只认头像，生活图和表情图不许顶上来
+astrbot_plugin_congling\qqext\qzone.py 72 # 中文情绪词 → 表情包库的分类名。表情包的 desc 是中文描述、category 是英文，
+astrbot_plugin_congling\qqext\qzone.py 96 """从正文里抠出情绪词，给表情包库检索用。
+astrbot_plugin_congling\qqext\qzone.py 927 """按正文的情绪挑一张表情包，传上图床，返回能直接塞进 publish 的 images。
+astrbot_plugin_congling\qqext\qzone.py 934 sticker = getattr(qqext, "sticker", None) if qqext is not None else None
+astrbot_plugin_congling\qqext\qzone.py 935 if sticker is None:
+astrbot_plugin_congling\qqext\qzone.py 942 picked = await sticker.pick_bytes(moods)
+astrbot_plugin_congling\qqext\qzone.py 944 logger.debug(f"[congling] 挑表情包失败: {exc!r}")
+astrbot_plugin_congling\qqext\qzone.py 954 logger.debug(f"[congling] 表情包上传失败: {exc!r}")
+astrbot_plugin_congling\qqext\qzone.py 958 logger.info(f"[congling] 说说配图：{moods[0]} → 一张表情包")
+astrbot_plugin_congling\qqext\service.py 19 from .sticker_bridge import StickerBridge
+astrbot_plugin_congling\qqext\service.py 31 self.sticker = StickerBridge(plugin)
+astrbot_plugin_congling\qqext\service.py 145 # 模式 + 表情包库：这两个是「空间能不能用」的第一现场，
+astrbot_plugin_congling\qqext\service.py 155 sticker: dict[str, Any] = {}
+astrbot_plugin_congling\qqext\service.py 157 sticker = await self.sticker.scan(force=False)
+astrbot_plugin_congling\qqext\service.py 158 sticker["text"] = StickerBridge.describe(sticker)
+astrbot_plugin_congling\qqext\service.py 160 sticker = {"state": "error", "error": repr(exc)[:120],
+astrbot_plugin_congling\qqext\service.py 165 "sticker": sticker,
+astrbot_plugin_congling\qqext\sticker_bridge.py 1 """表情包桥：从「表情包小偷」的库里按情绪取一张图。
+astrbot_plugin_congling\qqext\sticker_bridge.py 34 RECENT_KEY = "qzone:sticker_recent"
+astrbot_plugin_congling\qqext\sticker_bridge.py 115 self._last_error = "没找到表情包库（表情包小偷没装或没启用）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 135 self._last_error = f"读表情包库失败: {exc!r}"[:160]
+astrbot_plugin_congling\qqext\sticker_bridge.py 217 result["error"] = "表情包小偷装了但被停用"
+astrbot_plugin_congling\qqext\sticker_bridge.py 220 result["error"] = "表情包小偷在跑，但库文件还没生成"
+astrbot_plugin_congling\qqext\sticker_bridge.py 230 return f"表情包库 · 已连接（{count} 张 / {cats} 类）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 232 return "表情包库 · 空库（还没偷到图）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 234 return "表情包库 · 未连接（没装表情包小偷）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 236 return "表情包库 · 未连接（表情包小偷已停用）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 238 return "表情包库 · 未连接（库文件还没生成）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 239 return f"表情包库 · 读取失败（{state.get('error') or '原因不明'}）"
+astrbot_plugin_congling\qqext\sticker_bridge.py 363 logger.debug(f"[congling] 读表情包文件失败: {exc!r}")
+astrbot_plugin_congling\tests\test_qzone_post_image.py 4 正文里没有情绪词就不配；表情包库没连上、没匹到、上传失败，一律退回纯文本。
+astrbot_plugin_congling\tests\test_qzone_post_image.py 52 def __init__(self, sticker):
+astrbot_plugin_congling\tests\test_qzone_post_image.py 53 self.sticker = sticker
+astrbot_plugin_congling\tests\test_qzone_post_image.py 57 def __init__(self, sticker=None, **kv):
+astrbot_plugin_congling\tests\test_qzone_post_image.py 59 self.qqext = FakeQQExt(sticker)
+astrbot_plugin_congling\tests\test_qzone_post_image.py 135 sticker = FakeSticker()
+astrbot_plugin_congling\tests\test_qzone_post_image.py 136 bridge = make_bridge(FakePlugin(sticker))
+astrbot_plugin_congling\tests\test_qzone_post_image.py 141 self.assertTrue(sticker.calls, "没去表情包库挑")
+astrbot_plugin_congling\tests\test_qzone_post_image.py 144 sticker = FakeSticker()
+astrbot_plugin_congling\tests\test_qzone_post_image.py 145 bridge = make_bridge(FakePlugin(sticker))
+astrbot_plugin_congling\tests\test_qzone_post_image.py 148 self.assertEqual(sticker.calls, [], "没情绪词却去挑图了")
+astrbot_plugin_congling\tests\test_qzone_post_image.py 151 sticker = FakeSticker()
+astrbot_plugin_congling\tests\test_qzone_post_image.py 152 bridge = make_bridge(FakePlugin(sticker, **{"qq_extra.qzone_image_from_meme": False}))
+astrbot_plugin_congling\tests\test_qzone_post_image.py 155 self.assertEqual(sticker.calls, [])
+astrbot_plugin_congling\tests\test_qzone_post_image.py 157 def test_skips_when_sticker_missing(self):
+astrbot_plugin_congling\tests\test_qzone_post_image.py 162 sticker = FakeSticker(pick=None)
+astrbot_plugin_congling\tests\test_qzone_post_image.py 163 bridge = make_bridge(FakePlugin(sticker))
+astrbot_plugin_congling\tests\test_qzone_post_image.py 167 sticker = FakeSticker()
+astrbot_plugin_congling\tests\test_qzone_post_image.py 168 bridge = make_bridge(FakePlugin(sticker))
+astrbot_plugin_congling\tests\test_qzone_tools.py 260 def test_delete_surfaces_refusal_reason(self):
+astrbot_plugin_congling\tests\test_sticker_bridge.py 1 """表情包桥：六种状态 + 按情绪取图。
+astrbot_plugin_congling\tests\test_sticker_bridge.py 19 from astrbot_plugin_congling.qqext.sticker_bridge import StickerBridge  # noqa: E402

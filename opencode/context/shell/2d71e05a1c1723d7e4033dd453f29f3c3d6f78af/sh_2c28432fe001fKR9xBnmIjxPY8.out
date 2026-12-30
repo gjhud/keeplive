@@ -1,0 +1,5 @@
+2026-12-29 23:56:14
+  File "<string>", line 1
+    import os,time; p=r'C:\Users\Administrator\Documents\默认项目\astrbot.log'; print('log size', os.path.getsize(p), 'mtime', time.strftime('%H:%M:%S', time.localtime(os.path.getmtime(p)))); d=r'C:\Users\Administrator\Documents\默认项目\data\temp\watchmode'; fs=sorted([(os.path.getmtime(os.path.join(d,f)), f) for f in os.listdir(d) if f.startswith('watch_')], reverse=True)[:5]; print('\n'.join(f'{time.strftime(" %H:%M:%S\,
+                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+SyntaxError: unterminated string literal (detected at line 1)

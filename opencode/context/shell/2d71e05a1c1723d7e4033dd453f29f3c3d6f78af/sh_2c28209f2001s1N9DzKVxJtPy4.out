@@ -1,0 +1,75 @@
+926:             yield await self._finalize_aborted_step()
+927:             return
+928: 
+929:         if not llm_resp_result:
+930:             return
+931: 
+932:         # 处理 LLM 响应
+933:         llm_resp = llm_resp_result
+934: 
+935:         if llm_resp.role == "err":
+936:             # 如果 LLM 响应错误，转换到错误状态
+937:             self.final_llm_resp = llm_resp
+938:             self.stats.end_time = time.time()
+939:             self._transition_state(AgentState.ERROR)
+940:             self._resolve_unconsumed_follow_ups()
+941:             custom_error_message = self._get_persona_custom_error_message()
+942:             error_text = custom_error_message or (
+943:                 f"LLM 响应错误: {llm_resp.completion_text or '未知错误'}"
+944:             )
+945:             yield AgentResponse(
+946:                 type="err",
+947:                 data=AgentResponseData(
+948:                     chain=MessageChain().message(error_text),
+949:                 ),
+950:             )
+951:             return
+952: 
+953:         if not llm_resp.tools_call_name:
+954:             if (
+955:                 self._should_retry_after_empty_tool_result(llm_resp)
+956:                 and self._empty_after_tool_retries < self.TOOL_RESULT_CONTINUATION_MAX_RETRIES
+957:             ):
+958:                 self._empty_after_tool_retries += 1
+959:                 logger.warning(
+960:                     "Tool results were returned but model produced no meaningful output; "
+961:                     f"triggering continuation retry {self._empty_after_tool_retries}/{self.TOOL_RESULT_CONTINUATION_MAX_RETRIES}."
+962:                 )
+963:                 # Keep the empty assistant turn for traceability, then ask model to continue.
+964:                 parts = []
+965:                 if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+966:                     parts.append(
+967:                         ThinkPart(
+968:                             think=llm_resp.reasoning_content or "",
+969:                             encrypted=llm_resp.reasoning_signature,
+970:                         )
+971:                     )
+972:                 if llm_resp.completion_text:
+973:                     parts.append(TextPart(text=llm_resp.completion_text))
+974:                 # Only echo the assistant turn when it carries content; an empty
+975:                 # assistant message can be rejected by some providers.
+976:                 if parts:
+977:                     self.run_context.messages.append(
+978:                         Message(role="assistant", content=parts)
+979:                     )
+980:                 self.run_context.messages.append(
+981:                     Message(
+982:                         role="user",
+983:                         content=[TextPart(text=self.TOOL_RESULT_CONTINUATION_PROMPT)],
+984:                     )
+985:                 )
+986:                 # Keep RUNNING state; step_until_done() will call step() again.
+987:                 return
+988:             self._last_tool_round_had_result = False
+989:             self._empty_after_tool_retries = 0
+990:             await self._complete_with_assistant_response(llm_resp)
+991:         else:
+992:             # Model produced tool calls; this is meaningful progress.
+993:             self._empty_after_tool_retries = 0
+994:             self._run_used_tools = True
+995: 
+996:         if llm_resp.reasoning_content:
+997:             yield AgentResponse(
+998:                 type="llm_result",
+999:                 data=AgentResponseData(
+1000:                     chain=MessageChain(type="reasoning").message(

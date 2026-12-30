@@ -1,0 +1,90 @@
+astrbot\core\core_lifecycle.py 299 self.dashboard_shutdown_event = asyncio.Event()
+astrbot\core\core_lifecycle.py 416 self.dashboard_shutdown_event.set()
+astrbot\core\core_lifecycle.py 447 self.dashboard_shutdown_event.set()
+astrbot\core\initial_loader.py 43 core_lifecycle.dashboard_shutdown_event,
+astrbot\core\platform\sources\aiocqhttp\aiocqhttp_platform_adapter.py 444 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\aiocqhttp\aiocqhttp_platform_adapter.py 448 if hasattr(self, "shutdown_event"):
+astrbot\core\platform\sources\aiocqhttp\aiocqhttp_platform_adapter.py 449 self.shutdown_event.set()
+astrbot\core\platform\sources\aiocqhttp\aiocqhttp_platform_adapter.py 486 await self.shutdown_event.wait()
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 128 self._shutdown_event = threading.Event()
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1098 self._shutdown_event.clear()
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1103 task.add_done_callback(lambda _: self._shutdown_event.set())
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1106 self._shutdown_event.set()
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1107 self._shutdown_event.wait()
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1126 # task 仍在运行，shutdown_event 被设置（正常关闭）
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1151 self._shutdown_event.set()
+astrbot\core\platform\sources\discord\discord_platform_adapter.py 69 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\discord\discord_platform_adapter.py 182 await self.shutdown_event.wait()
+astrbot\core\platform\sources\discord\discord_platform_adapter.py 507 self.shutdown_event.set()
+astrbot\core\platform\sources\line\line_adapter.py 107 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\line\line_adapter.py 145 await self.shutdown_event.wait()
+astrbot\core\platform\sources\line\line_adapter.py 148 self.shutdown_event.set()
+astrbot\core\platform\sources\qqofficial_webhook\qo_webhook_adapter.py 217 await self.webhook_helper.shutdown_event.wait()
+astrbot\core\platform\sources\qqofficial_webhook\qo_webhook_adapter.py 234 self.webhook_helper.shutdown_event.set()
+astrbot\core\platform\sources\qqofficial_webhook\qo_webhook_server.py 103 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\qqofficial_webhook\qo_webhook_server.py 268 await self.shutdown_event.wait()
+astrbot\core\platform\sources\slack\client.py 42 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\slack\client.py 142 await self.shutdown_event.wait()
+astrbot\core\platform\sources\slack\client.py 146 self.shutdown_event.set()
+astrbot\core\platform\sources\slack\slack_adapter.py 480 await self.webhook_client.shutdown_event.wait()
+astrbot\core\platform\sources\webchat\webchat_adapter.py 83 self._shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\webchat\webchat_adapter.py 233 bot = QueueListener(self._webchat_queue_mgr, callback, self._shutdown_event)
+astrbot\core\platform\sources\webchat\webchat_adapter.py 288 self._shutdown_event.set()
+astrbot\core\platform\sources\wecom\wecom_adapter.py 96 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\wecom\wecom_adapter.py 168 await self.shutdown_event.wait()
+astrbot\core\platform\sources\wecom\wecom_adapter.py 347 await self.server.shutdown_event.wait()
+astrbot\core\platform\sources\wecom\wecom_adapter.py 614 self.server.shutdown_event.set()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_adapter.py 155 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_adapter.py 788 self.shutdown_event.set()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 33 self._shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 46 while not self._shutdown_event.is_set():
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 54 if self._shutdown_event.is_set():
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 73 while not self._shutdown_event.is_set():
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 115 while not self._shutdown_event.is_set():
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 117 if self._shutdown_event.is_set():
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 245 self._shutdown_event.set()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_server.py 43 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_server.py 179 await self.shutdown_event.wait()
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_server.py 184 self.shutdown_event.set()
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 171 self._shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 334 bool(state.owners) and not self._shutdown_event.is_set()
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 353 if state is None or self._shutdown_event.is_set():
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 364 while not self._shutdown_event.is_set():
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 1628 if self._shutdown_event.is_set():
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 1756 while not self._shutdown_event.is_set():
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 1828 self._shutdown_event.set()
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 70 self.shutdown_event = asyncio.Event()
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 311 await self.shutdown_event.wait()
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 417 await self.server.shutdown_event.wait()
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 551 self.server.shutdown_event.set()
+astrbot\core\provider\func_tool_manager.py 71 shutdown_event: asyncio.Event
+astrbot\core\provider\func_tool_manager.py 584 shutdown_event = asyncio.Event()
+astrbot\core\provider\func_tool_manager.py 585 active_configs.append((name, cfg, shutdown_event))
+astrbot\core\provider\func_tool_manager.py 597 shutdown_event=shutdown_event,
+astrbot\core\provider\func_tool_manager.py 602 for (name, cfg, shutdown_event) in active_configs
+astrbot\core\provider\func_tool_manager.py 649 shutdown_event: asyncio.Event | None = None,
+astrbot\core\provider\func_tool_manager.py 666 if shutdown_event is None:
+astrbot\core\provider\func_tool_manager.py 667 shutdown_event = asyncio.Event()
+astrbot\core\provider\func_tool_manager.py 720 await shutdown_event.wait()
+astrbot\core\provider\func_tool_manager.py 749 shutdown_event=shutdown_event,
+astrbot\core\provider\func_tool_manager.py 791 runtime.shutdown_event.set()
+astrbot\core\provider\func_tool_manager.py 889 shutdown_event: asyncio.Event | None = None,
+astrbot\core\provider\func_tool_manager.py 897 shutdown_event: Event to signal when the MCP client should shut down.
+astrbot\core\provider\func_tool_manager.py 916 shutdown_event=shutdown_event,
+astrbot\core\provider\manager.py 886 async def reload(self, provider_config: dict) -> None:
+astrbot\core\utils\storage_cleaner.py 223 # after a configuration edit that has not restarted the core.
+astrbot\dashboard\server.py 268 shutdown_event: asyncio.Event,
+astrbot\dashboard\server.py 324 self.shutdown_event = shutdown_event
+astrbot\dashboard\server.py 734 await self.shutdown_event.wait()
+astrbot\dashboard\api\stats.py 179 @router.post("/system/restart")
+astrbot\dashboard\api\stats.py 184 return await _run(service.restart_core())
+astrbot\dashboard\api\stats.py 232 @legacy_router.post("/restart-core")
+astrbot\dashboard\api\stats.py 233 async def restart_dashboard_core(
+astrbot\dashboard\api\stats.py 237 return await _run(service.restart_core())
+astrbot\dashboard\services\config_service.py 1633 await self._reload_providers(affected_providers)
+astrbot\dashboard\services\config_service.py 2000 async def _reload_providers_for_source(self, source_id: str) -> None:
+astrbot\dashboard\services\config_service.py 2001 await self._reload_providers(
+astrbot\dashboard\services\config_service.py 2021 async def _reload_providers(self, providers: list[dict]) -> None:
+astrbot\dashboard\services\config_service.py 2022 reload_fn = getattr(self.provider_manager, "reload", None)
+astrbot\dashboard\services\config_service.py 2026 await run_maybe_async(lambda provider=provider: reload_fn(provider))
+astrbot\dashboard\services\stat_service.py 93 async def restart_core(self) -> None:

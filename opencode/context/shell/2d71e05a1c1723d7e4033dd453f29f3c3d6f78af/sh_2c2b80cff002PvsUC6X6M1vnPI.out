@@ -1,0 +1,94 @@
+1287:         request_max_retries: int | None = None,
+1288:         **kwargs,
+1289:     ) -> AsyncGenerator[LLMResponse, None]:
+1290:         """流式对话，与服务商交互并逐步返回结果"""
+1291:         conversation_id = kwargs.pop("conversation_id", None)
+1292:         payloads, context_query = await self._prepare_chat_payload(
+1293:             prompt,
+1294:             image_urls,
+1295:             audio_urls,
+1296:             contexts,
+1297:             system_prompt,
+1298:             tool_calls_result,
+1299:             model=model,
+1300:             **kwargs,
+1301:         )
+1302:         if func_tool and not func_tool.empty():
+1303:             payloads["tool_choice"] = tool_choice
+1304: 
+1305:         max_retries = 10
+1306:         available_api_keys = self.api_keys.copy()
+1307:         chosen_key = random.choice(available_api_keys)
+1308:         image_fallback_used = False
+1309: 
+1310:         last_exception = None
+1311:         retry_cnt = 0
+1312:         for retry_cnt in range(max_retries):
+1313:             try:
+1314:                 self.client.api_key = chosen_key
+1315:                 query_kwargs = {}
+1316:                 if conversation_id:
+1317:                     query_kwargs["conversation_id"] = conversation_id
+1318:                 async for response in self._query_stream(
+1319:                     payloads,
+1320:                     func_tool,
+1321:                     request_max_retries=request_max_retries,
+1322:                     **query_kwargs,
+1323:                 ):
+1324:                     yield response
+1325:                 break
+1326:             except Exception as e:
+1327:                 last_exception = e
+1328:                 (
+1329:                     success,
+1330:                     chosen_key,
+1331:                     available_api_keys,
+1332:                     payloads,
+1333:                     context_query,
+1334:                     func_tool,
+1335:                     image_fallback_used,
+1336:                 ) = await self._handle_api_error(
+1337:                     e,
+1338:                     payloads,
+1339:                     context_query,
+1340:                     func_tool,
+1341:                     chosen_key,
+1342:                     available_api_keys,
+1343:                     retry_cnt,
+1344:                     max_retries,
+1345:                     image_fallback_used=image_fallback_used,
+1346:                 )
+1347:                 if success:
+1348:                     break
+1349: 
+1350:         if retry_cnt == max_retries - 1:
+1351:             logger.error(f"API 调用失败，重试 {max_retries} 次仍然失败。")
+1352:             if last_exception is None:
+1353:                 raise Exception("未知错误")
+1354:             raise last_exception
+1355: 
+1356:     async def _remove_image_from_context(self, contexts: list):
+1357:         """从上下文中删除所有带有 image 的记录"""
+1358:         new_contexts = []
+1359: 
+1360:         for context in contexts:
+1361:             if "content" in context and isinstance(context["content"], list):
+1362:                 # continue
+1363:                 new_content = []
+1364:                 for item in context["content"]:
+1365:                     if isinstance(item, dict) and "image_url" in item:
+1366:                         continue
+1367:                     new_content.append(item)
+1368:                 if not new_content:
+1369:                     # 用户只发了图片
+1370:                     new_content = [{"type": "text", "text": "[图片]"}]
+1371:                 context["content"] = new_content
+1372:             new_contexts.append(context)
+1373:         return new_contexts
+1374: 
+1375:     def get_current_key(self) -> str:
+1376:         return self.client.api_key
+1377: 
+1378:     def get_keys(self) -> list[str]:
+1379:         return self.api_keys
+1380: 

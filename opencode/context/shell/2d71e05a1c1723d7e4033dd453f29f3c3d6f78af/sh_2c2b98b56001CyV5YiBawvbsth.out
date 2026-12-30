@@ -1,0 +1,80 @@
+390:         if self.temp_dir_cleaner:
+391:             await self.temp_dir_cleaner.stop()
+392: 
+393:         # 请求停止所有正在运行的异步任务
+394:         for task in self.curr_tasks:
+395:             task.cancel()
+396: 
+397:         if self.cron_manager:
+398:             await self.cron_manager.shutdown()
+399: 
+400:         await shutdown_local_booter()
+401: 
+402:         for plugin in self.plugin_manager.context.get_all_stars():
+403:             try:
+404:                 await self.plugin_manager._terminate_plugin(plugin)
+405:             except Exception as e:
+406:                 logger.warning(traceback.format_exc())
+407:                 logger.warning(
+408:                     f"插件 {plugin.name} 未被正常终止 {e!s}, 可能会导致资源泄露等问题。",
+409:                 )
+410: 
+411:         await self.provider_manager.terminate()
+412:         await self.platform_manager.terminate()
+413:         await self.kb_manager.terminate()
+414:         if sp.db_helper is self.db:
+415:             await sp.close()
+416:         self.dashboard_shutdown_event.set()
+417: 
+418:         # 再次遍历curr_tasks等待每个任务真正结束
+419:         for task in self.curr_tasks:
+420:             try:
+421:                 await task
+422:             except asyncio.CancelledError:
+423:                 pass
+424:             except Exception as e:
+425:                 logger.error(f"任务 {task.get_name()} 发生错误: {e}")
+426: 
+427:         # 释放数据库引擎连接池
+428:         from astrbot.core.utils.trace_store import close_trace_store
+429: 
+430:         await asyncio.to_thread(close_trace_store)
+431:         try:
+432:             await self.db.engine.dispose()
+433:         except Exception as e:
+434:             logger.warning(f"释放数据库引擎失败: {e}")
+435: 
+436:     async def restart(self) -> None:
+437:         """重启 AstrBot 核心生命周期管理类, 终止各个管理器并重新加载平台实例"""
+438:         await shutdown_local_booter()
+439:         await self.provider_manager.terminate()
+440:         await self.platform_manager.terminate()
+441:         await self.kb_manager.terminate()
+442:         from astrbot.core.utils.trace_store import close_trace_store
+443: 
+444:         await asyncio.to_thread(close_trace_store)
+445:         if sp.db_helper is self.db:
+446:             await sp.close()
+447:         self.dashboard_shutdown_event.set()
+448:         threading.Thread(
+449:             target=restart_process,
+450:             name="restart",
+451:             daemon=True,
+452:         ).start()
+453: 
+454:     def load_platform(self) -> list[asyncio.Task]:
+455:         """加载平台实例并返回所有平台实例的异步任务列表"""
+456:         tasks = []
+457:         platform_insts = self.platform_manager.get_insts()
+458:         for platform_inst in platform_insts:
+459:             tasks.append(
+460:                 asyncio.create_task(
+461:                     platform_inst.run(),
+462:                     name=f"{platform_inst.meta().id}({platform_inst.meta().name})",
+463:                 ),
+464:             )
+465:         return tasks
+466: 
+467:     async def load_pipeline_scheduler(self) -> dict[str, PipelineScheduler]:
+468:         """加载消息事件流水线调度器.
+469: 

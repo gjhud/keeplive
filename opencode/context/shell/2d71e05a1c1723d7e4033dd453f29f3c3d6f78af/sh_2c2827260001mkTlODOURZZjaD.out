@@ -1,0 +1,121 @@
+len 525
+241:             return chain
+242: 
+243:         texts = [
+244:             comp.text
+245:             for comp in comps
+246:             if isinstance(comp, Plain) and comp.text and comp.text.strip()
+247:         ]
+248:         if not texts:
+249:             return None
+250: 
+251:         # 阻塞式问题合并为一张不截断图片，只发图片。
+252:         if any(self._is_question_text(item) for item in texts):
+253:             return self._question_chain(texts)
+254: 
+255:         # 使用固定的本地图片
+256:         # 路径：data/plugins/watchmode/white_image.png
+257:         image_path = BASE_DIR / "plugins" / "watchmode" / "white_image.png"
+258:         
+259:         # 如果图片不存在，尝试使用之前的白底图片
+260:         if not image_path.exists():
+261:             image_path = self.image_dir / "white_image.png"
+262:             image_path.parent.mkdir(parents=True, exist_ok=True)
+263:             # 如果没有图片，就创建一个
+264:             if not image_path.exists():
+265:                 # 创建一个简单的白底图片
+266:                 from PIL import Image as PILImage
+267:                 img = PILImage.new("RGB", (1080, 1080), "white")
+268:                 img.save(image_path, format="PNG")
+269: 
+270:         # 返回包含图片和文本的新链（图片放在最后）
+271:         image = Image.fromFileSystem(str(image_path))
+272:         if isinstance(chain, list):
+273:             return chain + [image]
+274:         return chain.derive(comps + [image])
+275: 
+276:     # ---------- pipeline hook: LLM / plugin replies ----------
+277: 
+278:     @filter.on_decorating_result(priority=sys.maxsize)
+279:     async def intercept_result(self, event: AstrMessageEvent) -> None:
+280:         if not self._is_session_on(event):
+281:             return
+282:         result = event.get_result()
+283:         if result is None or not self._components(result):
+284:             return
+285:         # 长文本也由手表模式接管渲染，否则框架 t2i 会渲染出空白图，
+286:         # 且可能把原文和图片重复发两遍。
+287:         converted = self._to_image_chain(result)
+288:         if converted is None or converted is result:
+289:             return
+290:         new = MessageEventResult(chain=self._components(converted))
+291:         # 手表模式已接管渲染：关掉 t2i，禁止框架在钩子后再渲染一遍
+292:         new.use_t2i_ = False
+293:         for attr in (
+294:             "use_markdown_",
+295:             "type",
+296:             "result_type",
+297:             "result_content_type",
+298:         ):
+299:             setattr(new, attr, getattr(result, attr, None))
+300:         event.set_result(new)
+301: 
+302:     # ---------- direct sends: dashboard API / context.send_message ----------
+303: 
+304:     @filter.on_platform_loaded()
+305:     async def on_platform_loaded(self) -> None:
+306:         self._patch_platforms()
+307:         self._patch_event_sends()
+308: 
+309:     def _patch_event_sends(self) -> None:
+310:         """Cover plugins that call ``event.send()`` instead of yielding a result."""
+311:         classes = []
+312:         try:
+313:             from astrbot.core.platform.sources.qqofficial.qqofficial_message_event import (
+314:                 QQOfficialMessageEvent,
+315:             )
+316: 
+317:             classes.append(QQOfficialMessageEvent)
+318:         except Exception as exc:
+319:             self.logger.debug("无法加载 QQ 官方事件类: %s", exc)
+320:         for cls in classes:
+321:             if getattr(cls, "_watch_mode_owner", None) is self:
+322:                 continue
+323:             original = getattr(cls, "_watch_mode_original_send", None)
+324:             if original is None:
+325:                 original = cls.send
+326:                 try:
+327:                     cls._watch_mode_original_send = original
+328:                 except Exception as exc:
+329:                     self.logger.debug("保存事件发送方法失败: %s", exc)
+330: 
+331:             async def wrapped(self_event, message, _orig=original):
+332:                 if message is not None and self._is_session_on(self_event):
+333:                     converted = self._to_image_chain(message)
+334:                     if converted is not None:
+335:                         message = converted
+336:                 return await _orig(self_event, message)
+337: 
+338:             try:
+339:                 cls.send = wrapped
+340:                 cls._watch_mode_owner = self
+341:             except Exception as exc:
+342:                 self.logger.debug("包装事件发送方法失败: %s", exc)
+343: 
+344:     def _patch_platforms(self) -> None:
+345:         try:
+346:             instances = list(self.context.platform_manager.platform_insts)
+347:         except Exception as exc:
+348:             self.logger.debug("获取平台实例失败: %s", exc)
+349:             return
+350:         for inst in instances:
+351:             if getattr(inst, "_watch_mode_owner", None) is self:
+352:                 continue
+353:             original = getattr(inst, "_watch_mode_original_send", None)
+354:             if original is None:
+355:                 original = inst.send_by_session
+356:                 try:
+357:                     inst._watch_mode_original_send = original
+358:                 except Exception as exc:
+359:                     self.logger.debug("保存原始发送方法失败: %s", exc)
+360: 

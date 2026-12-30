@@ -1,0 +1,101 @@
+360: 
+361:                     content_typ = (
+362:                         ResultContentType.LLM_RESULT
+363:                         if resp.type == "llm_result"
+364:                         else ResultContentType.GENERAL_RESULT
+365:                     )
+366:                     astr_event.set_result(
+367:                         MessageEventResult(
+368:                             chain=resp.data["chain"].chain,
+369:                             result_content_type=content_typ,
+370:                         ),
+371:                     )
+372:                     yield resp.data["chain"]
+373:                     astr_event.clear_result()
+374:                 elif resp.type == "streaming_delta":
+375:                     chain = resp.data["chain"]
+376:                     if chain.type == "reasoning" and not show_reasoning:
+377:                         # display the reasoning content only when configured
+378:                         continue
+379:                     yield resp.data["chain"]  # MessageChain
+380: 
+381:             if can_buffer_llm_result and agent_runner.done():
+382:                 merged_chain = _merge_buffered_llm_chains(buffered_llm_chains)
+383:                 if merged_chain:
+384:                     astr_event.set_result(
+385:                         MessageEventResult(
+386:                             chain=merged_chain.chain,
+387:                             result_content_type=ResultContentType.LLM_RESULT,
+388:                         ),
+389:                     )
+390:                     yield merged_chain
+391:                     astr_event.clear_result()
+392: 
+393:             if not stop_watcher.done():
+394:                 stop_watcher.cancel()
+395:                 try:
+396:                     await stop_watcher
+397:                 except asyncio.CancelledError:
+398:                     pass
+399:             if agent_runner.done():
+400:                 if await _continue_after_silence_if_needed(
+401:                     agent_runner,
+402:                     astr_event,
+403:                     inbound_seq_at_start,
+404:                 ):
+405:                     continue
+406:                 break
+407: 
+408:         except Exception as e:
+409:             if "stop_watcher" in locals() and not stop_watcher.done():
+410:                 stop_watcher.cancel()
+411:                 try:
+412:                     await stop_watcher
+413:                 except asyncio.CancelledError:
+414:                     pass
+415:             logger.error(traceback.format_exc())
+416: 
+417:             custom_error_message = extract_persona_custom_error_message_from_event(
+418:                 astr_event
+419:             )
+420:             if custom_error_message:
+421:                 err_msg = custom_error_message
+422:             else:
+423:                 err_msg = (
+424:                     f"Error occurred during AI execution.\n"
+425:                     f"Error Type: {type(e).__name__}\n"
+426:                     f"Error Message: {str(e)}"
+427:                 )
+428: 
+429:             error_llm_response = LLMResponse(
+430:                 role="err",
+431:                 completion_text=err_msg,
+432:             )
+433:             try:
+434:                 await agent_runner.agent_hooks.on_agent_done(
+435:                     agent_runner.run_context, error_llm_response
+436:                 )
+437:             except Exception:
+438:                 logger.exception("Error in on_agent_done hook")
+439: 
+440:             if agent_runner.streaming:
+441:                 yield MessageChain().message(err_msg)
+442:             else:
+443:                 astr_event.set_result(MessageEventResult().message(err_msg))
+444:             return
+445: 
+446: 
+447: async def _watch_agent_stop_signal(agent_runner: AgentRunner, astr_event) -> None:
+448:     while not agent_runner.done():
+449:         if _should_stop_agent(astr_event):
+450:             agent_runner.request_stop()
+451:             return
+452:         await asyncio.sleep(0.5)
+453: 
+454: 
+455: async def run_live_agent(
+456:     agent_runner: AgentRunner,
+457:     tts_provider: TTSProvider | None = None,
+458:     max_step: int = 128,
+459:     show_tool_use: bool = True,
+460:     show_tool_call_result: bool = False,

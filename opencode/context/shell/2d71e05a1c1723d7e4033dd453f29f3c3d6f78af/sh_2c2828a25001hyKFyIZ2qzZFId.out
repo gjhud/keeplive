@@ -1,0 +1,240 @@
+1: """手表模式：把机器人/插件发出的纯文本合并渲染成一张横向 1:5 白底图片（高:长 = 1:5）。
+2: 
+3: 开关指令：``#watch``（切换）、``#watch on`` / ``#watch off`` / ``#watch status``。
+4: """
+5: 
+6: from __future__ import annotations
+7: 
+8: import asyncio
+9: import json
+10: import sys
+11: import time
+12: import uuid
+13: from pathlib import Path
+14: from typing import Any
+15: 
+16: from astrbot.api import llm_tool, logger
+17: from astrbot.api.event import AstrMessageEvent, MessageChain, MessageEventResult, filter
+18: from astrbot.api.message_components import Image, Plain
+19: from astrbot.api.star import Star, register
+20: from astrbot.core.star.filter.command import GreedyStr
+21: 
+22: from .render import render_text_image  # 暂时保留，但不会被使用
+23: 
+24: BASE_DIR = Path(__file__).resolve().parents[2]
+25: HELP = (
+26:     "手表模式：纯文本回复会合并为横向 1:5 白底图片（高:长 = 1:5）。\n"
+27:     "#watch          切换开/关\n"
+28:     "#watch on       开启\n"
+29:     "#watch off      关闭\n"
+30:     "#watch status   查看状态"
+31: )
+32: 
+33: 
+34: @register("watchmode", "OpenCode", "手表模式：拦截纯文本回复并合并为横向 1:5 白底图片", "1.0.0")
+35: class WatchModePlugin(Star):
+36:     def __init__(self, context, config=None):
+37:         super().__init__(context, config)
+38:         self.config = config or {}
+39:         self.data_dir = BASE_DIR / "plugin_data" / "watchmode"
+40:         self.image_dir = BASE_DIR / "temp" / "watchmode"
+41:         self.data_dir.mkdir(parents=True, exist_ok=True)
+42:         self.image_dir.mkdir(parents=True, exist_ok=True)
+43:         self.state_file = self.data_dir / "state.json"
+44:         self.state = self._load_state()
+45:         self._on = bool(
+46:             self.state.get("enabled", self.config.get("enabled_by_default", False))
+47:         )
+48: 
+49:         self._pending: dict[str, list[str]] = {}
+50:         self._pending_sessions: dict[str, Any] = {}
+51:         self._pending_orig: dict[str, Any] = {}
+52:         self._pending_tasks: dict[str, asyncio.Task] = {}
+53: 
+54:         self._patch_platforms()
+55:         self._patch_event_sends()
+56: 
+57:     # ---------- state ----------
+58: 
+59:     def _load_state(self) -> dict:
+60:         try:
+61:             data = json.loads(self.state_file.read_text(encoding="utf-8"))
+62:             return data if isinstance(data, dict) else {}
+63:         except Exception:
+64:             return {}
+65: 
+66:     def _save_state(self) -> None:
+67:         try:
+68:             self.state_file.write_text(
+69:                 json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8"
+70:             )
+71:         except Exception as exc:
+72:             self.logger.warning("保存手表模式状态失败: %s", exc)
+73: 
+74:     def _is_on(self) -> bool:
+75:         return self._on
+76: 
+77:     def _session_key(self, event: AstrMessageEvent) -> str:
+78:         """会话标识：优先 unified_msg_origin，取不到则退平台+会话id。"""
+79:         try:
+80:             umo = str(getattr(event, "unified_msg_origin", "") or "")
+81:             if umo:
+82:                 return umo
+83:         except Exception:
+84:             pass
+85:         try:
+86:             plat = str(event.get_platform_name() or "")
+87:             sid = str(event.get_session_id() or "")
+88:             if plat and sid:
+89:                 return f"{plat}:{sid}"
+90:         except Exception:
+91:             pass
+92:         return ""
+93: 
+94:     def _sessions_enabled(self) -> set:
+95:         data = self.state.get("enabled_sessions")
+96:         return {str(x) for x in data} if isinstance(data, list) else set()
+97: 
+98:     def _set_session_enabled(self, key: str, value: bool) -> None:
+99:         sessions = self._sessions_enabled()
+100:         if value:
+101:             sessions.add(key)
+102:         else:
+103:             sessions.discard(key)
+104:         self.state["enabled_sessions"] = sorted(sessions)
+105:         self._save_state()
+106: 
+107:     def _is_session_on(self, event: AstrMessageEvent) -> bool:
+108:         """拦截只对发过 #watch on 的会话生效：全局开关 + 会话开关双闸。"""
+109:         if not self._on:
+110:             return False
+111:         key = self._session_key(event)
+112:         if not key:
+113:             return False
+114:         return key in self._sessions_enabled()
+115: 
+116:     def _is_send_on(self, session) -> bool:
+117:         """直接发送路径（platform send_by_session）：按会话 key 查会话开关。"""
+118:         if not self._on:
+119:             return False
+120:         key = str(session)
+121:         return key in self._sessions_enabled()
+122: 
+123:     def _question_prefixes(self) -> tuple:
+124:         values = self.config.get("question_prefixes")
+125:         if not isinstance(values, list) or not values:
+126:             values = ["【需答复】"]
+127:         return tuple(str(value) for value in values if value)
+128: 
+129:     def _is_question_text(self, text: str) -> bool:
+130:         """阻塞式问题合并成一张不截断图片，方便集中查看并一次答复。"""
+131:         raw = (text or "").lstrip()
+132:         return bool(raw) and raw.startswith(self._question_prefixes())
+133: 
+134:     def _set_on(self, value: bool) -> None:
+135:         self._on = bool(value)
+136:         self.state["enabled"] = self._on
+137:         self.state["updated_at"] = int(time.time())
+138:         self._save_state()
+139: 
+140:     def _allowed(self, event: AstrMessageEvent) -> bool:
+141:         allowed = self.config.get("allowed_senders") or []
+142:         if not isinstance(allowed, list):
+143:             return True
+144:         allowed = {str(item) for item in allowed}
+145:         if not allowed:
+146:             return True
+147:         try:
+148:             return str(event.get_sender_id() or "") in allowed
+149:         except Exception:
+150:             return False
+151: 
+152:     # ---------- rendering ----------
+153: 
+154:     def _cfg(self, key: str, default):
+155:         value = self.config.get(key, default)
+156:         return default if value is None else value
+157: 
+158:     @staticmethod
+159:     def _components(chain) -> list:
+160:         """AstrBot 的 chain_result() 给的是 list，不是 MessageChain。"""
+161:         if isinstance(chain, list):
+162:             return chain
+163:         return list(getattr(chain, "chain", None) or [])
+164: 
+165:     def _render(self, text: str) -> Path:
+166:         filename = f"watch_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}.png"
+167:         path = self.image_dir / filename
+168:         render_text_image(
+169:             text,
+170:             path,
+171:             size=int(self._cfg("image_size", 1080)),
+172:             font_size=int(self._cfg("font_size", 36)),
+173:             min_font_size=int(self._cfg("min_font_size", 16)),
+174:             margin=int(self._cfg("margin", 64)),
+175:             line_spacing=float(self._cfg("line_spacing", 1.4)),
+176:             font_path=str(self._cfg("font_path", "") or ""),
+177:             allow_grow=bool(self._cfg("allow_grow", True)),
+178:         )
+179:         self._prune_images()
+180:         return path
+181: 
+182:     def _split_text_chunks(self, text: str) -> list[str]:
+183:         """Split long text into page chunks so every image stays legible.
+184: 
+185:         Splitting happens only on existing line boundaries: no character is
+186:         dropped, reordered or rewritten. ``max_lines_per_image`` controls the
+187:         page length; a value <= 0 disables splitting and keeps the old single
+188:         tall image behaviour.
+189:         """
+190:         try:
+191:             limit = int(self._cfg("max_lines_per_image", 12))
+192:         except (TypeError, ValueError):
+193:             limit = 12
+194:         lines = str(text or "").splitlines() or [""]
+195:         if limit <= 0 or len(lines) <= limit:
+196:             return ["\n".join(lines)]
+197:         return [
+198:             "\n".join(lines[start : start + limit])
+199:             for start in range(0, len(lines), limit)
+200:         ]
+201: 
+202:     def _render_question(self, text: str) -> Path:
+203:         """问题单独渲染：画布自动增高，尾部绝不截断。"""
+204:         filename = f"watch_q_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}.png"
+205:         path = self.image_dir / filename
+206:         render_text_image(
+207:             text,
+208:             path,
+209:             size=int(self._cfg("question_image_size", 720)),
+210:             font_size=int(self._cfg("question_font_size", 32)),
+211:             min_font_size=int(self._cfg("question_min_font_size", 14)),
+212:             margin=int(self._cfg("question_margin", 48)),
+213:             line_spacing=float(self._cfg("question_line_spacing", 1.5)),
+214:             font_path=str(self._cfg("font_path", "") or ""),
+215:             allow_grow=True,
+216:         )
+217:         self._prune_images()
+218:         return path
+219: 
+220:     def _question_chain(self, texts: list):
+221:         return [Image.fromFileSystem(str(self._render_question("\n".join(texts))))]
+222: 
+223:     def _prune_images(self, keep: int = 80) -> None:
+224:         try:
+225:             files = sorted(
+226:                 self.image_dir.glob("watch_*.png"),
+227:                 key=lambda p: p.stat().st_mtime,
+228:                 reverse=True,
+229:             )
+230:             for old in files[keep:]:
+231:                 old.unlink(missing_ok=True)
+232:         except Exception as exc:
+233:             self.logger.debug("清理手表模式图片失败: %s", exc)
+234: 
+235:     def _to_image_chain(self, chain):
+236:         """纯文本追加白底图片；已有图片或非文本组件则原样发送。"""
+237:         comps = self._components(chain)
+238: 
+239:         # 含图片或其他组件的消息（如 kards s 的卡图网格）必须原样保留
+240:         if any(not isinstance(comp, Plain) for comp in comps):

@@ -1,0 +1,31 @@
+current log lines 228
+183: [00:59:02.305] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你继续，
+185: [00:59:33.390] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 好，继续。按你说的三列来：左放需识别的图、中间进度条展示识别时间、右侧最后展示结果。
+199: [00:59:58.335] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 语法OK。715行。先做一次渲染验证，只跑前 2 页（页1 图片缩放 + 页2"它，可以"），用低帧率快速确认。但 SS=2.0 全分辨率渲染慢，我先用一个小改动临时降低 SS 测试？不行，改 SS 会影响字号换算。 更好的办法：直接跑前 3 页，SS=2.0，看耗时和结果。但全分辨率 3840x2160 渲染每帧可能 100ms+，页1有流式+图片缩放，页数少应该几分钟内完成。先备份当前 
+206: [01:00:07.811] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 备份好了。现在跑前3页测试（页1 图片缩放 + 页2"它，可以" + 页3），用后台会话，避免杀进程。注意不要中断它。 [图片]
+210: [01:00:25.984] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 渲染启动，后台跑。等它出结果，轮询会话 [图片]
+214: [01:01:33.618] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [引用消息(: @qq_official你继续，)] 还在跑。页1图片缩放动画较长（放大4s+缩回1s），页2流式，页3流式，SS=2.0 全分辨率慢。继续等 [图片]
+217: [01:03:03.736] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 嗯
+218: [01:03:03.817] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+219: [01:03:35.472] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+224: [01:03:47.133] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 嗯，继续等渲染。页1 的图片缩放动画用了大量帧（放大20帧+hold4s×24+back24帧 ≈ 140帧），加上 SS=2.0 全分辨率，页1就要好一阵。继续轮询 [图片]
+227: [01:03:49.007] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 分析模型一会能用一会429的现象的产生原因
+228: [01:03:49.134] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+
+== old export 22:45-23:50 key log context around 429/errors ==
+exists True
+2887: [23:40:33.768] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 页8数据已改。id7 还在（原卡牌框占位），我加进度条时把 id7 留着了——它本来是卡牌外围框。现在 id9 卡牌移到新位置，id7 的框位置不对。我需要处理 id7。 看 id7 位置：x=7112000 y=3683000 cx=4267200 cy=2159000，是个roundRect 边框。原在页面右下。现在卡牌 id9 移到 x=8940800 y=2286000。
+2891: [23:40:38.196] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API 调用过于频繁，尝试使用其他 Key 重试。当前 Key: sk-reDAbrIE7
+2892: [23:40:39.214] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+3120: [23:40:39.653] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+3121: [23:40:40.521] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Error code: 404 - model is not found
+3349: [23:40:40.625] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM 响应错误: All chat models failed: NotFoundError: Error code: 404 - model is not found [图片]
+3351: [23:46:32.056] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 。
+3352: [23:46:59.507] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 句号收到，页8布局我自己定——按你原话「左放识别图、中间进度条、右展示结果」，就是三列。我不再纠结，直接推进。
+3363: [23:47:11.594] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API 调用过于频繁，尝试使用其他 Key 重试。当前 Key: sk-reDAbrIE7
+3364: [23:47:12.606] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+3592: [23:47:12.649] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:597]: Switched from openai-responses_1/sensenova-6.8-flash-lite to fallback chat provider: openai-responses_1/sensenova-6.8-flash
+3593: [23:47:13.262] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash request error: Error code: 404 - model is not found
+3821: [23:47:13.302] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM 响应错误: All chat models failed: NotFoundError: Error code: 404 - model is not found [图片]
+3822: [23:50:02.425] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 看看astrbot又在抽什么疯
+3823: [23:50:02.514] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]

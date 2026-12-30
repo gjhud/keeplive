@@ -1,0 +1,3 @@
+{'provider': 'openai', 'type': 'openai_responses', 'provider_type': 'chat_completion', 'key': '***', 'api_base': 'https://discovery-api.intern-ai.org.cn/v1', 'timeout': 120, 'proxy': '', 'custom_headers': {}, 'id': 'openai-responses', 'enable': True}
+{'provider': 'openai', 'type': 'openai_responses', 'provider_type': 'chat_completion', 'key': '***', 'api_base': 'https://token.sensenova.cn/v1/', 'timeout': 300, 'proxy': '', 'custom_headers': {}, 'id': 'openai-responses_1', 'enable': True}
+{'provider': 'zhipu', 'type': 'zhipu_chat_completion', 'provider_type': 'chat_completion', 'key': '***', 'api_base': 'https://open.bigmodel.cn/api/paas/v4', 'timeout': 120, 'proxy': '', 'custom_headers': {}, 'id': 'zhipu', 'enable': True}

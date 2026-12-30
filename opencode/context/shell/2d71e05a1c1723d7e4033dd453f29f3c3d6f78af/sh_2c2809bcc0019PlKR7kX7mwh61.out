@@ -1,0 +1,131 @@
+pipeline\respond\stage.py:210:         ):
+pipeline\respond\stage.py:211:             # 空消息链没有任何可发内容，直接返回，不打日志、也不触�?after_message_sent
+pipeline\respond\stage.py:212:             return
+pipeline\respond\stage.py:213:         sent_plain_texts = event.get_extra(
+pipeline\respond\stage.py:214:             "_send_message_to_user_current_session_plain_texts",
+pipeline\respond\stage.py:215:             [],
+pipeline\respond\stage.py:216:         )
+pipeline\respond\stage.py:217:         result_plain_text = result.get_plain_text().strip()
+pipeline\respond\stage.py:218:         if (
+pipeline\respond\stage.py:219:             result_plain_text
+pipeline\respond\stage.py:220:             and isinstance(sent_plain_texts, list)
+pipeline\respond\stage.py:221:             and result_plain_text in sent_plain_texts
+pipeline\respond\stage.py:222:             and all(
+pipeline\respond\stage.py:223:                 comp.type
+pipeline\respond\stage.py:224:                 in {
+pipeline\respond\stage.py:225:                     ComponentType.Plain,
+pipeline\respond\stage.py:226:                     ComponentType.Reply,
+pipeline\respond\stage.py:227:                     ComponentType.At,
+pipeline\respond\stage.py:228:                 }
+pipeline\respond\stage.py:229:                 for comp in result.chain
+pipeline\respond\stage.py:230:             )
+pipeline\respond\stage.py:231:         ):
+pipeline\respond\stage.py:232:             logger.info(
+pipeline\respond\stage.py:233:                 "send_message_to_user already delivered the same text in this session, skip respond stage to avoid duplicate reply.",
+pipeline\respond\stage.py:234:             )
+pipeline\respond\stage.py:235:             return
+pipeline\respond\stage.py:236: 
+pipeline\respond\stage.py:237:         logger.info(
+pipeline\respond\stage.py:238:             f"Prepare to send - {event.get_sender_name()}/{event.get_sender_id()}: {event._outline_chain(result.chain)}",
+pipeline\respond\stage.py:239:             extra={"category": "user_chat"},
+pipeline\respond\stage.py:240:         )
+pipeline\respond\stage.py:241:         if result.result_content_type == ResultContentType.STREAMING_RESULT:
+pipeline\respond\stage.py:242:             if result.async_stream is None:
+pipeline\respond\stage.py:243:                 logger.warning("async_stream is empty; skipping delivery.")
+pipeline\respond\stage.py:244:                 return
+pipeline\respond\stage.py:245:             # 流式结果直接交付平台适配器处�?
+pipeline\respond\stage.py:246:             realtime_segmenting = (
+pipeline\respond\stage.py:247:                 self.config.get("provider_settings", {}).get(
+pipeline\respond\stage.py:248:                     "unsupported_streaming_strategy",
+pipeline\respond\stage.py:249:                     "realtime_segmenting",
+pipeline\respond\stage.py:250:                 )
+pipeline\respond\stage.py:251:                 == "realtime_segmenting"
+pipeline\respond\stage.py:252:             )
+pipeline\respond\stage.py:253:             logger.info(f"Applying streaming output ({event.get_platform_id()}).")
+pipeline\respond\stage.py:254:             stream = result.async_stream
+pipeline\respond\stage.py:255:             stream_outline: list[str] = []
+pipeline\respond\stage.py:256:             outline_bytes = 0
+pipeline\respond\stage.py:257:             outline_truncated = False
+pipeline\respond\stage.py:258: 
+pipeline\respond\stage.py:259:             async def traced_stream() -> AsyncGenerator[MessageChain, None]:
+pipeline\respond\stage.py:260:                 """Collect response outlines as the platform consumes the stream.
+pipeline\respond\stage.py:261: 
+pipeline\respond\stage.py:262:                 Yields:
+pipeline\respond\stage.py:263:                     Original message chunks for platform delivery.
+pipeline\respond\stage.py:264:                 """
+pipeline\respond\stage.py:265:                 nonlocal outline_bytes, outline_truncated
+pipeline\respond\stage.py:266:                 iterator = stream.__aiter__()
+pipeline\respond\stage.py:267:                 while True:
+pipeline\respond\stage.py:268:                     # Tool/plugin sends during generation are independent responses.
+pipeline\respond\stage.py:269:                     generation_token = streaming_response_event.set(None)
+pipeline\respond\stage.py:270:                     try:
+pipeline\respond\stage.py:271:                         chain = await iterator.__anext__()
+pipeline\respond\stage.py:272:                     except StopAsyncIteration:
+pipeline\respond\stage.py:273:                         break
+pipeline\respond\stage.py:274:                     finally:
+pipeline\respond\stage.py:275:                         streaming_response_event.reset(generation_token)
+pipeline\respond\stage.py:276:                     if chain.type not in {
+pipeline\respond\stage.py:277:                         "break",
+pipeline\respond\stage.py:278:                         "reasoning",
+pipeline\respond\stage.py:279:                         "audio_chunk",
+pipeline\respond\stage.py:280:                         "tool_call",
+pipeline\respond\stage.py:281:                         "agent_stats",
+pipeline\respond\stage.py:282:                     }:
+pipeline\respond\stage.py:283:                         fragment = event._outline_chain(chain.chain)
+pipeline\respond\stage.py:284:                         remaining = 4096 - outline_bytes
+pipeline\respond\stage.py:285:                         if remaining >= 16:
+pipeline\respond\stage.py:286:                             preview = bounded_text(fragment, remaining)
+pipeline\respond\stage.py:287:                             stream_outline.append(preview)
+pipeline\respond\stage.py:288:                             outline_bytes += len(preview.encode())
+pipeline\respond\stage.py:289:                             outline_truncated |= preview != fragment
+pipeline\respond\stage.py:290:                         elif fragment:
+pipeline\respond\stage.py:291:                             outline_truncated = True
+pipeline\respond\stage.py:292:                     yield chain
+pipeline\respond\stage.py:293: 
+pipeline\respond\stage.py:294:             # Adapter chunks and protocol closing frames share one final trace.
+pipeline\respond\stage.py:295:             stream_token = streaming_response_event.set(event)
+pipeline\respond\stage.py:296:             try:
+pipeline\respond\stage.py:297:                 await event.send_streaming(traced_stream(), realtime_segmenting)
+pipeline\respond\stage.py:298:             finally:
+pipeline\respond\stage.py:299:                 streaming_response_event.reset(stream_token)
+pipeline\respond\stage.py:300:             outline = "".join(stream_outline)
+pipeline\respond\stage.py:301:             if outline.strip():
+pipeline\respond\stage.py:302:                 event.trace.record(
+pipeline\respond\stage.py:303:                     "response_sent",
+pipeline\respond\stage.py:304:                     kind="response",
+pipeline\respond\stage.py:305:                     message=outline,
+pipeline\respond\stage.py:306:                     streaming=True,
+pipeline\respond\stage.py:307:                     **({"truncated": True} if outline_truncated else {}),
+pipeline\respond\stage.py:308:                 )
+pipeline\respond\stage.py:309:             return
+pipeline\respond\stage.py:310:         if len(result.chain) > 0:
+pipeline\respond\stage.py:311:             # 检查路径映�?
+pipeline\respond\stage.py:312:             if mappings := self.platform_settings.get("path_mapping", []):
+pipeline\respond\stage.py:313:                 for idx, component in enumerate(result.chain):
+pipeline\respond\stage.py:314:                     if isinstance(component, Comp.File) and component.file:
+pipeline\respond\stage.py:315:                         # 支持 File 消息段的路径映射�?
+pipeline\respond\stage.py:316:                         component.file = path_Mapping(mappings, component.file)
+pipeline\respond\stage.py:317:                         result.chain[idx] = component
+pipeline\respond\stage.py:318: 
+pipeline\respond\stage.py:319:             # 检查消息链是否为空
+pipeline\respond\stage.py:320:             try:
+pipeline\respond\stage.py:321:                 if await self._is_empty_message_chain(result.chain):
+pipeline\respond\stage.py:322:                     logger.info("The message is empty; skipping the respond stage.")
+pipeline\respond\stage.py:323:                     return
+pipeline\respond\stage.py:324:             except Exception as e:
+pipeline\respond\stage.py:325:                 logger.warning(f"Empty-content validation failed: {e}")
+pipeline\respond\stage.py:326: 
+pipeline\respond\stage.py:327:             # �?Plain 为空的消息段移除
+pipeline\respond\stage.py:328:             result.chain = [
+pipeline\respond\stage.py:329:                 comp
+pipeline\respond\stage.py:330:                 for comp in result.chain
+pipeline\respond\stage.py:331:                 if not (
+pipeline\respond\stage.py:332:                     isinstance(comp, Comp.Plain)
+pipeline\respond\stage.py:333:                     and (not comp.text or not comp.text.strip())
+pipeline\respond\stage.py:334:                 )
+pipeline\respond\stage.py:335:             ]
+pipeline\respond\stage.py:336: 
+pipeline\respond\stage.py:337:             # 发送消息链
+pipeline\respond\stage.py:338:             # Record 需要强制单独发�?
+pipeline\respond\stage.py:339:             need_separately = {ComponentType.Record}
+pipeline\respond\stage.py:340:             if self.is_seg_reply_required(event):

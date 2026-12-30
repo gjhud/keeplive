@@ -1,0 +1,6 @@
+PY_COMPILE_OK
+6.9 provider: {"id": "openai-responses_1/sensenova-6.9-flash", "enable": true, "provider_source_id": "openai-responses_1", "model": "sensenova-6.9-flash", "modalities": ["text", "image", "audio", "tool_use"], "custom_extra_body": {}, "max_context_tokens": 128000}
+6.8-flash still exists: False
+main keys: {'id': 'openai-responses_1/sensenova-6.8-flash-lite', 'model': 'sensenova-6.8-flash-lite', 'rate_limit_retries': 3, 'rate_limit_retry_delay': 20}
+fallback: ['openai-responses_1/sensenova-6.9-flash']
+CONFIG_OK

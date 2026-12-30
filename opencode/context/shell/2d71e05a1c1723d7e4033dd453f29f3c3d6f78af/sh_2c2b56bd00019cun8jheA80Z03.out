@@ -1,0 +1,100 @@
+
+===== core\astr_main_agent.py =====
+230 fallback_max_context_tokens: int = 128000
+231 """Fallback max context tokens. When max_context_tokens is 0 and the model is not in LLM_METADATAS, use this value."""
+242 fallback_provider_ids: list[str] = field(default_factory=list)
+243 request_max_retries: int = 5
+246 max_quoted_fallback_images: int = 20
+247 """Maximum number of images injected from quoted-message fallback extraction."""
+439 fallback_root = (
+444 return fallback_root
+448 return fallback_root
+1350 event: Optional event used for session-specific fallback selection.
+1365 # fallback: use current chat provider for this session
+1376 def _get_fallback_chat_providers(
+1377 provider: Provider, plugin_context: Context, fallback_ids: list[str]
+1379 if not isinstance(fallback_ids, list):
+1381 "Agent Runner fallback_provider_ids is not a list, skip fallback providers."
+1387 fallbacks: list[Provider] = []
+1389 for fallback_id in fallback_ids:
+1390 if not isinstance(fallback_id, str) or not fallback_id:
+1392 if fallback_id in seen_provider_ids:
+1394 fallback_provider = plugin_context.get_provider_by_id(fallback_id)
+1395 if fallback_provider is None:
+1396 logger.warning("Fallback chat provider `%s` not found, skip.", fallback_id)
+1398 if not isinstance(fallback_provider, Provider):
+1400 "Fallback chat provider `%s` is invalid type: %s, skip.",
+1401 fallback_id,
+1402 type(fallback_provider),
+1405 fallbacks.append(fallback_provider)
+1406 seen_provider_ids.add(fallback_id)
+1407 return fallbacks
+1420 fallback_providers: list[Provider],
+1426 for fallback_provider in fallback_providers:
+1427 if not _provider_supports_modality(fallback_provider, "image"):
+1429 fallback_id = fallback_provider.provider_config.get("id", "<unknown>")
+1431 "Chat provider %s does not support image input, switching this request to fallback provider %s.",
+1433 fallback_id,
+1435 return fallback_provider
+1438 "Chat provider %s does not support image input and no image-capable fallback provider is available.",
+1602 fallback_quoted_image_count = 0
+1666 # Fallback quoted image extraction for reply-id-only payloads, or when
+1670 fallback_images = normalize_and_dedupe_strings(
+1678 config.max_quoted_fallback_images
+1679 - fallback_quoted_image_count,
+1682 if remaining_limit <= 0 and fallback_images:
+1684 "Skip quoted fallback images due to limit=%d for umo=%s",
+1685 config.max_quoted_fallback_images,
+1689 if len(fallback_images) > remaining_limit:
+1691 "Truncate quoted fallback images for umo=%s, reply_id=%s from %d to %d",
+1694 len(fallback_images),
+1697 fallback_images = fallback_images[:remaining_limit]
+1698 for image_ref in fallback_images:
+1702 fallback_quoted_image_count += 1
+1706 "Failed to resolve fallback quoted images for umo=%s, reply_id=%s: %s",
+1938 fallback_providers = _get_fallback_chat_providers(
+1939 provider, plugin_context, config.fallback_provider_ids
+1941 selected_provider = _select_image_chat_provider(provider, req, fallback_providers)
+1946 fallback_providers = [p for p in fallback_providers if p is not provider]
+1955 # fallback: default to configured fallback value
+1957 config.fallback_max_context_tokens
+2022 fallback_providers=fallback_providers,
+2023 request_max_retries=config.request_max_retries,
+
+===== core\agent\runners\tool_loop_agent_runner.py =====
+254 fallback_providers: list[Provider] | None = None,
+255 request_max_retries: int | None = None,
+269 self.request_max_retries = request_max_retries
+290 self.fallback_providers: list[Provider] = []
+292 for fallback_provider in fallback_providers or []:
+293 fallback_id = str(fallback_provider.provider_config.get("id", ""))
+294 if fallback_provider is provider:
+296 if fallback_id and fallback_id in seen_provider_ids:
+298 self.fallback_providers.append(fallback_provider)
+299 if fallback_id:
+300 seen_provider_ids.add(fallback_id)
+548 "request_max_retries": self.request_max_retries,
+571 async def _iter_llm_responses_with_fallback(
+574 """Wrap _iter_llm_responses with provider fallback handling."""
+586 candidates = [self.provider, *self.fallback_providers]
+598 "Switched from %s to fallback chat provider: %s",
+636 "Chat Model %s returns error response, trying fallback to next provider.",
+871 async for llm_response in self._iter_llm_responses_with_fallback():
+1028 "skills_like tool re-query returned no tool calls; fallback to assistant response."
+1631 request_max_retries=self.request_max_retries,
+1663 request_max_retries=self.request_max_retries,
+
+===== core\pipeline\process_stage\method\agent_sub_stages\internal.py =====
+97 "Unsupported tool_schema_mode: %s, fallback to skills_like",
+155 fallback_provider_ids=model_config.get("fallback_provider_ids", []),
+156 request_max_retries=model_config.get("request_max_retries", 5),
+159 max_quoted_fallback_images=settings.get("max_quoted_fallback_images", 20),
+
+===== core\provider\provider.py =====
+118 request_max_retries: int | None = None,
+133 request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+156 request_max_retries: int | None = None,
+170 request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+482 request_max_retries: int = 0,
+489 request_max_retries: Number of retries after the initial request.
+505 request_max_retries=0,

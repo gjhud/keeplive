@@ -1,0 +1,160 @@
+201:     stream_to_general: bool = False,
+202:     show_reasoning: bool = False,
+203:     buffer_intermediate_messages: bool = False,
+204: ) -> AsyncGenerator[MessageChain | None, None]:
+205:     step_idx = 0
+206:     agent_runner._step_budget_max = max_step
+207:     agent_runner._step_budget_used = 0
+208:     agent_runner._step_budget_notified = set()
+209:     astr_event = agent_runner.run_context.context.event
+210:     inbound_seq_at_start = get_inbound_seq(astr_event.unified_msg_origin)
+211:     tool_name_by_call_id: dict[str, str] = {}
+212:     buffered_llm_chains: list[MessageChain] = []
+213:     can_buffer_llm_result = _should_buffer_llm_result(
+214:         buffer_intermediate_messages,
+215:         stream_to_general,
+216:         agent_runner,
+217:     )
+218:     while step_idx < max_step + 1:
+219:         step_idx += 1
+220: 
+221:         if step_idx == max_step + 1:
+222:             logger.warning(
+223:                 f"Agent reached max steps ({max_step}), forcing a final response."
+224:             )
+225:             if not agent_runner.done():
+226:                 # 拔掉所有工具
+227:                 if agent_runner.req:
+228:                     agent_runner.req.func_tool = None
+229:                 # 注入提示词
+230:                 agent_runner.run_context.messages.append(
+231:                     Message(
+232:                         role="user",
+233:                         content=ToolLoopAgentRunner.MAX_STEPS_REACHED_PROMPT,
+234:                     )
+235:                 )
+236: 
+237:         stop_watcher = asyncio.create_task(
+238:             _watch_agent_stop_signal(agent_runner, astr_event),
+239:         )
+240:         try:
+241:             async for resp in agent_runner.step():
+242:                 if _should_stop_agent(astr_event):
+243:                     agent_runner.request_stop()
+244: 
+245:                 if resp.type == "aborted":
+246:                     if can_buffer_llm_result:
+247:                         merged_chain = _merge_buffered_llm_chains(buffered_llm_chains)
+248:                         if merged_chain:
+249:                             astr_event.set_result(
+250:                                 MessageEventResult(
+251:                                     chain=merged_chain.chain,
+252:                                     result_content_type=ResultContentType.LLM_RESULT,
+253:                                 ),
+254:                             )
+255:                             yield merged_chain
+256:                             astr_event.clear_result()
+257:                     if not stop_watcher.done():
+258:                         stop_watcher.cancel()
+259:                         try:
+260:                             await stop_watcher
+261:                         except asyncio.CancelledError:
+262:                             pass
+263:                     astr_event.set_extra("agent_user_aborted", True)
+264:                     astr_event.set_extra("agent_stop_requested", False)
+265:                     return
+266: 
+267:                 if _should_stop_agent(astr_event):
+268:                     continue
+269: 
+270:                 if resp.type == "agent_stats":
+271:                     if astr_event.get_platform_name() == "webchat":
+272:                         await astr_event.send(resp.data["chain"])
+273:                     continue
+274: 
+275:                 if resp.type == "tool_call_result":
+276:                     msg_chain = resp.data["chain"]
+277: 
+278:                     astr_event.trace.record(
+279:                         "agent_tool_result",
+280:                         tool_result=msg_chain.get_plain_text(
+281:                             with_other_comps_mark=True
+282:                         ),
+283:                     )
+284: 
+285:                     if msg_chain.type == "tool_direct_result":
+286:                         # tool_direct_result 用于标记 llm tool 需要直接发送给用户的内容
+287:                         await astr_event.send(msg_chain)
+288:                         continue
+289:                     if astr_event.get_platform_id() == "webchat":
+290:                         await astr_event.send(msg_chain)
+291:                     elif show_tool_use and show_tool_call_result:
+292:                         status_msg = _build_tool_result_status_message(
+293:                             msg_chain, tool_name_by_call_id
+294:                         )
+295:                         await astr_event.send(
+296:                             MessageChain(type="tool_call").message(status_msg)
+297:                         )
+298:                     # 对于其他情况，暂时先不处理
+299:                     continue
+300:                 elif resp.type == "tool_call":
+301:                     if agent_runner.streaming and show_tool_use:
+302:                         # 向下游平台发送 "break" 分段信号（空 MessageChain，不携带数据）。
+303:                         # 平台适配器收到后会关闭当前流式消息，并在后续文本到来时创建新消息。
+304:                         # 仅在 show_tool_use 为 True 时才发送：此时紧接着会通过
+305:                         # astr_event.send() 独立发送工具状态消息（如"🔨 调用工具: xxx"），
+306:                         # 需要分段才能保证消息顺序正确。
+307:                         # 若 show_tool_use 为 False，不会有独立消息插入，无需分段。
+308:                         yield MessageChain(chain=[], type="break")
+309: 
+310:                     tool_info = _extract_chain_json_data(resp.data["chain"])
+311:                     astr_event.trace.record(
+312:                         "agent_tool_call",
+313:                         tool_name=tool_info if tool_info else "unknown",
+314:                     )
+315:                     _record_tool_call_name(tool_info, tool_name_by_call_id)
+316: 
+317:                     if astr_event.get_platform_name() == "webchat":
+318:                         await astr_event.send(resp.data["chain"])
+319:                     elif show_tool_use:
+320:                         if show_tool_call_result and isinstance(tool_info, dict):
+321:                             # Delay tool status notification until tool_call_result.
+322:                             continue
+323:                         chain = MessageChain(type="tool_call").message(
+324:                             _build_tool_call_status_message(tool_info)
+325:                         )
+326:                         await astr_event.send(chain)
+327:                     continue
+328:                 elif resp.type == "llm_result":
+329:                     chain = resp.data["chain"]
+330:                     if chain.type == "reasoning":
+331:                         # For non-streaming mode, we handle reasoning in astrbot/core/astr_agent_hooks.py.
+332:                         # For streaming mode, we yield content immediately when received a reasoning chunk but not in here, see below.
+333:                         continue
+334: 
+335:                 if stream_to_general and resp.type == "streaming_delta":
+336:                     continue
+337: 
+338:                 if (
+339:                     resp.type == "err"
+340:                     and agent_runner.streaming
+341:                     and not stream_to_general
+342:                 ):
+343:                     chain = (
+344:                         resp.data.get("chain") if isinstance(resp.data, dict) else None
+345:                     )
+346:                     if not isinstance(chain, MessageChain):
+347:                         logger.error(
+348:                             "Agent runner returned an error response without a message chain."
+349:                         )
+350:                         chain = MessageChain().message(
+351:                             "Error occurred during AI execution."
+352:                         )
+353:                     yield chain
+354:                     continue
+355: 
+356:                 if stream_to_general or not agent_runner.streaming:
+357:                     if can_buffer_llm_result and resp.type == "llm_result":
+358:                         buffered_llm_chains.append(resp.data["chain"])
+359:                         continue
+360: 

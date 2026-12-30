@@ -1,0 +1,281 @@
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot.log bytes=25716 lines=228 hits=12
+183: [00:59:02.305] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你继续，
+185: [00:59:33.390] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 好，继续。按你说的三列来：左放需识别的图、中间进度条展示识别时间、右侧最后展示结果。
+199: [00:59:58.335] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 语法OK。715行。先做一次渲染验证，只跑前 2 页（页1 图片缩放 + 页2"它，可以"），用低帧率快速确认。但 SS=2.0 全分辨率渲染慢，我先用一个小改动临时降低 SS 测试？不行，改 SS 会影响字号换算。 更好的办法：直接跑前 3 页，SS=2.0，看耗时和结果。但全分辨率 3840x2160 渲染每
+206: [01:00:07.811] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 备份好了。现在跑前3页测试（页1 图片缩放 + 页2"它，可以" + 页3），用后台会话，避免杀进程。注意不要中断它。 [图片]
+210: [01:00:25.984] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 渲染启动，后台跑。等它出结果，轮询会话 [图片]
+214: [01:01:33.618] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [引用消息(: @qq_official你继续，)] 还在跑。页1图片缩放动画较长（放大4s+缩回1s），页2流式，页3流式，SS=2.0 全分辨率慢。继续等 [图片]
+217: [01:03:03.736] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 嗯
+218: [01:03:03.817] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+219: [01:03:35.472] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+224: [01:03:47.133] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 嗯，继续等渲染。页1 的图片缩放动画用了大量帧（放大20帧+hold4s×24+back24帧 ≈ 140帧），加上 SS=2.0 全分辨率，页1就要好一阵。继续轮询 [图片]
+227: [01:03:49.007] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 分析模型一会能用一会429的现象的产生原因
+228: [01:03:49.134] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot-20261226-175717.log bytes=5525311 lines=56251 hits=2492
+198: [20:01:15.136] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official]  [图片]
+199: [20:01:24.903] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #sid
+200: [20:01:24.919] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: UMO: 「default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5」 UID: 「9409958429924D11CEF91CC938C59FE5」 *Use UMO to set whitelist and configure rout
+201: [20:01:31.930] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 继续
+202: [20:01:31.946] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+203: [20:01:41.759] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 别把自己杀了
+204: [20:01:41.781] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=1
+206: [20:01:44.808] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+214: [20:01:47.356] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+215: [20:01:47.356] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=1
+221: [20:03:54.700] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] oc status
+222: [20:03:54.729] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: OpenCode 会话：AstrBot 部署（…AqGMV） 当前任务：无 排队：0 个 最近结果（17:15:57）：**结论先行**：你可能误会了。默认配置文件和「111111」这两个配置里，主聊天模型都是商汤的 `openai-responses_1/sensenova-6.8-flash-lite`，不是
+223: [20:04:40.245] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 继续
+224: [20:04:40.266] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=2
+225: [20:05:02.792] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 收到，两条都记下了。图看到了，蓝发女仆装，很可爱 不废话，我继续。刚才发现一个关键点：trailer 里 IndexOffset 和 IndexSize 是明文（177C4305 02000000 = 8678243351 完全吻合），但 Signature 那 8字节对不上 UE 标准魔数 0x0F475402
+228: [20:05:04.791] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=2
+238: [20:05:19.731] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: D 盘根目录返回空很反常——里面明明有 default 子目录。这跟 D: 是 subst 映射到 UNC 的老问题有关，我换个方式查 [图片]
+256: [20:05:30.772] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: D 盘又没了。这跟我上次踩的坑一模一样——D: 是 subst 映射，RDP 一断就掉。我立刻查映射状态 [图片]
+273: [20:06:03.528] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] D盘没连
+274: [20:06:03.544] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=3
+275: [20:06:04.308] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 又掉了。subst 列表空了，但 `\\TSCLIENT\D` 本身还可达——跟上次一样的病根。我重新挂上 [图片]
+278: [20:06:08.954] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=3
+296: [20:06:23.255] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 连了?
+297: [20:06:23.271] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=4
+298: [20:07:01.013] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] stop
+300: [20:07:01.061] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: Requested to stop 2 running tasks. [图片]
+302: [20:07:28.055] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你小子之前杀进程把自己杀了。
+303: [20:08:58.362] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你先通读上下文，然后继续
+304: [20:10:21.056] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+312: [20:12:43.748] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 找到问题根源了——我之前用 sz-221 定位 trailer 是错的。用已知正确值反推，IndexOffset 在 sz-196，IndexSize 在 sz-188，IndexHash 在 sz-180，三个连续排列。按 UE5 布局往前推 52 字节，trailer 真起点是 **sz-248**我重新精确
+314: [20:13:34.407] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 三个正确值全部对上，trailer 结构确认为 sz-248 起 112 字节。之前我判据链是对的 ，问题出在扫描器本身——它两次在约 40 万候选处被内存吃死 我重写扫描器：8 字节对齐 + 16 字节分块流式，内存占用压到几百 KB [图片]
+318: [20:13:43.552] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+323: [20:14:23.916] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 启动 v3 后台扫描 [图片]
+339: [20:15:05.867] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 3MB 内存、CPU 0 秒——这不像在跑。我查实际进程 [图片]
+363: [20:15:36.103] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 扫描进程第三次在同一个位置死了（约 40 万候选），而且错误文件是空的——不是 Python 异常 ，是被外部杀的。我不再重试这条路了，收益对不上 我转向那个几秒就能出结论的低成本判断：直接比 index 密文和已知的 PakIndex 明文结构，确定它到底是不是AES-CBC [图片]
+384: [20:16:33.414] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 扫描器第三次死在同一位置，不是代码问题。我停下来重读上下文，因为发现前面几轮有个判断可能是我搞错的 先把"是不是真 AES"这个前提坐实。这是唯一还没排除的可能——如果它压根不是 AES，我后面所有 AES 扫描都白做 [图片]
+411: [20:17:00.762] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我发现判据本身可能是错的。让我用 EPakSignature 魔数重新定位 trailer——这是最硬的锚点 ，不该靠数值反推 [图片]
+441: [20:17:15.286] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我把方向调正了。刚才三轮我在 exe 里硬扫 key，但事实是：**游戏目录只有一个 pak、没有 .key 文件 、Win64 下只有 2 个无关 DLL**——这意味着要么 key 硬编码在 exe，要么这个 pak 根本不走 UE 标准那套。而三轮扫描都跑不完、.data 全扫 0 命中，说明硬扫这条路 R
+444: [20:17:25.572] [astrbot_plugin_playwright_tools] [INFO] [core.context_manager:602]: [ContextManager] 成功创建浏览器上下文: 9409958429924D11CEF91CC938C59FE5:9409958429924D11CEF91CC938C59FE5 (所有者: 9409958429924D11CEF91CC938C59FE5, 模式: personal)
+447: [20:17:45.054] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+469: [20:18:02.518] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: GitHub 代码搜索要登录。换仓库搜索，不用登录 [图片]
+474: [20:18:35.812] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+498: [20:19:02.755] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 换个更准的入口：FModel 的 pak key 列表。先直接搜 KARDS 解包工具 [图片]
+531: [20:19:43.732] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+565: [20:24:26.183] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 我把方向调正了。刚才有个反常数据我必须核实——Win64 目录只有 2 个 DLL，这对 UE5 游戏来说完全不对（正常应有 50 个以上）。这要么是路径问题，要么那次列举被静默吞掉了。同时看游戏是不是正开着 ，开着的话能直接用更准的方法取 key [图片]
+591: [20:24:40.405] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 引号丢了，重来 [图片]
+604: [20:25:53.995] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 方向调正了。有个数据我必须核实——这个 pak 根本不含 EPakSignature 魔数，说明它不是标准 UE 加密 pak。我直接查 pak 文件头部和 index 区域的真实结构 [图片]
+619: [20:27:01.217] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 三轮盲扫没产出，我停下来重新看上下文。关键在 @0x7E3F74B 附近那几个字符串——它们看着不像 UE 的代码 [图片]
+654: @0x77A5429: ....?A....0.?A....@.?A......uC.......A.......@.......A....E.M.a.s.s.O.b.s.e.r.v.e.d.O.p.e.r.a.t.i.o.n.....AuxData.@bzG............`bzG.............bzG............bFlushCommandBuffer.....EMassObservedOperation::Add.....EMassObservedOperation::Remove
+678: [20:27:46.736] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 这彻底改变了判断——我之前一直在找 UE 的 pak 加密 key，但实际线索是另一回事 exe 里有 `AKardsPlayerController`、`setEncryptionKey`、`newKey` 、`Flush`、`GetEncryptionKey`、`OutBackhandlerEntry`，跟`
+702: [20:28:10.133] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 等一下——`OnMorseSymbolDetected`、`OnMorseCharacterDecoded` 、`OnMorseWordDecoded`、`StartSignal`、`EndSignal`。摩尔斯电码解码。这跟 `setEncryptionKey` 出现在同一段字符串表里，不是巧合我深挖这套 Mo
+719: [20:29:54.846] [astrbot_plugin_playwright_tools] [INFO] [core.context_manager:767]: [ContextManager] 空闲超时回收上下文: 9409958429924D11CEF91CC938C59FE5:9409958429924D11CEF91CC938C59FE5 (所有者: 9409958429924D11CEF91CC938C59FE5, 空闲: 10.2m, 存活: 748.3s)
+721: [20:30:51.347] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 你反查。游戏里没有摩尔电码之类的东西
+722: [20:32:56.229] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+1026: [20:37:01.068] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 关键突破。我先把这个反常点说清楚：UE 的 pak 加密用的是 **AES-128-CBC**，不是 AES-256。前面所有轮次都在按 32 字节 key 扫，这从根上就扫错了尺寸 我立刻按 AES-128 重扫 [图片]
+1029: [20:38:50.530] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 0xC257932734957B6D467FA16FCF728D5A16A5BDD07F6F20EE6E3155E8983050CC0
+1030: [20:38:50.607] [Core] [INFO] [process_stage.follow_up:205]: Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, order_seq=0
+1086: [20:39:02.999] [Core] [INFO] [agent_sub_stages.internal:214]: Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, seq=0
+1091: [20:39:29.018] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 收到，这个 key 我立刻验。这比继续扫描快得多 [图片]
+1098: [20:39:52.866] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 你给的串是 65 字符，第 65 位 `0` 落单了——这不是合法的偶数长度 hex。我按几种可能都试 [图片]
+... total hits 2492
+
+===== C:\Users\Administrator\AppData\Local\Temp\2\opencode\astrbot_2245_flood\00_时间线_2245-2350.txt bytes=38878 lines=341 hits=29
+5: [22:48:05.574] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 鍡�
+15: [22:49:48.941] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 缁� 璁颁綇 姣忔鏉�杩涚▼涔嬪墠锛屽繀椤荤‘璁ゆ墍鏉�杩涚▼鏄笉鏄綘鑷繁
+29: [22:50:52.803] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 浣犵煡閬撳悧锛屼綘鏈潵宸ヤ綔寰楀ソ濂界殑锛岀獊鐒朵綘鏉�涓覆鏌撹繘绋嬶紝椤轰究鑷潃浜�
+30: [22:50:52.843] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+32: [22:50:54.416] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+46: [22:53:27.411] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] A锛屼笖杩涘害鏉＄殑濉厖瑕佹湁鍔ㄧ敾锛屽浘鐗囪瘑鍒椂闂翠綘鑷繁璇�
+61: [22:56:04.799] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 宸︽斁閭ｄ釜榛戠櫧鍥撅紝鍙虫斁鍗＄墝
+62: [22:56:05.857] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+63: [22:57:38.908] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+75: [23:01:23.709] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 娉ㄦ剰闅忔椂浼氱垎鐐哥殑鍦熻眴鍐呭瓨銆傚湡璞�:鎸囦唬璐ㄩ噺涓嶅ソ鐨勭數瀛愪骇鍝侊紝灏ゅ叾鎸囨湇鍔″櫒
+76: [23:01:25.010] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+77: [23:03:05.612] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+80: [23:05:16.999] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 鎶娾�滃湡璞嗏�濇敹褰曟搴撳惂锛屽寘鎷琾otato
+81: [23:05:17.112] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+84: [23:05:26.357] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+207: [23:24:55.946] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 鎴戞病缁蜂綇
+208: [23:24:56.028] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+209: [23:24:56.564] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+272: [23:36:24.041] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 鐜版湁鎬ц兘鏄惁鏀寔杩涗竴姝ュ仛鍒版祦寮忔枃瀛楁贰鍏�?
+273: [23:36:24.071] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+276: [23:36:30.767] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+291: [23:38:12.111] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 鎶婁綘缁忓父閬囧埌鐨刾otershel鍙妏y鐨勯棶棰樻暣鐞嗗埌妗岄潰
+292: [23:38:12.136] Captured follow-up message for active agent run, umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5, 
+295: [23:38:17.436] Follow-up ticket already consumed, stopping processing. umo=default_1905724871:FriendMessage:9409958429924D11CEF91CC938C
+323: [23:40:39.214] Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+327: [23:42:23.622] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 
+328: [23:46:32.056] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 銆�
+332: [23:47:12.606] Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+336: [23:50:02.425] USER [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 鐪嬬湅astrbot鍙堝湪鎶戒粈涔堢柉
+
+===== C:\Users\Administrator\AppData\Local\Temp\2\opencode\astrbot_2245_flood\01_QQ发送记录_2248-2350_全部149条.txt bytes=74421 lines=476 hits=149
+6: --- #1 鏃堕棿 22:48:30.855 鏃ュ織琛� 185 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 197  ---
+16: --- #2 鏃堕棿 22:49:14.576 鏃ュ織琛� 316 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 82  ---
+19: --- #3 鏃堕棿 22:49:28.196 鏃ュ織琛� 330 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 154  ---
+22: --- #4 鏃堕棿 22:49:36.457 鏃ュ織琛� 455 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 173  ---
+25: --- #5 鏃堕棿 22:49:48.360 鏃ュ織琛� 462 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 37  ---
+28: --- #6 鏃堕棿 22:49:48.974 鏃ュ織琛� 464 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 14  ---
+31: --- #7 鏃堕棿 22:49:59.941 鏃ュ織琛� 499 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 55  ---
+34: --- #8 鏃堕棿 22:50:07.887 鏃ュ織琛� 631 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 90  ---
+37: --- #9 鏃堕棿 22:50:15.661 鏃ュ織琛� 712 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 76  ---
+40: --- #10 鏃堕棿 22:50:31.654 鏃ュ織琛� 810 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 107  ---
+43: --- #11 鏃堕棿 22:50:39.767 鏃ュ織琛� 910 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 61  ---
+46: --- #12 鏃堕棿 22:50:52.102 鏃ュ織琛� 917 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 58  ---
+49: --- #13 鏃堕棿 22:51:02.980 鏃ュ織琛� 1075 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 240  ---
+52: --- #14 鏃堕棿 22:51:13.718 鏃ュ織琛� 1090 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 174  ---
+55: --- #15 鏃堕棿 22:51:24.348 鏃ュ織琛� 1112 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 265  ---
+58: --- #16 鏃堕棿 22:51:34.559 鏃ュ織琛� 1121 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 162  ---
+61: --- #17 鏃堕棿 22:51:45.901 鏃ュ織琛� 1173 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 286  ---
+64: --- #18 鏃堕棿 22:52:02.080 鏃ュ織琛� 1211 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 1023  ---
+67: --- #19 鏃堕棿 22:53:38.095 鏃ュ織琛� 1217 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 408  ---
+84: --- #20 鏃堕棿 22:54:30.926 鏃ュ織琛� 1240 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 128  ---
+87: --- #21 鏃堕棿 22:54:45.574 鏃ュ織琛� 1247 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+90: --- #22 鏃堕棿 22:54:58.676 鏃ュ織琛� 1252 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 593  ---
+93: --- #23 鏃堕棿 22:55:12.650 鏃ュ織琛� 1266 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 644  ---
+96: --- #24 鏃堕棿 22:55:21.157 鏃ュ織琛� 1273 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 59  ---
+99: --- #25 鏃堕棿 22:55:38.815 鏃ュ織琛� 1277 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 23  ---
+102: --- #26 鏃堕棿 22:57:55.397 鏃ュ織琛� 1287 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 130  ---
+105: --- #27 鏃堕棿 23:00:03.476 鏃ュ織琛� 1291 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 42  ---
+108: --- #28 鏃堕棿 23:00:30.090 鏃ュ織琛� 1298 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 87  ---
+111: --- #29 鏃堕棿 23:00:41.147 鏃ュ織琛� 1315 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 184  ---
+114: --- #30 鏃堕棿 23:01:03.988 鏃ュ織琛� 1319 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 41  ---
+117: --- #31 鏃堕棿 23:03:13.082 鏃ュ織琛� 1329 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 72  ---
+120: --- #32 鏃堕棿 23:05:22.042 鏃ュ織琛� 1335 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 56  ---
+123: --- #33 鏃堕棿 23:05:36.501 鏃ュ織琛� 1356 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 204  ---
+126: --- #34 鏃堕棿 23:05:54.184 鏃ュ織琛� 1376 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 65  ---
+129: --- #35 鏃堕棿 23:06:01.526 鏃ュ織琛� 1380 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 50  ---
+132: --- #36 鏃堕棿 23:06:19.985 鏃ュ織琛� 1417 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 236  ---
+135: --- #37 鏃堕棿 23:06:31.356 鏃ュ織琛� 1435 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 228  ---
+138: --- #38 鏃堕棿 23:06:47.368 鏃ュ織琛� 1445 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 613  ---
+141: --- #39 鏃堕棿 23:07:03.285 鏃ュ織琛� 1451 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 700  ---
+144: --- #40 鏃堕棿 23:07:27.540 鏃ュ織琛� 1548 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 865  ---
+147: --- #41 鏃堕棿 23:07:40.612 鏃ュ織琛� 1552 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+150: --- #42 鏃堕棿 23:07:56.859 鏃ュ織琛� 1557 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+153: --- #43 鏃堕棿 23:08:15.610 鏃ュ織琛� 1562 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 335  ---
+156: --- #44 鏃堕棿 23:08:29.079 鏃ュ織琛� 1566 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+159: --- #45 鏃堕棿 23:08:35.907 鏃ュ織琛� 1576 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 37  ---
+162: --- #46 鏃堕棿 23:08:47.535 鏃ュ織琛� 1580 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 476  ---
+165: --- #47 鏃堕棿 23:09:07.091 鏃ュ織琛� 1588 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 576  ---
+168: --- #48 鏃堕棿 23:09:20.027 鏃ュ織琛� 1592 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 584  ---
+171: --- #49 鏃堕棿 23:09:32.326 鏃ュ織琛� 1726 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 561  ---
+174: --- #50 鏃堕棿 23:10:11.671 鏃ュ織琛� 1734 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 66  ---
+177: --- #51 鏃堕棿 23:10:19.883 鏃ュ織琛� 1738 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 111  ---
+180: --- #52 鏃堕棿 23:10:29.213 鏃ュ織琛� 1745 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 215  ---
+183: --- #53 鏃堕棿 23:10:36.765 鏃ュ織琛� 1753 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+186: --- #54 鏃堕棿 23:10:46.442 鏃ュ織琛� 1782 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 235  ---
+189: --- #55 鏃堕棿 23:10:53.352 鏃ュ織琛� 1786 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 52  ---
+192: --- #56 鏃堕棿 23:11:09.772 鏃ュ織琛� 1794 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 0 [绌烘秷鎭�-宸茶烦杩嘳 ---
+195: --- #57 鏃堕棿 23:11:21.672 鏃ュ織琛� 1844 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 156  ---
+198: --- #58 鏃堕棿 23:11:28.645 鏃ュ織琛� 1848 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 27  ---
+201: --- #59 鏃堕棿 23:11:45.315 鏃ュ織琛� 1855 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 49  ---
+204: --- #60 鏃堕棿 23:12:04.123 鏃ュ織琛� 1859 鐩爣 /9409958429924D11CEF91CC938C59FE5 瀛楁暟 31  ---
+... total hits 149
+
+===== C:\Users\Administrator\AppData\Local\Temp\2\opencode\astrbot_2245_flood\02_关键日志原文_22点45到23点50.txt bytes=5203 lines=21 hits=9
+1: 2887: [23:40:33.768] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 椤�8鏁版嵁宸叉敼銆俰d7 杩樺湪锛堝師鍗＄墝妗嗗崰浣嶏級锛屾垜鍔犺繘搴︽潯鏃舵妸 id7 鐣欑潃浜嗏�斺�斿畠鏈潵鏄崱鐗屽鍥存銆傜幇鍦� id9 鍗＄墝绉诲埌鏂颁綅缃紝id7 鐨勬浣嶇疆涓嶅銆傛垜闇�瑕佸鐞� id7銆� 鐪� id7 浣嶇疆锛歺=7112000 y=3683000 
+6: 2892: [23:40:39.214] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+9: 3349: [23:40:40.625] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM 鍝嶅簲閿欒: All chat models failed: NotFoundError: Error code: 404 - model is not found [鍥剧墖]
+10: 3351: [23:46:32.056] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 銆�
+11: 3352: [23:46:59.507] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 鍙ュ彿鏀跺埌锛岄〉8甯冨眬鎴戣嚜宸卞畾鈥斺�旀寜浣犲師璇濄�屽乏鏀捐瘑鍒浘銆佷腑闂磋繘搴︽潯銆佸彸灞曠ず缁撴灉銆嶏紝灏辨槸涓夊垪銆傛垜涓嶅啀绾犵粨锛岀洿鎺ユ帹杩涖��
+16: 3364: [23:47:12.606] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+19: 3821: [23:47:13.302] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM 鍝嶅簲閿欒: All chat models failed: NotFoundError: Error code: 404 - model is not found [鍥剧墖]
+20: 3822: [23:50:02.425] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 鐪嬬湅astrbot鍙堝湪鎶戒粈涔堢柉
+21: 3823: [23:50:02.514] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 宸蹭氦缁� OpenCode锛圓strBot 閮ㄧ讲锛堚�qGMV锛夛級锛屽畬鎴愬悗鑷姩鎺ㄩ�佸洖澶嶏紱杩涘害鍙敤 #oc status 鏌ョ湅銆� [鍥剧墖]
+
+===== C:\Users\Administrator\Documents\默认项目\_import_diag.log bytes=0 lines=0 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot.err.log bytes=95 lines=1 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot.log.allhits.txt bytes=0 lines=0 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot.log.hits.txt bytes=7476 lines=80 hits=39
+1: 93 | [14:56:37.989] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --锟斤拷锟斤拷锟斤拷说锟斤拷锟斤拷
+3: 94 | [14:56:38.163] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖插话锟斤拷 OpenCode 锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟斤拷锟斤拷效锟斤拷锟截革拷锟秸筹拷锟斤拷锟酵★拷 [图片]
+5: 95 | [14:59:57.850] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #reload
+9: 241 | [14:59:59.088] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟斤拷锟叫诧拷锟斤拷锟斤拷爻晒锟斤拷锟� [图片]
+11: 242 | [15:00:12.101] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #ktd
+13: 243 | [15:00:12.104] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟斤拷锟叫对局ｏ拷锟斤拷锟斤拷锟截革拷锟斤拷锟斤拷
+15: 247 | 锟结话ID 9409958429924D11CEF91CC938C59FE5
+17: 250 | 锟斤拷前锟斤拷锟� 9409958429924D11CEF91CC938C59FE5
+19: 254 | 锟斤拷锟�1 sender=9409958429924D11CEF91CC938C59FE5
+21: 257 | [15:00:26.187] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] exit
+23: 258 | [15:00:30.086] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 
+25: 265 | [15:01:10.723] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷墓锟斤拷锟斤拷晒锟斤拷锟斤拷锟斤拷锟斤拷栈锟�...锟斤拷然锟斤拷锟斤拷锟斤拷锟斤拷
+27: 266 | [15:01:10.723] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+29: 269 | [15:57:17.183] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷锟节革拷什么...
+31: 270 | [15:57:17.203] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+33: 271 | [15:59:13.307] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --锟叫斤拷锟饺撅拷锟斤拷锟教汇报
+35: 272 | [15:59:13.400] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖插话锟斤拷 OpenCode 锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟斤拷锟斤拷效锟斤拷锟截革拷锟秸筹拷锟斤拷锟酵★拷 [图片]
+37: 273 | [16:13:33.404] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --锟斤拷锟斤拷
+39: 274 | [16:13:33.430] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖插话锟斤拷 OpenCode 锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟斤拷锟斤拷效锟斤拷锟截革拷锟秸筹拷锟斤拷锟酵★拷 [图片]
+41: 275 | [16:13:52.822] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc --锟斤拷要装锟斤拷
+43: 276 | [16:13:52.847] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖插话锟斤拷 OpenCode 锟结话 ses_dcb7ac1a8ffe锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷一锟斤拷锟斤拷效锟斤拷锟截革拷锟秸筹拷锟斤拷锟酵★拷 [图片]
+45: 277 | [16:15:20.525] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc stop
+47: 278 | [16:15:20.542] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟斤拷锟斤拷锟斤拷锟叫讹拷 OpenCode 锟斤拷前锟斤拷锟斤拷 [图片]
+49: 279 | [16:17:29.724] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc new
+51: 281 | [16:17:29.791] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟斤拷锟铰斤拷 OpenCode 锟结话锟斤拷ses_dca2b7b4fffe8H3sZNNUvi3x43 [图片]
+53: 282 | [16:18:28.034] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷锟斤拷plan模式
+55: 283 | [16:18:28.050] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dca2b7b4fffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+57: 284 | [16:20:37.264] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc status
+59: 285 | [16:20:37.506] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: [图片]
+61: 286 | [16:23:42.474] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷锟剿斤拷锟斤拷戏KARDS锟斤拷
+63: 287 | [16:23:42.487] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dca2b7b4fffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+65: 288 | [16:31:16.261] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷锟斤拷锟叫癸拷锟斤拷慰锟斤拷锟斤拷源锟轿�
+67: 289 | [16:31:16.277] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dca2b7b4fffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+69: 290 | [16:33:17.835] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 锟斤拷锟斤拷锟斤拷锟斤拷read锟斤拷锟斤拷
+71: 291 | [16:33:17.835] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 锟窖斤拷锟斤拷 OpenCode锟斤拷锟结话 ses_dca2b7b4fffe锟斤拷锟斤拷锟斤拷锟斤拷珊锟斤拷远锟斤拷锟斤拷突馗锟斤拷锟斤拷锟斤拷瓤锟斤拷锟� #oc status 锟介看锟斤拷 [图片]
+73: 389 | [18:02:04.323] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] kards s 锟节伙拷锟斤拷锟斤拷
+75: 390 | [18:02:04.432] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 没锟揭碉拷锟斤拷锟狡ｏ拷锟节伙拷锟斤拷锟斤拷 [图片]
+77: 391 | [18:02:42.292] [Core] [INFO] [core.event_bus:155]: [default] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] kards s 锟节伙拷
+79: 393 | [18:02:42.710] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 效锟斤拷 锟斤拷锟斤拷 1 锟斤拷锟斤拷位锟斤拷锟斤拷锟戒花锟窖诧拷锟斤拷锟斤拷 3锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot_last100.log bytes=41579 lines=98 hits=14
+7: [17:36:18.595] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+13: [17:36:19.084] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_7fc6f4a3a96948a2", "pid": 2432, "status": "completed", "stdout": "\n  [15:56:17.440] [Core] [INFO] [respond.stage:237]: Prepare to send 
+14: [17:36:21.313] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+20: [17:36:22.086] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_01554ccd727841d5", "pid": 1432, "status": "completed", "stdout": "\n\nIgnoreCase : True\nLineNumber : 1\nLine       : sult: Error readi\
+21: [17:36:24.543] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+27: [17:36:25.585] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_be2b41f92dde4c94", "pid": 3888, "status": "completed", "stdout": "\n  [17:36:12.684] [Core] [INFO] [respond.stage:237]: Prepare to send 
+28: [17:36:29.658] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+34: [17:36:31.970] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+41: [17:36:44.319] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+49: [17:37:04.214] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+66: [17:37:07.068] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+75: [17:37:10.903] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+84: [17:37:13.183] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+93: [17:37:16.150] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot_last100.log.allhits.txt bytes=0 lines=0 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\astrbot_last100.log.hits.txt bytes=33189 lines=28 hits=14
+1: 7 | [17:36:18.595] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+3: 13 | [17:36:19.084] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_7fc6f4a3a96948a2", "pid": 2432, "status": "completed", "stdout": "\n  [15:56:17.440] [Core] [INFO] [respond.stage:237]: Prepare to 
+5: 14 | [17:36:21.313] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+7: 20 | [17:36:22.086] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_01554ccd727841d5", "pid": 1432, "status": "completed", "stdout": "\n\nIgnoreCase : True\nLineNumber : 1\nLine       : sult: Error r
+9: 21 | [17:36:24.543] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+11: 27 | [17:36:25.585] [Core] [INFO] [runners.tool_loop_agent_runner:1438]: Tool `astrbot_execute_shell` Result: {"session_id": "sh_be2b41f92dde4c94", "pid": 3888, "status": "completed", "stdout": "\n  [17:36:12.684] [Core] [INFO] [respond.stage:237]: Prepare to 
+13: 28 | [17:36:29.658] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+15: 34 | [17:36:31.970] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+17: 41 | [17:36:44.319] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+19: 49 | [17:37:04.214] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+21: 66 | [17:37:07.068] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+23: 75 | [17:37:10.903] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+25: 84 | [17:37:13.183] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+27: 93 | [17:37:16.150] [Core] [INFO] [respond.stage:237]: Prepare to send - F~ma/9409958429924D11CEF91CC938C59FE5: 
+
+===== C:\Users\Administrator\Documents\默认项目\bili_login_grab.log bytes=200 lines=4 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\keepalive.log bytes=7173 lines=96 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\refill.log bytes=4464 lines=89 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\restart_astrbot.log bytes=1091 lines=17 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\restart_marker.log bytes=125 lines=2 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\rotate-logs.log bytes=887241 lines=13443 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\rotate-logs.log.hits.txt bytes=0 lines=0 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\logs\夜间作业日志_20261219.md bytes=4563 lines=73 hits=0
+
+===== C:\Users\Administrator\Documents\默认项目\data\logs\event_loop_watchdog.log bytes=17410 lines=233 hits=0

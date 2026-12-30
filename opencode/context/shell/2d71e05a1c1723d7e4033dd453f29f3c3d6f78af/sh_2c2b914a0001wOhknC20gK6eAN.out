@@ -1,0 +1,176 @@
+
+==== services\config_service.py ====
+17 from astrbot.core.config.astrbot_config import AstrBotConfig
+54 def try_cast(value: Any, type_: str):
+73 def _expect_type(value, expected_type, path_key, errors, expected_name=None) -> bool:
+83 def _validate_template_list(value, meta, path_key, errors, validate_fn) -> None:
+113 def sanitize_path_segment(segment: str) -> str:
+133 def _config_key_to_folder(key_path: str) -> str:
+138 def config_key_to_folder(key_path: str) -> str:
+142 def _normalize_rel_path(path: object) -> str | None:
+156 def normalize_rel_path(path: str | None) -> str | None:
+160 def _get_schema_item(schema: dict | None, key_path: str) -> dict | None:
+194 def get_schema_item(schema: dict | None, key_path: str) -> dict | None:
+198 def _sanitize_filename(name: str) -> str:
+208 def sanitize_filename(name: str) -> str:
+212 def validate_config(
+232 def validate(data: dict, metadata: dict = schema, path="") -> None:
+382 def _log_computer_config_changes(
+440 def _get_nested_value(data: dict, path: tuple[str, ...]) -> Any:
+449 def _set_nested_value(data: dict, path: tuple[str, ...], value: Any) -> None:
+460 def _protected_2fa_config_changed(old_config: dict, new_config: dict) -> bool:
+467 async def _validate_neo_connectivity(post_config: dict) -> str | None:
+512 def save_config(
+514 config: AstrBotConfig,
+522 post_config: Submitted configuration to validate and save.
+558 config.save_config(post_config)
+562 def __init__(
+574 def get_profile_schema(self) -> dict:
+580 def get_system_schema(self) -> dict:
+588 def get_system_config(self) -> dict:
+612 def list_profiles(self) -> dict:
+615 async def create_profile(
+660 await self.core_lifecycle.reload_pipeline_scheduler(conf_id)
+663 async def create_profile_from_dashboard_payload(
+672 def get_profile(self, config_id: str) -> dict:
+680 def get_profile_from_dashboard_query(
+691 raise ValueError("abconf_id cannot be None")
+694 def get_profile_from_dashboard_args(self, args) -> dict:
+701 async def update_profile(
+759 save_config(
+767 await self.core_lifecycle.reload_pipeline_scheduler(config_id)
+773 async def update_profile_from_dashboard_payload(
+793 async def _verify_config_2fa(
+809 async def rename_profile(self, config_id: str, name: str | None) -> None:
+813 async def rename_profile_from_dashboard_payload(self, payload: object) -> str:
+823 async def delete_profile(self, config_id: str) -> None:
+828 async def delete_profile_from_dashboard_payload(self, payload: object) -> str:
+840 def __init__(self, core_lifecycle: AstrBotCoreLifecycle) -> None:
+843 def list_routes(self) -> dict:
+846 async def replace_route_mapping(self, routing: dict[str, str]) -> None:
+849 async def replace_routes(self, data: object) -> None:
+856 async def replace_routes_from_dashboard_payload(self, payload: object) -> str:
+862 async def upsert_route(self, data: object) -> None:
+870 async def set_route(self, umo: str, config_id: str) -> None:
+876 async def upsert_route_from_dashboard_payload(self, payload: object) -> str:
+882 async def delete_route(self, data: object) -> None:
+889 async def delete_route_by_umo(self, umo: str) -> None:
+894 async def delete_route_from_dashboard_payload(self, payload: object) -> str:
+902 def __init__(self, core_lifecycle: AstrBotCoreLifecycle) -> None:
+907 async def get_configs(self, plugin_name: str | None = None) -> dict:
+912 async def get_configs_from_dashboard_args(self, args) -> dict:
+915 async def get_astrbot_config(self) -> dict:
+970 def get_plugin_config(self, plugin_name: str) -> dict:
+991 async def register_platform_logo(self, platform, platform_default_tmpl) -> None:
+1058 def _set_platform_logo_token(
+1071 def inject_platform_metadata_with_i18n(
+1098 def __init__(self, core_lifecycle: AstrBotCoreLifecycle) -> None:
+1101 def get_plugin_metadata_by_name(self, plugin_name: str):
+1107 def resolve_config_file_scope(
+1126 async def save_plugin_configs(
+1144 metadata.config.save_config(post_configs)
+1146 success, error_message = await self.core_lifecycle.plugin_manager.reload(
+1151 f"Failed to reload plugin {plugin_name} after saving its configuration."
+1161 async def save_plugin_configs_from_dashboard_payload(
+1168 await self.save_plugin_configs(post_configs, plugin_name)
+1171 async def upload_config_file(
+1215 save_path = self._safe_plugin_path(plugin_root_path, rel_path)
+1216 if save_path is None:
+1220 save_path.parent.mkdir(parents=True, exist_ok=True)
+1222 await file.save(str(save_path), max_bytes=MAX_FILE_BYTES)
+1235 async def upload_config_file_from_dashboard_request(self, args, files) -> dict:
+1243 def delete_config_file(
+1270 def delete_config_file_from_dashboard_payload(
+1285 def delete_config_file_from_dashboard_request(
+1296 def list_config_files(
+1334 def list_config_files_from_dashboard_args(self, args) -> dict:
+1342 def _allowed_file_extensions(meta: dict) -> list[str]:
+1349 def _plugin_root_path(name: str) -> Path:
+1359 def _safe_plugin_path(plugin_root_path: Path, rel_path: str) -> Path | None:
+1369 def __init__(self, core_lifecycle: AstrBotCoreLifecycle) -> None:
+1373 def list_bot_types(self) -> dict:
+1390 def list_bots(
+1402 def get_bot(self, bot_id: str) -> dict:
+1408 def get_bot_stats(self) -> dict:
+1411 async def create_bot(self, config: dict) -> None:
+1419 save_config(self.config, self.config, is_core=True)
+1424 async def update_bot(self, bot_id: str, config: dict) -> None:
+1431 save_config(self.config, self.config, is_core=True)
+1432 await self.core_lifecycle.platform_manager.reload(config)
+1436 async def set_bot_enabled(self, bot_id: str, enabled: bool) -> None:
+1444 async def delete_bot(
+1472 save_config(self.config, self.config, is_core=True)
+1484 def list_platforms_for_dashboard(self) -> dict:
+1487 async def create_bot_from_dashboard_payload(self, payload: object) -> str:
+1493 async def update_bot_from_dashboard_payload(self, payload: object) -> str:
+1510 async def delete_bot_from_dashboard_payload(self, payload: object) -> str:
+1523 def _find_bot(self, bot_id: str) -> dict | None:
+1540 def __init__(self, core_lifecycle: AstrBotCoreLifecycle) -> None:
+1546 def _strip_legacy_reasoning_metadata(provider: dict) -> dict:
+1559 def get_provider_schema(self) -> dict:
+1598 def list_provider_sources(self) -> dict:
+1603 def get_provider_source(self, source_id: str) -> dict:
+1609 async def upsert_provider_source(self, source_id: str, config: dict) -> None:
+1631 save_config(self.config, self.config, is_core=True)
+1633 await self._reload_providers(affected_providers)
+1637 save_config(self.config, self.config, is_core=True)
+1640 async def delete_provider_source(self, source_id: str) -> None:
+1647 save_config(self.config, self.config, is_core=True)
+1650 async def upsert_provider_source_from_dashboard_payload(
+1668 async def delete_provider_source_from_dashboard_payload(
+1686 async def list_provider_source_models(self, source_id: str) -> dict:
+1728 async def list_provider_source_models_for_dashboard(
+1738 async def list_provider_models(self, provider_id: str) -> dict:
+1760 async def list_provider_models_for_dashboard(
+1768 async def list_provider_models_from_dashboard_args(self, args) -> dict:
+1773 async def get_embedding_dimension(self, provider_config: dict | None) -> dict:
+1824 async def get_embedding_dimension_from_dashboard_payload(
+1831 def list_providers(
+1874 def list_providers_for_dashboard_types(
+1892 def list_providers_from_dashboard_args(self, args) -> list[dict]:
+1895 def get_provider(self, provider_id: str, *, merged: bool = False) -> dict:
+1912 async def create_provider(self, config: dict, source_id: str | None = None) -> None:
+1919 async def update_provider(self, provider_id: str, config: dict) -> None:
+1926 async def set_provider_enabled(self, provider_id: str, enabled: bool) -> None:
+1933 async def delete_provider(self, provider_id: str) -> None:
+1936 async def create_provider_from_dashboard_payload(self, payload: object) -> str:
+1942 async def update_provider_from_dashboard_payload(self, payload: object) -> str:
+1952 async def delete_provider_from_dashboard_payload(self, payload: object) -> str:
+1961 async def test_provider(self, provider_id: str) -> dict:
+1982 async def test_provider_from_dashboard_args(self, args) -> dict:
+1989 def _find_provider_source(self, source_id: str) -> dict | None:
+1995 def _resolve_provider_type(self, capability: str | None) -> str | None:
+2000 async def _reload_providers_for_source(self, source_id: str) -> None:
+2001 await self._reload_providers(
+2009 def _move_providers_to_source(
+2021 async def _reload_providers(self, providers: list[dict]) -> None:
+2022 reload_fn = getattr(self.provider_manager, "reload", None)
+2023 if not callable(reload_fn):
+2026 await run_maybe_async(lambda provider=provider: reload_fn(provider))
+
+==== services\stat_service.py ====
+25 from astrbot.core.config.astrbot_config import AstrBotConfig
+73 def __init__(
+77 config: AstrBotConfig,
+93 async def restart_core(self) -> None:
+101 await self.core_lifecycle.restart()
+104 def get_running_time_components(total_seconds: int):
+109 async def is_default_cred(self):
+132 async def get_version(self) -> dict:
+165 async def get_public_versions(
+179 def read_code_version() -> str | None:
+226 def get_start_time(self) -> dict:
+229 async def get_storage_status(self) -> dict:
+238 async def cleanup_storage(self, target: str) -> dict:
+247 async def get_stat(self, offset_sec: int) -> dict:
+334 def _ensure_aware_utc(value: datetime) -> datetime:
+339 async def get_provider_token_stats(self, days: int) -> dict:
+543 async def test_ghproxy_connection(self, proxy_url: str | None) -> dict:
+573 async def test_pypi_index_connection(self, index_url: str | None) -> dict:
+620 async def measure_pypi_index_speed(self, index_url: str | None) -> dict:
+686 def __init__(self) -> None:
+690 def handle_starttag(
+757 async def measure_ghproxy_speed(self, proxy_url: str | None) -> dict:
+812 def get_changelog(self, version: str | None) -> dict:
+844 def list_changelog_versions(self) -> dict:
+869 def get_first_notice(self, locale: str | None) -> dict:

@@ -1,0 +1,140 @@
+# AstrBot 干净重启脚本（独立版，不依赖 keepalive 的自动拉起之外的任何东西）
+# 用法（在文件资源管理器或终端里运行）：
+#     powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Administrator\Documents\默认项目\restart_astrbot.ps1
+#
+# 这个脚本解决的是插件热重载不彻底的问题。
+# AstrBot 的 plugins/reload 接口只重编 main.py 的顶层代码，
+# 插件的子模块（bilikards 的 card_adversarial_search.py 等）
+# 不会被换掉——旧实例闭包留在内存里，改代码重载后仍走旧逻辑。
+# 唯一可靠的刷新方式是重启进程，让 Python 重新 import 一次。
+#
+# 关键设计：
+#   1. 清 __pycache__：删掉 .pyc 强制按源码重新编译。
+#      实测重载后重新生成的 main.pyc 字节数跟旧的完全一致，
+#      说明它读的还是旧字节码。先删干净再让 keepalive 拉起来，
+#      新进程从头 import，一定拿到最新代码。
+#   2. 只停 AstrBot，不自己启。本机的 keepalive_astrbot.ps1
+#      常驻在跑，发现 6185 端口没了就会自动拉起，
+#      而且它的启动参数、PATH、日志归档都比这里写得完整。
+#      自己再启一遍会出现两个 AstrBot 抢端口。
+#   3. 启动前备份插件目录，出问题能回滚。
+
+param(
+    # 要备份的插件名，可传多个
+    [string[]]$Plugins = @('bilikards'),
+    # 清哪些插件的 pycache；空 = 全部
+    [string[]]$ClearPycache = @(),
+    # 是否跳过备份（连续调试时用）
+    [switch]$NoBackup,
+    # 等待 keepalive 拉起的超时秒数
+    [int]$Timeout = 180
+)
+
+$ErrorActionPreference = 'Continue'
+
+$Root          = $PSScriptRoot
+$PluginRoot    = Join-Path $Root 'data\plugins'
+$BackupRoot    = Join-Path $env:USERPROFILE 'Desktop\备份'
+$Log           = Join-Path $Root 'astrbot.log'
+$ErrLog        = Join-Path $Root 'astrbot.err.log'
+$Stamp         = Get-Date -Format 'yyyyMMdd_HHmmss'
+
+function Write-Step {
+    param([string]$Msg)
+    $line = "[" + (Get-Date -Format 'HH:mm:ss') + "] $Msg"
+    Write-Host $line
+    Add-Content -Path (Join-Path $Root 'restart_astrbot.log') -Value $line -Encoding UTF8
+}
+
+function Write-Err {
+    param([string]$Msg)
+    $line = "[" + (Get-Date -Format 'HH:mm:ss') + "] [错误] $Msg"
+    Write-Host $line -ForegroundColor Red
+    Add-Content -Path (Join-Path $Root 'restart_astrbot.log') -Value $line -Encoding UTF8
+}
+
+function Test-Port6185 {
+    [bool](Get-NetTCPConnection -LocalPort 6185 -State Listen -ErrorAction SilentlyContinue)
+}
+
+function Get-AstrbotPids {
+    $pids = @()
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | ForEach-Object {
+        $cl = $_.CommandLine
+        if (-not $cl) { return }
+        # 排除 powershell / cmd：它们的命令行里经常引用 astrbot.exe 路径
+        # （比如查询进程、跑脚本本身），不算 AstrBot 本体。
+        # 实测不加这条会把执行查询的那个 shell 自己匹配进来。
+        if ($_.Name -in @('powershell.exe','pwsh.exe','cmd.exe','conhost.exe')) { return }
+        # 只认 astrbot run 本体及其 python 子进程，
+        # 不误杀 keepalive / 本地 embedding 服务
+        if ($cl -match '\\astrbot\.exe"\s+run' -or `
+            ($cl -match 'astrbot\\Scripts\\python\.exe' -and $cl -match '\\astrbot\.exe"')) {
+            $pids += $_.ProcessId
+        }
+    }
+    return $pids
+}
+
+function Get-KeepaliveAlive {
+    [bool](Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match '-File\s+"?[^\"]*keepalive_astrbot\.ps1' })
+}
+
+# ---------- 1. 备份插件 ----------
+if (-not $NoBackup) {
+    New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null
+    foreach ($name in $Plugins) {
+        $src = Join-Path $PluginRoot $name
+        if (-not (Test-Path $src)) { Write-Err "插件目录不存在：$src"; continue }
+        $dst = Join-Path $BackupRoot ("{0}_bak_{1}" -f $name, $Stamp)
+        Copy-Item -Path $src -Destination $dst -Recurse -Force
+        Write-Step "已备份 $name -> $dst"
+    }
+} else {
+    Write-Step "跳过备份（-NoBackup）"
+}
+
+# ---------- 2. 清 __pycache__ ----------
+# 必须在停进程之前做吗？不必。停进程后 pyc 不会被新进程重新写，
+# 但停之前清掉最干净：确保进程退出时没有写锁。
+# 顺序上先停再清更稳，见下方步骤。这里只做目录预检。
+$targets = @()
+if ($ClearPycache.Count -gt 0) {
+    foreach ($name in $ClearPycache) {
+        $pc = Join-Path $PluginRoot "$name\__pycache__"
+        if (Test-Path $pc) { $targets += $pc }
+    }
+} else {
+    Get-ChildItem -Path $PluginRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+        $pc = Join-Path $_.FullName '__pycache__'
+        if (Test-Path $pc) { $targets += $pc }
+    }
+}
+Write-Step "待清理 pycache 目录：$($targets.Count) 个"
+
+# ---------- 3. 停 AstrBot ----------
+if (-not (Get-KeepaliveAlive)) {
+    Write-Err "未检测到 keepalive_astrbot.ps1 在运行。"
+    Write-Err "本脚本只负责停，不负责启。请先确认保活脚本已启动，否则停完不会自己起来。"
+    $a = Read-Host "仍要继续吗？(y/N)"
+    if ($a -notmatch '^[Yy]') { Write-Step '已取消'; exit 1 }
+}
+
+$pids = Get-AstrbotPids
+if ($pids.Count -eq 0) {
+    Write-Step '未发现运行中的 AstrBot 进程，无需停止'
+} else {
+    Write-Step "停止 AstrBot 进程：$(($pids | ForEach-Object { "$_" }) -join ', ')"
+    foreach ($p in $pids) {
+        try {
+            Stop-Process -Id $p -Force -ErrorAction Stop
+        } catch {
+            Write-Err "停止 PID=$p 失败：$($_.Exception.Message)"
+        }
+    }
+    Start-Sleep -Seconds 3
+}
+
+# ---------- 4. 清 pycache（进程已退出，没有写锁） ----------
+$cleared = 0

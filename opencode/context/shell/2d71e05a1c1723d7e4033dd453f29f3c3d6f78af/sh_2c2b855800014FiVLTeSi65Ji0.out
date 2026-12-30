@@ -1,0 +1,44 @@
+27 PUSH_LIMIT = 0
+66 pushed_ids: set = field(default_factory=set)
+67 final_pushed: bool = False
+71 pushed_forms: set = field(default_factory=set)
+703 if not form_id or form_id in job.pushed_forms:
+708 if await self._safe_push(job.umo, self._format_form(form), prefix=""):
+709 job.pushed_forms.add(form_id)
+751 async def _progress(self, job: Job, elapsed: float, signature, messages: list) -> None:
+753 delay = self._int_config("progress_delay", 20)
+754 progress_steps = max(1, self._int_config("progress_steps", 10))
+758 # 不逐条推完成文本；只在每进行 progress_steps 步（默认 10 步）时推一条进度，
+759 # 或在 progress_delay 秒后且 progress_seconds 安静期/进度心跳满足且内容有变化时推进度。
+761 step_reached = total - job.progress_total >= progress_steps
+782 await self._safe_push(job.umo, body, prefix=prefix)
+796 # QQ 只收每 progress_steps=10 步/有进度时的进度、最终结果和阻塞式问题。
+848 # 不在这里逐条推完成文本；进度由 _progress 统一节流，最终结果由 _deliver 单独推送。
+849 if stream_steps and completed and mid not in job.pushed_ids:
+850 if await self._safe_push(job.umo, text):
+851 job.pushed_ids.add(mid)
+853 job.final_pushed = True
+866 # ---------- dashboard push ----------
+877 def _split_text(text: str, limit: int = PUSH_LIMIT) -> list:
+878 """默认整条发送，不截断；只有显式配置 push_limit 才分段，且内容不丢失。"""
+893 async def _push(self, umo: str, text: str, prefix: str = None) -> None:
+898 chunks = self._split_text(text, self._int_config("push_limit", PUSH_LIMIT))
+911 async def _safe_push(self, umo: str, text: str, prefix: str = None) -> bool:
+913 await self._push(umo, text, prefix=prefix)
+919 async def _deliver(self, job: Job, sid: str, baseline_id: str) -> None:
+925 # 最终结果始终推送；仅在 final_pushed 已置位时避免重复发同一条。
+926 if not job.final_pushed:
+927 await self._safe_push(job.umo, text)
+931 await self._safe_push(job.umo, "会话已重建，这个旧任务已取消。")
+933 await self._safe_push(job.umo, "任务已中断。")
+936 await self._safe_push(job.umo, f"OpenCode 任务失败：{exc}")
+962 "pushed_ids": sorted(str(x) for x in job.pushed_ids),
+963 "final_pushed": job.final_pushed,
+967 "pushed_forms": sorted(str(x) for x in job.pushed_forms),
+980 pushed_ids=set(str(x) for x in data.get("pushed_ids") or []),
+981 final_pushed=bool(data.get("final_pushed", False)),
+985 pushed_forms=set(str(x) for x in data.get("pushed_forms") or []),
+1062 await self._deliver(job, sid, baseline_id)
+1067 await self._safe_push(job.umo, f"OpenCode 任务失败：{exc}")
+1147 await self._deliver(job, sid, baseline_id)
+1257 if await self._safe_push(umo, text, prefix="【上次结果】"):

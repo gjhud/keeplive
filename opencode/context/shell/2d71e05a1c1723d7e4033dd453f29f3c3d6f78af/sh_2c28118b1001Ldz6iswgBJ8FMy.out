@@ -1,0 +1,19 @@
+
+FullName                                                                                                Length
+--------                                                                                                ------
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\main.py                               65516
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\README.md                              5261
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\_conf_schema.json                      4494
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__init__.py                              42
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__\main.cpython-312.pyc      91935
+C:\Users\Administrator\Documents\默认项目\data\plugins\opencode_bridge\__pycache__\__init__.cpython-312.pyc    236
+
+
+
+Select-String : 路径中具有非法字符。
+所在位置 行:1 字符: 194
++ ... -Width 160; Select-String -LiteralPath 'C:\Users\Administrator\Docume ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Select-String], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.SelectStringCommand
+ 

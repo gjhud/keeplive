@@ -134,7 +134,7 @@
       "model": {
         "provider_id": "openai-responses_1/sensenova-6.8-flash-lite",
         "fallback_provider_ids": [
-          "openai-responses_1/sensenova-6.8-flash"
+          "openai-responses_1/sensenova-6.9-flash"
         ],
         "request_max_retries": 2
       },

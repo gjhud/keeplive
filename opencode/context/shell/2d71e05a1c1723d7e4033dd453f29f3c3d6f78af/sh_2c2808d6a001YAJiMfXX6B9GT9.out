@@ -1,0 +1,150 @@
+NOW: 2026-12-29 23:52:15 log lines 3823 mtime 23:50:02
+
+=== provider_stats 2315-2320 CST ===
+2315 completed openai-responses_1/sensenova-6.8-flash-lite | start 2026-12-29 21:54:17 | end 2026-12-29 22:10:41 | in None 641140 2009344 out 11238 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+2316 completed openai-responses_1/sensenova-6.8-flash-lite | start 2026-12-29 22:23:41 | end 2026-12-29 22:24:53 | in None 58112 65792 out 1033 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+2317 error openai-responses_1/sensenova-6.8-flash | start 2026-12-29 22:25:26 | end 2026-12-29 22:26:40 | in None 7783 77824 out 2301 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+2318 completed openai-responses_1/sensenova-6.8-flash-lite | start 2026-12-29 22:48:07 | end 2026-12-29 22:52:04 | in None 259810 604416 out 6161 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+2319 error openai-responses_1/sensenova-6.8-flash | start 2026-12-29 22:53:28 | end 2026-12-29 23:40:40 | in None 1876068 6693120 out 40193 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+2320 error openai-responses_1/sensenova-6.8-flash | start 2026-12-29 23:46:34 | end 2026-12-29 23:47:13 | in None 46958 12288 out 1129 | conv d3617f2a-7f43-4c51-9bcb-4bce58b88c34
+   keys: {'agent_type': 'internal', 'umo': 'default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5', 'time_to_first_token': '0.0'}
+max id: (2320,)
+
+=== abconf 111111 relevant keys ===
+provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+provider_settings.image_caption_prompt = Please describe the image using Chinese.
+provider_settings.websearch_provider = tavily
+provider_settings.display_reasoning_text = True
+provider_settings.group_name_display = True
+provider_settings.streaming_response = False
+provider_settings.buffer_intermediate_messages = False
+provider_settings.max_quoted_fallback_images = 20
+provider_settings.unsupported_streaming_strategy = realtime_segmenting
+provider_settings.file_extract.provider = moonshotai
+provider_settings.sandbox.cua_image = linux
+agent_runner.config.model.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+agent_runner.config.compression.provider_id = openai-responses_1/sensenova-6.8-flash-lite
+agent_runner.config.compression.fallback_max_tokens = ***
+provider_stt_settings.provider_id = 
+provider_tts_settings.provider_id = 
+provider_ltm_settings.image_caption = False
+provider_ltm_settings.image_caption_provider_id = 
+t2i = False
+t2i_word_threshold = 150
+t2i_strategy = remote
+t2i_endpoint = 
+t2i_use_file_service = False
+t2i_active_template = base
+
+=== cmd_config selected ===
+-- provider_settings
+    enable = True
+    default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+    image_caption_prompt = Please describe the image using Chinese.
+    provider_pool = ['*']
+    wake_prefix = 
+    web_search = False
+    websearch_provider = tavily
+    web_search_link = False
+    display_reasoning_text = False
+    identifier = True
+    group_name_display = False
+    datetime_system_prompt = True
+    persona_pool = ['*']
+    prompt_prefix = {{prompt}}
+    streaming_response = False
+    show_tool_use_status = False
+    show_tool_call_result = False
+    buffer_intermediate_messages = False
+    max_quoted_fallback_images = 20
+    unsupported_streaming_strategy = realtime_segmenting
+    reachability_check = False
+    computer_use_runtime = local
+    computer_use_require_admin = True
+-- agent_runner
+    runner_type = local
+-- subagent_orchestrator
+    main_enable = True
+    remove_main_duplicate_tools = False
+    router_system_prompt = You are a task router. Your job is to chat naturally, recognize user intent, and delegate work to the most suitable subagent using transfer_to_* tools. Do not try to use domain tools yourself. If no s
+    agents = []
+-- provider_stt_settings
+    enable = True
+    provider_id = 
+-- provider_tts_settings
+    enable = False
+    provider_id = 
+    dual_output = False
+    use_file_service = False
+    trigger_probability = 1.0
+-- provider_ltm_settings
+    group_icl_enable = False
+    group_message_max_cnt = 1000
+    image_caption = False
+    image_caption_provider_id = 
+    group_message_history_enable = False
+    group_message_history_max_cnt = 700
+t2i = True
+t2i_word_threshold = 300
+t2i_strategy = local
+t2i_endpoint = http://127.0.0.1:1
+t2i_use_file_service = False
+t2i_active_template = base
+
+=== bridge state/queue ===
+state.json => {"last_request": "看看astrbot又在抽什么疯", "last_request_at": 1798559402, "last_result_at": 1798519220, "session_epoch": 4, "session_choices": [{"id": "ses_dea84a78bffeUB5ab3SeSAqGMV", "title": "AstrBot 部署", "updated": 1796986362610, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_dbfc4a168ffekRerW4hSASPPd0", "title": "Inference exceeds tpm/rpm limit", "updated": 1796982403018, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf", "title": "AstrBot �?OpenCode", "updated": 1796607004532, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}, {"id": "ses_de8092807fferAIUgutoQdaxMW", "title": "AstrBot �?OpenCode", "updated": 1796370322319, "directory": "C:\\Users\\Administrator\\Documents\\默认项目"}], "session_choices_total": 4, "session_choices_at": 1796988794, "session_id": "ses_dea84a78bffeUB5ab3SeSAqGMV", "last_result": "**结论：已查清。机器人今天发出的“雷霆思考”内容，主模型都�?`openai-responses_1/sensenova-6.8-flash-lite`（模型名 `sensenova-6.8-flash-lite`，来�?`openai-responses_1` 提供商源）�?*\n\n**做了什�?*\n- 以只读方式检查了 `data\\data_v4.db`（先复制 db+wal+shm 到临时目录）、`astrbot.log`、`data\\cmd_config.json`、`data\\config\\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json` �?AstrBot 源码 `provider\\manager.py`、`cron\\manager.py`、`astr_main_agent.py`、`internal.py`；未改任何文件，未重启。\n\n**发现了什�?*\n- 直接证据：`provider_stats` �?`id=2302`�?6:56:08�?7:06:07）`provider_id=openai-responses_1/sensenova-6.8-flash-lite`、`provider_model=sensenova-6.8-flash-lite`、`token_output=34549`、`status=completed`，正是产�?07:06:07 那条 27,767 字复读消息的调用。\n- `id=2303`�?2:26:47�?2:28:56）同样是 `sensenova-6.8-flash-lite`，`token_output=4387`，对�?12:27�?2:28 通过 QQ 发出�?8 条消息。\n- 该会话（`FriendMessage:9409958429924D11CEF91CC938C59FE5`）自 12-28 00:00 UTC 起共 36 �?`provider_stats`，全部是 `sensenova-6.8-flash-lite`，无智谱等其他模型记录，日志�?fallback/Switched 记录。\n- 配置路由：`preferences.umop_config_routing` 将该会话指向命名配置 `c33aa626-...`（名�?`111111`）；该配�?`runner_type=local`，`agent_runner.config.model.provider_id=openai-responses_1/sensenova-6.8-flash-lite`，回退�?`openai-responses_1/sensenova-6.8-flash`，无按会话覆盖的模型偏好。\n- 12:00 定时任务“灾变备份”的 34,553 字复读在 `provider_stats` 中无记录（该表只在普通消息流程写）；按代码路�?`cron/manager.py::_run_active_agent_job` �?`_select_provider` �?`get_using_provider_async(umo)` �?`_resolve_using_provider` 读取同一 UMO 配置，`cron_jobs.payload.provider_id` �?`null`，推定同�?`sensenova-6.8-flash-lite`。这是按代码与配置推定，无该次单独统计记录（风险标注）。\n- 另：该配�?`provider_settings.display_reasoning_text=true`，与思考文本直接显示一致。\n\n**下一�?*\n- 根因模型已锁定为 `sensenova-6.8-fl
+queue.json => {"version": 1, "saved_at": 1798559402, "pending_count": 0, "pending": []}
+
+=== watchmode logs & config ===
+140 [22:45:53.212] [Core] [INFO] [star.star_manager:1131]: Loading plugin watchmode ...
+146 [22:45:53.284] [Core] [INFO] [star.star_manager:1215]: Plugin watchmode (1.0.0) by OpenCode: 手表模式：开启后拦截机器人及插件发送的纯文本消息，把同一批文本合并渲染成一�?
+149 [22:45:53.284] [Core] [INFO] [star.base:44]: Plugin watchmode log level: INFO.
+175 [22:45:57.621] [Core] [INFO] [platform.manager:252]: hook(on_platform_loaded) -> watchmode - on_platform_loaded
+252  id 4 sp '手表模式' img 
+254  id 6 sp '在手表上看官方机器人的纯文本消息会弹一句「暂不支持」。这功能就是冲着这个问题做的。开启后，这条私聊里发来的所 img 
+256  id 8 sp '开启前平时发过来的消息，手表上直接打不开：「暂不支持该消息类型，请使用手机QQ查看�? img 
+259  id 11 sp '开启后消息上方多出那张白底长图，往上滑就都在这儿了，手机、手表都能看。那条「暂不支持」不见了�? img 
+304  id 15 sp '文本变图文手表上也能�? img 
+1147    id4 '手表模式'
+1148    id6 '在手表上看官方机器人的纯文本消息会弹一句「暂不支持」。这'
+1149    id8 '开启前平时发过来的消息，手表上直接打不开：「暂不支持该�?
+1165    id15 '文本变图文手表上也能�?
+watchmode_config.json {
+    "enabled_by_default": false,
+    "image_size": 2,
+    "font_size": 28,
+    "min_font_size": 16,
+    "margin": 40,
+    "line_spacing": 1.4,
+    "font_path": "",
+    "allowed_senders": [],
+    "allow_grow": true,
+    "max_lines_per_image": 12,
+    "question_prefixes": ["【需答复�?],
+    "question_image_size": 720,
+    "question_font_size": 32,
+    "question_min_font_size": 14,
+    "question_margin": 48,
+    "question_line_spacing": 1.5
+}
+watch_mode_config.json {
+    "enabled_by_default": false,
+    "image_size": 1080,
+    "font_size": 36,
+    "min_font_size": 16,
+    "margin": 64,
+    "line_spacing": 1.4,
+    "font_path": "",
+    "allowed_senders": []
+}
+
+=== tool-loop runner: which config decides sending intermediate text? (grep site-packages) ===
+pipeline\respond\stage.py:210:         ):
+pipeline\respond\stage.py:211:             # 空消息链没有任何可发内容，直接返回，不打日志、也不触�?after_message_sent
+pipeline\respond\stage.py:212:             return
+pipeline\respond\stage.py:213:         sent_plain_texts = event.get_extra(

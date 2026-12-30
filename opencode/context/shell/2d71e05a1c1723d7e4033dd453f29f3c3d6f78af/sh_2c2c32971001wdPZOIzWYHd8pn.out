@@ -1,0 +1,107 @@
+== tables ==
+platform_stats
+provider_stats
+conversations
+persona_folders
+personas
+cron_jobs
+preferences
+platform_message_history
+webchat_threads
+platform_sessions
+umo_aliases
+umo_senders
+attachments
+api_keys
+dashboard_trusted_devices
+chatui_projects
+session_project_relations
+command_configs
+command_conflicts
+button_callbacks
+sqlite_stat1
+== all error/aborted rows by created desc (last 40) ==
+2321 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error 47388 71424 681 12-29 23:58:16 12-29 23:59:14 2026-12-29 15:59:16.112016 1CC938C59FE5
+2320 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error 46958 12288 1129 12-29 23:46:34 12-29 23:47:13 2026-12-29 15:47:14.622805 1CC938C59FE5
+2319 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error 1876068 6693120 40193 12-29 22:53:28 12-29 23:40:40 2026-12-29 15:40:42.026340 1CC938C59FE5
+2317 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error 7783 77824 2301 12-29 22:25:26 12-29 22:26:40 2026-12-29 14:26:41.516342 1CC938C59FE5
+2307 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-29 12:43:16 12-29 12:43:22 2026-12-29 04:43:22.140877 1CC938C59FE5
+2267 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 66174 1376256 13918 12-27 22:24:11 12-27 23:01:41 2026-12-27 15:01:41.078339 1CC938C59FE5
+2238 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 26322 997376 4721 12-26 19:20:59 12-26 19:26:35 2026-12-26 11:26:35.081319 1CC938C59FE5
+2215 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 51014 147456 3424 12-25 22:43:24 12-25 22:45:13 2026-12-25 14:45:13.298291 1CC938C59FE5
+2212 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 108299 3027968 31274 12-25 20:55:08 12-25 21:27:01 2026-12-25 13:27:01.421292 1CC938C59FE5
+2160 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 48355 135168 4504 12-24 21:04:07 12-24 21:10:00 2026-12-24 13:10:00.435377 1CC938C59FE5
+2159 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-24 21:03:51 12-24 21:03:51 2026-12-24 13:03:51.916553 1CC938C59FE5
+2158 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 96254 1448960 42779 12-24 20:30:54 12-24 21:03:47 2026-12-24 13:03:48.462070 1CC938C59FE5
+2155 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-24 20:07:01 12-24 20:07:01 2026-12-24 12:07:01.962343 1CC938C59FE5
+2154 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 73803 282624 6035 12-24 20:01:29 12-24 20:07:01 2026-12-24 12:07:01.033690 1CC938C59FE5
+2139 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 23896 951296 4591 12-24 09:37:28 12-24 09:43:30 2026-12-24 01:43:30.664448 1CC938C59FE5
+2135 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 28872 264192 2991 12-24 07:44:36 12-24 07:46:02 2026-12-23 23:46:02.196492 1CC938C59FE5
+2120 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 22:23:11 12-23 22:23:11 2026-12-23 14:23:11.477417 1CC938C59FE5
+2119 zhipu/glm-4-flash-250414 glm-4-flash-250414 aborted 22106 852992 11778 12-23 22:00:41 12-23 22:23:10 2026-12-23 14:23:10.658492 1CC938C59FE5
+2118 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 22:00:28 12-23 22:00:28 2026-12-23 14:00:28.906069 1CC938C59FE5
+2117 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 58477 0 1466 12-23 21:57:35 12-23 22:00:27 2026-12-23 14:00:27.792931 1CC938C59FE5
+2116 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 21:57:01 12-23 21:57:01 2026-12-23 13:57:01.114809 1CC938C59FE5
+2115 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 105620 3384320 57691 12-23 21:02:43 12-23 21:57:00 2026-12-23 13:57:00.139421 1CC938C59FE5
+2106 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 19:29:47 12-23 19:29:47 2026-12-23 11:29:47.494954 1CC938C59FE5
+2105 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 15182 49152 4612 12-23 19:23:49 12-23 19:29:46 2026-12-23 11:29:46.665889 1CC938C59FE5
+2095 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 17:38:37 12-23 17:38:37 2026-12-23 09:38:37.251377 1CC938C59FE5
+2094 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 9221 96256 1194 12-23 17:36:28 12-23 17:38:36 2026-12-23 09:38:36.384141 1CC938C59FE5
+2089 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 3006 156672 449 12-23 17:24:59 12-23 17:25:22 2026-12-23 09:25:22.452242 1CC938C59FE5
+2087 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 14257 299008 1151 12-23 17:05:08 12-23 17:07:28 2026-12-23 09:07:28.995961 1CC938C59FE5
+2083 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 15:53:08 12-23 15:53:08 2026-12-23 07:53:08.677661 1CC938C59FE5
+2082 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 59753 988160 10066 12-23 15:36:30 12-23 15:53:07 2026-12-23 07:53:07.492627 1CC938C59FE5
+2070 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 29141 99328 2362 12-23 11:27:35 12-23 11:34:36 2026-12-23 03:34:36.208560 1CC938C59FE5
+2068 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-23 11:17:20 12-23 11:17:22 2026-12-23 03:17:22.544966 1CC938C59FE5
+2057 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 75008 0 476 12-23 08:57:14 12-23 08:57:59 2026-12-23 00:57:59.830385 1CC938C59FE5
+2017 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-22 20:55:04 12-22 20:55:04 2026-12-22 12:55:04.067759 1CC938C59FE5
+2016 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-22 20:55:03 12-22 20:55:03 2026-12-22 12:55:03.228261 1CC938C59FE5
+2015 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 133700 4123648 28938 12-22 20:24:09 12-22 20:55:02 2026-12-22 12:55:02.357597 1CC938C59FE5
+2008 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-22 19:15:23 12-22 19:15:23 2026-12-22 11:15:23.872505 1CC938C59FE5
+2007 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 417833 4932608 91546 12-22 18:14:45 12-22 19:15:23 2026-12-22 11:15:23.018339 1CC938C59FE5
+1989 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 0 0 0 12-22 15:56:38 12-22 15:56:38 2026-12-22 07:56:38.815348 1CC938C59FE5
+1988 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted 76297 373760 2107 12-22 15:43:21 12-22 15:56:37 2026-12-22 07:56:37.899771 1CC938C59FE5
+== per-day token totals (all providers) ==
+('2026-12-29', 19, 4276093, 17411072, 131504)
+('2026-12-28', 33, 4300684, 46092544, 410946)
+('2026-12-27', 18, 1807291, 46454784, 313907)
+('2026-12-26', 31, 2612016, 58415104, 426680)
+('2026-12-25', 43, 3399424, 62019584, 681446)
+('2026-12-24', 41, 3171735, 47767552, 555345)
+('2026-12-23', 84, 3275266, 60158976, 615113)
+('2026-12-22', 99, 6073407, 77173760, 871192)
+('2026-12-21', 71, 3532795, 62538752, 340566)
+('2026-12-20', 61, 6330071, 53467178, 320634)
+('2026-12-19', 73, 10692602, 39273548, 215032)
+('2026-12-18', 148, 27107393, 71800524, 485346)
+('2026-12-17', 157, 14078467, 39608064, 256647)
+('2026-12-16', 138, 22526832, 45774464, 353130)
+== Dec 29 rows in chronological order ==
+2294 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 254279 cache 1453056 out 14807 12-28 23:56:35 -> 12-29 00:07:33 created 2026-12-28 16:07:34.514954
+2295 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 512985 cache 1697536 out 13751 12-29 00:12:49 -> 12-29 00:25:32 created 2026-12-28 16:25:33.942178
+2296 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 110024 cache 327168 out 1258 12-29 00:36:28 -> 12-29 00:37:41 created 2026-12-28 16:37:42.924955
+2297 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 55531 cache 18432 out 64 12-29 00:41:43 -> 12-29 00:41:57 created 2026-12-28 16:42:10.751574
+2298 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 55730 cache 18432 out 114 12-29 00:42:43 -> 12-29 00:42:55 created 2026-12-28 16:43:11.220729
+2299 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 251660 cache 922368 out 5707 12-29 00:44:27 -> 12-29 00:48:44 created 2026-12-28 16:48:45.610578
+2300 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 11235 cache 71680 out 129 12-29 00:48:54 -> 12-29 00:49:01 created 2026-12-28 16:49:20.817227
+2301 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 140988 cache 372224 out 4548 12-29 00:49:52 -> 12-29 00:51:52 created 2026-12-28 16:51:54.402124
+2302 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 453135 cache 798976 out 34549 12-29 06:56:08 -> 12-29 07:06:07 created 2026-12-28 23:06:09.760116
+2303 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 127442 cache 435712 out 4387 12-29 12:26:47 -> 12-29 12:28:56 created 2026-12-29 04:28:58.025091
+2304 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 124152 cache 24576 out 2315 12-29 12:39:38 -> 12-29 12:40:35 created 2026-12-29 04:40:36.540767
+2305 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 12147 cache 0 out 85 12-29 12:41:15 -> 12-29 12:41:20 created 2026-12-29 04:41:22.723398
+2306 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 20485 cache 32512 out 866 12-29 12:42:01 -> 12-29 12:42:31 created 2026-12-29 04:42:33.450387
+2307 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite aborted in 0 cache 0 out 0 12-29 12:43:16 -> 12-29 12:43:22 created 2026-12-29 04:43:22.140877
+2308 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 76355 cache 222208 out 4947 12-29 12:44:02 -> 12-29 12:48:39 created 2026-12-29 04:48:41.237375
+2309 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 51846 cache 24576 out 322 12-29 19:00:38 -> 12-29 19:01:14 created 2026-12-29 11:01:16.390748
+2310 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 493603 cache 3581952 out 43246 12-29 19:11:09 -> 12-29 19:30:55 created 2026-12-29 11:30:56.874915
+2311 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 55086 cache 103680 out 686 12-29 21:16:01 -> 12-29 21:16:30 created 2026-12-29 13:16:31.746466
+2312 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 40640 cache 1037312 out 4035 12-29 21:17:55 -> 12-29 21:20:34 created 2026-12-29 13:20:36.229445
+2313 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 186125 cache 2273024 out 6577 12-29 21:23:14 -> 12-29 21:28:42 created 2026-12-29 13:28:43.417274
+2314 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 150953 cache 141312 out 1302 12-29 21:42:06 -> 12-29 21:43:26 created 2026-12-29 13:43:27.757901
+2315 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 641140 cache 2009344 out 11238 12-29 21:54:17 -> 12-29 22:10:41 created 2026-12-29 14:10:43.119441
+2316 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 58112 cache 65792 out 1033 12-29 22:23:41 -> 12-29 22:24:53 created 2026-12-29 14:24:55.390968
+2317 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error in 7783 cache 77824 out 2301 12-29 22:25:26 -> 12-29 22:26:40 created 2026-12-29 14:26:41.516342
+2318 openai-responses_1/sensenova-6.8-flash-lite sensenova-6.8-flash-lite completed in 259810 cache 604416 out 6161 12-29 22:48:07 -> 12-29 22:52:04 created 2026-12-29 14:52:06.410335
+2319 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error in 1876068 cache 6693120 out 40193 12-29 22:53:28 -> 12-29 23:40:40 created 2026-12-29 15:40:42.026340
+2320 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error in 46958 cache 12288 out 1129 12-29 23:46:34 -> 12-29 23:47:13 created 2026-12-29 15:47:14.622805
+2321 openai-responses_1/sensenova-6.8-flash sensenova-6.8-flash error in 47388 cache 71424 out 681 12-29 23:58:16 -> 12-29 23:59:14 created 2026-12-29 15:59:16.112016

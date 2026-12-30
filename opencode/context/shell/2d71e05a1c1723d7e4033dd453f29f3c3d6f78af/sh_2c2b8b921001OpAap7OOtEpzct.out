@@ -1,0 +1,296 @@
+
+===== 120-235 =====
+120:             return group.strip()
+121:     return None
+122: 
+123: 
+124: @register(
+125:     "opencode_bridge",
+126:     "OpenCode",
+127:     "把 QQ 消息转交本机 OpenCode 助手（我）并推送回复与进度",
+128:     "v1.7.1",
+129: )
+130: class OpenCodeBridge(Star):
+131:     def __init__(self, context, config=None):
+132:         super().__init__(context, config)
+133:         self.config = config or {}
+134:         self.data_dir = Path(__file__).resolve().parents[2] / "plugin_data" / "opencode_bridge"
+135:         self.data_dir.mkdir(parents=True, exist_ok=True)
+136:         self.state_file = self.data_dir / "state.json"
+137:         self.queue_file = self.data_dir / "queue.json"
+138:         self.state = self._load_state()
+139:         self._generation = int(self.state.get("session_epoch") or 0)
+140:         self._queue: asyncio.Queue = asyncio.Queue()
+141:         self._worker_task = None
+142:         self._active_job = None
+143:         self._active_stage = ""
+144:         self._interrupt_requested = False
+145:         self._pending_questions: dict[str, tuple] = {}
+146:         self._session = None
+147:         self._tasks = set()
+148:         self._restore_queue()
+149: 
+150:     # ---------- config / state ----------
+151: 
+152:     def _load_state(self) -> dict:
+153:         try:
+154:             data = json.loads(self.state_file.read_text(encoding="utf-8"))
+155:             return data if isinstance(data, dict) else {}
+156:         except Exception:
+157:             return {}
+158: 
+159:     def _save_state(self) -> None:
+160:         try:
+161:             self.state_file.write_text(
+162:                 json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8"
+163:             )
+164:         except Exception as exc:
+165:             self.logger.warning("保存 OpenCode 桥接状态失败: %s", exc)
+166: 
+167:     def _enabled(self) -> bool:
+168:         return _as_bool(self.config.get("enabled", True), True)
+169: 
+170:     def _allowed(self, event: AstrMessageEvent) -> bool:
+171:         try:
+172:             sender = str(event.get_sender_id() or "")
+173:         except Exception:
+174:             sender = ""
+175:         allowed = self.config.get("allowed_senders", DEFAULT_ALLOWED)
+176:         if not isinstance(allowed, list):
+177:             allowed = DEFAULT_ALLOWED
+178:         allowed = {str(item) for item in allowed}
+179:         return not allowed or sender in allowed
+180: 
+181:     def _service_url(self) -> str:
+182:         return str(self.config.get("service_url") or DEFAULT_SERVICE_URL).rstrip("/")
+183: 
+184:     def _password(self) -> str:
+185:         explicit = str(self.config.get("password") or "").strip()
+186:         if explicit:
+187:             return explicit
+188:         try:
+189:             service = Path.home() / ".config" / "opencode" / "service.json"
+190:             return str(json.loads(service.read_text(encoding="utf-8")).get("password") or "")
+191:         except Exception as exc:
+192:             self.logger.warning("读取 OpenCode service.json 失败: %s", exc)
+193:             return ""
+194: 
+195:     def _int_config(self, key: str, default: int) -> int:
+196:         try:
+197:             return int(self.config.get(key, default))
+198:         except (TypeError, ValueError):
+199:             return default
+200: 
+201:     def _http(self) -> aiohttp.ClientSession:
+202:         if self._session is None or self._session.closed:
+203:             self._session = aiohttp.ClientSession()
+204:         return self._session
+205: 
+206:     async def stop(self):
+207:         if self._session and not self._session.closed:
+208:             await self._session.close()
+209:         for task in list(self._tasks):
+210:             task.cancel()
+211: 
+212:     async def terminate(self):
+213:         """AstrBot 卸载/重载插件时调用，避免遗留未关闭的会话与后台任务。"""
+214:         await self.stop()
+215: 
+216:     # ---------- OpenCode API ----------
+217: 
+218:     def _oc_headers(self) -> dict:
+219:         password = self._password()
+220:         token = base64.b64encode(f"opencode:{password}".encode("utf-8")).decode("ascii")
+221:         return {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
+222: 
+223:     def _normalize_model_name(self, model_name: str) -> str:
+224:         """规范化模型名称：处理大小写、符号，分离提供商和模型名"""
+225:         if not model_name:
+226:             return model_name
+227:         
+228:         # 标准化：转为小写，替换空格为下划线，移除特殊符号
+229:         model_name = model_name.lower().strip()
+230:         model_name = model_name.replace(" ", "_")
+231:         model_name = model_name.replace("-", "_")
+232:         model_name = model_name.replace(".", "_")
+233:         model_name = model_name.replace(" ", "_")
+234:         
+235:         # 如果包含斜杠，分割为提供商和模型名
+
+===== 900-1075 =====
+900:             body = prefix + chunk if index == 0 else chunk
+901:             async with self._http().post(
+902:                 url,
+903:                 headers={"Authorization": f"Bearer {token}"},
+904:                 json={"umo": umo, "message": [{"type": "plain", "text": body}]},
+905:                 timeout=aiohttp.ClientTimeout(total=30),
+906:             ) as resp:
+907:                 result = await resp.text()
+908:                 if resp.status >= 400:
+909:                     raise RuntimeError(f"QQ 推送失败 {resp.status}: {result[:300]}")
+910: 
+911:     async def _safe_push(self, umo: str, text: str, prefix: str = None) -> bool:
+912:         try:
+913:             await self._push(umo, text, prefix=prefix)
+914:             return True
+915:         except Exception as exc:
+916:             self.logger.warning("QQ 推送失败: %s", exc)
+917:             return False
+918: 
+919:     async def _deliver(self, job: Job, sid: str, baseline_id: str) -> None:
+920:         try:
+921:             text = await self._wait_for_reply(job, sid, baseline_id)
+922:             self.state["last_result"] = text
+923:             self.state["last_result_at"] = int(time.time())
+924:             self._save_state()
+925:             # 最终结果始终推送；仅在 final_pushed 已置位时避免重复发同一条。
+926:             if not job.final_pushed:
+927:                 await self._safe_push(job.umo, text)
+928:         except asyncio.CancelledError:
+929:             raise
+930:         except StaleSessionError:
+931:             await self._safe_push(job.umo, "会话已重建，这个旧任务已取消。")
+932:         except InterruptedError:
+933:             await self._safe_push(job.umo, "任务已中断。")
+934:         except Exception as exc:
+935:             self.logger.warning("OpenCode 回复推送失败: %s", exc)
+936:             await self._safe_push(job.umo, f"OpenCode 任务失败：{exc}")
+937: 
+938:     # ---------- background queue ----------
+939: 
+940:     @staticmethod
+941:     def _jsonable(value):
+942:         """Convert queue metadata (sets/tuples) into JSON-safe values."""
+943:         if isinstance(value, (set, frozenset, tuple)):
+944:             return [OpenCodeBridge._jsonable(v) for v in value]
+945:         if isinstance(value, list):
+946:             return [OpenCodeBridge._jsonable(v) for v in value]
+947:         if isinstance(value, dict):
+948:             return {str(k): OpenCodeBridge._jsonable(v) for k, v in value.items()}
+949:         if isinstance(value, (str, int, float, bool)) or value is None:
+950:             return value
+951:         return str(value)
+952: 
+953:     @classmethod
+954:     def _job_to_json(cls, job: Job) -> dict:
+955:         return {
+956:             "umo": job.umo,
+957:             "text": job.text,
+958:             "timeout": job.timeout,
+959:             "epoch": job.epoch,
+960:             "sid": job.sid,
+961:             "queued_at": job.queued_at,
+962:             "pushed_ids": sorted(str(x) for x in job.pushed_ids),
+963:             "final_pushed": job.final_pushed,
+964:             "progress_at": job.progress_at,
+965:             "progress_sig": cls._jsonable(job.progress_sig),
+966:             "progress_total": job.progress_total,
+967:             "pushed_forms": sorted(str(x) for x in job.pushed_forms),
+968:         }
+969: 
+970:     @classmethod
+971:     def _job_from_json(cls, data: dict) -> Job:
+972:         # monotonic timestamps are process-local; restored pending jobs start a fresh queue age.
+973:         return Job(
+974:             umo=str(data.get("umo") or ""),
+975:             text=str(data.get("text") or ""),
+976:             timeout=max(30, int(data.get("timeout") or 900)),
+977:             epoch=int(data.get("epoch") or 0),
+978:             sid=str(data.get("sid") or ""),
+979:             queued_at=time.monotonic(),
+980:             pushed_ids=set(str(x) for x in data.get("pushed_ids") or []),
+981:             final_pushed=bool(data.get("final_pushed", False)),
+982:             progress_at=float(data.get("progress_at") or 0.0),
+983:             progress_sig=data.get("progress_sig"),
+984:             progress_total=int(data.get("progress_total") or 0),
+985:             pushed_forms=set(str(x) for x in data.get("pushed_forms") or []),
+986:         )
+987: 
+988:     def _save_queue(self) -> None:
+989:         """Atomically persist only pending queue, not `_active_job`, to one local file."""
+990:         try:
+991:             self.queue_file.parent.mkdir(parents=True, exist_ok=True)
+992:             pending = [self._job_to_json(job) for job in list(getattr(self._queue, "_queue", []))]
+993:             payload = {
+994:                 "version": 1,
+995:                 "saved_at": int(time.time()),
+996:                 "pending_count": len(pending),
+997:                 "pending": pending,
+998:             }
+999:             tmp = self.queue_file.with_name(self.queue_file.name + ".tmp")
+1000:             tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+1001:             tmp.replace(self.queue_file)
+1002:         except Exception as exc:
+1003:             self.logger.warning("保存 OpenCode 排队列表失败: %s", exc)
+1004: 
+1005:     def _restore_queue(self) -> None:
+1006:         """Restore pending jobs from queue.json; invalid data is ignored safely."""
+1007:         try:
+1008:             data = json.loads(self.queue_file.read_text(encoding="utf-8"))
+1009:             pending = data.get("pending") if isinstance(data, dict) else []
+1010:             if not isinstance(pending, list):
+1011:                 pending = []
+1012:             for item in pending:
+1013:                 if isinstance(item, dict):
+1014:                     self._queue.put_nowait(self._job_from_json(item))
+1015:         except FileNotFoundError:
+1016:             return
+1017:         except Exception as exc:
+1018:             self.logger.warning("读取 OpenCode 排队列表失败: %s", exc)
+1019:             return
+1020:         # Start processing restored jobs if AstrBot is already in an event loop.
+1021:         try:
+1022:             self._ensure_worker()
+1023:         except RuntimeError:
+1024:             pass
+1025: 
+1026:     def _ensure_worker(self) -> None:
+1027:         if self._worker_task is None or self._worker_task.done():
+1028:             self._worker_task = asyncio.create_task(self._worker_loop())
+1029:             self._tasks.add(self._worker_task)
+1030: 
+1031:     def _enqueue(self, job: Job) -> int:
+1032:         self._ensure_worker()
+1033:         self._queue.put_nowait(job)
+1034:         self._save_queue()
+1035:         return self._queue.qsize()
+1036: 
+1037:     def _clear_queue(self) -> int:
+1038:         count = 0
+1039:         while True:
+1040:             try:
+1041:                 self._queue.get_nowait()
+1042:             except asyncio.QueueEmpty:
+1043:                 break
+1044:             self._queue.task_done()
+1045:             count += 1
+1046:         self._save_queue()
+1047:         return count
+1048: 
+1049:     async def _worker_loop(self) -> None:
+1050:         while True:
+1051:             job = await self._queue.get()
+1052:             self._save_queue()  # persist pending list after removing active job
+1053:             self._active_job = job
+1054:             self._active_stage = "准备中"
+1055:             try:
+1056:                 if job.epoch != self._generation:
+1057:                     continue
+1058:                 sid, baseline_id = await self._submit(job.text, job.sid)
+1059:                 job.sid = sid
+1060:                 if job.epoch != self._generation or self._interrupt_requested:
+1061:                     continue
+1062:                 await self._deliver(job, sid, baseline_id)
+1063:             except asyncio.CancelledError:
+1064:                 raise
+1065:             except Exception as exc:
+1066:                 self.logger.warning("OpenCode 后台任务异常: %s", exc)
+1067:                 await self._safe_push(job.umo, f"OpenCode 任务失败：{exc}")
+1068:             finally:
+1069:                 self._active_job = None
+1070:                 self._active_stage = ""
+1071:                 self._interrupt_requested = False
+1072:                 self._queue.task_done()
+1073:                 self._save_queue()
+1074: 
+1075:     # ---------- commands ----------

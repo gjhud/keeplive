@@ -1,0 +1,24 @@
+3350: [23:42:23.622] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 
+3351: [23:46:32.056] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] 。
+3352: [23:46:59.507] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 句号收到，页8布局我自己定——按你原话「左放识别图、中间进度条、右展示结果」，就是三列。我不再纠结，直接推进。
+3353: 
+3354: 先做两件事：确认 v8 脚本语法没问题，然后小规模试渲染（前3页）验证能出帧。确认基础能跑，再动页8改造。
+3355: 
+3356:  [图片]
+3357: [23:47:08.463] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+3358: [23:47:08.463] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\kards; python -c "import py_compile; py_compile.compile(r\'C:\\kards\\render4.py\',doraise=True); print(\'语法OK\')"'}
+3359: [23:47:10.879] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 1.00s).
+3360: Output:
+3361: 语法OK
+3362: 
+3363: [23:47:11.594] [Core] [WARN] [v4.29.4] [sources.openai_source:1092]: API 调用过于频繁，尝试使用其他 Key 重试。当前 Key: sk-reDAbrIE7
+3364: [23:47:12.606] [Core] [WARN] [v4.29.4] [runners.tool_loop_agent_runner:665]: Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted
+3365: Traceback (most recent call last):
+3366: 
+3817:           │    └ <function BaseClient._make_status_error_from_response at 0x000001897F8CD120>
+3818:           └ <openai.AsyncOpenAI object at 0x0000018909E892B0>
+3819: 
+3820: openai.NotFoundError: Error code: 404 - model is not found
+3821: [23:47:13.302] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: LLM 响应错误: All chat models failed: NotFoundError: Error code: 404 - model is not found [图片]
+3822: [23:50:02.425] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 看看astrbot又在抽什么疯
+3823: [23:50:02.514] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]

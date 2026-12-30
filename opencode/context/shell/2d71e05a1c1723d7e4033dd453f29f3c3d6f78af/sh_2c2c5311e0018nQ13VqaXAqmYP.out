@@ -1,0 +1,110 @@
+760:         # stream_steps 永远保持关闭；最终结果、阻塞式问题和错误单独推送。
+761:         step_reached = total - job.progress_total >= progress_steps
+762:         progress_changed = job.progress_sig != signature
+763:         time_reached = (
+764:             seconds > 0
+765:             and elapsed >= delay
+766:             and (not job.progress_at or now - job.progress_at >= seconds)
+767:             and progress_changed
+768:         )
+769:         if not (step_reached or time_reached):
+770:             return
+771: 
+772:         latest_text = ""
+773:         for message in messages:
+774:             value = self._extract_text(message)
+775:             if value:
+776:                 latest_text = value
+777:         next_step = f"继续{'、'.join(running[:1])}" if running else "等待模型汇总"
+778:         body = f"⏳ 已运行 {_duration(elapsed)}｜第 {total} 步｜下一步：{next_step}"
+779:         if latest_text:
+780:             body += f"｜{latest_text}"
+781:         prefix = str(self.config.get("progress_prefix") or "【进度】")
+782:         await self._safe_push(job.umo, body, prefix=prefix)
+783:         job.progress_at = now
+784:         job.progress_sig = signature
+785:         job.progress_total = total
+786: 
+787:     async def _wait_for_reply(self, job: Job, sid: str, baseline_id: str):
+788:         # timeout 现在表示"无进度超时时间"（秒）
+789:         no_progress_timeout = job.timeout
+790:         started = time.monotonic()
+791:         final_text = ""
+792:         latest_text = ""
+793:         # 初始化进度时间
+794:         job.progress_at = started
+795:         # 兼容保留 stream_steps 配置键，但永远关闭，不逐条推完成文本；
+796:         # QQ 只收每 progress_steps=10 步/有进度时的进度、最终结果和阻塞式问题。
+797:         stream_steps = False
+798: 
+799:         while True:
+800:             elapsed = time.monotonic() - started
+801:             
+802:             # 检查总时间是否过长（防止无限循环，比如24小时）
+803:             if elapsed > 86400:  # 24小时
+804:                 if latest_text:
+805:                     return latest_text + "\n\n（任务超时，以上为当前进展）"
+806:                 raise TimeoutError(f"OpenCode 运行时间过长")
+807:             
+808:             # 检查无进度超时：15分钟内没有任何进度产生
+809:             if (time.monotonic() - job.progress_at) > no_progress_timeout:
+810:                 if latest_text:
+811:                     return latest_text + "\n\n（任务超时，以上为当前进展）"
+812:                 raise TimeoutError(f"OpenCode 在 {no_progress_timeout} 秒内没有返回新回复")
+813: 
+814:             if job.epoch != self._generation:
+815:                 raise StaleSessionError()
+816:             if self._interrupt_requested:
+817:                 raise InterruptedError()
+818: 
+819:             try:
+820:                 await self._oc_request(
+821:                     "POST",
+822:                     f"/api/experimental/session/{sid}/wait",
+823:                     timeout=10,
+824:                 )
+825:             except Exception as exc:
+826:                 self.logger.debug("OpenCode wait 返回: %s", exc)
+827: 
+828:             messages = self._new_messages(
+829:                 await self._assistant_messages(sid), baseline_id
+830:             )
+831:             running, total = self._tool_activity(messages)
+832:             self._active_stage = f"第 {total} 步" + (
+833:                 f"（{'、'.join(running[:2])}）" if running else ""
+834:             )
+835:             await self._handle_forms(job, sid)
+836: 
+837:             for message in messages:
+838:                 text = self._extract_text(message)
+839:                 if not text:
+840:                     continue
+841:                 latest_text = text
+842:                 completed = bool((message.get("time") or {}).get("completed"))
+843:                 finish = str(message.get("finish") or "")
+844:                 is_final = completed and finish != "tool-calls"
+845:                 if is_final:
+846:                     final_text = text
+847:                 mid = str(message.get("id") or "")
+848:                 # 不在这里逐条推完成文本；进度由 _progress 统一节流，最终结果由 _deliver 单独推送。
+849:                 if stream_steps and completed and mid not in job.pushed_ids:
+850:                     if await self._safe_push(job.umo, text):
+851:                         job.pushed_ids.add(mid)
+852:                         if is_final:
+853:                             job.final_pushed = True
+854: 
+855:             if final_text:
+856:                 return final_text
+857: 
+858:             signature = (
+859:                 tuple(str(message.get("id") or "") for message in messages),
+860:                 tuple(running),
+861:                 latest_text,
+862:             )
+863:             await self._progress(job, elapsed, signature, messages)
+864:             await asyncio.sleep(POLL_SECONDS)
+865: 
+866:     # ---------- dashboard push ----------
+867: 
+868:     def _dashboard_token(self) -> str:
+869:         config_file = Path(__file__).resolve().parents[2] / "cmd_config.json"

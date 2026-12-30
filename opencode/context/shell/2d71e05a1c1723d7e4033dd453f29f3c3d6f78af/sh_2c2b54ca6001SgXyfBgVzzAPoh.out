@@ -1,0 +1,492 @@
+astrbot\core\astr_main_agent.py 243 request_max_retries: int = 5
+astrbot\core\astr_main_agent.py 2023 request_max_retries=config.request_max_retries,
+astrbot\core\dashboard_assets.py 304 allow_insecure_ssl_fallback: Whether certificate failures may retry with
+astrbot\core\agent\mcp_client.py 15 retry,
+astrbot\core\agent\mcp_client.py 16 retry_if_exception_type,
+astrbot\core\agent\mcp_client.py 748 @retry(
+astrbot\core\agent\mcp_client.py 749 retry=retry_if_exception_type(anyio.ClosedResourceError),
+astrbot\core\agent\mcp_client.py 755 async def _call_with_retry():
+astrbot\core\agent\mcp_client.py 771 # Reraise the exception to trigger tenacity retry
+astrbot\core\agent\mcp_client.py 774 return await _call_with_retry()
+astrbot\core\agent\context\compressor.py 275 # falls back to truncation, so retrying (e.g. on an exhausted quota)
+astrbot\core\agent\context\compressor.py 280 request_max_retries=1,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 21 AsyncRetrying,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 22 retry_if_exception_type,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 114 EMPTY_OUTPUT_RETRY_ATTEMPTS = 3
+astrbot\core\agent\runners\tool_loop_agent_runner.py 115 EMPTY_OUTPUT_RETRY_WAIT_MIN_S = 1
+astrbot\core\agent\runners\tool_loop_agent_runner.py 116 EMPTY_OUTPUT_RETRY_WAIT_MAX_S = 4
+astrbot\core\agent\runners\tool_loop_agent_runner.py 185 TOOL_RESULT_CONTINUATION_MAX_RETRIES = 2
+astrbot\core\agent\runners\tool_loop_agent_runner.py 255 request_max_retries: int | None = None,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 269 self.request_max_retries = request_max_retries
+astrbot\core\agent\runners\tool_loop_agent_runner.py 548 "request_max_retries": self.request_max_retries,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 604 retrying = AsyncRetrying(
+astrbot\core\agent\runners\tool_loop_agent_runner.py 605 retry=retry_if_exception_type(EmptyModelOutputError),
+astrbot\core\agent\runners\tool_loop_agent_runner.py 606 stop=stop_after_attempt(self.EMPTY_OUTPUT_RETRY_ATTEMPTS),
+astrbot\core\agent\runners\tool_loop_agent_runner.py 609 min=self.EMPTY_OUTPUT_RETRY_WAIT_MIN_S,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 610 max=self.EMPTY_OUTPUT_RETRY_WAIT_MAX_S,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 615 async for attempt in retrying:
+astrbot\core\agent\runners\tool_loop_agent_runner.py 650 "Chat Model %s returned empty output after streaming started; skipping empty-output retry.",
+astrbot\core\agent\runners\tool_loop_agent_runner.py 657 attempt.retry_state.attempt_number,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 658 self.EMPTY_OUTPUT_RETRY_ATTEMPTS,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 955 self._should_retry_after_empty_tool_result(llm_resp)
+astrbot\core\agent\runners\tool_loop_agent_runner.py 956 and self._empty_after_tool_retries < self.TOOL_RESULT_CONTINUATION_MAX_RETRIES
+astrbot\core\agent\runners\tool_loop_agent_runner.py 961 f"triggering continuation retry {self._empty_after_tool_retries}/{self.TOOL_RESULT_CONTINUATION_MAX_RETRIES}."
+astrbot\core\agent\runners\tool_loop_agent_runner.py 1576 def _should_retry_after_empty_tool_result(self, llm_resp: LLMResponse) -> bool:
+astrbot\core\agent\runners\tool_loop_agent_runner.py 1631 request_max_retries=self.request_max_retries,
+astrbot\core\agent\runners\tool_loop_agent_runner.py 1640 # and we will retry once with a stronger instruction that explicitly requires the LLM to either call the tool or give an explanation.
+astrbot\core\agent\runners\tool_loop_agent_runner.py 1646 "skills_like tool re-query returned no tool calls and no explanation; retrying with stronger instruction."
+astrbot\core\agent\runners\tool_loop_agent_runner.py 1663 request_max_retries=self.request_max_retries,
+astrbot\core\backup\importer.py 112 """Rate-limit warnings for invalid platform_stats count values."""
+astrbot\core\backup\importer.py 645 - Invalid count warnings are rate-limited per function invocation.
+astrbot\core\computer\file_read_utils.py 190 # bytes and retry so UTF-8 text is not misclassified as binary.
+astrbot\core\computer\booters\local.py 329 "Local shell permissions changed; retry the command."
+astrbot\core\computer\booters\local.py 495 raise PermissionError("Local shell permissions changed; retry the command.")
+astrbot\core\config\agent_runner.py 14 "request_max_retries": 5,
+astrbot\core\config\agent_runner.py 195 if normalized["model"]["request_max_retries"] < 1:
+astrbot\core\config\agent_runner.py 196 normalized["model"]["request_max_retries"] = 1
+astrbot\core\config\astrbot_config.py 28 class RateLimitStrategy(enum.Enum):
+astrbot\core\config\default.py 95 "rate_limit": {
+astrbot\core\config\default.py 276 "auth_rate_limit": {
+astrbot\core\config\default.py 544 "kook_max_retry_delay": 60,
+astrbot\core\config\default.py 1134 "kook_max_retry_delay": {
+astrbot\core\config\default.py 1167 "rate_limit": {
+astrbot\core\config\default.py 3297 "dashboard.auth_rate_limit.enable": {"type": "bool"},
+astrbot\core\config\default.py 3298 "dashboard.auth_rate_limit.average_interval": {"type": "float"},
+astrbot\core\config\default.py 3299 "dashboard.auth_rate_limit.max_burst": {"type": "int"},
+astrbot\core\config\default.py 3612 "agent_runner.config.model.request_max_retries": {
+astrbot\core\config\default.py 4466 "rate_limit": {
+astrbot\core\config\default.py 4470 "platform_settings.rate_limit.time": {
+astrbot\core\config\default.py 4474 "platform_settings.rate_limit.count": {
+astrbot\core\config\default.py 4478 "platform_settings.rate_limit.strategy": {
+astrbot\core\config\default.py 4910 "dashboard.auth_rate_limit.enable": {
+astrbot\core\config\default.py 4915 "dashboard.auth_rate_limit.average_interval": {
+astrbot\core\config\default.py 4919 "condition": {"dashboard.auth_rate_limit.enable": True},
+astrbot\core\config\default.py 4921 "dashboard.auth_rate_limit.max_burst": {
+astrbot\core\config\default.py 4925 "condition": {"dashboard.auth_rate_limit.enable": True},
+astrbot\core\db\vec_db\base.py 33 max_retries: int = 3,
+astrbot\core\db\vec_db\faiss_impl\vec_db.py 66 max_retries: int = 3,
+astrbot\core\db\vec_db\faiss_impl\vec_db.py 132 max_retries=max_retries,
+astrbot\core\knowledge_base\kb_helper.py 36 class RateLimiter:
+astrbot\core\knowledge_base\kb_helper.py 66 async def _repair_and_translate_chunk_with_retry(
+astrbot\core\knowledge_base\kb_helper.py 69 rate_limiter: RateLimiter,
+astrbot\core\knowledge_base\kb_helper.py 70 max_retries: int = 2,
+astrbot\core\knowledge_base\kb_helper.py 73 Repairs, translates, and optionally re-chunks a single text chunk using the small LLM, with rate limiting.
+astrbot\core\knowledge_base\kb_helper.py 83 for attempt in range(max_retries + 1):
+astrbot\core\knowledge_base\kb_helper.py 85 async with rate_limiter:
+astrbot\core\knowledge_base\kb_helper.py 110 f"  - LLM call failed on attempt {attempt + 1}/{max_retries + 1}. Error: {str(e)}"
+astrbot\core\knowledge_base\kb_helper.py 114 f"  - Failed to process chunk after {max_retries + 1} attempts. Using original text."
+astrbot\core\knowledge_base\kb_helper.py 226 max_retries: int = 3,
+astrbot\core\knowledge_base\kb_helper.py 422 max_retries=max_retries,
+astrbot\core\knowledge_base\kb_helper.py 734 max_retries: int = 3,
+astrbot\core\knowledge_base\kb_helper.py 746 max_retries: 最大重试次数
+astrbot\core\knowledge_base\kb_helper.py 813 max_retries=max_retries,
+astrbot\core\knowledge_base\kb_helper.py 869 rate_limiter = RateLimiter(repair_max_rpm)
+astrbot\core\knowledge_base\kb_helper.py 871 _repair_and_translate_chunk_with_retry(
+astrbot\core\knowledge_base\kb_helper.py 872 chunk, llm_provider, rate_limiter
+astrbot\core\knowledge_base\kb_mgr.py 388 max_retries: int = 3,
+astrbot\core\knowledge_base\kb_mgr.py 400 max_retries: 最大重试次数
+astrbot\core\knowledge_base\kb_mgr.py 420 max_retries=max_retries,
+astrbot\core\pipeline\bootstrap.py 11 "astrbot.core.pipeline.rate_limit_check.stage",
+astrbot\core\pipeline\bootstrap.py 23 "RateLimitStage",
+astrbot\core\pipeline\stage_order.py 7 "RateLimitStage",  # 检查会话是否超过频率限制
+astrbot\core\pipeline\__init__.py 24 from .rate_limit_check.stage import RateLimitStage
+astrbot\core\pipeline\__init__.py 44 "RateLimitStage": (
+astrbot\core\pipeline\__init__.py 45 "astrbot.core.pipeline.rate_limit_check.stage",
+astrbot\core\pipeline\__init__.py 46 "RateLimitStage",
+astrbot\core\pipeline\__init__.py 75 from .rate_limit_check.stage import RateLimitStage
+astrbot\core\pipeline\__init__.py 88 "RateLimitStage",
+astrbot\core\pipeline\preprocess_stage\stage.py 243 retry = 5
+astrbot\core\pipeline\preprocess_stage\stage.py 244 for i in range(retry):
+astrbot\core\pipeline\preprocess_stage\stage.py 255 f"File is not ready ({path}); retrying {i + 1}/{retry}."
+astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py 156 request_max_retries=model_config.get("request_max_retries", 5),
+astrbot\core\pipeline\rate_limit_check\stage.py 7 from astrbot.core.config.astrbot_config import RateLimitStrategy
+astrbot\core\pipeline\rate_limit_check\stage.py 15 class RateLimitStage(Stage):
+astrbot\core\pipeline\rate_limit_check\stage.py 28 self.rate_limit_count: int = 0
+astrbot\core\pipeline\rate_limit_check\stage.py 29 self.rate_limit_time: timedelta = timedelta(0)
+astrbot\core\pipeline\rate_limit_check\stage.py 33 self.rate_limit_count = ctx.astrbot_config["platform_settings"]["rate_limit"][
+astrbot\core\pipeline\rate_limit_check\stage.py 36 self.rate_limit_time = timedelta(
+astrbot\core\pipeline\rate_limit_check\stage.py 37 seconds=ctx.astrbot_config["platform_settings"]["rate_limit"]["time"],
+astrbot\core\pipeline\rate_limit_check\stage.py 39 self.rl_strategy = ctx.astrbot_config["platform_settings"]["rate_limit"][
+astrbot\core\pipeline\rate_limit_check\stage.py 57 if self.rate_limit_count <= 0:
+astrbot\core\pipeline\rate_limit_check\stage.py 69 if self.rate_limit_count <= 0:
+astrbot\core\pipeline\rate_limit_check\stage.py 71 if len(timestamps) < self.rate_limit_count:
+astrbot\core\pipeline\rate_limit_check\stage.py 74 next_window_time = timestamps[0] + self.rate_limit_time
+astrbot\core\pipeline\rate_limit_check\stage.py 78 case RateLimitStrategy.STALL.value:
+astrbot\core\pipeline\rate_limit_check\stage.py 80 f"Session {umo} was rate-limited. Processing will "
+astrbot\core\pipeline\rate_limit_check\stage.py 82 "rate-limit policy.",
+astrbot\core\pipeline\rate_limit_check\stage.py 86 case RateLimitStrategy.DISCARD.value:
+astrbot\core\pipeline\rate_limit_check\stage.py 88 f"Session {umo} was rate-limited. This request was "
+astrbot\core\pipeline\rate_limit_check\stage.py 89 "discarded according to the rate-limit policy; the limit "
+astrbot\core\pipeline\rate_limit_check\stage.py 106 expiry_threshold: datetime = now - self.rate_limit_time
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 60 def _dingtalk_reconnect_delay(retry_count: int) -> int:
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 61 safe_retry_count = max(retry_count, 1)
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 63 DINGTALK_RECONNECT_INITIAL_DELAY * 2 ** (safe_retry_count - 1),
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1079 retry_count = 0
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1081 def handle_retry(error_msg: str, run_seconds: float) -> None:
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1082 nonlocal retry_count
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1085 retry_count = 0
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1086 retry_count += 1
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1087 delay = _dingtalk_reconnect_delay(retry_count)
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1089 f"钉钉适配器将在 {delay} 秒后重连 (第 {retry_count} 次)...",
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1121 handle_retry(
+astrbot\core\platform\sources\dingtalk\dingtalk_adapter.py 1133 handle_retry(
+astrbot\core\platform\sources\kook\kook_adapter.py 147 max_retry_delay = self.kook_config.max_retry_delay
+astrbot\core\platform\sources\kook\kook_adapter.py 189 2**consecutive_failures, max_retry_delay
+astrbot\core\platform\sources\kook\kook_config.py 20 max_retry_delay: int = 60
+astrbot\core\platform\sources\kook\kook_config.py 51 max_retry_delay=config_dict.get(
+astrbot\core\platform\sources\kook\kook_config.py 52 "kook_max_retry_delay",
+astrbot\core\platform\sources\kook\kook_config.py 53 KookConfig.max_retry_delay,
+astrbot\core\platform\sources\kook\kook_config.py 111 #     "retry_on_network_error": True,  # 网络错误时是否重试
+astrbot\core\platform\sources\kook\kook_config.py 112 #     "retry_on_token_expired": True,  # Token过期时是否重试
+astrbot\core\platform\sources\kook\kook_config.py 113 #     "max_retry_attempts": 3,  # 最大重试次数
+astrbot\core\platform\sources\kook\kook_config.py 114 #     "retry_delay_base": 2,  # 重试延迟基数（秒）
+astrbot\core\platform\sources\kook\kook_config.py 128 #     "enable_rate_limiting": True,  # 是否启用速率限制
+astrbot\core\platform\sources\kook\kook_config.py 129 #     "rate_limit_requests": 100,  # 速率限制请求数
+astrbot\core\platform\sources\kook\kook_config.py 130 #     "rate_limit_window": 60,  # 速率限制窗口（秒）
+astrbot\core\platform\sources\kook\kook_roles_record.py 15 MAX_RETRY_TIMES = 3
+astrbot\core\platform\sources\kook\kook_roles_record.py 16 RETRY_INTERVAL_SECOND = 1 * 60
+astrbot\core\platform\sources\kook\kook_roles_record.py 51 self._max_retry_times = MAX_RETRY_TIMES
+astrbot\core\platform\sources\kook\kook_roles_record.py 52 self._retry_interval = RETRY_INTERVAL_SECOND
+astrbot\core\platform\sources\kook\kook_roles_record.py 129 cache.failed_count > self._max_retry_times
+astrbot\core\platform\sources\kook\kook_roles_record.py 130 and time.time() - cache.latest_update_time < self._retry_interval
+astrbot\core\platform\sources\lark\lark_event.py 167 """Send one IM message, retrying rejected private sends by chat ID once.
+astrbot\core\platform\sources\lark\lark_event.py 237 "[Lark] Open ID send failed (%s): %s; retrying with private chat ID",
+astrbot\core\platform\sources\lark\lark_event.py 241 # Retry only this rejected message, preserving its deduplication UUID.
+astrbot\core\platform\sources\line\line_api.py 271 async with session.get(url, headers=headers) as retry_resp:
+astrbot\core\platform\sources\line\line_api.py 272 if retry_resp.status != 200:
+astrbot\core\platform\sources\line\line_api.py 273 body = await retry_resp.text()
+astrbot\core\platform\sources\line\line_api.py 275 "[LINE] get content retry failed: message_id=%s status=%s body=%s",
+astrbot\core\platform\sources\line\line_api.py 277 retry_resp.status,
+astrbot\core\platform\sources\line\line_api.py 281 return await self._read_content_response(retry_resp)
+astrbot\core\platform\sources\mattermost\mattermost_adapter.py 134 "Mattermost websocket disconnected: %s. Retrying in %.1fs.",
+astrbot\core\platform\sources\misskey\misskey_api.py 21 API_MAX_RETRIES = 3
+astrbot\core\platform\sources\misskey\misskey_api.py 33 class APIRateLimitError(APIError):
+astrbot\core\platform\sources\misskey\misskey_api.py 265 def retry_async(
+astrbot\core\platform\sources\misskey\misskey_api.py 266 max_retries: int = 3,
+astrbot\core\platform\sources\misskey\misskey_api.py 267 retryable_exceptions: tuple = (APIConnectionError, APIRateLimitError),
+astrbot\core\platform\sources\misskey\misskey_api.py 274 max_retries: 最大重试次数
+astrbot\core\platform\sources\misskey\misskey_api.py 275 retryable_exceptions: 可重试的异常类型
+astrbot\core\platform\sources\misskey\misskey_api.py 286 for attempt in range(1, max_retries + 1):
+astrbot\core\platform\sources\misskey\misskey_api.py 289 except retryable_exceptions as e:
+astrbot\core\platform\sources\misskey\misskey_api.py 291 if attempt == max_retries:
+astrbot\core\platform\sources\misskey\misskey_api.py 293 f"[Misskey API] {func_name} 重试 {max_retries} 次后仍失败: {e}",
+astrbot\core\platform\sources\misskey\misskey_api.py 298 if isinstance(e, APIRateLimitError):
+astrbot\core\platform\sources\misskey\misskey_api.py 395 if status == 429:
+astrbot\core\platform\sources\misskey\misskey_api.py 397 raise APIRateLimitError(f"Rate limit exceeded for {endpoint}")
+astrbot\core\platform\sources\misskey\misskey_api.py 453 @retry_async(
+astrbot\core\platform\sources\misskey\misskey_api.py 454 max_retries=API_MAX_RETRIES,
+astrbot\core\platform\sources\misskey\misskey_api.py 455 retryable_exceptions=(APIConnectionError, APIRateLimitError),
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 26 _DEFAULT_RETRY_TIMEOUT_SECONDS = 300.0
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 27 _MAX_RETRY_TIMEOUT_SECONDS = 600.0
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 28 _DEFAULT_RETRY_DELAY_SECONDS = 1.0
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 29 _RETRYABLE_UPLOAD_CODE = 40093001
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 62 retry_timeout: float
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 63 retry_delay: float
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 260 exc.code == _RETRYABLE_UPLOAD_CODE
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 263 await asyncio.sleep(_DEFAULT_RETRY_DELAY_SECONDS)
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 310 retry_timeout = min(
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 313 upload_config.get("retry_timeout")
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 314 or _DEFAULT_RETRY_TIMEOUT_SECONDS
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 318 _MAX_RETRY_TIMEOUT_SECONDS,
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 320 retry_delay = max(
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 322 upload_config.get("retry_delay")
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 323 if upload_config.get("retry_delay") is not None
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 324 else _DEFAULT_RETRY_DELAY_SECONDS
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 340 retry_timeout=retry_timeout,
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 341 retry_delay=retry_delay,
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 373 exc.code == _RETRYABLE_UPLOAD_CODE
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 376 await asyncio.sleep(session.retry_delay)
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 493 await asyncio.sleep(session.retry_delay)
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 506 """Acknowledge one part and retry QQ's transient BDH error.
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 524 deadline = loop.time() + session.retry_timeout
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 537 if exc.code != _RETRYABLE_UPLOAD_CODE or loop.time() >= deadline:
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 541 await asyncio.sleep(session.retry_delay)
+astrbot\core\platform\sources\qqofficial\qqofficial_chunked_upload.py 549 multipart protocol needs that code to retry 40093001 and report the
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 23 retry,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 24 retry_if_exception_type,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 77 def _qqofficial_retry(max_attempts: int = 5):
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 78 """Retry decorator for QQ Official API transient errors (HTTP 500/504)"""
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 79 return retry(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 80 retry=retry_if_exception_type(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 588 send_func=lambda retry_payload: self.bot.api.post_group_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 590 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 644 send_func=lambda retry_payload: self.post_c2c_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 646 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 655 send_func=lambda retry_payload: self.post_c2c_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 657 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 671 send_func=lambda retry_payload: self.bot.api.post_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 673 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 686 send_func=lambda retry_payload: self.bot.api.post_dms(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 688 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 710 send_func=lambda retry_payload: self.bot.api.post_group_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 712 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 719 send_func=lambda retry_payload: self.post_c2c_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 721 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 729 send_func=lambda retry_payload: self.bot.api.post_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 731 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 779 retry_payload = payload.copy()
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 781 markdown_payload = retry_payload.get("markdown")
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 785 retry_payload["markdown"] = {"content": md_content + "\n"}
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 787 content = cast(str | None, retry_payload.get("content"))
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 789 retry_payload["content"] = content + "\n"
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 794 return await send_func(retry_payload)
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 829 @_qqofficial_retry()
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 949 @_qqofficial_retry()
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 1013 retry_times = 3
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 1015 @_qqofficial_retry(retry_times)
+astrbot\core\platform\sources\qqofficial\qqofficial_message_event.py 1028 f"[QQOfficial] post_c2c_message: 发送消息失败，API 返回 None，共尝试{retry_times}次后放弃"
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 533 send_func=lambda retry_payload: self.client.api.post_group_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 535 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 546 send_func=lambda retry_payload: self.client.api.post_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 548 **retry_payload,
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 609 send_func=lambda retry_payload: QQOfficialMessageEvent.post_c2c_message(
+astrbot\core\platform\sources\qqofficial\qqofficial_platform_adapter.py 612 **retry_payload,
+astrbot\core\platform\sources\qqofficial_webhook\qo_webhook_server.py 109 # Deduplication cache for webhook retry callbacks.
+astrbot\core\platform\sources\satori\satori_adapter.py 127 retry_count = 0
+astrbot\core\platform\sources\satori\satori_adapter.py 128 max_retries = 10
+astrbot\core\platform\sources\satori\satori_adapter.py 133 retry_count = 0
+astrbot\core\platform\sources\satori\satori_adapter.py 136 retry_count += 1
+astrbot\core\platform\sources\satori\satori_adapter.py 139 retry_count += 1
+astrbot\core\platform\sources\satori\satori_adapter.py 144 if retry_count >= max_retries:
+astrbot\core\platform\sources\satori\satori_adapter.py 145 logger.error(f"达到最大重试次数 ({max_retries})，停止重试")
+astrbot\core\platform\sources\satori\satori_adapter.py 151 delay = min(self.reconnect_delay * (2 ** (retry_count - 1)), 60)
+astrbot\core\platform\sources\slack\slack_event.py 251 """Send ordered Slack message parts with a plain-text retry.
+astrbot\core\platform\sources\slack\slack_event.py 291 # Retry only this part so already delivered parts are not repeated.
+astrbot\core\platform\sources\telegram\tg_adapter.py 277 f"retrying in {self._polling_restart_delay}s."
+astrbot\core\platform\sources\telegram\tg_adapter.py 295 f"Retrying in {self._polling_restart_delay}s.",
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 180 max_retries = 3
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 181 for attempt in range(max_retries + 1):
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 184 if attempt < max_retries:
+astrbot\core\platform\sources\wecom_ai_bot\wecomai_long_connection.py 193 if errcode == 6000 and attempt < max_retries:
+astrbot\core\platform\sources\weixin_oc\weixin_oc_adapter.py 1814 "weixin_oc(%s): poll inbound updates failed, will retry after 5 seconds: %s",
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 197 # same msgid => WeChat retry: wait a little; new msgid => user trigger: just placeholder
+astrbot\core\platform\sources\weixin_official_account\weixin_offacc_adapter.py 210 f"wx buffer hit on retry window: user={from_user}"
+astrbot\core\provider\provider.py 118 request_max_retries: int | None = None,
+astrbot\core\provider\provider.py 133 request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+astrbot\core\provider\provider.py 156 request_max_retries: int | None = None,
+astrbot\core\provider\provider.py 170 request_max_retries: 可重试请求错误的最大尝试次数，包含首次请求。
+astrbot\core\provider\provider.py 380 max_retries: int = 3,
+astrbot\core\provider\provider.py 389 max_retries: 失败时的最大重试次数
+astrbot\core\provider\provider.py 405 for attempt in range(max_retries):
+astrbot\core\provider\provider.py 414 if attempt == max_retries - 1:
+astrbot\core\provider\provider.py 418 f"批次 {batch_idx} 处理失败，已重试 {max_retries} 次: {e!s}",
+astrbot\core\provider\provider.py 482 request_max_retries: int = 0,
+astrbot\core\provider\provider.py 489 request_max_retries: Number of retries after the initial request.
+astrbot\core\provider\provider.py 505 request_max_retries=0,
+astrbot\core\provider\sources\anthropic_source.py 32 from .request_retry import retry_provider_request, retry_provider_request_context
+astrbot\core\provider\sources\anthropic_source.py 524 request_max_retries: int | None = None,
+astrbot\core\provider\sources\anthropic_source.py 561 completion = await retry_provider_request(
+astrbot\core\provider\sources\anthropic_source.py 569 max_attempts=request_max_retries,
+astrbot\core\provider\sources\anthropic_source.py 639 request_max_retries: int | None = None,
+astrbot\core\provider\sources\anthropic_source.py 679 async with retry_provider_request_context(
+astrbot\core\provider\sources\anthropic_source.py 686 max_attempts=request_max_retries,
+astrbot\core\provider\sources\anthropic_source.py 831 request_max_retries: int | None = None,
+astrbot\core\provider\sources\anthropic_source.py 888 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\anthropic_source.py 909 request_max_retries: int | None = None,
+astrbot\core\provider\sources\anthropic_source.py 963 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\anthropic_source.py 1077 models = await retry_provider_request(
+astrbot\core\provider\sources\azure_tts_source.py 35 self.retry_count = 3
+astrbot\core\provider\sources\azure_tts_source.py 86 for attempt in range(self.retry_count):
+astrbot\core\provider\sources\azure_tts_source.py 110 if attempt == self.retry_count - 1:
+astrbot\core\provider\sources\gemini_source.py 31 from .request_retry import retry_provider_request
+astrbot\core\provider\sources\gemini_source.py 177 if e.code == 429 or "API key not valid" in e.message:
+astrbot\core\provider\sources\gemini_source.py 182 "Retrying with a different API key due to detected key issue: %s. Current key: %s...",
+astrbot\core\provider\sources\gemini_source.py 192 raise Exception("Gemini API rate limit reached or API key issue detected.")
+astrbot\core\provider\sources\gemini_source.py 686 request_max_retries: int | None = None,
+astrbot\core\provider\sources\gemini_source.py 715 result = await retry_provider_request(
+astrbot\core\provider\sources\gemini_source.py 722 max_attempts=request_max_retries,
+astrbot\core\provider\sources\gemini_source.py 739 "Gemini recitation detected; retrying with unchanged generation parameters (%s/2).",
+astrbot\core\provider\sources\gemini_source.py 789 request_max_retries: int | None = None,
+astrbot\core\provider\sources\gemini_source.py 810 result = await retry_provider_request(
+astrbot\core\provider\sources\gemini_source.py 817 max_attempts=request_max_retries,
+astrbot\core\provider\sources\gemini_source.py 954 request_max_retries: int | None = None,
+astrbot\core\provider\sources\gemini_source.py 992 retry = 10
+astrbot\core\provider\sources\gemini_source.py 995 for _ in range(retry):
+astrbot\core\provider\sources\gemini_source.py 1003 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\gemini_source.py 1026 request_max_retries: int | None = None,
+astrbot\core\provider\sources\gemini_source.py 1064 retry = 10
+astrbot\core\provider\sources\gemini_source.py 1067 for _ in range(retry):
+astrbot\core\provider\sources\gemini_source.py 1075 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\gemini_source.py 1087 models = await retry_provider_request(
+astrbot\core\provider\sources\openai_responses_source.py 20 from .request_retry import retry_provider_request
+astrbot\core\provider\sources\openai_responses_source.py 406 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_responses_source.py 414 request_max_retries: Maximum transport-level request attempts.
+astrbot\core\provider\sources\openai_responses_source.py 454 response = await retry_provider_request(
+astrbot\core\provider\sources\openai_responses_source.py 462 max_attempts=request_max_retries,
+astrbot\core\provider\sources\openai_responses_source.py 478 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_responses_source.py 486 request_max_retries: Maximum transport-level request attempts.
+astrbot\core\provider\sources\openai_responses_source.py 526 stream = await retry_provider_request(
+astrbot\core\provider\sources\openai_responses_source.py 534 max_attempts=request_max_retries,
+astrbot\core\provider\sources\openai_responses_source.py 737 retry_cnt: int,
+astrbot\core\provider\sources\openai_responses_source.py 738 max_retries: int,
+astrbot\core\provider\sources\openai_responses_source.py 750 retry_cnt: Current retry index.
+astrbot\core\provider\sources\openai_responses_source.py 751 max_retries: Maximum provider-level retries.
+astrbot\core\provider\sources\openai_responses_source.py 755 The common retry state tuple with a rebuilt Responses input payload.
+astrbot\core\provider\sources\openai_responses_source.py 766 retry_cnt,
+astrbot\core\provider\sources\openai_responses_source.py 767 max_retries,
+astrbot\core\provider\sources\openai_responses_source.py 775 retry_payloads,
+astrbot\core\provider\sources\openai_responses_source.py 780 retry_payloads.pop("messages", None)
+astrbot\core\provider\sources\openai_responses_source.py 785 retry_payloads["input"] = self._sanitize_input_call_ids(
+astrbot\core\provider\sources\openai_responses_source.py 791 retry_payloads["store"] = False
+astrbot\core\provider\sources\openai_responses_source.py 796 retry_payloads,
+astrbot\core\provider\sources\openai_source.py 45 from .request_retry import retry_provider_request
+astrbot\core\provider\sources\openai_source.py 318 async def _fallback_to_text_only_and_retry(
+astrbot\core\provider\sources\openai_source.py 375 # Retry is handled by retry_provider_request(); disable the
+astrbot\core\provider\sources\openai_source.py 376 # SDK built-in retry to avoid stacking request attempts.
+astrbot\core\provider\sources\openai_source.py 377 max_retries=0,
+astrbot\core\provider\sources\openai_source.py 387 # Retry is handled by retry_provider_request(); disable the
+astrbot\core\provider\sources\openai_source.py 388 # SDK built-in retry to avoid stacking request attempts.
+astrbot\core\provider\sources\openai_source.py 389 max_retries=0,
+astrbot\core\provider\sources\openai_source.py 441 models = await retry_provider_request(
+astrbot\core\provider\sources\openai_source.py 537 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_source.py 570 completion = await retry_provider_request(
+astrbot\core\provider\sources\openai_source.py 578 max_attempts=request_max_retries,
+astrbot\core\provider\sources\openai_source.py 597 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_source.py 630 stream = await retry_provider_request(
+astrbot\core\provider\sources\openai_source.py 639 max_attempts=request_max_retries,
+astrbot\core\provider\sources\openai_source.py 1086 retry_cnt: int,
+astrbot\core\provider\sources\openai_source.py 1087 max_retries: int,
+astrbot\core\provider\sources\openai_source.py 1091 if "429" in str(e):
+astrbot\core\provider\sources\openai_source.py 1093 f"API 调用过于频繁，尝试使用其他 Key 重试。当前 Key: {chosen_key[:12]}",
+astrbot\core\provider\sources\openai_source.py 1096 if retry_cnt < max_retries - 1:
+astrbot\core\provider\sources\openai_source.py 1131 return await self._fallback_to_text_only_and_retry(
+astrbot\core\provider\sources\openai_source.py 1143 return await self._fallback_to_text_only_and_retry(
+astrbot\core\provider\sources\openai_source.py 1155 return await self._fallback_to_text_only_and_retry(
+astrbot\core\provider\sources\openai_source.py 1205 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_source.py 1224 max_retries = 10
+astrbot\core\provider\sources\openai_source.py 1230 retry_cnt = 0
+astrbot\core\provider\sources\openai_source.py 1231 for retry_cnt in range(max_retries):
+astrbot\core\provider\sources\openai_source.py 1240 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\openai_source.py 1261 retry_cnt,
+astrbot\core\provider\sources\openai_source.py 1262 max_retries,
+astrbot\core\provider\sources\openai_source.py 1268 if retry_cnt == max_retries - 1 or llm_response is None:
+astrbot\core\provider\sources\openai_source.py 1269 logger.error(f"API 调用失败，重试 {max_retries} 次仍然失败。")
+astrbot\core\provider\sources\openai_source.py 1287 request_max_retries: int | None = None,
+astrbot\core\provider\sources\openai_source.py 1305 max_retries = 10
+astrbot\core\provider\sources\openai_source.py 1311 retry_cnt = 0
+astrbot\core\provider\sources\openai_source.py 1312 for retry_cnt in range(max_retries):
+astrbot\core\provider\sources\openai_source.py 1321 request_max_retries=request_max_retries,
+astrbot\core\provider\sources\openai_source.py 1343 retry_cnt,
+astrbot\core\provider\sources\openai_source.py 1344 max_retries,
+astrbot\core\provider\sources\openai_source.py 1350 if retry_cnt == max_retries - 1:
+astrbot\core\provider\sources\openai_source.py 1351 logger.error(f"API 调用失败，重试 {max_retries} 次仍然失败。")
+astrbot\core\provider\sources\request_retry.py 6 AsyncRetrying,
+astrbot\core\provider\sources\request_retry.py 7 RetryCallState,
+astrbot\core\provider\sources\request_retry.py 8 retry_if_exception,
+astrbot\core\provider\sources\request_retry.py 19 REQUEST_RETRY_ATTEMPTS = 5  # default value
+astrbot\core\provider\sources\request_retry.py 20 REQUEST_RETRY_WAIT_MIN_S = 0.2
+astrbot\core\provider\sources\request_retry.py 21 REQUEST_RETRY_WAIT_MAX_S = 30
+astrbot\core\provider\sources\request_retry.py 22 REQUEST_RETRY_STATUS_CODES = {408, 409, 429, 500, 502, 503, 504, 529}
+astrbot\core\provider\sources\request_retry.py 40 def _is_retryable_provider_request_error(
+astrbot\core\provider\sources\request_retry.py 43 retry_rate_limits: bool,
+astrbot\core\provider\sources\request_retry.py 56 # 429 ??/??????????????????????? provider
+astrbot\core\provider\sources\request_retry.py 57 if status_code == 429:
+astrbot\core\provider\sources\request_retry.py 60 return status_code in REQUEST_RETRY_STATUS_CODES or 500 <= status_code <= 599
+astrbot\core\provider\sources\request_retry.py 63 def _log_retry(
+astrbot\core\provider\sources\request_retry.py 65 retry_state: RetryCallState,
+astrbot\core\provider\sources\request_retry.py 68 error = retry_state.outcome.exception() if retry_state.outcome else None
+astrbot\core\provider\sources\request_retry.py 70 f"[{provider_label}] Request failed with retryable error; "
+astrbot\core\provider\sources\request_retry.py 71 f"retrying ({retry_state.attempt_number + 1}/{max_attempts}): "
+astrbot\core\provider\sources\request_retry.py 76 def _build_retrying(
+astrbot\core\provider\sources\request_retry.py 79 retry_rate_limits: bool,
+astrbot\core\provider\sources\request_retry.py 81 ) -> AsyncRetrying:
+astrbot\core\provider\sources\request_retry.py 83 max_attempts if max_attempts is not None else REQUEST_RETRY_ATTEMPTS,
+astrbot\core\provider\sources\request_retry.py 84 default=REQUEST_RETRY_ATTEMPTS,
+astrbot\core\provider\sources\request_retry.py 86 field_name="request_max_retries",
+astrbot\core\provider\sources\request_retry.py 90 return AsyncRetrying(
+astrbot\core\provider\sources\request_retry.py 91 retry=retry_if_exception(
+astrbot\core\provider\sources\request_retry.py 92 lambda error: _is_retryable_provider_request_error(
+astrbot\core\provider\sources\request_retry.py 94 retry_rate_limits=retry_rate_limits,
+astrbot\core\provider\sources\request_retry.py 100 min=REQUEST_RETRY_WAIT_MIN_S,
+astrbot\core\provider\sources\request_retry.py 101 max=REQUEST_RETRY_WAIT_MAX_S,
+astrbot\core\provider\sources\request_retry.py 103 before_sleep=lambda retry_state: _log_retry(
+astrbot\core\provider\sources\request_retry.py 105 retry_state,
+astrbot\core\provider\sources\request_retry.py 112 async def retry_provider_request(
+astrbot\core\provider\sources\request_retry.py 116 retry_rate_limits: bool = True,
+astrbot\core\provider\sources\request_retry.py 119 retrying = _build_retrying(
+astrbot\core\provider\sources\request_retry.py 121 retry_rate_limits=retry_rate_limits,
+astrbot\core\provider\sources\request_retry.py 125 async for attempt in retrying:
+astrbot\core\provider\sources\request_retry.py 129 raise RuntimeError("Provider request retry loop exited unexpectedly.")
+astrbot\core\provider\sources\request_retry.py 133 async def retry_provider_request_context(
+astrbot\core\provider\sources\request_retry.py 137 retry_rate_limits: bool = True,
+astrbot\core\provider\sources\request_retry.py 147 value = await retry_provider_request(
+astrbot\core\provider\sources\request_retry.py 150 retry_rate_limits=retry_rate_limits,
+astrbot\core\provider\sources\ssycloud_source.py 5 from .request_retry import retry_provider_request
+astrbot\core\provider\sources\ssycloud_source.py 42 response = await retry_provider_request(
+astrbot\core\provider\sources\system_one_decision_source.py 28 from .request_retry import retry_provider_request
+astrbot\core\provider\sources\system_one_decision_source.py 100 request_max_retries: int = 0,
+astrbot\core\provider\sources\system_one_decision_source.py 107 request_max_retries: Number of retries after the initial request.
+astrbot\core\provider\sources\system_one_decision_source.py 172 return await retry_provider_request(
+astrbot\core\provider\sources\system_one_decision_source.py 175 max_attempts=request_max_retries + 1,
+astrbot\core\tools\web_search_tools.py 87 combine this with failover loops to retry with the next configured key.
+astrbot\core\tools\web_search_tools.py 121 # Retry with the next API key when these HTTP statuses indicate key-specific
+astrbot\core\tools\web_search_tools.py 122 # auth, quota, or rate-limit failures.
+astrbot\core\tools\web_search_tools.py 125 # 429 - Rate limited.
+astrbot\core\tools\web_search_tools.py 127 _RETRYABLE_HTTP_STATUSES: frozenset[int] = frozenset({401, 403, 429, 432})
+astrbot\core\tools\web_search_tools.py 128 _ANYSEARCH_RETRYABLE_HTTP_STATUSES: frozenset[int] = frozenset({401, 402, 403, 429})
+astrbot\core\tools\web_search_tools.py 219 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 220 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 226 # Retry key-specific failures with the next key, but fail fast for
+astrbot\core\tools\web_search_tools.py 227 # non-retryable errors such as server-side 5xx responses.
+astrbot\core\tools\web_search_tools.py 253 # Retryable errors are saved so the final failure is meaningful.
+astrbot\core\tools\web_search_tools.py 254 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 281 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 282 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 310 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 339 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 340 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 376 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 405 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 406 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 437 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 502 if response.status in {401, 403, 429}:
+astrbot\core\tools\web_search_tools.py 1013 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 1014 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 1053 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 1080 Exception: If the request fails after all retryable keys are exhausted,
+astrbot\core\tools\web_search_tools.py 1081 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 1109 if response.status in _RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\web_search_tools.py 1835 or if a non-retryable HTTP error is returned.
+astrbot\core\tools\web_search_tools.py 1897 if response.status in _ANYSEARCH_RETRYABLE_HTTP_STATUSES:
+astrbot\core\tools\computer_tools\util.py 18 "Do not retry the same network operation with another command, Python, "
+astrbot\core\utils\io.py 290 allow_insecure_ssl_fallback: Whether certificate failures may retry with
+astrbot\core\utils\media_utils.py 477 path before the file is readable, and those callers convert or retry later.
+astrbot\core\utils\media_utils.py 488 path; they return it so the caller can retry later.
+astrbot\core\utils\media_utils.py 1671 upstream retry logic can handle platform races.
+astrbot\core\utils\media_utils.py 1692 # return the path as-is so upstream retry logic can handle it later.
+astrbot\core\utils\migra_helper.py 35 "request_max_retries",
+astrbot\core\utils\migra_helper.py 211 "request_max_retries": provider_settings.get("request_max_retries", 5),
+astrbot\dashboard\schemas.py 304 max_retries: int | None = None
+astrbot\dashboard\schemas.py 314 max_retries: int | None = None
+astrbot\dashboard\server.py 129 _RATE_LIMITED_ENDPOINTS: frozenset = frozenset(
+astrbot\dashboard\server.py 141 class _AuthRateLimiter:
+astrbot\dashboard\server.py 163 class _RateLimiterRegistry:
+astrbot\dashboard\server.py 164 """Per-IP token-bucket rate limiter registry. Idle entries expire after 1 hour."""
+astrbot\dashboard\server.py 170 self._limiters: dict[str, _AuthRateLimiter] = {}
+astrbot\dashboard\server.py 175 ) -> _AuthRateLimiter:
+astrbot\dashboard\server.py 179 limiter = _AuthRateLimiter(capacity=capacity, refill_rate=refill_rate)
+astrbot\dashboard\server.py 278 self._rate_limiter_registry = _RateLimiterRegistry()
+astrbot\dashboard\server.py 330 rate_limit_response = await self._apply_auth_rate_limit(current_request, path)
+astrbot\dashboard\server.py 331 if rate_limit_response is not None:
+astrbot\dashboard\server.py 332 return rate_limit_response
+astrbot\dashboard\server.py 424 async def _apply_auth_rate_limit(
+astrbot\dashboard\server.py 431 and path in _RATE_LIMITED_ENDPOINTS
+astrbot\dashboard\server.py 433 rl_config = self.config.get("dashboard", {}).get("auth_rate_limit", {})
+astrbot\dashboard\server.py 444 limiter = self._rate_limiter_registry.get_or_create(
+astrbot\dashboard\server.py 451 r.status_code = 429
+astrbot\dashboard\services\chunked_upload_service.py 168 # a failed or concurrent retry for the same index must not clobber
+astrbot\dashboard\services\chunked_upload_service.py 297 # Keep the session registered so the janitor can retry the
+astrbot\dashboard\services\config_service.py 1477 # Keep the adapter available for inspection or retry after a failure.
+astrbot\dashboard\services\knowledge_base_service.py 144 max_retries: int,
+astrbot\dashboard\services\knowledge_base_service.py 157 max_retries: Maximum retries for embedding operations.
+astrbot\dashboard\services\knowledge_base_service.py 199 max_retries=max_retries,
+astrbot\dashboard\services\knowledge_base_service.py 244 max_retries: int,
+astrbot\dashboard\services\knowledge_base_service.py 288 max_retries=max_retries,
+astrbot\dashboard\services\knowledge_base_service.py 552 max_retries = int(form_data.get("max_retries", 3))
+astrbot\dashboard\services\knowledge_base_service.py 612 max_retries=max_retries,
+astrbot\dashboard\services\knowledge_base_service.py 655 data.get("max_retries", 3),
+astrbot\dashboard\services\knowledge_base_service.py 660 kb_id, documents, batch_size, tasks_limit, max_retries = (
+astrbot\dashboard\services\knowledge_base_service.py 677 max_retries=max_retries,
+astrbot\dashboard\services\knowledge_base_service.py 877 max_retries=payload.get("max_retries", 3),
+astrbot\dashboard\services\knowledge_base_service.py 897 max_retries: int,
+astrbot\dashboard\services\knowledge_base_service.py 919 max_retries=max_retries,

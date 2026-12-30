@@ -1,0 +1,24 @@
+
+
+LineNumber Line                                                                                     
+---------- ----                                                                                     
+        28     [switch]$NoBackup,                                                                   
+        37 $BackupRoot    = Join-Path $env:USERPROFILE 'Desktop\备份'                                 
+        38 $Log           = Join-Path $Root 'astrbot.log'                                           
+        39 $ErrLog        = Join-Path $Root 'astrbot.err.log'                                       
+        46     Add-Content -Path (Join-Path $Root 'restart_astrbot.log') -Value $line -Encoding UTF8
+        53     Add-Content -Path (Join-Path $Root 'restart_astrbot.log') -Value $line -Encoding UTF8
+        85 if (-not $NoBackup) {                                                                    
+        86     New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null                     
+        90         $dst = Join-Path $BackupRoot ("{0}_bak_{1}" -f $name, $Stamp)                    
+        91         Copy-Item -Path $src -Destination $dst -Recurse -Force                           
+        95     Write-Step "跳过备份（-NoBackup）"                                                         
+       144         try { Remove-Item $_.FullName -Force; $script:cleared++ } catch {}               
+       162     Write-Err "超时：AstrBot 未恢复。请手动检查 keepalive.log"                                       
+       167 # 读 astrbot.log 里最新的插件加载记录，打印出来给人看一眼。                                                    
+       170 $raw = [System.IO.File]::ReadAllLines($Log, [System.Text.Encoding]::GetEncoding('gbk'))  
+       176     Write-Step 'astrbot.log 里没找到插件加载记录（可能还没加载，或插件名不叫 bilikards）'                         
+       179 Write-Step "完成。备份在 $BackupRoot"                                                          
+
+
+

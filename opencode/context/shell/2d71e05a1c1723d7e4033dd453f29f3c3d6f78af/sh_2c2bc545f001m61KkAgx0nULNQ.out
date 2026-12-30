@@ -1,0 +1,11 @@
+mtime cmd_config 1798563291.2228606
+mtime abconf 1798563291.2228606
+main {'id': 'openai-responses_1/sensenova-6.8-flash-lite', 'model': 'sensenova-6.8-flash-lite', 'rate_limit_retries': 3, 'rate_limit_retry_delay': 20}
+fallback provider {'id': 'openai-responses_1/sensenova-6.9-flash', 'enable': True, 'provider_source_id': 'openai-responses_1', 'model': 'sensenova-6.9-flash', 'modalities': ['text', 'image', 'audio', 'tool_use'], 'custom_extra_body': {}, 'max_context_tokens': 128000}
+abconf fallback ['openai-responses_1/sensenova-6.9-flash']
+bridge queue {
+  "version": 1,
+  "saved_at": 1798562966,
+  "pending_count": 0,
+  "pending": []
+}

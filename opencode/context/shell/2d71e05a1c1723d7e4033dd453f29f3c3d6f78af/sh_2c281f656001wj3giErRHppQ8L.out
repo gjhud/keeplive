@@ -1,0 +1,13 @@
+main.py 906 from astrbot.api.message_components import Plain as _Plain
+main.py 942 from astrbot.api.message_components import Plain
+admin\mute.py 32 from astrbot.api.message_components import At
+admin\recall.py 30 from astrbot.api.message_components import Reply
+admin\welcome.py 327 from astrbot.api.message_components import Image
+admin\welcome.py 333 from astrbot.api.message_components import Plain
+core\guard.py 146 from astrbot.api.message_components import Plain
+core\rhythm.py 19 from astrbot.api.message_components import Plain, Reply
+core\rhythm.py 187 chain.chain.append(comp)
+humanize\compose.py 21 from astrbot.api.message_components import Plain, Reply
+humanize\compose.py 46 async def decorate(self, event: Any, result: Any) -> None:
+humanize\proactive.py 459 from astrbot.api.message_components import Plain
+humanize\proactive.py 837 from astrbot.api.message_components import Plain

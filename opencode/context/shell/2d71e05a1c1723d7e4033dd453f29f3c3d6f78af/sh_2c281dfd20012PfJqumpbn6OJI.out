@@ -1,0 +1,40 @@
+191: 
+192:     def get_message_str(self) -> str:
+193:         """获取消息字符串。"""
+194:         return self.message_str
+195: 
+196:     def _outline_chain(self, chain: list[BaseMessageComponent] | None) -> str:
+197:         if not chain:
+198:             return ""
+199: 
+200:         parts = []
+201:         for i in chain:
+202:             if isinstance(i, Plain):
+203:                 parts.append(i.text)
+204:             elif isinstance(i, Image):
+205:                 parts.append("[图片]")
+206:             elif isinstance(i, Face):
+207:                 parts.append(f"[表情:{i.id}]")
+208:             elif isinstance(i, AtAll):
+209:                 parts.append("[At:全体成员]")
+210:             elif isinstance(i, At):
+211:                 parts.append(f"[At:{i.qq}]")
+212:             elif isinstance(i, Forward):
+213:                 # 转发消息
+214:                 parts.append("[转发消息]")
+215:             elif isinstance(i, Reply):
+216:                 # 引用回复
+217:                 if i.message_str:
+218:                     parts.append(f"[引用消息({i.sender_nickname}: {i.message_str})]")
+219:                 else:
+220:                     parts.append("[引用消息]")
+221:             else:
+222:                 parts.append(f"[{i.type}]")
+223:         return " ".join(parts)
+224: 
+225:     def get_message_outline(self) -> str:
+226:         """获取消息概要。
+227: 
+228:         除了文本消息外，其他消息类型会被转换为对应的占位符。如图片消息会被转换为 [图片]。
+229:         """
+230:         return self._outline_chain(getattr(self.message_obj, "message", None))

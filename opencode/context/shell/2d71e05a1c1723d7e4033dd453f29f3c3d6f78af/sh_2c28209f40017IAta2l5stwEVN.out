@@ -1,0 +1,8 @@
+astrbot_plugin_congling\main.py 879 @filter.on_decorating_result(priority=PRIO_EXPRESS)
+astrbot_plugin_congling\humanize\proactive.py 7 它绕过 `on_decorating_result`——所以自己分句、自己 sleep，
+watchmode\main.py 278 @filter.on_decorating_result(priority=sys.maxsize)
+pipeline\result_decorate\stage.py 166 f"hook(on_decorating_result) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+pipeline\result_decorate\stage.py 177 "hook(on_decorating_result) -> "
+star\register\star_handler.py 754 def register_on_decorating_result(**kwargs):
+star\register\__init__.py 14 register_on_decorating_result,
+star\register\__init__.py 41 "register_on_decorating_result",
