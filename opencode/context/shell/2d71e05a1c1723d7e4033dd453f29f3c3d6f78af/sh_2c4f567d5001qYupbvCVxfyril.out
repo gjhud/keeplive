@@ -1,0 +1,4 @@
+  File "<string>", line 8
+    print('tables', [r[0] for r in con.execute(" select name from sqlite_master where type=table\)])
+                                               ^
+SyntaxError: unterminated string literal (detected at line 8)

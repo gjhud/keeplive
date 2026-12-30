@@ -1,0 +1,4 @@
+  File "<string>", line 9
+    print('last len',len(last),'repeat1',last.count('查图片配置和文件'),'repeat2',last.count(" pages[1]\))
+                                                                                     ^
+SyntaxError: unterminated string literal (detected at line 9)

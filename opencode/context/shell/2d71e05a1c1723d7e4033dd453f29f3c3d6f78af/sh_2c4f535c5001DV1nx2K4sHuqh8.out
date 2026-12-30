@@ -1,0 +1,4 @@
+lines 11:10-11:18 3
+2846 [11:10:56.382] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: pages 是 dict，键 '1'~'10'。用 pages['1'] 查图片。用 pages['1'] 查。用 pages['1'] 查图片配置。</think>用 pages['1'] 查图片配置和实际文件。</think>用 pages['1'] 查图片配置。</think>用 pages['1'] 查图
+2847 [11:18:02.581] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 总结astrbot正在进行的任务
+2848 [11:18:02.764] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]

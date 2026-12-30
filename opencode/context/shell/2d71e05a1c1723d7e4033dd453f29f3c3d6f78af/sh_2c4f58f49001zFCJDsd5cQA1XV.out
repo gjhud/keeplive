@@ -1,0 +1,8 @@
+python.exe : C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe: can't open file 'C:\\Users\\Administrator\\AppData\\Local\\Temp\\2\\opencode\\check_cron_act.py': [Errno 2] No such file or directory
+所在位置 行:1 字符: 1
++ & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\py ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Admini...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

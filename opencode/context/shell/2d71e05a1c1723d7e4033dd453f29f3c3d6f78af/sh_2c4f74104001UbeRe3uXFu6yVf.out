@@ -1,0 +1,38 @@
+TABLES: ['platform_stats', 'provider_stats', 'conversations', 'persona_folders', 'personas', 'cron_jobs', 'preferences', 'platform_message_history', 'webchat_threads', 'platform_sessions', 'umo_aliases', 'umo_senders', 'attachments', 'api_keys', 'dashboard_trusted_devices', 'chatui_projects', 'session_project_relations', 'command_configs', 'command_conflicts', 'button_callbacks', 'sqlite_stat1']
+
+== conversations schema ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'inner_conversation_id', 'INTEGER', 1, None, 1)
+(3, 'conversation_id', 'VARCHAR(36)', 1, None, 0)
+(4, 'platform_id', 'VARCHAR', 1, None, 0)
+(5, 'user_id', 'VARCHAR', 1, None, 0)
+(6, 'content', 'JSON', 0, None, 0)
+(7, 'title', 'VARCHAR(255)', 0, None, 0)
+(8, 'persona_id', 'VARCHAR', 0, None, 0)
+(9, 'token_usage', 'INTEGER', 1, None, 0)
+rows: 15
+
+== platform_message_history schema ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'id', 'INTEGER', 1, None, 1)
+(3, 'platform_id', 'VARCHAR', 1, None, 0)
+(4, 'user_id', 'VARCHAR', 1, None, 0)
+(5, 'sender_id', 'VARCHAR', 0, None, 0)
+(6, 'sender_name', 'VARCHAR', 0, None, 0)
+(7, 'content', 'JSON', 1, None, 0)
+(8, 'llm_checkpoint_id', 'VARCHAR', 0, None, 0)
+rows: 18
+
+== platform_sessions schema ==
+(0, 'created_at', 'DATETIME', 1, None, 0)
+(1, 'updated_at', 'DATETIME', 1, None, 0)
+(2, 'inner_id', 'INTEGER', 1, None, 1)
+(3, 'session_id', 'VARCHAR(100)', 1, None, 0)
+(4, 'platform_id', 'VARCHAR', 1, None, 0)
+(5, 'creator', 'VARCHAR', 1, None, 0)
+(6, 'display_name', 'VARCHAR(255)', 0, None, 0)
+(7, 'is_group', 'INTEGER', 1, None, 0)
+rows: 3
+

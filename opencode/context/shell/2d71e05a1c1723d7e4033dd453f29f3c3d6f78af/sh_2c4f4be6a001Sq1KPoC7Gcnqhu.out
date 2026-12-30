@@ -1,0 +1,362 @@
+== now ==
+2026-12-30 11:18:24
+
+== astrbot.log tail (last 60 lines) ==
+lines 2848 mtime 2026-12-30 11:18:02
+2789:     if z <= 1.0005:
+2790:         return im.resize((RW, RH), Image.LANCZOS)
+2791:     W, H = im.size
+2792:     w = int(W / z); h = int(H / z)
+2793:     box = ((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)
+2794:     return im.crop(box).resize((RW, RH), Image.LANCZOS)
+2795: 
+2796: 
+2797: def pic_cover_zoom(it):
+2798:     """图片放大到'一对边贴合屏幕边缘'（cover）所需缩放系数"""
+2799:     ow = E(it["cx"]); oh = E(it["cy"])
+2800:     return max(SW / ow, SH / oh)
+2801: 
+2802: 
+2803: def count_text_chars(it):
+2804:     n = 0
+2805:     for para in it.get("text", []):
+2806:         for r in para.get("runs", []):
+2807:             n += len(r.get("t") or "")
+2808: 
+2809: [11:07:52.891] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 找到 bug 了！`draw_pic` 用 `E(it["cx"])` 直接当像素，但 `it["cx"]` 是 PPT 坐标（12192000 基准），`E()` 把 PPT 单位转成像素。问题是 `E()` 是否乘了 SS？看 `E` 定义（第 68 行附近：`return v * SW / 12192000.0 * SS`）。如果 `E()`乘了 SS，那 draw_pic 里 cx/
+2810: [11:07:54.249] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+2811: [11:07:54.249] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\kards; python -c "\nimport json\nd=json.load(open(\'slide_data.json\',encoding=\'utf-8\'))\np1=d[0]\nprint(\'页1 items:\')\nfor it in p1.get(\'items\',[]):\n    if it.get(\'type\')==\
+2812: [11:07:56.382] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 1 (wall time: 0.86s).
+2813: Output:
+2814: Traceback (most recent call last):
+2815:   File "<string>", line 4, in <module>
+2816: KeyError: 0
+2817: 
+2818: [11:08:01.138] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: slide_data.json 不是按数字索引的列表，可能是 dict。看结构。 看 slide_data.json 结构。 slide_data 结构不同。看键。</think></think> [图片]
+2819: [11:08:02.536] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+2820: [11:08:02.543] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\kards; python -c "\nimport json\nd=json.load(open(\'slide_data.json\',encoding=\'utf-8\'))\nprint(\'类型:\',type(d))\nif isinstance(d,dict):\n    print(\'键:\',list(d.keys())[:12])\neli
+2821: [11:08:04.748] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.97s).
+2822: Output:
+2823: 类型: <class 'dict'>
+2824: 键: ['cw', 'ch', 'pages']
+2825: 
+2826: [11:08:11.277] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: slide_data 是 dict，有 cw,ch,pages。pages 才是列表。重新查页1。 用 pages 访问。用 pages 访问页1 图片。</think></think> [图片]
+2827: [11:08:12.682] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+2828: [11:08:12.686] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\kards; python -c "\nimport json,os\nfrom PIL import Image\nd=json.load(open(\'slide_data.json\',encoding=\'utf-8\'))\npages=d[\'pages\']\nprint(\'页数:\',len(pages),\'cw=\',d.get(\'cw\
+2829: [11:08:15.030] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 1 (wall time: 1.00s).
+2830: Output:
+2831: Traceback (most recent call last):
+2832:   File "<string>", line 7, in <module>
+2833: KeyError: 0
+2834: 页数: 10 cw= 12192000 ch= 6858000
+2835: 
+2836: [11:08:21.135] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: pages 里元素不是 dict（KeyError: 0），可能 pages 本身是 dict 或元素结构不同。看 pages 类型和首元素。 看 pages 结构。pages 元素结构不同。看 pages 类型。pages 元素类型。看 pages 结构。</think></think> [图片]
+2837: [11:08:22.408] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent 使用工具: ['astrbot_execute_shell']
+2838: [11:08:22.408] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_execute_shell，参数：{'command': 'cd C:\\kards; python -c "\nimport json\nd=json.load(open(\'slide_data.json\',encoding=\'utf-8\'))\npages=d[\'pages\']\nprint(\'pages类型:\',type(pages))\nif isinstance(pages,dict):\n    print
+2839: [11:08:24.659] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_execute_shell` Result: Command completed with exit code 0 (wall time: 0.89s).
+2840: Output:
+2841: pages类型: <class 'dict'>
+2842: pages键: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+2843: 首元素类型: <class 'dict'>
+2844: 首元素键: ['items', 'blocks', 'static']
+2845: 
+2846: [11:10:56.382] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: pages 是 dict，键 '1'~'10'。用 pages['1'] 查图片。用 pages['1'] 查。用 pages['1'] 查图片配置。</think>用 pages['1'] 查图片配置和实际文件。</think>用 pages['1'] 查图片配置。</think>用 pages['1'] 查图片配置。</think>用pages['1'] 查图片配置和文件。</think
+2847: [11:18:02.581] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 总结astrbot正在进行的任务
+2848: [11:18:02.764] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+
+== astrbot.log full scan for active markers ==
+2735: [11:07:33.879] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 看 draw_pic 和 down_zoom 以及调用处（560 行 main 里 down_zoom(rgb,zz)）。先读 draw_pic 全函数和 main 里渲染帧的核心段。 读 379-436（draw_pic + down_zoom）和 540-570（main 帧处理）。读draw_pic 和 d
+2809: [11:07:52.891] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 找到 bug 了！`draw_pic` 用 `E(it["cx"])` 直接当像素，但 `it["cx"]` 是 PPT 坐标（12192000 基准），`E()` 把 PPT 单位转成像素。问题是 `E()` 是否乘了 SS？看 `E` 定义（第 68 行附近：`return v * SW / 12192000
+2818: [11:08:01.138] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: slide_data.json 不是按数字索引的列表，可能是 dict。看结构。 看 slide_data.json 结构。 slide_data 结构不同。看键。</think></think> [图片]
+2826: [11:08:11.277] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: slide_data 是 dict，有 cw,ch,pages。pages 才是列表。重新查页1。 用 pages 访问。用 pages 访问页1 图片。</think></think> [图片]
+2836: [11:08:21.135] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: pages 里元素不是 dict（KeyError: 0），可能 pages 本身是 dict 或元素结构不同。看 pages 类型和首元素。 看 pages 结构。pages 元素结构不同。看 pages 类型。pages 元素类型。看 pages 结构。</think></think> [图片]
+2846: [11:10:56.382] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: pages 是 dict，键 '1'~'10'。用 pages['1'] 查图片。用 pages['1'] 查。用 pages['1'] 查图片配置。</think>用 pages['1'] 查图片配置和实际文件。</think>用 pages['1'] 查图片配置。</think>用 pages['1'] 查图
+2847: [11:18:02.581] [Core] [INFO] [core.event_bus:155]: [111111] [default_1905724871(qq_official)] 9409958429924D11CEF91CC938C59FE5: [At:qq_official] #oc 总结astrbot正在进行的任务
+2848: [11:18:02.764] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已交给 OpenCode（AstrBot 部署（…AqGMV）），完成后自动推送回复；进度可用 #oc status 查看。 [图片]
+
+== plugin_data files recent ==
+[dir] astrbot_plugin_clicker
+    shots 4096 12-26 23:06:55
+[dir] astrbot_plugin_congling
+    avatar 0 12-15 18:51:20
+    backups 4096 12-30 00:46:17
+    congling.db 7442432 12-30 10:53:19
+    congling.db-shm 32768 12-30 10:24:03
+    congling.db-wal 4173592 12-30 11:18:21
+[dir] astrbot_plugin_life
+    life.sqlite3 323584 12-26 19:38:55
+    life.sqlite3.worker.lock 0 12-15 17:00:50
+[dir] astrbot_plugin_playwright_tools
+    audit.db 921600 12-28 00:36:54
+    audit_screenshots 4096 12-25 09:16:08
+    downloads 0 12-10 16:07:39
+    screenshots 4096 12-25 09:16:08
+[dir] astrbot_plugin_vote
+    broadcast_state.json 81 12-30 08:30:05
+    votes.json 3366 12-28 21:46:38
+[dir] bilikards
+    .storage_migrated_v1 4 11-26 15:46:22
+    altart_map.json 11014 12-22 16:36:05
+    art_candidates.json 808411 12-28 12:02:15
+    art_map.json 11124 12-28 07:54:51
+    art_map_prototype.json 110 12-28 07:49:04
+    art_map_v2.json 4135 12-28 08:46:42
+    backup_20261222_altart 0 12-22 16:32:48
+    card_aliases.json 158 12-22 17:16:36
+    deck_card_cache 1048576 12-21 19:17:39
+    deck_card_thumbs 4096 12-17 15:14:32
+    deck_cards.json 542405 12-22 16:36:05
+    deck_cards.json.bak.20261127_100603 273302 11-27 08:52:29
+    deck_cards.json.bak.20261127_113441 273628 11-27 10:06:03
+    deck_cards.json.bak.20261127_123146 273904 11-27 11:34:41
+    deck_cards.json.bak.20261127_123820 274215 11-27 12:31:46
+    deck_cards.json.bak.20261127_124045 274495 11-27 12:38:20
+    deck_cards.json.bak.20261127_124144 274495 11-27 12:40:45
+    deck_cards.json.bak.20261127_124213 274792 11-27 12:41:44
+    deck_cards.json.bak.20261127_201529 275098 11-27 12:42:13
+    deck_cards.json.bak.20261127_211036 275315 11-27 20:15:29
+    deck_cards.json.bak.20261128_002247 466535 11-28 00:11:29
+    deck_cards.json.bak.20261128_010524 275236 11-28 00:22:47
+    deck_cards.json.bak.20261128_011630 275239 11-28 01:05:24
+    deck_cards.json.bak.20261128_093746 275497 11-28 01:16:30
+    deck_cards.json.bak.20261128_093821 275494 11-28 09:37:46
+    deck_cards.json.bak.20261128_093915 275492 11-28 09:38:21
+    deck_cards.json.bak.20261128_111833 275492 11-28 09:39:15
+    deck_cards.json.bak.20261128_111912 275531 11-28 11:18:33
+    deck_cards.json.bak.20261128_125658 275784 11-28 11:19:12
+    deck_cards.json.bak.20261128_181210 275805 11-28 12:56:58
+    deck_cards.json.bak.20261130_112231 273090 11-28 18:58:15
+    deck_cards.json.bak.20261205_011053 474312 12-03 08:40:44
+    deck_cards.json.bak.20261205_011112 280725 12-05 01:10:53
+    deck_cards.json.bak.20261205_011114 280713 12-05 01:11:12
+    deck_cards.json.bak.20261205_011117 280751 12-05 01:11:14
+    deck_cards.json.bak.20261205_011138 280759 12-05 01:11:17
+    deck_cards.json.bak.20261205_011139 280739 12-05 01:11:38
+    deck_cards.json.bak.20261205_011203 280786 12-05 01:11:39
+    deck_cards.json.bak.20261205_011217 280722 12-05 01:12:03
+    deck_cards.json.bak.20261205_011226 280714 12-05 01:12:17
+    deck_cards.json.bak.20261205_011237 280756 12-05 01:12:26
+    deck_cards.json.bak.20261205_153421 280738 12-05 01:33:35
+    deck_cards.json.bak.20261205_193401 280996 12-05 15:34:21
+    deck_cards.json.bak.20261206_192408 477131 12-05 23:51:25
+    deck_cards.json.bak.20261206_192531 281945 12-06 19:24:08
+    deck_cards.json.bak.20261206_192603 281945 12-06 19:25:31
+    deck_cards.json.bak.20261206_223139 281942 12-06 19:26:03
+    deck_cards.json.bak.20261206_223217 282037 12-06 22:31:39
+    deck_cards.json.bak.20261206_223323 282254 12-06 22:32:17
+    deck_cards.json.bak.20261206_223723 282481 12-06 22:33:23
+    deck_cards.json.bak.20261206_223855 282482 12-06 22:37:23
+    deck_cards.json.bak.20261207_154551 478022 12-07 00:42:16
+    deck_cards.json.bak.20261214_171304 328314 12-14 17:10:43
+    deck_cards.json.bak.20261217_151432 303216 12-14 17:13:04
+    deck_cards.json.bak.weather_pack_20261203 273090 11-30 12:29:14
+    deck_images 4096 12-28 21:46:42
+    diy_cards.json 1706176 12-28 20:26:16
+    isbn_card_images 0 12-23 01:37:54
+    manual_decks.sqlite3 20480 12-26 19:43:54
+    moegirl_kards 4096 12-18 16:51:56
+    news_docx 0 12-25 07:08:01
+    pending_imports.json 2 12-15 18:41:36
+    picture 4096 12-24 13:26:04
+    temp_import_ids.json 2 12-15 10:36:36
+    version_promo_images 0 12-23 01:30:58
+[dir] kards_match
+    b.png 223402 12-08 10:34:42
+    board_11x.png 230373 12-08 21:55:58
+    board_12x.png 249420 12-08 21:55:00
+    board_50_100_zoom.png 4917 12-08 19:42:48
+    board_bottom.png 67721 12-08 21:48:15
+    board_cache_test.png 296131 12-08 23:39:35
+    board_check.png 155783 12-08 21:47:54
+    board_fixed2.png 196913 12-08 21:49:47
+    board_front_check.png 87597 12-08 21:50:01
+    board_half.png 57744 12-08 19:28:14
+    board_line2_p1.png 325790 12-09 07:18:06
+    board_line_p1.png 326408 12-08 23:59:20
+    board_mid.png 42498 12-08 21:48:15
+    board_p2.png 296131 12-08 23:37:32
+    board_restore.png 429331 12-09 08:44:52
+    board_view_p1.png 325609 12-08 23:50:53
+    board_view_p2.png 325997 12-08 23:50:53
+    forecast_cards.png 129757 12-09 18:27:52
+    forecast_dirs.png 355107 12-09 14:15:02
+    front_p1.png 122787 12-08 23:51:05
+    front_p2.png 118226 12-08 23:51:05
+    h.png 1647709 12-08 10:34:42
+    hq_2b2b29.png 291833 12-08 17:37:34
+    hq_3states.png 322547 12-08 19:05:33
+    hq_434341.png 291833 12-08 17:38:54
+    hq_444341.png 291332 12-08 18:23:00
+    hq_44_43_41.png 291790 12-08 18:23:30
+    hq_485049.png 291719 12-08 18:28:46
+    hq_565452.png 291611 12-08 17:43:49
+    hq_586059.png 291500 12-08 18:31:43
+    hq_80.png 294024 12-08 16:17:00
+    hq_84.png 292439 12-08 16:42:51
+    hq_black.png 292005 12-08 16:46:04
+    hq_block_green.png 292194 12-08 19:01:47
+    hq_crop_check.png 356532 12-08 16:11:24
+    hq_defense_test.png 462702 12-08 16:03:43
+    hq_final2.png 293427 12-08 16:15:32
+    hq_final_check.png 453044 12-08 16:14:02
+    hq_fit.png 292305 12-08 16:38:11
+    hq_fit20.png 292456 12-08 16:38:59
+    hq_green_586556.png 291324 12-08 18:39:33
+    hq_green_58_100_56.png 291324 12-08 18:44:57
+    hq_green_58_200_56.png 291324 12-08 18:45:49
+    hq_green_58_65_56.png 291324 12-08 18:40:15
+    hq_green_58_70_56.png 291324 12-08 18:41:36
+    hq_green_58_80_56.png 291324 12-08 18:42:36
+    hq_green_blend.png 291324 12-08 18:37:47
+    hq_green_real.png 290680 12-08 18:48:20
+    hq_green_test.png 291324 12-08 18:36:02
+    hq_grid.png 463561 12-08 16:18:10
+    hq_grid_zoom.png 215720 12-08 16:19:35
+    hq_p2_check.png 132587 12-08 16:15:43
+    hq_pos_new.png 292350 12-08 16:23:35
+    hq_restored.png 291500 12-08 19:03:10
+    hq_s2.png 292147 12-08 16:43:58
+    hq_stroke11.png 290874 12-08 16:24:45
+    hq_wa_bottom.png 187477 12-08 16:14:34
+    hq_wa_mid.png 167817 12-08 16:14:21
+    hq_washington_probe.png 462271 12-08 16:03:33
+    hq_zoom.png 482038 12-08 16:11:40
+    kards_engine_state.json 141375 12-23 11:36:57
+    kards_engine_state.json.bak_20261214_090858 142203 12-13 22:30:16
+    kards_matches.json 232688 12-23 11:37:05
+    kardsengine_board.png 229038 12-23 11:36:59
+    kardsengine_board_test.png 358940 12-08 12:55:50
+    kardsengine_board_test10.png 417227 12-08 14:09:38
+    kardsengine_board_test11.png 421403 12-08 14:10:25
+    kardsengine_board_test12.png 294400 12-08 14:38:19
+    kardsengine_board_test13.png 399787 12-08 14:40:18
+    kardsengine_board_test14.png 421706 12-08 14:41:47
+    kardsengine_board_test2.png 358821 12-08 12:58:41
+    kardsengine_board_test3.png 358821 12-08 13:52:40
+    kardsengine_board_test4.png 424885 12-08 13:53:42
+    kardsengine_board_test5.png 442729 12-08 13:55:14
+    kardsengine_board_test6.png 486773 12-08 13:59:26
+    kardsengine_board_test7.png 493891 12-08 14:02:48
+    kardsengine_board_test8.png 404286 12-08 14:04:46
+    kardsengine_board_test9.png 418983 12-08 14:06:44
+    kardsengine_hand.png 1337357 12-23 11:36:59
+    kardsengine_hand_test8.png 2026137 12-08 14:04:46
+    kardsengine_hand_test9.png 2033086 12-08 14:06:45
+    left_half.png 130645 12-08 19:28:19
+    num_box_fixed.png 290608 12-08 21:22:07
+    num_up13.png 291116 12-08 21:23:27
+    num_up17.png 290167 12-08 20:46:08
+    num_up7.png 290482 12-08 20:45:11
+    right_half.png 57621 12-08 19:28:19
+    test_coord_check.png 390929 12-08 14:39:43
+    test_template_card.png 198501 12-08 14:13:48
+    unit_atk_zoom6.png 53109 12-08 19:41:31
+    unit_block_new.png 290469 12-08 19:40:21
+    unit_color_3states.png 562927 12-08 21:31:26
+    unit_def_r2.png 291519 12-08 20:42:00
+    unit_font50.png 290974 12-08 19:42:00
+    unit_font60.png 291212 12-08 19:43:27
+    unit_shift.png 291458 12-08 19:50:15
+    unit_shift2.png 291515 12-08 20:40:39
+    unit_stat_grid.png 11541 12-08 19:28:33
+    unit_stat_grid_real.png 435109 12-08 19:30:07
+    unit_stat_zoom.png 247878 12-08 19:32:05
+    unit_stroke2.png 291506 12-08 19:47:28
+    unit_up7.png 291423 12-08 20:43:40
+[dir] opencode_bridge
+    queue.json 88 12-30 11:18:02
+    state.json 8116 12-30 11:18:02
+[dir] qwenwork_bridge
+    queue.json 88 12-23 15:35:36
+    state.json 549 12-23 15:35:36
+[dir] watch_mode
+    state.json 53 11-27 09:59:03
+[dir] watchmode
+    state.json 448 12-22 16:14:37
+
+== opencode_bridge state.json ==
+keys ['last_request', 'last_request_at', 'last_result_at', 'session_epoch', 'session_choices', 'session_choices_total', 'session_choices_at', 'session_id', 'last_result']
+last_request: 总结astrbot正在进行的任务
+last_request_at: 1798600682
+last_result_at: 1798564087
+session_epoch: 4
+session_choices: list len=4
+session_choices_total: 4
+session_choices_at: 1796988794
+session_id: ses_dea84a78bffeUB5ab3SeSAqGMV
+last_result: **结论：主因是账号级 Token Plan 积分与权益额度被消耗到上限，触发 429 额度限制；模型本身并未随机失效。** 23:40、23:47 两次 429 的报错原文都是 `token plan entitlement exhausted`。在滚动 5 小时窗口内，长 Agent 任务集中消耗了大量额度，因此用满后请求会连续返回 429；等旧用量从 5 小时窗口移出、额度释放后，模型又恢复正常。另有一类短时 429，由每分钟速率限制或上游瞬时负载引起，会让人感觉“能用一下、429 一下、又能用”，但它和本次日志确认的额度限制**不是同一种**。
+
+**做了什么**
+- 本次只读分析，**没有改任何配置或文件**。
+- 核对了 `data\data_v4.db`（01:04 快照，未动生产库）、`astrbot.log`、22:45–23:50 日志存档、官方 Token Plan 文档、控制台额度说明和公开 429 实测研究。
+- 把 429 按报错原文分成两类：
+  - **A 类额度限制**：`token plan entitlement exhausted`，积分或权益额度耗尽，需要等滚动窗口释放。
+  - **B 类短时限制**：`inference exceeds tpm/rpm limit`、`rpm exhausted`、`resource pool ... exhausted` 等，由分钟级速率、并发或上游瞬时负载触发，退避后通常恢复。
+
+**发现了什么**
+
+1. **本次日志能确认的 429 都是 A 类额度限制。**
+   - `23:40:39`：`Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted`
+   - `23:47:12`：同一条报错再次出现。
+   - 之后切到回退模型 `openai-responses_1/sensenova-6.8-flash`，但该模型已下线，返回 `404 - model is not found`，最终 QQ 里显示的是 `All chat models failed: NotFoundError: 404`。所以表面看到的是 404，实际起点是主模型 429。
+
+2. **用量时间线与“额度用尽、滑出窗口、恢复”完全吻合。**
+   - `22:53:28–23:40:40` 这一轮长任务持续 47 分 12 秒，按 AstrBot 统计：未缓存输入 `1,876,068` + 缓存命中输入 `6,693,120` + 输出 `40,193`，合计约 **861 万 token**。23:40:39 的 429 正好落在这轮任务末尾。
+   - `23:47` 时近 5 小时窗口内共 12 轮任务，合计未缓存输入 `3,868,124` + 缓存输入 `16,624,640` + 输出 `118,223` = **20,610,987 token（约 2061 万）**。
+   - `00:55` 时，`19:00–19:01` 和 `19:11–19:30` 两轮（其中 19:11 那轮单独就有未缓存 49.4 万 + 缓存 358 万 + 输出 4.3 万）已经滑出 5 小时滚动窗口，窗口用量降到 `3,370,063 + 13,089,536 + 75,336` = **16,534,935 token（约 1653 万）**。
+   - 同一时间 `00:55` 我实测主模型 `sensenova-6.8-flash-lite` 直接调用成功并返回 `OK`；重启后到 `01:07` 日志里也没有新的 429。这与“滚动 5 小时窗口释放后恢复”一致。
+
+3. **平台额度规则是双池、双窗口。**
+   - 通用积分池：滚动 5 小时 `120,000` 积分，滚动周 `1,200,000` 积分。
+   - Flash-Lite 专属积分池：滚动 5 小时 `60,000` 积分，滚动周 `600,000` 积分。
+   - `sensenova-6.8-flash-lite` 先用 Flash-Lite 专属池，不足后再扣通用池。
+   - 同一账号下所有 API Key **共用一份额度**，多建 Key 不会增加额度。
+   - 官方没有公开 token 到积分的精确折算公式，所以不能仅凭 token 数精确算出扣了多少积分，也无法确认本次是专属池、通用池还是周窗口先触顶；需要登录 `https://platform.sensenova.cn/console` 的积分额度、积分明细页面查看。控制台额度接口需要登录 JWT，不能用 API Key 直接查，本机也没有可用登录态。
+
+4. **为什么体感是“一会能用一会 429”。**
+   - 额度是**滚动窗口**，不是每天固定时间重置：用超后进入持续 429，直到旧用量逐渐滑出窗口才恢复，所以会表现为“前面一直能用，突然持续 429，过一阵又正常”。
+   - 另一类 B 类 429 由每分钟 RPM、TPM 或上游瞬时负载触发，可能几十秒到几分钟就恢复；长工具循环、短时间高频请求、并发或晚高峰都会提高概率。公开实测中，高并发或超过 30 次/分钟时 429 率明显上升；但这类报错原文通常是 `tpm/rpm limit`，不是本次看到的 `entitlement exhausted`。
+   - 另外，`22:25–22:26` 还有一次失败记录，当时日志已被覆盖，无法确认报错原文；但 `22:48` 在同一个 5 小时窗口内又成功了，说明那一次至少不像 23:40 这次一样是持续性的额度限制，可能是瞬时限流或其他临时错误。
+
+5. **回退模型 6.8-flash 失效放大了故障。**
+   - 主模型 429 后没有可用的回退模型，直接变成 `All chat models failed: 404`，所以用户看到的是模型完全不可用，而不只是主模型限流。现在回退已改为 `sensenova-6.9-flash`，实测正常返回 `OK`。
+   - 但要注意：`sensenova-6.9-flash` 只使用**通用池**。如果主模型是把 Flash-Lite 专属池用完后进入通用池并最终耗尽，6.9 回退也可能 429；如果只是专属池耗尽而通用池还有余量，6.9 才能成功接住。
+
+**刚加的“20 秒重试 3 次”对这次现象的作用**
+- 该机制总共只多等约 60 秒，适合处理 B 类短时限流和上游抖动，减少“秒级 429 立刻切回退”的情况。
+- 对本次 A 类额度限制基本无效。滚动 5 小时额度要等旧用量滑出窗口，通常需要几十分钟甚至更久，3 次 20 秒重试后仍会失败，然后才切到 6.9。
+
+**下一步建议（仅建议，未改配置）**
+1. 去 `https://platform.sensenova.cn/console` 看积分池页，确认是 Flash-Lite 专属池、通用池还是周窗口先满，并记下 5 小时窗口的恢复时间。
+2. 把长时间连续跑的大任务适当拆段，避免 40–50 分钟不停调用同一个 Agent；减少不必要的长上下文重复输入，能直接降低积分消耗。
+3. 看到 `token plan entitlement exhausted` 时不要指望 20 秒重试，应暂停到窗口释放，或切到有独立额度的服务商；看到 `tpm/rpm limit` 或 `resource pool` 才适合短退避。
+4. 如果经常触顶，可考虑增加不同账号或不同厂商的备用模型。例如现有配置里已有 `zhipu` 模型，可作为独立额度备选；但需要你明确同意后再改配置。
+
+**未验证与风险**
+- “23:40、23:47 是额度限制”由日志报错原文直接确认。
+- “本次触顶对应 5 小时滚动窗口、并在 19:11 那轮滑出后恢复”是由用量时间线和恢复时间推断出的强相关结论，无法直接读取控制台积分池数值验证。
+- token 到积分的折算系数官方未公开，所以无法精确算出本次消耗了多少积分、是否已经逼近周窗口。
+- `22:25` 那次失败以及更早的 12-14、12-15、12-21 失败记录没有对应日志，未纳入归因。
+
+== opencode_bridge queue.json ==
+{
+  "version": 1,
+  "saved_at": 1798600682,
+  "pending_count": 0,
+  "pending": []
+}
+
+== watchmode state.json ==
+enabled: True
+updated_at: 1797927277
+enabled_sessions: list len=5
+
+== cron_jobs (read-only snapshot) ==
+cron cols ['created_at', 'updated_at', 'id', 'job_id', 'name', 'description', 'job_type', 'cron_expression', 'timezone', 'payload', 'enabled', 'persistent', 'run_once', 'status', 'last_run_at', 'next_run_time', 'last_error']
+{'created_at': '2026-12-17 01:42:04.882927', 'updated_at': '2026-12-30 02:24:13.952947', 'id': 1, 'job_id': 'a0736983-6064-44ff-93ff-ce67e5bbae00', 'name': '灾变备份', 'description': '将本地文件脱敏同步至github.com/gjhud/keeplive仓库', 'job_type': 'active_agent', 'cron_expression': '0 12 * * *', 'timezone': 'Asia/Shanghai', 'payload': '{"session": "default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5", "note": "\\u5c06\\u672c\\u5730\\u6587\\u4ef6\\u8131\\u654f\\u540c\\u6b65\\u81f3github.com/gjhud/keeplive\\u4ed3\\u5e93", "persona_id": null, "provider_id": null, "run_at": "", "origin": "api"}', 'enabled': 1, 'persistent': 1, 'run_once': 0, 'status': 'completed', 'last_run_at': '2026-12-29 04:00:00.482119', 'next_run_time': '2026-12-30 04:00:00.000000', 'last_error': None}
+{'created_at': '2026-12-28 03:58:41.291220', 'updated_at': '2026-12-30 02:24:13.932897', 'id': 2, 'job_id': 'd95985a2-2cca-457c-ad27-d68d8e220e7f', 'name': 'KARDS D盘恢复探测', 'description': '探测 D 盘是否恢复。用 PowerShell 检测 D:\\ 是否存在，以及 D:\\KARDS\\default\\game\\kards\\Content\\Paks\\kards-Windows.pak 是否存在（约 8.2 GB）。\n\n若 pak 存在：立即私聊报告创造者，说 D 盘已恢复、可开始用 CUE4Parse 读蓝图资产提取 card_id -> CardPortrait 权威映射。工程在 C:\\kards\\cue4\\CUE4Parse，解包程序在 C:\\kards\\dumpall（说明.txt 有完整用法），目标清单在 C:\\kards\\extract\\order_all.txt。\n\n若不存在：不发消息，静默等下一次探测。\n\n注意：C:\\Ddrive 不是 D 盘，里面只有找 key 的脚本，别误判。', 'job_type': 'active_agent', 'cron_expression': '0 */3 * * *', 'timezone': 'Asia/Shanghai', 'payload': '{"session": "default_1905724871:FriendMessage:9409958429924D11CEF91CC938C59FE5", "sender_id": "9409958429924D11CEF91CC938C59FE5", "note": "\\u63a2\\u6d4b D \\u76d8\\u662f\\u5426\\u6062\\u590d\\u3002\\u7528 PowerShell \\u68c0\\u6d4b D:\\\\ \\u662f\\u5426\\u5b58\\u5728\\uff0c\\u4ee5\\u53ca D:\\\\KARDS\\\\default\\\\game\\\\kards\\\\Content\\\\Paks\\\\kards-Windows.pak \\u662f\\u5426\\u5b58\\u5728\\uff08\\u7ea6 8.2 GB\\uff09\\u3002\\n\\n\\u82e5 pak \\u5b58\\u5728\\uff1a\\u7acb\\u5373\\u79c1\\u804a\\u62a5\\u544a\\u521b\\u9020\\u8005\\uff0c\\u8bf4 D \\u76d8\\u', 'enabled': 1, 'persistent': 1, 'run_once': 0, 'status': 'failed', 'last_run_at': '2026-12-30 01:00:00.450042', 'next_run_time': '2026-12-30 04:00:00.000000', 'last_error': 'Cron agent run ended in ERROR state: All chat models failed: RateLimitError: Error code: 429 - token plan entitlement exhausted'}
+
+== recent plugin task/state files ==
+DIR data\plugin_data\bilikards
+DIR data\plugin_data\kards_match
+DIR data\plugin_data\qwenwork_bridge

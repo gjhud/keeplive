@@ -1,0 +1,45 @@
+
+
+Id          : 7600
+ProcessName : opencode-cli
+Path        : C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop\cli\2.5.1-x64\opencode-cli.exe
+StartTime   : 2026/12/27 15:19:44
+
+
+
+
+
+ProcessId   : 7600
+Name        : opencode-cli.exe
+CommandLine : C:\Users\Administrator\AppData\Roaming\ai.opencode.desktop\cli\2.5.1-x64\opencode-cli.exe serve --service
+
+
+
+
+
+ProcessId   : 8684
+Name        : python.exe
+CommandLine : "C:\Users\Administrator\Documents\默认项目\local_embedding\.venv\Scripts\python.exe" C:\Users\Administrat
+              or\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+ProcessId   : 8916
+Name        : python.exe
+CommandLine : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe"  C:\Users\
+              Administrator\Documents\默认项目\local_embedding\server.py --host 127.0.0.1 --port 8788 --warmup 
+
+ProcessId   : 2680
+Name        : astrbot.exe
+CommandLine : "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId   : 492
+Name        : python.exe
+CommandLine : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.loc
+              al\bin\astrbot.exe" run 
+
+ProcessId   : 7756
+Name        : python.exe
+CommandLine : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Use
+              rs\Administrator\.local\bin\astrbot.exe" run 
+
+
+

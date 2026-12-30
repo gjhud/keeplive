@@ -1,0 +1,43 @@
+== state.json True
+{
+  "last_request": "总结astrbot正在进行的任务",
+  "last_request_at": 1798600682,
+  "last_result_at": 1798564087,
+  "session_epoch": 4,
+  "session_choices": [
+    {
+      "id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+      "title": "AstrBot 部署",
+      "updated": 1796986362610,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_dbfc4a168ffekRerW4hSASPPd0",
+      "title": "Inference exceeds tpm/rpm limit",
+      "updated": 1796982403018,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_db1e15ee5ffeVG8RFrJtbIlcjf",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796607004532,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    },
+    {
+      "id": "ses_de8092807fferAIUgutoQdaxMW",
+      "title": "AstrBot ↔ OpenCode",
+      "updated": 1796370322319,
+      "directory": "C:\\Users\\Administrator\\Documents\\默认项目"
+    }
+  ],
+  "session_choices_total": 4,
+  "session_choices_at": 1796988794,
+  "session_id": "ses_dea84a78bffeUB5ab3SeSAqGMV",
+  "last_result": "**结论：主因是账号级 Token Plan 积分与权益额度被消耗到上限，触发 429 额度限制；模型本身并未随机失效。** 23:40、23:47 两次 429 的报错原文都是 `token plan entitlement exhausted`。在滚动 5 小时窗口内，长 Agent 任务集中消耗了大量额度，因此用满后请求会连续返回 429；等旧用量从 5 小时窗口移出、额度释放后，模型又恢复正常。另有一类短时 429，由每分钟速率限制或上游瞬时负载引起，会让人感觉“能用一下、429 一下、又能用”，但它和本次日志确认的额度限制**不是同一种**。\n\n**做了什么**\n- 本次只读分析，**没有改任何配置或文件**。\n- 核对了 `data\\data_v4.db`（01:04 快照，未动生产库）、`astrbot.log`、22:45–23:50 日志存档、官方 Token Plan 文档、控制台额度说明和公开 429 实测研究。\n- 把 429 按报错原文分成两类：\n  - **A 类额度限制**：`token plan entitlement exhausted`，积分或权益额度耗尽，需要等滚动窗口释放。\n  - **B 类短时限制**：`inference exceeds tpm/rpm limit`、`rpm exhausted`、`resource pool ... exhausted` 等，由分钟级速率、并发或上游瞬时负载触发，退避后通常恢复。\n\n**发现了什么**\n\n1. **本次日志能确认的 429 都是 A 类额度限制。**\n   - `23:40:39`：`Chat Model openai-responses_1/sensenova-6.8-flash-lite request error: Error code: 429 - token plan entitlement exhausted`\n   - `23:47:12`：同一条报错再次出现。\n   - 之后切到回退模型 `openai-responses_1/sensenova-6.8-flash`，但该模型已下线，返回 `404 - model is not found`，最终 QQ 里显示的是 `All chat models failed: NotFoundError: 404`。所以表面看到的是 404，实际起点是主模型 429。\n\n2. **用量时间线与“额度用尽、滑出窗口、恢复”完全吻合。**\n   - `22:53:28–23:40:40` 这一轮长任务持续 47 分 12 秒，按 AstrBot 统计：未缓存输入 `1,876,068` + 缓存命中输入 `6,693,120` + 输出 `40,193`，合计约 **861 万 token**。23:40:39 的 429 正好落在这轮任务末尾。\n   - `23:47` 时近 5 小时窗口内共 12 轮任务，合计未缓存输入 `3,868,124` + 缓存输入 `16,624,640` + 输出 `118,223` = **20,610,987 token（约 2061 万）**。\n   - `00:55` 时，`19:00–19:01` 和 `19:11–19:30` 两轮（其中 19:11 那轮单独就有未缓存 49.4 万 + 缓存 358 万 + 输出 4.3 万）已经滑出 5 小时滚动窗口，窗口用量降到 `3,370,063 + 13,089,536 + 75,336` = **16,534,935 token（约 1653 万）**。\n   - 同一时间 `00:55` 我实测主模型 `sensenova-6.8-flash-lite` 直接调用成功并返回 `OK`；重启后到 `01:07` 日志里也没有新的 429。这与“滚动 5 小时窗口释放后恢复”一致。\n\n3. **平台额度规则是双池、双窗口。**\n   - 通用积分池：滚动 5 小时 `120,000` 积分，滚动周 `1,200,000` 积分。\n   - Flash-Lite 专属积分池：滚动 5 小时 `60,000` 积分，滚动周 `600,000` 积分。\n   - `sensenova-6.8-flash-lite` 先用 Flash-Lite 专属池，不足后再扣通用池。\n   - 同一账号下所有 API Key **共用一份额度**，多建 Key 不会增加额度。\n   - 官方没有公开 token 到积分的精确折算公式，所以不能
+== queue.json True
+{
+  "version": 1,
+  "saved_at": 1798600682,
+  "pending_count": 0,
+  "pending": []
+}

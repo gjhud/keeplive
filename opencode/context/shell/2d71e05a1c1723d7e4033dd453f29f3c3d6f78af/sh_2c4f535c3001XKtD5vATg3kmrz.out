@@ -1,0 +1,14 @@
+{
+  "08:30": "2026-12-30",
+  "16:30": "2026-12-29",
+  "21:30": "2026-12-29"
+}
+watchdog lines 233
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\console_sink.py", line 115, in _drain
+    message = self._queue.get()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\queue.py", line 171, in get
+    self.not_empty.wait()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\threading.py", line 355, in wait
+    waiter.acquire()
