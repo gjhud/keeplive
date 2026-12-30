@@ -1,1 +1,0 @@
-schemas.py 23 class ConfigProfileCreateRequest(BaseModel):

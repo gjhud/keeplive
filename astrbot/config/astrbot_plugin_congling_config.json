@@ -6,7 +6,8 @@
     "platforms": [
       "aiocqhttp",
       "webchat",
-      "qq_official"
+      "qq_official",
+      "snowcat"
     ],
     "extra_admins": [],
     "include_group_role": false

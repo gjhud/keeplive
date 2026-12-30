@@ -24,6 +24,7 @@ def platform_key(platform: Any) -> str:
         "qq_official": "qq",
         "qqguild": "qq",
         "qq_guild": "qq",
+        "snowcat": "qq",
     }.get(value, value)
 
 
