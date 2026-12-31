@@ -1,0 +1,12 @@
+arm_reply 好，请发卡组图（60 秒内有效），收到就识别并生成卡组码�?
+armed True 60.0
+hook_results 1
+hook_ok True True True
+hook_code_line ['%%53|5ucCbn;bObjcA6Ldi5Wct;d7dd6Q7qcEd4;cy']
+awaiting_cleared True
+recent_ok True True
+hash_deckimg_armed True
+tool_type method
+tool_ok True 188
+tool_missing 找不到这张图：C:\no\such\file.jpg
+tool_no_image 本条消息没有图片。请让用户发送高清卡组图，或把图片保存到本地后通过 image_

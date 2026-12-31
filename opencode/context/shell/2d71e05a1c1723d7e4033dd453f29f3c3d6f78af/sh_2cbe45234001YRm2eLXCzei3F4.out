@@ -1,0 +1,44 @@
+5.039] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[19:37:45.049] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[19:37:45.081] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_image_to_code
+[19:37:45.324] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[19:37:45.350] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[19:37:45.357] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[19:37:45.376] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[19:37:45.402] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[19:37:45.405] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[19:37:45.428] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[19:37:45.454] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[19:37:45.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[19:37:45.486] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[19:37:45.506] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[19:37:45.518] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[19:37:45.907] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[19:37:45.939] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[19:37:45.956] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[19:37:45.972] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[19:37:45.972] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[19:37:46.004] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[19:37:46.020] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[19:37:46.036] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[19:37:46.053] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[19:37:46.068] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[19:37:46.085] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[19:37:46.101] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[19:37:46.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[19:37:46.555] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[19:37:46.575] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[19:37:46.604] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[19:37:46.832] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[19:37:46.993] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+[19:37:47.074] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS �������ѯ�ٷ� B վ��̬�������Ƶ���������鵼���벢���ɿ���ͼƬ��
+֧����ҳ�ֶ����顢��������������⡢��ͼʶ�����¿������������غͰ��û����뿨�顣
+
+[19:37:47.105] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+[19:37:47.609] [bilikards] [INFO] [bilikards.web_api:1207]: Manual deck Web API routes registered
+[19:37:47.739] [Core] [WARN] [v4.29.4] [utils.event_loop_diagnostics:93]: Event loop lag detected: 37.875s (threshold 15.000s).
+[19:37:47.770] [Core] [WARN] [v4.29.4] [tenacity.before_sleep:64]: Retrying astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent.upload_group_and_c2c_image.<locals>._do_upload in 2 seconds as it raised APIReturnNoneError: �ϴ�ͼƬAPI����None����������.
+[19:37:48.968] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+[19:37:51.593] [Core] [INFO] [runners.tool_loop_agent_runner:1254]: Agent ʹ�ù���: ['astrbot_file_edit_tool']
+[19:37:51.593] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: ʹ�ù��ߣ�astrbot_file_edit_tool��������{'new': '        if j < zoom_frames:\n            t = ease_in_out((j + 1) / float(zoom_frames))\n            zoom = 1.0 + (z_cover - 1.0) * t\n        elif j < zoom_frames + hold_frames:\n            zoom = z_cover\n        elif j < zoom_frames + hold_frames + back_frames:\n            t = ease_in_out((j - zoom_frames - hold_frames) / float(back_frames))\n            zoom = z_cover + (1.0 - z_cover) * t\n        else:\n            zoom = 1.0\n        cx_f, cy_f = cf, cyf', 'old': '        if j < zoom_frames:\n            t = ease_in_out((j + 1) / float(zoom_frames))\n            zoom = 1.0 + (z_cover - 1.0) * t\n            cx_f, cy_f = cf, 0.5\n        elif j < zoom_frames + hold_frames:\n            zoom = z_cover\n            cx_f, cy_f = cf, 0.5\n        elif j < zoom_frames + hold_frames + back_frames:\n            t = ease_in_out((j - zoom_frames - hold_frames) / float(back_frames))\n            zoom = z_cover + (1.0 - z_cover) * t\n            cx_f, cy_f = cf, 0.5\n        else:\n            zoom = 1.0\n            cx_f, cy_f = cf, 0.5', 'path': 'C:\\kards\\render_ass_video.py'}
+[19:37:52.943] [Core] [INFO] [runners.tool_loop_agent_runner:1507]: Tool `astrbot_file_edit_tool` Result: Edited C:\kards\render_ass_video.py. Replaced 1 occurrence(s) using first match mode.

@@ -1,0 +1,2 @@
+[19:37:47.770] [Core] [WARN] [v4.29.4] [tenacity.before_sleep:64]: Retrying astrbot.core.platform.sources.qqofficial.qqofficial_message_event.QQOfficialMessageEvent.upload_group_and_c2c_image.<locals>._do_upload in 2 seconds as it raised APIReturnNoneError: ?????API????None??????????.
+1

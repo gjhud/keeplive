@@ -65,7 +65,10 @@
   975×631（75%）仍正确；845×547（65%，单卡约 78px 宽）本地返回 `UNSUPPORTED_LAYOUT` 并提示
   （若配置了视觉模型会继续整图兜底）；随机噪声图/简单色块图返回 `UNSUPPORTED_LAYOUT`，
   320×210 返回 `LOW_RESOLUTION`，坏字节返回 `INVALID_IMAGE`，均不输出卡组码。
-- 热重载：执行 `reload_named.py bilikards`，结果见本次 QQ 汇报。
+- 热重载：执行 `reload_named.py bilikards`；HTTP 客户端 20 秒超时，但 `astrbot.log` 显示
+  19:37:07 卸载旧处理器、19:37:44 加载新 `main.py`、19:37:45 注册 `kards_deck_image_to_code`、
+  19:37:47 `Plugin bilikards (2.0.0)` 加载完成；重载窗口内无 bilikards 报错，
+  仅因插件导入约 38 秒触发一次 event loop lag 警告（客户端超时原因）。
 
 ### 修复/注意
 - `remember_art_image` 原先没有 `@filter.event_message_type` 装饰器，图片钩子实际未注册；

@@ -1,0 +1,21 @@
+
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\initial_loader.py
+LineNumber : 22
+Line       :         self.logger = logger
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\base.py
+LineNumber : 18
+Line       : class Star(CommandParserMixin, PluginKVStoreMixin):
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\base.py
+LineNumber : 39
+Line       :             self.logger = (
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\utils\log_pipe.py
+LineNumber : 19
+Line       :         self.logger = logger
+
+
+
+
