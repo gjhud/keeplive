@@ -1,0 +1,71 @@
+1380:         "box_count": len(boxes),
+1381:         "ignored_slot": 39 if ignored_bottom_right else None,
+1382:     }
+1383:     result = _finalize_local(normal_tiles, layout, hq, warnings)
+1384:     # The generic detector succeeded in finding a grid.  If there are too many
+1385:     # unresolved tiles, the async wrapper may still choose whole-image vision.
+1386:     return result
+1387: 
+1388: 
+1389: def analyze_image(image: Image.Image) -> dict[str, Any]:
+1390:     """Run local recognition only (no network / LLM calls)."""
+1391:     w, h = image.size
+1392:     if w < MIN_WIDTH or h < MIN_HEIGHT:
+1393:         return _empty_failure(
+1394:             "LOW_RESOLUTION",
+1395:             f"图片分辨率过低（{w}×{h}），请提供至少 {MIN_WIDTH}×{MIN_HEIGHT} 的高清卡组图",
+1396:             vision_plan="none",
+1397:             _vision_plan="none",
+1398:         )
+1399:     templates = _load_templates()
+1400:     if not templates.get("card_ids"):
+1401:         return _empty_failure(
+1402:             "NO_TEMPLATE",
+1403:             "本地卡图模板库为空，无法识别卡牌；请确认 deck_card_cache 缓存存在",
+1404:             _vision_plan="full",
+1405:         )
+1406: 
+1407:     try:
+1408:         fast = _analyze_fast(image, templates)
+1409:     except Exception:
+1410:         fast = None
+1411:     if fast is not None and fast.get("ok"):
+1412:         return fast
+1413:     if fast is not None and fast.get("error_code") == "UNRESOLVED_TILES":
+1414:         # Only keep fast-path unresolved when it had a clean 36+ explanation.
+1415:         return fast
+1416: 
+1417:     generic = None
+1418:     try:
+1419:         generic = _analyze_generic(image, templates)
+1420:     except Exception:
+1421:         generic = None
+1422:     if generic is not None:
+1423:         if generic.get("error_code") == "UNRESOLVED_TILES":
+1424:             unresolved = generic.get("unresolved") or []
+1425:             if len(unresolved) > VISION_MAX_TILES:
+1426:                 generic = _empty_failure(
+1427:                     "UNRESOLVED_TILES",
+1428:                     f"规则网格中有 {len(unresolved)} 个卡格无法确定，已超过逐格视觉兜底上限，请转整图识别",
+1429:                     unresolved=unresolved,
+1430:                     warnings=generic.get("warnings") or [],
+1431:                     layout=generic.get("layout"),
+1432:                     _vision_plan="full",
+1433:                 )
+1434:             else:
+1435:                 generic["_vision_plan"] = "tiles"
+1436:         elif generic.get("error_code") == "INVALID_DECK" and generic.get("_vision_plan") == "full":
+1437:             pass
+1438:         return generic
+1439: 
+1440:     return _empty_failure(
+1441:         "UNSUPPORTED_LAYOUT",
+1442:         "未能在图中定位到规则的卡牌网格（需要清晰的卡牌矩形边界，不能倾斜、遮挡或严重透视）",
+1443:         _vision_plan="full",
+1444:     )
+1445: 
+1446: 
+1447: # ---------------------------------------------------------------------------
+1448: # Vision fallback
+1449: # ---------------------------------------------------------------------------
+1450: 

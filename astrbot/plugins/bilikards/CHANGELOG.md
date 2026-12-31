@@ -1,5 +1,79 @@
 # bilikards 更新日志
 
+## 2026-12-31 新增：高清卡组图识别卡组代码
+
+### 功能
+- 新命令 `kards deckimg`（别名 `deckimage` / `识卡组` / `识卡组码` / `卡组识码` / `卡组图识别`），另加独立指令 `#deckimg`。
+- 三种用法：
+  1. 同一条消息带图：`kards deckimg` + 卡组图，立即识别；
+  2. 先发命令再补图：挂起 60 秒，同一会话同一发送者补发卡组图后自动识别；
+  3. 先发图（3 分钟内暂存）再发命令：复用最近暂存的图片识别。
+- 新增 LLM 工具 `kards_deck_image_to_code(image_path="", provider="")`：
+  `image_path` 留空时取本条消息最后一张图或最近暂存的图片；`provider` 可选指定视觉模型。
+- 成功输出：卡组码、主国/盟国、识别张数与平均相似度、网格与本地/视觉来源、识别告警；
+  合成卡组码后用 `deck_code.decode_deck_code` 回读，卡牌计数或阵营不一致时不输出。
+
+### 识别能力（`deck_image_reader.py`）
+- 快路径：宽高比接近 `1300×842`（±2.5%）时按比例切 10列×4行；通用路径：
+  cv2 Canny/背景差候选框 + 行列聚类 + 网格几何重建，不依赖固定边距、行列数、卡格尺寸和间距。
+- 本地模板三通道：全卡 `56×79`、插画区 `48×36`、底部数值区 `64×24`；
+  主分取全卡/插画较高者，数值区只在基础版/老兵版卡面几乎相同的近似候选间决胜
+  （解决 `Ah` 第 327 探路者步兵团老兵版与 `mP` 原型插画余弦 0.9998 导致误拒的问题）。
+- 模板缓存升级为 `data/plugin_data/bilikards/deck_image_refs_v2.npz`（旧 v1 缓存可删除）。
+- 4×10 版式右下角为随机图片时忽略该格并告警；仅当该格不是高置信卡牌/HQ 时才忽略，
+  若右下角确为真实卡牌则保留并因 40/39 张返回 `INCOMPLETE_DECK`，不会静默丢真卡。
+- HQ 顺序：真实 `HQ_*` 卡模板（当前缓存无此类卡图）→ 深色面板+阵营色边框占位 HQ
+  （四边 1%~12% 窄带 18 个偏移取最近阵营色，中心暗色 `mean<=110`，色距 `<=70`）→
+  无明确 HQ 时按精英卡所属阵营推断 → 精英卡分属多个阵营或有并列时告警并回退到
+  非中立阵营卡牌数量多数 → 并列仍失败。
+- 39 张普通卡 + 唯一未识别格且无 HQ 时，按未知 HQ 卡处理（`hq.source=unknown_hq_card`），
+  主国仍由精英卡/数量推断。
+- 异画与原型共用 `card_id`/卡图：统一按原型 `import_id` 输出并告警；
+  基础版/老兵版近似卡面在数值区也无法区分时接受最高分并给出“请核对”告警。
+- 视觉兜底复用 `web_api._vision_candidates` / `_context.llm_generate`：
+  未识别格 ≤8 时逐格识别并调用本地模板复核；否则整图识别，缺主国时同样按精英卡/数量推断；
+  没有可用视觉模型时保留原失败原因并说明无兜底。
+- 失败码：`INVALID_IMAGE` / `LOW_RESOLUTION` / `NO_TEMPLATE` / `UNSUPPORTED_LAYOUT` /
+  `UNRESOLVED_TILES` / `INCOMPLETE_DECK` / `VISION_FAILED` / `INVALID_DECK`。
+
+### 改动文件
+- `data/plugins/bilikards/deck_image_reader.py`（新增）
+- `data/plugins/bilikards/main.py`（import、`MANUAL_DECKIMG_ALIASES`、`_deckimg_awaiting`、
+  `_manual_deckimg`、`_run_deck_image_recognize`、`_deck_image_tool_reply`、`tool_deck_image_to_code`、
+  `#deckimg` 入口、`remember_art_image` 图片钩子与帮助文案）
+- `data/plugins/bilikards/help.txt`（概览、模块说明、识卡组流程、命令速查、错误提示、缓存路径）
+- `data/plugins/bilikards/CHANGELOG.md`（本记录）
+- `data/plugins/bilikards/tests/test_deck_image_reader.py`（新增 17 项测试）
+
+### 备份
+- `data/plugins/bilikards/backups/deckimg_recognizer_20261230_2335/`
+  （`main.py.bak`、`help.txt.bak`、`CHANGELOG.md.bak`、`web_api.py.bak`）
+
+### 验证
+- `py_compile`：`main.py`、`deck_image_reader.py`、`tests/test_deck_image_reader.py` 通过。
+- `tests/test_deck_image_reader.py`：17 项全部通过（约 12 秒），覆盖本地合成图
+  （4×10 右下角随机图、8×5 占位 HQ、右下角真卡 40/39 拒绝）、精英与数量推断、未知 HQ、
+  异画告警、名称映射、失败码与格式化、整图视觉兜底、单格视觉兜底及视觉错卡被本地复核拒绝。
+- 三张样例离线验证：
+  - `sample_cards.jpg`（bilikards 原版，快路径）：主国 USA 盟国 Japan，解码后与
+    `%%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy` 一致；
+  - `external_layout_a.jpg`（8列×5行、外部边距、占位 HQ，通用路径）：与上码一致；
+  - `external_layout_b.jpg`（10列×4行、右下角随机图、无 HQ 占位、含 USA 精英 `Ah`）：忽略第 40 格，
+    按精英卡推断主国 USA、盟国 Japan，解码后与
+    `%%53|cCbn5uAh;bObjcAdictd46L5W;d7ddcE7q6Q;cy` 一致。
+- 稳健性实测：`sample_cards.jpg` JPEG quality 55/75 重压缩仍识别正确；缩放到 1170×757（90%）、
+  975×631（75%）仍正确；845×547（65%，单卡约 78px 宽）本地返回 `UNSUPPORTED_LAYOUT` 并提示
+  （若配置了视觉模型会继续整图兜底）；随机噪声图/简单色块图返回 `UNSUPPORTED_LAYOUT`，
+  320×210 返回 `LOW_RESOLUTION`，坏字节返回 `INVALID_IMAGE`，均不输出卡组码。
+- 热重载：执行 `reload_named.py bilikards`，结果见本次 QQ 汇报。
+
+### 修复/注意
+- `remember_art_image` 原先没有 `@filter.event_message_type` 装饰器，图片钩子实际未注册；
+  本次补上监听（私聊/群聊），使“先发命令后补图”“先发图后发命令”真正生效。
+- 图片分辨率为 65% 缩放（单卡约 78px 宽）时本地模板分低于 `TILE_HIT=0.86`，属已知下限；
+  建议原图宽 ≥1000px、单卡宽 ≥90px。倾斜/透视/遮挡/裁切图片不保证本地识别。
+- 识图暂存图片在 `data/plugins/bilikards/data/art_cache/`，保留 180 秒。
+
 ## 2026-12-28 DIY 工具不再劫持聊天会话 + 字段失败提示可读化
 
 ### 问题一：模型调用 `kards_diy` 后，主人的聊天被拖进 DIY 编辑模式

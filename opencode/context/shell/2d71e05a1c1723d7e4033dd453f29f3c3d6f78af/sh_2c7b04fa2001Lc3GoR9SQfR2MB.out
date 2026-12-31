@@ -1,0 +1,7 @@
+d7 ['m8_greyhound', 'M8 灰狗', 'M8 GREYHOUND', 'USA', 'tank', 'Standard', 1, 1, 1, 3, '本单位在前线时，使友方支援阵线所有单位具有 +1 攻击力。', ['blitz'], []]
+Ah ['327th_pathfinders_vet', '第 327 探路者步兵团', '327th PATHFINDERS', 'USA', 'infantry', 'Elite', 3, 1, 2, 2, '友方回合开始时，随机使 1 个敌方单位撤退。', ['blitz'], []]
+cE ['8th_cavalry_regiment', '第 8 骑兵团', '8th CAVALRY REGIMENT', 'USA', 'infantry', 'Standard', 4, 1, 4, 5, '友方回合中，友方总部具有免疫。', [], []]
+6Q ['ki43_hayabusa', 'Ki-43 一式战 隼', 'Ki-43 HAYABUSA', 'Japan', 'fighter', 'Standard', 4, 2, 4, 3, '亡计：对敌方总部造成 2 点伤害。', [], []]
+bn ['death_from_above', '死神降临', 'DEATH FROM ABOVE', 'USA', 'order', 'Limited', 4, 0, 0, 0, '随机消灭 1 个敌方单位。', [], []]
+24 ['death_from_above', '死神降临-异画', 'DEATH FROM ABOVE-异画', 'USA', 'order', 'Limited', 4, 0, 0, 0, '随机消灭 1 个敌方单位。', [], ['异画']]
+cache exists True

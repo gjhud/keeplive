@@ -1,0 +1,79 @@
+27 from . import data_paths, deck_code, deck_image, diy_card, manual_deck, web_api
+55 _art_awaiting_image: dict[str, float] = {}
+989             deck_image.sweep_caches_forever(logger=self.logger)
+1252             cards_path, info_path = await deck_image.render_deck_images(decoded, session_id)
+1331                 deck_image.render_search_grid,
+1405     @filter.event_message_type(
+1408     @filter.command("ks")
+1536             key = self._art_key(event)
+1538             for k in list(_art_awaiting_image):
+1539                 if now - _art_awaiting_image[k] > ART_AWAIT_TTL:
+1540                     _art_awaiting_image.pop(k, None)
+1541             _art_awaiting_image[key] = time.time() + ART_AWAIT_TTL
+1566     def _art_key(event: AstrMessageEvent) -> str:
+1576         _art_recent_images[self._art_key(event)] = (local_path, now)
+1579         key = self._art_key(event)
+1593         _art_recent_images.pop(self._art_key(event), None)
+1768         key = self._art_key(event)
+1769         expires_at = _art_awaiting_image.pop(key, 0.0)
+1775     @filter.event_message_type(
+1778     @filter.command("art")
+1785     @filter.event_message_type(
+1847                     deck_image.render_single_card,
+1860     @filter.event_message_type(
+2752         use_image = self.config.get("deck_image", True) if self.config else True
+2759             cards_path, info_path = await deck_image.render_deck_images(deck, session_id)
+2772     @filter.event_message_type(
+2775     @filter.command("kardsdeck")
+2780     @filter.event_message_type(
+2783     @filter.command("kd")
+2790     @filter.event_message_type(
+2793     async def import_pending_card_image(self, event: AstrMessageEvent, *args, **kwargs):
+2891     @filter.event_message_type(
+2894     async def art_search_message(self, event: AstrMessageEvent, *args, **kwargs):
+2916     @filter.event_message_type(
+3013     @filter.event_message_type(
+3044     @filter.event_message_type(
+3104     @filter.event_message_type(
+3107     @filter.command("kards")
+3114         cheap_manual = (
+3136         if sub not in cheap_manual:
+3517                         deck_image.render_search_grid,
+3874     @filter.event_message_type(
+3903     @llm_tool(name="kards_help")
+3908     @llm_tool(name="kards_deck_parse")
+3920     @llm_tool(name="kards_news")
+3940     @llm_tool(name="kards_news_refresh")
+3948     @llm_tool(name="kards_video_search")
+3960     @llm_tool(name="kards_card_search")
+3980     @llm_tool(name="kards_art_search")
+4031     @llm_tool(name="kards_alias_add")
+4044     @llm_tool(name="kards_diy")
+4056     @llm_tool(name="kards_alias_list")
+4064     @llm_tool(name="kards_alias_delete")
+4076     @llm_tool(name="kards_import")
+4088     @llm_tool(name="kards_update")
+4100     @llm_tool(name="kards_setid")
+4113     @llm_tool(name="kards_fix")
+4125     @llm_tool(name="kards_deck_add")
+4139     @llm_tool(name="kards_deck_remove")
+4153     @llm_tool(name="kards_deck_list")
+4161     @llm_tool(name="kards_deck_show")
+4169     @llm_tool(name="kards_deck_clear")
+4177     @llm_tool(name="kards_main_faction")
+4189     @llm_tool(name="kards_ally_faction")
+4201     @llm_tool(name="kards_confirm")
+4209     @llm_tool(name="kards_cancel")
+4217     @llm_tool(name="question")
+4233     @llm_tool(name="kards_review")
+4241     @llm_tool(name="kards_approve")
+4253     @llm_tool(name="kards_reject")
+4265     @llm_tool(name="kards_bug_report")
+4277     @llm_tool(name="kards_bug_list")
+4289     @llm_tool(name="kards_bug_detail")
+4301     @llm_tool(name="kards_bug_close")
+4313     @llm_tool(name="kards_bug_delete")
+4325     @llm_tool(name="kards_bug_undo")
+4334     @llm_tool(name="kards_kb_search")
+4404     @llm_tool(name="kards_kb_similar")
+4493     @llm_tool(name="kards_kb_add")

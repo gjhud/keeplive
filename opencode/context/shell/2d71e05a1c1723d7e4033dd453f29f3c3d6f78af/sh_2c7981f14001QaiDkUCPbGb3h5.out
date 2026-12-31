@@ -1,0 +1,52 @@
+87 WIDTH = 1200
+89 CONTENT_W = WIDTH - MARGIN * 2
+100 CARD_TILE_W = WIDTH // CARD_COLS
+101 CARD_TILE_H = round(CARD_TILE_W * 702 / 500)
+114 FACTION_COLORS = {
+142     return FACTION_COLORS.get(faction, (163, 163, 163))
+190 def _background(height: int, width: int = WIDTH) -> Image.Image:
+410         f"卡表 {deck.total} 张  ·  含 HQ 共 {deck.total + deck_code.HQ_COUNT} 张",
+427         (WIDTH - MARGIN, 46),
+433     draw.line((MARGIN, 232, WIDTH - MARGIN, 232), fill=(48, 58, 72), width=1)
+485     legend_x = WIDTH - MARGIN - 330
+625 def _draw_card_only_tile(
+635         tile = image.convert("RGB").resize((CARD_TILE_W, CARD_TILE_H), Image.LANCZOS)
+639         draw.rectangle((x, y, x + CARD_TILE_W - 1, y + CARD_TILE_H - 1), fill=PANEL)
+641             (x + 2, y + 2, x + CARD_TILE_W - 3, y + CARD_TILE_H - 3),
+646             (x + CARD_TILE_W // 2, y + 16),
+653             (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2 - 14),
+654             _truncate(draw, card.display_name, _font(15), CARD_TILE_W - 16),
+660             (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2 + 14),
+672 def _draw_hq_tile(
+678     """Draw the HQ slot, which is not stored in the import code."""
+681     draw.rectangle((x, y, x + CARD_TILE_W - 1, y + CARD_TILE_H - 1), fill=PANEL)
+683         (x + 3, y + 3, x + CARD_TILE_W - 4, y + CARD_TILE_H - 4),
+688         (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2 - 34),
+689         "HQ",
+695         (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2 + 18),
+702         (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2 + 46),
+712     draw.rectangle((x, y, x + CARD_TILE_W - 1, y + CARD_TILE_H - 1), fill=(17, 22, 29))
+715     for offset in range(4, CARD_TILE_W - 4, step):
+717             (x + offset, y + 4, min(x + offset + 6, x + CARD_TILE_W - 4), y + 4),
+724                 y + CARD_TILE_H - 5,
+725                 min(x + offset + 6, x + CARD_TILE_W - 4),
+726                 y + CARD_TILE_H - 5,
+731     for offset in range(4, CARD_TILE_H - 4, step):
+733             (x + 4, y + offset, x + 4, min(y + offset + 6, y + CARD_TILE_H - 4)),
+739                 x + CARD_TILE_W - 5,
+741                 x + CARD_TILE_W - 5,
+742                 min(y + offset + 6, y + CARD_TILE_H - 4),
+748         (x + CARD_TILE_W // 2, y + CARD_TILE_H // 2),
+857 def _render_cards(
+874     # Keep the HQ as the final slot.  A standard code has 39 cards, so the
+884     height = rows * CARD_TILE_H
+891         (WIDTH + pad_left + pad_right, pad_top + height + pad_bottom),
+935         x = grid_x + (index % CARD_COLS) * CARD_TILE_W
+936         y = grid_y + (index // CARD_COLS) * CARD_TILE_H
+939             _draw_card_only_tile(canvas, draw, card, images.get(card.import_id), x, y)
+941             _draw_hq_tile(draw, deck, x, y)
+1018     draw.line((MARGIN, y, WIDTH - MARGIN, y), fill=(48, 58, 72), width=1)
+1027         (WIDTH - MARGIN, y),
+1034     canvas = canvas.crop((0, 0, WIDTH, y + 40))
+1180     await asyncio.to_thread(_render_cards, deck, images, cards_path)
+1228     WIDTH - SEARCH_MARGIN * 2 - SEARCH_GAP * (SEARCH_COLS - 1)

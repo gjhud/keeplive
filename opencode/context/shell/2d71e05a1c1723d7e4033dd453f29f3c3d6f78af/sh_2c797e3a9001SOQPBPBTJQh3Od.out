@@ -1,0 +1,80 @@
+480 
+481 DEFAULT_UID = "2127596945"
+482 DEFAULT_MAX_ITEMS = 5
+483 DEFAULT_CACHE_TTL = 300
+484 DEFAULT_MAX_PICS = 9
+485 
+486 NEWS_ALIASES = {"news", "dyn", "dynamic", "动态"}
+487 NEWS_REFRESH_ALIASES = {"refresh", "刷新", "刷新动态", "更新动态"}
+488 NEWS_LIST_ALIASES = {"动态列表", "newslist", "dynlist", "动态list"}
+489 # Max number of dynamics the list command shows and `kards news n` accepts.
+490 NEWS_LIST_LIMIT = 20
+491 DECK_ALIASES = {
+492     "deck",
+493     "deckcode",
+494     "code",
+495     "卡组",
+496     "卡组代码",
+497     "卡组码",
+498 }
+499 MANUAL_SEARCH_ALIASES = {"s", "ks", "search", "find", "搜索", "查卡"}
+500 MANUAL_ALIAS_ALIASES = {"alias", "aliases", "别名"}
+501 MANUAL_IMPORT_ALIASES = {"import", "cardupdate", "导入卡牌", "更新卡牌"}
+502 MANUAL_UPDATE_ALIASES = {"update", "更新"}
+503 MANUAL_SETID_ALIASES = {"setid", "id", "permanentid", "永久id", "设置id", "设id"}
+504 MANUAL_FIX_ALIASES = {"fix", "correct", "修正", "修改", "改卡", "纠错"}
+505 MANUAL_DECK_ADD_ALIASES = {"add", "加卡", "加入卡组", "卡组加"}
+506 MANUAL_DECK_REMOVE_ALIASES = {"del", "delete", "remove", "删卡", "移除卡", "卡组删"}
+507 MANUAL_DECK_LIST_ALIASES = {"list", "ls", "卡组列表", "查看卡组", "卡组详情"}
+508 MANUAL_DECK_CLEAR_ALIASES = {"clear", "清空", "清空卡组"}
+509 MANUAL_DECK_SHOW_ALIASES = {"show", "render", "卡组图", "生成卡组图"}
+510 MANUAL_DECK_MAIN_ALIASES = {"setmain", "主国", "设置主国"}
+511 MANUAL_DECK_ALLY_ALIASES = {"setally", "盟国", "设置盟国"}
+512 MANUAL_DIY_ALIASES = {"diy", "diycard", "diykards", "自制卡", "diy卡"}
+513 MANUAL_CONFIRM_ALIASES = {"confirm", "确认导入", "同意导入"}
+514 MANUAL_CANCEL_ALIASES = {"cancel", "取消导入"}
+515 MANUAL_REVIEW_ALIASES = {"review", "reviews", "审核", "待审", "审核列表"}
+516 MANUAL_APPROVE_ALIASES = {"approve", "批准", "通过", "审核通过"}
+517 MANUAL_REJECT_ALIASES = {"reject", "驳回", "审核驳回"}
+518 MANUAL_BUG_ALIASES = {"bug", "反馈", "bug反馈", "问题反馈"}
+519 MANUAL_ART_SEARCH_ALIASES = {"art", "识图", "认卡", "卡图识别", "猜卡"}
+520 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
+521 
+522 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
+523 
+524 # 撤销反馈的时限（秒），默认 30 分钟
+525 BUG_UNDO_WINDOW = 30 * 60
+526 # Field definitions live in manual_deck so the chat command and web page share
+527 # the same validation.
+528 FIX_FIELDS = manual_deck.FIX_FIELDS
+529 fix_field_key = manual_deck.fix_field_key
+530 
+531 HELP_TEXT = (
+532     "KARDS 助手\n"
+533     "动态 kards news｜视频 kards now 词\n"
+534     "卡组码 kards deck 码\n"
+535     "搜卡 kards s 词｜认图 发图+识图\n"
+536     "别名 kards alias 卡名～别名\n"
+537     "卡组 add/del/list/show/clear\n"
+538     "DIY kards diy｜反馈 kards bug 描述\n"
+539     "详情见插件页「手动卡组」"
+540 )
+541 
+542 DIY_HELP_TEXT = (
+543     "KARDS DIY 卡编辑器（一次进模式只编一张卡，每次修改自动保存）\n"
+544     "kards diy                              新建一张卡并进入模式\n"
+545     "kards diy new                          强制新建一张卡\n"
+546     "kards diy last                         继续编辑最近保存的卡\n"
+547     "kards diy exit                         退出模式（卡片已保存）\n"
+548     "模式内单独发 退出 / exit / 结束 / quit / bye 也能退出并保存\n"
+549     "kards diy help                         查看本帮助\n"
+550     "kards diy list                         列出已保存的 DIY 卡\n"
+551     "kards diy show <ID>                    渲染并继续编辑这张已保存的卡\n"
+552     "kards diy load <卡名/ID>               读取本地卡表 JSON 与卡图，存为新 DIY 卡并进入模式\n"
+553     "kards diy save 字段=值 ...             保存并渲染\n"
+554     "kards update                           把当前 DIY 卡收录卡表（同 import）；模式外用法同 import\n"
+555     "kards diy 字段=值 ...                  新建一张卡，保存并渲染后进入模式\n"
+556     "可带卡图：同一条消息附图，或先发命令再发图\n"
+557     "字段：名/卡名、英文名、阵营、类型、稀有度、费、行动费用、攻、防、描述、关键词、id\n"
+558     "排版：字号=11-30、行距=0.8-2.0（按卡保存，只影响这张卡正文）\n"
+559     "版本：基础/忠诚/战区/突破/军团/世纪大战/战友/冬季战争/秘密行动/血与铁/海战/国土阵线/澳新风暴/同人创作/战火号召（或英文名）\n"

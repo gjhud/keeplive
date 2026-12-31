@@ -1,0 +1,6 @@
+[23:52:15.404] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:52:15.420] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:52:15.438] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:52:15.453] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+missing [0]
+slot28 probe tile {'kind': 'card', 'import_id': 'cE', 'score': 0.9800407886505127, 'reason': None} mapped {'x': 1348.7500000000002, 'y': 573.7375000000001, 'w': 142.13750000000002, 'h': 200.2375, 'cx': 1419.8187500000001, 'cy': 673.85625, 'area': 28101.737968750007, 'fill': 0.9873681025679816}

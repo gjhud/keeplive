@@ -1,0 +1,9 @@
+PIL 13.0.0
+numpy 2.5.5
+cv2 5.1.0
+scipy MISSING ModuleNotFoundError
+skimage MISSING ModuleNotFoundError
+imagehash MISSING ModuleNotFoundError
+pytesseract MISSING ModuleNotFoundError
+rapidocr_onnxruntime MISSING ModuleNotFoundError
+onnxruntime MISSING ModuleNotFoundError

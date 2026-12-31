@@ -1,0 +1,42 @@
+55 _art_awaiting_image: dict[str, float] = {}
+56 ART_AWAIT_TTL = 60.0
+1538             for k in list(_art_awaiting_image):
+1539                 if now - _art_awaiting_image[k] > ART_AWAIT_TTL:
+1540                     _art_awaiting_image.pop(k, None)
+1541             _art_awaiting_image[key] = time.time() + ART_AWAIT_TTL
+1569     def _remember_art_image(self, event: AstrMessageEvent, local_path: str) -> None:
+1727     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1764         self._remember_art_image(event, local_path)
+1769         expires_at = _art_awaiting_image.pop(key, 0.0)
+--- around 1700
+1698             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1699             searcher.grids[0].shape[1] if searcher.grids else "?",
+1700             result.get("best", ("", 0))[0],
+1701             result.get("best", ("", 0))[1],
+1702         )
+1703         logger.info(
+1704             "卡图检索门控: verdict=%s std=%s gated=%s channel=%s",
+1705             result.get("verdict"),
+1706             result.get("input_std"),
+1707             bool(result.get("gated")),
+1708             result.get("channel"),
+1709         )
+1710 
+1711         text = self._art_search_result_text(result)
+1712         if result["verdict"] == "hit":
+1713             import_id = _art_name_to_id(result["best"][0])
+1714             state = SearchPage(
+1715                 query=import_id or "",
+1716                 ids=[import_id] if import_id else [],
+1717                 page=1,
+1718                 expires_at=time.time() + SEARCH_PAGE_TTL,
+1719             )
+1720             if import_id and import_id in deck_code.CARDS:
+1721                 _search_pages[str(event.get_sender_id())] = state
+1722                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1723                     yield chunk
+1724                 return
+1725         yield event.plain_result(text)
+1726 
+1727     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1728         """Cache the newest image so a later text-only request can still find it.

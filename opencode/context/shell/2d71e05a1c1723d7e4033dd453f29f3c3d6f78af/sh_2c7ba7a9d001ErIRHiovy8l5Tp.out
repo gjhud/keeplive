@@ -1,0 +1,19 @@
+--- MANUAL_DECKIMG_ALIASES
+523: MANUAL_DECKIMG_ALIASES = {
+1823: or any(word in text_now for word in MANUAL_DECKIMG_ALIASES)
+3223: | MANUAL_DECKIMG_ALIASES
+3345: if sub in MANUAL_DECKIMG_ALIASES:
+--- cheap_manual
+3204: cheap_manual = (
+3227: if sub not in cheap_manual:
+--- _manual_deckimg
+1575: async def _manual_deckimg(self, event: AstrMessageEvent, payload: str = ""):
+3346: async for result in self._manual_deckimg(event, kw):
+--- def _manual_search
+1380: async def _manual_search(self, event: AstrMessageEvent, kw):
+--- filter.command\(
+1419: @filter.command("ks")
+1868: @filter.command("art")
+2865: @filter.command("kardsdeck")
+2873: @filter.command("kd")
+3197: @filter.command("kards")

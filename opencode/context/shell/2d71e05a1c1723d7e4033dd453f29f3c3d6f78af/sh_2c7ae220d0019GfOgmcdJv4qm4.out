@@ -1,0 +1,36 @@
+22 from astrbot.api.star import Star, register
+24 from astrbot.core.star.filter.command import GreedyStr
+950 @register(
+983             web_api.register(self.context, self.config)
+999                 meta = self.context.get_registered_star(name)
+1405     @filter.event_message_type(
+1406         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1408     @filter.command("ks")
+1775     @filter.event_message_type(
+1776         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1778     @filter.command("art")
+1785     @filter.event_message_type(
+1786         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1860     @filter.event_message_type(
+1861         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+2772     @filter.event_message_type(
+2773         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+2775     @filter.command("kardsdeck")
+2780     @filter.event_message_type(
+2781         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+2783     @filter.command("kd")
+2790     @filter.event_message_type(
+2791         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+2891     @filter.event_message_type(
+2892         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+2916     @filter.event_message_type(
+2917         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+3013     @filter.event_message_type(
+3014         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+3044     @filter.event_message_type(
+3045         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+3104     @filter.event_message_type(
+3105         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+3107     @filter.command("kards")
+3874     @filter.event_message_type(
+3875         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE

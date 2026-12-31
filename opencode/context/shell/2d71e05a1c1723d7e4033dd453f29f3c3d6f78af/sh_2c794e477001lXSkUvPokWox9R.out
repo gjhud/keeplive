@@ -1,0 +1,58 @@
+[23:33:24.715] [Core] [INFO] [bilikards.main:36]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=192331
+[23:33:24.764] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[23:33:24.781] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[23:33:24.797] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[23:33:24.812] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[23:33:24.830] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[23:33:24.844] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[23:33:24.861] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[23:33:24.882] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[23:33:24.910] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[23:33:24.926] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[23:33:24.934] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[23:33:24.958] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[23:33:24.974] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[23:33:24.998] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[23:33:25.012] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[23:33:25.023] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[23:33:25.040] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[23:33:25.055] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[23:33:25.072] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[23:33:25.090] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[23:33:25.104] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[23:33:25.121] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[23:33:25.125] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[23:33:25.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[23:33:25.154] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[23:33:25.185] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[23:33:25.201] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[23:33:25.222] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[23:33:25.244] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[23:33:25.264] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[23:33:25.283] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:33:25.310] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:33:25.333] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:33:25.363] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:33:25.385] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:33:25.408] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+raw %%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy main USA ally Japan total 39 entries 17 warnings []
+bO 2 usace 陆军工程兵团 USA 0
+d7 3 m8_greyhound M8 灰狗 USA 1
+bj 2 awoken_giant 巨人苏醒 USA 1
+cA 2 463rd_battalion 第 463 空降炮兵营 USA 1
+di 2 t19_howitzer T19 榴弹炮 USA 2
+cC 1 75mm_pack_howitzer 75 毫米驮载榴弹炮 USA 3
+dd 3 p40_warhawk P-40 战鹰 USA 3
+cy 4 30th_regiment 旧金山属团 USA 3
+ct 2 11th_infantry_regiment 第 11 流浪者步兵团 USA 3
+d4 3 m4_sherman M4 谢尔曼 USA 4
+bn 1 death_from_above 死神降临 USA 4
+cE 3 8th_cavalry_regiment 第 8 骑兵团 USA 4
+6L 2 akita_regiment 秋田联队 Japan 2
+5u 1 amphibious_assault 两栖进攻 Japan 3
+5W 2 naval_operation 海军行动 Japan 3
+7q 3 a6m2_zero A6M2 零战 Japan 4
+6Q 3 ki43_hayabusa Ki-43 一式战 隼 Japan 4
+DATA_DIR C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards
+[23:33:25.432] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+cache exists True

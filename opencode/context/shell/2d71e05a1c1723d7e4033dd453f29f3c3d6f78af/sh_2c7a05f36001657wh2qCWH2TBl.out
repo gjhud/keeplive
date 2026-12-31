@@ -1,0 +1,80 @@
+[23:45:42.236] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:45:42.253] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:45:42.269] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:45:42.285] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:45:42.302] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+==== sample_cards.jpg time 2.15 ok True err None
+{
+ "code": "%%53|5ucCbn;bObjcA6Ldi5Wct;d7dd6Q7qcEd4;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9665,
+ "layout": {
+  "source": "bilikards_fast",
+  "rows": 4,
+  "cols": 10,
+  "cell_w": 120.0,
+  "cell_h": 168.0,
+  "step_x": 120.0,
+  "step_y": 168.0,
+  "box_count": 40
+ },
+ "hq": {
+  "source": "placeholder_color",
+  "faction": "USA",
+  "color_distance": 16.41
+ },
+ "warnings": []
+}
+==== external_layout_a.jpg time 1.97 ok True err None
+{
+ "code": "%%53|5ucCbn;6L5WbObjdicAct;d4cEd76Qdd7q;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9452,
+ "layout": {
+  "source": "generic",
+  "rows": 5,
+  "cols": 8,
+  "cell_w": 154.0,
+  "cell_h": 216.0,
+  "step_x": 182.0,
+  "step_y": 244.0,
+  "box_count": 40,
+  "ignored_slot": null
+ },
+ "hq": {
+  "source": "inferred",
+  "faction": "USA"
+ },
+ "warnings": [
+  "HQ 卡面未能在本地模板中确认，已�?39 张普通卡识别主国；如主国不符请核�?HQ �?,
+  "未检测到明确 HQ，主国按卡牌阵营多数推断为美�?
+ ]
+}
+==== external_layout_b.jpg time 1.73 ok True err None
+{
+ "code": "%%53|5ucCbn;6L5WbObjdicAct;d4cEd76Qdd7q;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9794,
+ "layout": {
+  "source": "generic",
+  "rows": 4,
+  "cols": 10,
+  "cell_w": 143.18,
+  "cell_h": 200.24,
+  "step_x": 158.22,
+  "step_y": 222.02,
+  "box_count": 39,
+  "ignored_slot": 39
+ },
+ "hq": {
+  "source": "inferred",
+  "faction": "USA"
+ },
+ "warnings": [
+  "已按 4×10 版式忽略右下角随机图片格（不计入 39 张卡牌）",
+  "未检测到明确 HQ，主国按卡牌阵营多数推断为美�?
+ ]
+}

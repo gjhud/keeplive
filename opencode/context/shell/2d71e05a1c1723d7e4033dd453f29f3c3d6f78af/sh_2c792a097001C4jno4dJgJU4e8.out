@@ -1,0 +1,31 @@
+39: def _quantile_sig(img: Image.Image):
+57: def _norm(a: np.ndarray) -> np.ndarray:
+62: def _color_feat(img: Image.Image) -> np.ndarray:
+80: def is_mosaic(img: Image.Image) -> bool:
+107: def _mosaic_blocks(img: Image.Image) -> np.ndarray:
+137: def _bidir_block_dist(qb: np.ndarray, pool: np.ndarray) -> float:
+158: def _is_greyscale(img: Image.Image) -> bool:
+173: def _art_region(img: Image.Image) -> Image.Image:
+185: def _normalize_shape(img: Image.Image) -> Image.Image:
+209: def _variants(img: Image.Image) -> list:
+257: def extract_feats(img: Image.Image, ref_size: tuple | None = None) -> list:
+274: def extract_query_feats(img: Image.Image) -> list:
+308: def _variants_for(img: Image.Image, ref_size: tuple) -> list:
+338: def _art_fingerprint(img: Image.Image) -> str:
+356: def _load_card_names() -> dict[str, str]:
+386: def _fit_to_art_box(art: Image.Image) -> Image.Image:
+403: def _apply_local_art(base: Image.Image, art_path) -> Image.Image | None:
+419: class CardSearcher:
+448: def __init__(self, cache_dir: str, cache_file: str = None):
+459: def _load_or_build(self):
+482: def build_cache(self):
+526: def _score_one_grid(self, qfeats: np.ndarray, lib: np.ndarray) -> np.ndarray:
+533: def _search_legacy(self, qimg: Image.Image, topk: int = 5, refine: bool = True):
+676: def search(self, qimg: Image.Image, topk: int = 5, refine: bool = True):
+720: def _gate_hit(self, res: dict, qimg: Image.Image) -> dict:
+745: def _load_quantile_sigs(self) -> dict:
+784: def _search_quantile(self, qimg: Image.Image, topk: int = 5):
+815: def _load_mosaic_pools(self) -> dict:
+849: def _search_mosaic(self, qimg: Image.Image, topk: int = 5):
+886: def _refine_window(self, qimg: Image.Image, lib_name: str, qcache: dict | None = None):
+928: def search_best_grid(self, qimg: Image.Image, topk: int = 5):

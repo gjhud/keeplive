@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+IndexError: list index out of range
+591         )
+592 
+593 
+594 # we prevent astrbot from connecting to known malicious hosts
+595 # these hosts are base64 encoded
+596 BLOCKED = {"dGZid2h2d3IuY2xvdWQuc2VhbG9zLmlv", "a291cmljaGF0"}
+597 decoded_blocked = [base64.b64decode(b).decode("utf-8") for b in BLOCKED]
+598 
+599 
+600 async def _record_internal_agent_stats(
+601     event: AstrMessageEvent,
+602     req: ProviderRequest | None,
+603     agent_runner: AgentRunner | None,
+604     final_resp: LLMResponse | None,
+605 ) -> None:
+606     """Persist internal agent stats without affecting the user response flow."""
+607     if agent_runner is None:
+608         return
+609 
+610     provider = agent_runner.provider
+611     stats = agent_runner.stats
+612     if provider is None or stats is None:
+613         return
+614 
+615     try:
+616         provider_config = getattr(provider, "provider_config", {}) or {}
+617         conversation_id = (
+618             req.conversation.cid
+619             if req is not None and req.conversation is not None
+620             else None
+621         )
+622 
+623         if agent_runner.was_aborted():
+624             status = "aborted"
+625         elif final_resp is not None and final_resp.role == "err":
+626             status = "error"
+627         else:
+628             status = "completed"
+629 
+630         await db_helper.insert_provider_stat(
+631             umo=event.unified_msg_origin,
+632             conversation_id=conversation_id,
+633             provider_id=provider_config.get("id", "") or provider.meta().id,
+634             provider_model=provider.get_model(),
+635             status=status,
+636             stats=stats.to_dict(),
+637             agent_type="internal",
+638         )
+639     except Exception as e:
+640         logger.warning("Persist provider stats failed: %s", e, exc_info=True)

@@ -1,0 +1,17 @@
+40: MIN_WIDTH, MIN_HEIGHT = 650, 420
+41: MAX_ANALYSIS_SIDE = 2000
+42: DETECT_MAX_SIDE = 1600
+63: VISION_MAX_TILES = 8
+64: VISION_MAX_ATTEMPTS = 3
+128: max_mtime = 0
+136: max_mtime = max(max_mtime, item.stat().st_mtime_ns)
+141: return f"v{CACHE_VERSION}:{cards_sig}:{count}:{max_mtime}"
+451: if max(im.size) > MAX_ANALYSIS_SIDE:
+452: im.thumbnail((MAX_ANALYSIS_SIDE, MAX_ANALYSIS_SIDE), Image.LANCZOS)
+483: if w < 20 or h < 20:
+618: if max(orig_w, orig_h) > DETECT_MAX_SIDE:
+619: scale = DETECT_MAX_SIDE / float(max(orig_w, orig_h))
+1392: if w < MIN_WIDTH or h < MIN_HEIGHT:
+1395: f"图片分辨率过低（{w}×{h}），请提供至少 {MIN_WIDTH}×{MIN_HEIGHT} 的高清卡组图",
+1425: if len(unresolved) > VISION_MAX_TILES:
+1611: if crop.width < 240 or crop.height < 240:

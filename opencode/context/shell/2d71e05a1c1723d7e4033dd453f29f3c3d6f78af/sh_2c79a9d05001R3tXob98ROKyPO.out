@@ -1,0 +1,12 @@
+[23:39:25.455] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[23:39:25.473] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[23:39:25.500] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[23:39:25.526] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:39:25.545] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:39:25.566] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:39:25.583] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:39:25.607] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:39:25.627] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:39:25.646] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+saved C:\Users\Administrator\AppData\Local\Temp\2\opencode\deckimg_test\external_layout_a.jpg (1600, 1420)
+saved C:\Users\Administrator\AppData\Local\Temp\2\opencode\deckimg_test\external_layout_b.jpg (1660, 1040)

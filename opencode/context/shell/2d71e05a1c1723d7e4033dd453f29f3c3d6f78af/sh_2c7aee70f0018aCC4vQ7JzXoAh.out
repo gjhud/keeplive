@@ -1,0 +1,12 @@
+[1726]
+1719             )
+1720             if import_id and import_id in deck_code.CARDS:
+1721                 _search_pages[str(event.get_sender_id())] = state
+1722                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1723                     yield chunk
+1724                 return
+1725         yield event.plain_result(text)
+1726 
+1727     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1728         """Cache the newest image so a later text-only request can still find it.
+1729 

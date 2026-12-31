@@ -1,0 +1,10 @@
+[23:50:04.577] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:50:04.599] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:50:04.618] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:50:04.638] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:50:04.663] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:50:04.674] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:50:04.691] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+ok False err INCOMPLETE_DECK msg 只识别出 38/39 张卡牌，无法生成完整标准卡组码；请确认图片包含完�?39 张牌
+warnings ['已按 4×10 版式忽略右下角随机图片格（不计入 39 张卡牌）']
+n tiles 0

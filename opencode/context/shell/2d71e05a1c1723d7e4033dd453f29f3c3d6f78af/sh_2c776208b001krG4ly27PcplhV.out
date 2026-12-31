@@ -1,0 +1,83 @@
+271             count = result.scalar_one_or_none()
+272             return count if count is not None else 0
+273 
+274     async def get_platform_stats(self, offset_sec: int = 86400) -> list[PlatformStat]:
+275         """Get platform statistics within the specified offset in seconds and group by platform_id."""
+276         async with self.get_db() as session:
+277             session: AsyncSession
+278             now = datetime.now()
+279             start_time = now - timedelta(seconds=offset_sec)
+280             result = await session.execute(
+281                 text("""
+282                 SELECT * FROM platform_stats
+283                 WHERE timestamp >= :start_time
+284                 GROUP BY platform_id
+285                 ORDER BY timestamp DESC
+286                 """),
+287                 {"start_time": start_time},
+288             )
+289             return list(result.scalars().all())
+290 
+291     async def insert_provider_stat(
+292         self,
+293         *,
+294         umo: str,
+295         provider_id: str,
+296         provider_model: str | None = None,
+297         conversation_id: str | None = None,
+298         status: str = "completed",
+299         stats: dict | None = None,
+300         agent_type: str = "internal",
+301     ) -> ProviderStat:
+302         """Insert a provider stat record for a single agent response."""
+303         stats = stats or {}
+304         token_usage = stats.get("token_usage", {})
+305 
+306         token_input_other = int(token_usage.get("input_other", 0) or 0)
+307         token_input_cached = int(token_usage.get("input_cached", 0) or 0)
+308         token_output = int(token_usage.get("output", 0) or 0)
+309 
+310         start_time = float(stats.get("start_time", 0.0) or 0.0)
+311         end_time = float(stats.get("end_time", 0.0) or 0.0)
+312         time_to_first_token = float(stats.get("time_to_first_token", 0.0) or 0.0)
+313 
+314         async with self.get_db() as session:
+315             session: AsyncSession
+316             async with session.begin():
+317                 record = ProviderStat(
+318                     agent_type=agent_type,
+319                     status=status,
+320                     umo=umo,
+321                     conversation_id=conversation_id,
+322                     provider_id=provider_id,
+323                     provider_model=provider_model,
+324                     token_input_other=token_input_other,
+325                     token_input_cached=token_input_cached,
+326                     token_output=token_output,
+327                     start_time=start_time,
+328                     end_time=end_time,
+329                     time_to_first_token=time_to_first_token,
+330                 )
+331                 session.add(record)
+332                 await session.flush()
+333                 await session.refresh(record)
+334                 return record
+335 
+336     # ====
+337     # Conversation Management
+338     # ====
+339 
+340     async def get_conversations(self, user_id=None, platform_id=None):
+341         async with self.get_db() as session:
+342             session: AsyncSession
+343             query = select(ConversationV2)
+344 
+345             if user_id:
+346                 query = query.where(ConversationV2.user_id == user_id)
+347             if platform_id:
+348                 query = query.where(ConversationV2.platform_id == platform_id)
+349             # order by
+350             query = query.order_by(desc(ConversationV2.created_at))
+db\sqlite.py 291 async def insert_provider_stat(
+db\__init__.py 114 async def insert_provider_stat(
+pipeline\process_stage\method\agent_sub_stages\internal.py 630 await db_helper.insert_provider_stat(

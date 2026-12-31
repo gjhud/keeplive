@@ -1,0 +1,260 @@
+===== 25 75
+25     "openai_responses",
+26     "OpenAI-compatible Responses API provider adapter",
+27 )
+28 class ProviderOpenAIResponses(ProviderOpenAIOfficial):
+29     """OpenAI-compatible stateless Responses API provider adapter."""
+30 
+31     _REASONING_STATE_TYPE = "openai_responses_reasoning"
+32     # Some Responses-compatible gateways silently reserve the rest of the
+33     # context window for completion when max_output_tokens is omitted, which
+34     # makes the total request exceed the model's hard limit. Always send an
+35     # explicit, conservative cap.
+36     _MAX_OUTPUT_TOKENS = 16384
+37 
+38     def __init__(self, provider_config: dict, provider_settings: dict) -> None:
+39         """Initialize the Responses API client.
+40 
+41         Args:
+42             provider_config: Provider source and model configuration.
+43             provider_settings: Global provider settings.
+44         """
+45         super().__init__(provider_config, provider_settings)
+46         self.default_params = inspect.signature(
+47             self.client.responses.create,
+48         ).parameters.keys()
+49         self.preserve_reasoning_items = self._read_bool_setting(
+50             "preserve_reasoning_items", False
+51         )
+52 
+53     def _read_bool_setting(self, key: str, default: bool) -> bool:
+54         """Read a boolean setting from provider config or global settings.
+55 
+56         Reasoning items are accepted only by some Responses-compatible models.
+57         Replaying them into other models causes
+58         ``Unsupported Responses input item type: 'reasoning'``, so replay is
+59         disabled by default. Set ``preserve_reasoning_items`` to true on a
+60         provider that explicitly supports it.
+61         """
+62         for source in (self.provider_config, getattr(self, "provider_settings", {})):
+63             if not isinstance(source, dict) or key not in source:
+64                 continue
+65             value = source[key]
+66             if isinstance(value, str):
+67                 return value.strip().lower() in {"1", "true", "yes", "on"}
+68             return bool(value)
+69         return default
+70 
+71     @staticmethod
+72     def _field(value: Any, name: str, default: Any = None) -> Any:
+73         """Read a field from an SDK model or a plain dictionary.
+74 
+75         Args:
+===== 130 155
+130                 logger.warning(
+131                     "模型 %s 触发 HTTP 429 限流�?ss 后重试（�?%s/%s 次重试）�?,
+132                     self.provider_config.get("id", "<unknown>"),
+133                     retry_delay,
+134                     retry_index + 1,
+135                     retry_limit,
+136                 )
+137                 await asyncio.sleep(retry_delay)
+138 
+139     def _apply_output_token_cap(self, extra_body: dict[str, Any]) -> None:
+140         """Keep completion budget within the provider's hard context limit."""
+141         raw_value = extra_body.get("max_output_tokens")
+142         if raw_value is None:
+143             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+144             return
+145         try:
+146             value = int(raw_value)
+147         except (TypeError, ValueError):
+148             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+149             return
+150         if value <= 0 or value > self._MAX_OUTPUT_TOKENS:
+151             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+152 
+153     def _convert_chat_messages_to_response_input(
+154         self,
+155         messages: list[dict],
+===== 454 525
+454     async def _query(
+455         self,
+456         payloads: dict,
+457         tools: ToolSet | None,
+458         *,
+459         request_max_retries: int | None = None,
+460         conversation_id: str | None = None,
+461     ) -> LLMResponse:
+462         """Send a non-streaming Responses API request.
+463 
+464         Args:
+465             payloads: Prepared Responses API payload.
+466             tools: Functions available to the model.
+467             request_max_retries: Maximum transport-level request attempts.
+468 
+469         Returns:
+470             Normalized AstrBot LLM response.
+471 
+472         Raises:
+473             TypeError: If the SDK returns an unexpected response type.
+474         """
+475         if tools:
+476             response_tools = []
+477             for tool in tools.openai_schema():
+478                 function = tool.get("function", {})
+479                 response_tools.append({"type": "function", **function})
+480             if response_tools:
+481                 payloads["tools"] = response_tools
+482                 payloads["tool_choice"] = payloads.get("tool_choice", "auto")
+483 
+484         extra_body: dict[str, Any] = {}
+485         custom_extra_body = self.provider_config.get("custom_extra_body", {})
+486         if isinstance(custom_extra_body, dict):
+487             extra_body.update(custom_extra_body)
+488 
+489         for key in list(payloads):
+490             if key not in self.default_params:
+491                 extra_body[key] = payloads.pop(key)
+492 
+493         max_tokens = extra_body.pop("max_tokens", None)
+494         if max_tokens is not None and "max_output_tokens" not in extra_body:
+495             extra_body["max_output_tokens"] = max_tokens
+496         self._apply_output_token_cap(extra_body)
+497         reasoning_effort = extra_body.pop("reasoning_effort", None)
+498         if reasoning_effort is not None and "reasoning" not in extra_body:
+499             extra_body["reasoning"] = {"effort": reasoning_effort}
+500         extra_body.pop("previous_response_id", None)
+501         extra_body.pop("conversation", None)
+502         extra_body.pop("store", None)
+503         payloads.pop("previous_response_id", None)
+504         payloads.pop("conversation", None)
+505         payloads["store"] = False
+506 
+507         response = await self._request_with_rate_limit_retry(
+508             lambda: self.client.responses.create(
+509                 **payloads,
+510                 stream=False,
+511                 extra_body=extra_body,
+512                 extra_headers=build_conversation_headers(conversation_id),
+513             ),
+514             request_max_retries=request_max_retries,
+515         )
+516         if not isinstance(response, Response):
+517             raise TypeError(
+518                 f"Responses API returned an unexpected type: {type(response)}: "
+519                 f"{response}."
+520             )
+521 
+522         logger.debug("response: %s", response)
+523         return await self._parse_response(response, tools)
+524 
+525     async def _query_stream(
+===== 647 790
+647     async def _parse_response(
+648         self,
+649         response: Response,
+650         tools: ToolSet | None,
+651     ) -> LLMResponse:
+652         """Normalize a Responses API response into AstrBot's LLM response.
+653 
+654         Args:
+655             response: SDK Responses API response object.
+656             tools: Functions available for resolving function call output items.
+657 
+658         Returns:
+659             Normalized AstrBot LLM response.
+660 
+661         Raises:
+662             EmptyModelOutputError: If the response contains no usable output.
+663             RuntimeError: If the provider reports a failed response.
+664         """
+665         response_id = self._field(response, "id")
+666         status = self._field(response, "status")
+667         if status == "failed":
+668             error = self._field(response, "error")
+669             code = self._field(error, "code", "unknown_error")
+670             message = self._field(error, "message", "Responses API request failed")
+671             raise RuntimeError(
+672                 f"Responses API request failed: {code}: {message}. "
+673                 f"response_id={response_id}"
+674             )
+675 
+676         incomplete_details = self._field(response, "incomplete_details")
+677         if self._field(incomplete_details, "reason") == "content_filter":
+678             raise RuntimeError(
+679                 "Responses API output was rejected by the provider content filter. "
+680                 f"response_id={response_id}"
+681             )
+682 
+683         llm_response = LLMResponse("assistant", id=response_id)
+684         text_parts: list[str] = []
+685         reasoning_parts: list[str] = []
+686         serialized_reasoning_items: list[dict] = []
+687 
+688         for item in self._field(response, "output", []) or []:
+689             item_type = self._field(item, "type")
+690             if item_type == "message":
+691                 for content in self._field(item, "content", []) or []:
+692                     content_type = self._field(content, "type")
+693                     if content_type == "output_text":
+694                         text_parts.append(str(self._field(content, "text", "")))
+695                     elif content_type == "refusal":
+696                         text_parts.append(str(self._field(content, "refusal", "")))
+697                 continue
+698 
+699             if item_type == "reasoning":
+700                 if hasattr(item, "model_dump"):
+701                     serialized_item = item.model_dump(mode="json", exclude_none=True)
+702                 elif isinstance(item, dict):
+703                     serialized_item = copy.deepcopy(item)
+704                 else:
+705                     serialized_item = {}
+706                 if serialized_item:
+707                     serialized_reasoning_items.append(serialized_item)
+708 
+709                 item_reasoning: list[str] = []
+710                 for content in self._field(item, "content", []) or []:
+711                     if self._field(content, "type") == "reasoning_text":
+712                         item_reasoning.append(str(self._field(content, "text", "")))
+713                 if not item_reasoning:
+714                     for summary in self._field(item, "summary", []) or []:
+715                         summary_text = self._field(summary, "text", "")
+716                         if summary_text:
+717                             item_reasoning.append(str(summary_text))
+718                 reasoning_parts.extend(item_reasoning)
+719                 continue
+720 
+721             if item_type == "function_call" and tools is not None:
+722                 arguments = self._field(item, "arguments", "{}")
+723                 if isinstance(arguments, str):
+724                     try:
+725                         parsed_arguments = json.loads(arguments)
+726                     except json.JSONDecodeError as exc:
+727                         logger.error("Failed to parse function arguments: %s", exc)
+728                         parsed_arguments = {}
+729                 else:
+730                     parsed_arguments = arguments
+731                 if parsed_arguments is None:
+732                     parsed_arguments = {}
+733                 llm_response.tools_call_args.append(parsed_arguments)
+734                 llm_response.tools_call_name.append(str(self._field(item, "name", "")))
+735                 llm_response.tools_call_ids.append(
+736                     str(self._field(item, "call_id", ""))
+737                 )
+738 
+739         completion_text = "".join(text_parts)
+740         if completion_text:
+741             llm_response.result_chain = MessageChain().message(completion_text)
+742         if reasoning_parts:
+743             llm_response.reasoning_content = "\n".join(reasoning_parts)
+744         if serialized_reasoning_items:
+745             llm_response.reasoning_signature = json.dumps(
+746                 {
+747                     "type": self._REASONING_STATE_TYPE,
+748                     "items": serialized_reasoning_items,
+749                 },
+750                 ensure_ascii=False,
+751             )
+752         if llm_response.tools_call_args:
+753             llm_response.role = "tool"

@@ -1,0 +1,34 @@
+1338         except Exception as exc:
+1339             self.logger.warning("Search grid render failed: %s", exc)
+1340             yield event.plain_result(text)
+1341             return
+1342 
+1343         self.logger.info(
+1344             "Search grid: %s (%d bytes)", path, path.stat().st_size
+1345         )
+1346         # QQ Official C2C 在同一条消息里混排文字和图片时会走富媒体 msg_type=7，
+1347         # 图片可能不显示。文字和卡图分两条发，图片单独发更稳。
+1348         yield event.plain_result(text)
+1349         yield event.chain_result([Image.fromFileSystem(str(path))])
+1350 
+1351     @staticmethod
+1352     def _collect_tool_text(results) -> str:
+1353         """把 yield 出来的消息链转成文字，供 llm_tool return 给大模型。"""
+1354         texts = []
+1355         for result in results:
+1356             chain = getattr(result, "chain", None) or []
+1357             parts = []
+1358             for comp in chain:
+1359                 text = getattr(comp, "text", None)
+1360                 if text:
+1361                     parts.append(str(text))
+1362                 elif getattr(comp, "type", "") == "image" or hasattr(comp, "file"):
+1363                     parts.append("（图片）")
+1364             block = "\n".join(p for p in parts if p)
+1365             if block:
+1366                 texts.append(block)
+1367         return "\n".join(texts).strip()
+1368 
+1369     async def _manual_search(self, event: AstrMessageEvent, kw):
+1370         name = (kw or "").strip()
+1371         if not name:

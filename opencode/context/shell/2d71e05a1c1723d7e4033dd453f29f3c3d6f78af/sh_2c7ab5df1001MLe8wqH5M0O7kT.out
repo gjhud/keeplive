@@ -1,0 +1,11 @@
+1352     def _collect_tool_text(results) -> str:
+1554             local_path = await images[0].convert_to_file_path()
+1578     def _take_recent_art_image(self, event: AstrMessageEvent) -> str:
+1665     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1745             local_path = await images[-1].convert_to_file_path()
+2148                     image_path = await images[0].convert_to_file_path()
+2294             path = await image.convert_to_file_path()
+2453             path = await images[0].convert_to_file_path()
+2967             local_path = await images[0].convert_to_file_path()
+4007             recent = self._take_recent_art_image(event)
+4013             local_path = await images[0].convert_to_file_path()

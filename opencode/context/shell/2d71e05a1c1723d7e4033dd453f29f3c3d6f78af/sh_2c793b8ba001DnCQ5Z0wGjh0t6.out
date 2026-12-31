@@ -1,0 +1,21 @@
+31   deck_image             卡组是否生成卡组图片，关闭后只发送文字卡表
+46 2. deck_code.py
+48    - normalize_deck_code：处理链接、URL 编码、游戏保存码（~ 扩展处理）
+49    - decode_deck_code：解码为 DecodedDeck，校验阵营、数量上限（40 卡不包括 HQ）
+50    - format_deck：中文卡组摘要输出
+53 3. deck_image.py
+55    - render_deck_images(deck) -> (cards_path, info_path)
+79 7. manual_deck.py
+81    - 数据来源：数据目录 deck_cards.json（运行时卡表）、card_aliases.json（别名库）
+89    - 处理所有聊天命令：kards deck / kards news / kards now / kards s
+96        / cards/import-image / vision/providers / deck / add / remove / set / clear
+103   用户输入解码器 → normalize_deck_code
+105             → 以 %% 开头 → decode_deck_code
+113   manual_deck.build_decoded(deck) → deck_image.render_deck_images(deck)
+149   kards deck 码组码      解析卡组码 + 卡图 + 信息图
+184   - 导入失败：不能在 deck_cards.json 缺失的牌短码处手动添加
+195   运行时卡表：data/plugin_data/bilikards/deck_cards.json
+197   手动卡组：data/plugin_data/bilikards/manual_decks.sqlite3（旧 manual_deck.json 仅作初始迁移）
+200   展示缩略：data/plugin_data/bilikards/deck_card_thumbs/
+201   工具：tools/monitor_dynamics.py tools/sync_deck_cards.py
+202   视图：views/manual_deck

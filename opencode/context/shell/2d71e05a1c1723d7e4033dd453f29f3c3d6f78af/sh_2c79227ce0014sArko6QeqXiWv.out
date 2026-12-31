@@ -1,0 +1,45 @@
+
+Name                                        Length
+----                                        ------
+.gitignore                                      76
+__init__.py                                     41
+_conf_schema.json                             1826
+art_search_standalone.py                      2647
+backup_purge_manifest_20261226.txt            5303
+bili_fetch.py                                 5402
+card_adversarial_search.py                   42152
+card_art_source.py                            2888
+card_crop.py                                 22756
+card_template.py                             45491
+CHANGELOG.md                                 39209
+CHANGELOG_return.txt                           942
+data_paths.py                                 4308
+deck_cards.json                             328010
+deck_cards.json.bak.zouaves_20261214_085925 441887
+deck_code.py                                 18468
+deck_image.py                                49113
+deck_image.py.bak_deckimg_20261215           43192
+deck_image.py.bak_workspace_20261215         43192
+diy_card.py                                  11219
+dynamic_docx.py                               6326
+dynamic_fetch.py                             37443
+dynamic_render.py                             4706
+help.txt                                     12057
+main.py                                     192331
+main.py.bak_deckimg_20261215                130844
+manual_deck.py                               65426
+media_cache.py                               12888
+metadata.yaml                                  625
+opus_detail_parse.py                          4311
+README.md                                    34541
+rebuild_art_cache.py                          3728
+rebuild_cache.py                               978
+requirements.txt                                36
+test_adversarial.py                           6850
+UPDATE_LOG_20261221.txt                       5509
+UPDATE_LOG_search_negate_20261226.txt         7754
+web_api.py                                   45073
+更新日志_20261225.md                              6857
+
+
+

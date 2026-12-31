@@ -1,0 +1,32 @@
+altart_map head {
+  "note": "异画键 -> 原型键 映射",
+  "count": 59,
+  "entries": [
+    {
+      "new_id": "00",
+      "proto_id": "cK",
+      "proto_card_id": "b17_flying_fortress",
+      "proto_name": "B-17 飞行堡垒",
+      "art_file": "B-17 飞行堡垒.png"
+    },
+    {
+      "new_id": "0H",
+      "proto_id": "fL",
+      "proto_card_id": "c47_skytrain",
+      "proto_name": "C-47 空中列车",
+      "art_file": "C-47 空中列车.png"
+    },
+    {
+      "new_id": "0I",
+      "proto_id": "43",
+      "proto_card_id": "fw_190_a",
+      "proto_name": "Fw 190 A 百舌鸟",
+      "art_file": "FW 190 A 百舌鸟.png"
+    },
+    {
+      "new_id": "0J",
+      "pr
+06 ['carpet_bombing', '地毯式轰炸', 'CARPET BOMBING', 'Britain', 'order', 'Special', 7, 0, 0, 0]
+0_ ['carpet_bombing', '地毯式轰炸-异画', 'CARPET BOMBING-异画', 'Britain', 'order', 'Special', 7, 0, 0, 0]
+0m ['monty', '蒙哥马利', 'MONTY', 'Britain', 'order', 'Elite', 1, 0, 0, 0]
+2f ['monty', '蒙哥马利-异画', 'MONTY-异画', 'Britain', 'order', 'Elite', 1, 0, 0, 0]

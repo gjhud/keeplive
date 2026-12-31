@@ -1,0 +1,170 @@
+64 async def require_plugin_view_token(request: Request) -> str:
+121 async def _json_or_empty(request: Request) -> dict[str, Any]:
+155 async def _run_service(operation, *, log_label: str | None = None):
+179 async def _run_json(
+233 async def _call_plugin_extension(
+307 async def _serve_plugin_page_bridge_sdk(
+323 async def _get_plugin_page_entry_config(
+344 async def _list_plugins(
+362 async def _get_plugin_detail(
+379 async def _install_plugin_upload(
+385 async def operation():
+398 @router.get("/plugins/extensions/{plugin_path:path}")
+399 async def get_plugin_extension_route(
+407 @router.post("/plugins/extensions/{plugin_path:path}")
+408 async def post_plugin_extension_route(
+416 @router.put("/plugins/extensions/{plugin_path:path}")
+417 async def put_plugin_extension_route(
+426 async def patch_plugin_extension_route(
+434 @router.delete("/plugins/extensions/{plugin_path:path}")
+435 async def delete_plugin_extension_route(
+443 @router.get("/plugins/failed")
+444 async def list_failed_plugins(
+451 @router.post("/plugins/update")
+452 async def update_plugins(
+480 async def _check_plugin_version_support_payload(
+490 async def _check_plugin_version_support_request(
+500 @router.post("/plugins/version-support/check")
+501 async def check_plugin_version_support(
+509 @router.post("/plugins/validate/repo")
+510 async def validate_plugin_repo(
+521 @router.post(
+526 @router.post(
+531 async def install_plugin_from_repository(
+563 @router.post("/plugins/install/url")
+564 async def install_plugin_from_url(
+594 @router.post("/plugins/install/upload")
+595 async def install_plugin_from_upload(
+607 @router.get("/plugins/market")
+608 async def list_plugin_market(
+622 @router.get("/plugins/market/categories")
+623 async def list_plugin_market_categories(
+629 @router.get("/plugin-sources")
+630 async def list_plugin_sources(
+637 @router.post("/plugin-sources")
+638 async def create_plugin_source(
+649 @router.put("/plugin-sources")
+650 async def replace_plugin_sources(
+661 @router.delete("/plugin-sources/by-id")
+662 async def delete_plugin_source_by_id(
+673 @router.delete("/plugin-sources/{source_id}")
+674 async def delete_plugin_source(
+685 @router.get("/plugins/page-bridge-sdk.js")
+686 async def get_plugin_page_bridge_sdk(
+697 @router.get("/plugins")
+698 async def list_plugins(
+711 @router.get("/plugins/by-id")
+712 async def get_plugin_by_id(
+725 @router.delete("/plugins/by-id")
+726 async def uninstall_plugin_by_id(
+739 @router.get("/plugins/config")
+740 async def get_plugin_config_by_id(
+754 @router.put("/plugins/config")
+755 async def update_plugin_config_by_id(
+772 @router.get("/plugins/config/schema")
+773 async def get_plugin_config_schema_by_id(
+781 @router.get("/plugins/config-files")
+782 async def list_plugin_config_files_by_id(
+797 @router.post("/plugins/config-files")
+798 async def upload_plugin_config_files_by_id(
+816 @router.delete("/plugins/config-files")
+817 async def delete_plugin_config_file_by_id(
+832 @router.get("/plugins/readme")
+833 async def get_plugin_readme_by_id(
+844 @router.get("/plugins/changelog")
+845 async def get_plugin_changelog_by_id(
+856 @router.post("/plugins/reload")
+857 async def reload_plugin_by_id(
+870 async def set_plugin_enabled_by_id(
+885 @router.get("/plugins/views")
+886 @router.get("/plugins/pages")  # deprecated alias
+887 async def list_plugin_pages_by_id(
+900 @router.get("/plugins/view")
+901 @router.get("/plugins/page")  # deprecated alias
+902 async def get_plugin_page_by_id(
+918 @router.get("/plugins/{plugin_id}")
+919 async def get_plugin(
+932 @router.delete("/plugins/{plugin_id}")
+933 async def uninstall_plugin(
+946 @router.delete("/plugins/failed/{plugin_id}")
+947 async def uninstall_failed_plugin(
+960 @router.post("/plugins/failed/{plugin_id}/reload")
+961 async def reload_failed_plugin(
+972 @router.get("/plugins/{plugin_id}/config")
+973 async def get_plugin_config(
+987 @router.put("/plugins/{plugin_id}/log-level")
+988 async def update_plugin_log_level(
+1004 @router.put("/plugins/{plugin_id}/config")
+1005 async def update_plugin_config(
+1022 @router.get("/plugins/{plugin_id}/config/schema")
+1023 async def get_plugin_config_schema(
+1031 @router.get("/plugins/{plugin_id}/config-files/{config_key:path}")
+1032 async def list_plugin_config_files(
+1047 @router.post("/plugins/{plugin_id}/config-files/{config_key:path}")
+1048 async def upload_plugin_config_files(
+1066 @router.delete("/plugins/{plugin_id}/config-files")
+1067 async def delete_plugin_config_file(
+1082 @router.get("/plugins/{plugin_id}/readme")
+1083 async def get_plugin_readme(
+1094 @router.get("/plugins/{plugin_id}/changelog")
+1095 async def get_plugin_changelog(
+1106 @router.post("/plugins/{plugin_id}/reload")
+1107 async def reload_plugin(
+1118 @router.post("/plugins/{plugin_id}/source")
+1119 async def bind_plugin_source(
+1133 async def set_plugin_enabled(
+1145 @router.post("/plugins/{plugin_id}/update")
+1146 async def update_plugin(
+1159 @router.get("/plugins/{plugin_id}/views")
+1160 @router.get("/plugins/{plugin_id}/pages")  # deprecated alias
+1161 async def list_plugin_pages(
+1174 @router.get("/plugins/{plugin_id}/views/{view_name}")
+1175 @router.get("/plugins/{plugin_id}/pages/{view_name}")  # deprecated alias
+1176 async def get_plugin_page(
+1192 @router.get("/plugins/{plugin_id}/views/{view_name}/_t/{token}/")
+1193 @router.get("/plugins/{plugin_id}/views/{view_name}/_t/{token}/{asset_path:path}")
+1194 async def get_plugin_view_token_asset(
+1223 @legacy_router.get("/api/plugin/get")
+1224 async def dashboard_list_plugins(
+1237 @legacy_router.get("/api/plugin/detail")
+1238 async def dashboard_get_plugin_detail(
+1251 @legacy_router.post("/api/plugin/check-compat")
+1252 async def dashboard_check_plugin_version_support(
+1260 @legacy_router.get("/api/plugin/page/entry")
+1261 async def dashboard_get_plugin_page_entry_config(
+1275 @legacy_router.post("/api/plugin/install")
+1276 async def dashboard_install_plugin(
+1288 @legacy_router.post("/api/plugin/install-upload")
+1289 async def dashboard_install_plugin_upload(
+1301 @legacy_router.post("/api/plugin/update")
+1302 async def dashboard_update_plugin(
+1314 @legacy_router.post("/api/plugin/update-all")
+1315 async def dashboard_update_all_plugins(
+1327 @legacy_router.post("/api/plugin/uninstall")
+1328 async def dashboard_uninstall_plugin(
+1340 @legacy_router.post("/api/plugin/uninstall-failed")
+1341 async def dashboard_uninstall_failed_plugin(
+1353 @legacy_router.get("/api/plugin/market_list")
+1354 async def dashboard_list_plugin_market(
+1368 @legacy_router.post("/api/plugin/off")
+1369 async def dashboard_disable_plugin(
+1381 @legacy_router.post("/api/plugin/on")
+1382 async def dashboard_enable_plugin(
+1394 @legacy_router.post("/api/plugin/reload-failed")
+1395 async def dashboard_reload_failed_plugin(
+1407 @legacy_router.post("/api/plugin/reload")
+1408 async def dashboard_reload_plugin(
+1420 @legacy_router.get("/api/plugin/readme")
+1421 async def dashboard_get_plugin_readme(
+1432 @legacy_router.get("/api/plugin/changelog")
+1433 async def dashboard_get_plugin_changelog(
+1444 @legacy_router.get("/api/plugin/source/get")
+1445 async def dashboard_get_custom_source(
+1452 @legacy_router.post("/api/plugin/source/save")
+1453 async def dashboard_save_custom_source(
+1465 @legacy_router.get("/api/plugin/source/get-failed-plugins")
+1466 async def dashboard_get_failed_plugins(
+1473 @legacy_router.get("/api/plugin/page/bridge-sdk.js")
+1474 async def dashboard_get_plugin_page_bridge_sdk(
+1486 async def dashboard_plugin_extension_route(
+

@@ -1,0 +1,17 @@
+core\star\star_manager.py 1620 async def install_plugin(
+core\star\star_manager.py 1654 return await self._install_plugin_from_directory(
+core\star\star_manager.py 1678 async def uninstall_plugin(
+core\star\star_manager.py 1844 # module_path is like "data.plugins.my_plugin.main", extract prefix like "data.plugins.my_plugin"
+core\star\star_manager.py 2001 async def install_plugin_from_file(
+core\star\star_manager.py 2023 self._updater._extract_plugin_archive(zip_file_path, str(plugin_path))
+core\star\star_manager.py 2024 plugin_info = await self._install_plugin_from_directory(
+core\star\star_manager.py 2037 async def _install_plugin_from_directory(
+core\star\updater.py 6 import zipfile
+core\star\updater.py 221 Path to the extracted or cloned plugin.
+core\star\updater.py 246 self._extract_plugin_archive(plugin_path + ".zip", plugin_path)
+core\star\updater.py 320 self._extract_plugin_archive(plugin_path + ".zip", plugin_path)
+core\star\updater.py 442 with zipfile.ZipFile(zip_path, "r") as z:
+core\star\updater.py 462 except zipfile.BadZipFile as exc:
+core\star\updater.py 481 def _extract_plugin_archive(self, zip_path: str, target_dir: str) -> None:
+core\star\updater.py 496 with zipfile.ZipFile(zip_path, "r") as z:
+

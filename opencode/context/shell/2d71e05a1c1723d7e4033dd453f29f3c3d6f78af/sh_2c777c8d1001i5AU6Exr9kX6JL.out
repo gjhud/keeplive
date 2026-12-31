@@ -1,0 +1,13 @@
+2394 created 2026-12-30 14:28:55.435801 start 14:28:46 end 14:28:52 status completed agent internal model sensenova-6.8-flash-lite in_o 1148 cached 8192 out 218 ttft 0.0 conv 77d82fcf
+2395 created 2026-12-30 14:29:47.167526 start 14:29:19 end 14:29:44 status completed agent internal model sensenova-6.8-flash-lite in_o 2222 cached 17408 out 1326 ttft 0.0 conv 77d82fcf
+2396 created 2026-12-30 14:44:55.718149 start 14:44:19 end 14:44:54 status completed agent internal model sensenova-6.8-flash-lite in_o 30009 cached 45568 out 590 ttft 0.0 conv d3617f2a
+2397 created 2026-12-30 14:53:57.867200 start 14:46:39 end 14:53:55 status completed agent internal model sensenova-6.8-flash-lite in_o 116295 cached 852992 out 23747 ttft 0.0 conv d3617f2a
+2398 created 2026-12-30 14:55:52.030347 start 14:55:29 end 14:55:50 status completed agent internal model sensenova-6.8-flash-lite in_o 39113 cached 112384 out 480 ttft 0.0 conv d3617f2a
+python.exe : <string>:6: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+所在位置 行:1 字符: 1
++ & 'C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\py ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<string>:6: Dep... datetime.UTC).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

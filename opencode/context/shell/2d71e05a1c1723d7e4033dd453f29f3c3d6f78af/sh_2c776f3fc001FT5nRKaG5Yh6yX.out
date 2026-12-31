@@ -1,0 +1,11 @@
+3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]
+
+  Id StartTime                  CPU Path                                                                                           
+  -- ---------                  --- ----                                                                                           
+3472 2026/12/30 18:44:26  293.03125 C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe
+4964 2026/12/30 18:44:26    0.03125 C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe                     
+8684 2026/12/27 15:24:44   0.046875 C:\Users\Administrator\Documents\Ä¬ÈÏÏîÄ¿\local_embedding\.venv\Scripts\python.exe                 
+8916 2026/12/27 15:24:52 130.546875 C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe   
+
+
+

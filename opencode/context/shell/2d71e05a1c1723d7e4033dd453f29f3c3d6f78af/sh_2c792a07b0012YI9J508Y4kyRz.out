@@ -1,0 +1,148 @@
+aiohttp>=3.8
+numpy>=1.24
+Pillow>=10
+{
+  "kards_uid": {
+    "description": "KARDS 官方 B 站 UID",
+    "hint": "默认 2127596945（KARDS官方）",
+    "type": "string",
+    "default": "2127596945"
+  },
+  "max_items": {
+    "description": "每次展示的动态条数",
+    "type": "int",
+    "default": 5
+  },
+  "cache_ttl": {
+    "description": "动态缓存时间（秒）",
+    "hint": "同一时间段内重复查询直接使用缓存，0 表示不缓存",
+    "type": "int",
+    "default": 300
+  },
+  "send_pics": {
+    "description": "是否推送图片",
+    "hint": "关闭后动态只发文字，卡牌搜索也不附带卡图拼图",
+    "type": "bool",
+    "default": true
+  },
+  "max_pics_per_item": {
+    "description": "每条动态最多推送的图片数",
+    "hint": "0 表示不推送图片，最多 9 张",
+    "type": "int",
+    "default": 9
+  },
+  "news_as_docx": {
+    "description": "动态是否整包导出为 docx 发送",
+    "hint": "开启后动态连同配图按原位置排进一个 docx 文件发送；私聊开了手表模式的会话仍走图片直发",
+    "type": "bool",
+    "default": true
+  },
+  "max_cache_bytes": {
+    "description": "动态配图缓存的磁盘预算（字节）",
+    "hint": "超出后按最久未用淘汰，默认 20971520 即 20MB",
+    "type": "int",
+    "default": 20971520
+  },
+  "deck_image": {
+    "description": "卡组代码是否生成卡组图片",
+    "hint": "关闭后只发送文字卡表",
+    "type": "bool",
+    "default": true
+  },
+  "vision_provider_id": {
+    "description": "卡图识别使用的视觉模型",
+    "hint": "填写 AstrBot 中支持图片输入的 provider ID，例如 openai-responses/Sage-S2.1-Flash；留空自动选择",
+    "type": "string",
+    "default": "openai-responses/Sage-S2.1-Flash"
+  }
+}
+================================================================
+           BiliKards 帮助文档（帮助.txt）
+================================================================
+作者：Fma
+版本：v2.0.0
+日期：2026-11-16
+
+----------------------------------------------------------------
+  一、插件概览
+----------------------------------------------------------------
+BiliKards 是一个 KARDS B 站助手插件，包含两大核心功能：
+
+  A. 官方动态查询
+     - 查询 KARDS 官方最新动态、相关视频、关注数等
+     - 提取图文混排的正文、标题、封面图、转发原文链接
+     - 按段落分段并按帖发送，支持配图
+
+  B. 卡组代码解析与图像渲染
+     - 解析 KARDS 卡组导入码（%%<main><ally>|...）
+     - 将卡组拆解为卡牌条目，含阵营、类型、稀有度、费用等
+     - 自动渲染卡组信息图 + 卡牌全图
+
+----------------------------------------------------------------
+  二、配置项（位于 _conf_schema.json）
+----------------------------------------------------------------
+  kards_uid              插件 B 站 UID，默认 2127596945（KARDS官方）
+  max_items              单次展示动态条数，默认 5
+  cache_ttl              动态缓存时间（秒），0 表示不缓存，默认 300
+  send_pics              是否推送图片，关闭后动态只发文字，卡牌搜索也不附带卡图
+  max_pics_per_item      每条动态最多推送的图片数，0 表示不推送图片，默认 9
+  deck_image             卡组是否生成卡组图片，关闭后只发送文字卡表
+  vision_provider_id     卡图识别使用的视觉模型，默认 openai-responses/Sage-S2.1-Flash
+                         识别失败或超时会自动回退到其他图片模型
+  bili_proxy             B 站请求代理，如 http://127.0.0.1:7890；服务器 IP 被 412 风控时填写
+  bili_cookie            B 站登录 Cookie，如 SESSDATA=xxx; buvid3=xxx；与代理二选一或同时填
+
+----------------------------------------------------------------
+  三、主要模块说明
+----------------------------------------------------------------
+1. bili_fetch.py
+   - B 站 API 通用封装（headers、请求重试、wbi 签名机制）
+   - 获取时空鉴权接口数据（mixin key、buv Cookie）
+   - 定义 B 站 API 地址：video、user、stat、search、popular、rank
+   - 封装 get_video、get_user、get_stat、search、popular、demo 等方法
+
+2. deck_code.py
+   - KARDS 卡组导入码解码器
+   - normalize_deck_code：处理链接、URL 编码、游戏保存码（~ 扩展处理）
+   - decode_deck_code：解码为 DecodedDeck，校验阵营、数量上限（40 卡不包括 HQ）
+   - format_deck：中文卡组摘要输出
+   - parse_and_format：解析 + 格式化一键调用
+
+3. deck_image.py
+   - 卡组解码后渲染图片：一张信息图 + 一张卡牌全图
+   - render_deck_images(deck) -> (cards_path, info_path)
+   - search_grid(items, name) -> 卡牌搜索网格图
+
+4. dynamic_fetch.py
+   - 动态客户端 DynamicClient
+   - _fetch_page：拉取最新动态，防 B 站风控（412/352 HTTP）
+   - _enrich：补全动态正文（提取转发原文、opus 详情）
+   - fetch(limit=5) 拉取最新动态并缓存
+
+5. dynamic_render.py
+   - blank_image()：在插件数据目录生成纯白占位图
+   - _pick_body / _pick_pics：提取动态的标题、正文、配图
+   - split_paragraphs：按行切段，丢弃空行，保留顺序
+   - group_segments：按段落+图片交错打包
+   - build_segments / render_plain：组装分段结果
+
+6. media_cache.py
+   - ImageCache：动态配图本地缓存
+   - _ensure_session、lookup：缓存命中时直接返回本地路径
+   - download：下载单张图到 cache_root/dynamic_id/ 下
+   - cache_item：缓存一条动态的全部配图（最多 9 张）
+   - build_sheets：一张图片转为长图（宽度 720，高度上限 10000）
+   - merge_pics：合并动态配图成少量长图
+
+7. manual_deck.py
+   - 手动卡组编辑：添加/移除/搜索卡牌、设置阵营、导入卡牌、别名管理
+   - 数据来源：数据目录 deck_cards.json（运行时卡表）、card_aliases.json（别名库）
+   - build_decoded：从本地卡组合成 DecodedDeck，供渲染使用
+   - search_cards / find_cards：多条件搜索卡牌
+   - set_permanent_id：为新导入卡牌生成 2 位临时 ID
+
+8. main.py
+   - BiliKards 主入口类
+   - 初始化 DynamicClient 与 ImageCache
+   - 处理所有聊天命令：kards deck / kards news / kards now / kards s
+   - 私聊卡图识别流（`kards import <id>` 后送图即识别导入）

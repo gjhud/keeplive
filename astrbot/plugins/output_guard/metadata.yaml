@@ -1,0 +1,10 @@
+name: output_guard
+display_name: 模型输出复读守卫
+short_desc: 拦截模型复读与截断异常，命中文答复读时回退模型，命中思考复读时截短
+desc: |
+  在 OpenAI Responses 适配层检测高重复文本以及 incomplete / max_output_tokens 截断。
+  正文复读且无工具调用时抛错，让 AstrBot 自动切到回退模型；正文复读但仍有工具调用时清空重复正文并保留工具调用；
+  思考内容复读时只截短思考内容并保留正文。不修改 display_reasoning_text 与 buffer_intermediate_messages。
+version: 1.0.0
+author: "OpenCode"
+astrbot_version: ">=4.25.0"

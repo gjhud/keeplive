@@ -1,0 +1,10 @@
+9 from fastapi import APIRouter, Body, Depends, Query, Request
+57 router = APIRouter(tags=["Plugins"])
+58 legacy_router = APIRouter(tags=["Dashboard Plugins"], include_in_schema=False)
+
+Name                   Length
+----                   ------
+abconf_111111.json.bak   8411
+cmd_config.json.bak     14851
+
+

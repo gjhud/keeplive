@@ -1,0 +1,112 @@
+FILE C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\provider\entities.py
+454 class LLMResponse:
+455     role: str
+456     """The role of the message, e.g., assistant, tool, err"""
+457     result_chain: MessageChain | None = None
+458     """A chain of message components representing the text completion from LLM."""
+459     tools_call_args: list[dict[str, Any]] = field(default_factory=list)
+460     """Tool call arguments."""
+461     tools_call_name: list[str] = field(default_factory=list)
+462     """Tool call names."""
+463     tools_call_ids: list[str] = field(default_factory=list)
+464     """Tool call IDs."""
+465     tools_call_extra_content: dict[str, dict[str, Any]] = field(default_factory=dict)
+466     """Tool call extra content. tool_call_id -> extra_content dict"""
+467     reasoning_content: str | None = None
+468     """The reasoning content extracted from the LLM, if any."""
+469     reasoning_signature: str | None = None
+470     """The signature of the reasoning content, if any."""
+471 
+472     raw_completion: (
+473         ChatCompletion | Response | GenerateContentResponse | AnthropicMessage | None
+474     ) = None
+475     """The raw completion response from the LLM provider."""
+476 
+477     _completion_text: str = ""
+478     """The plain text of the completion."""
+479 
+480     is_chunk: bool = False
+481     """Indicates if the response is a chunked response."""
+482 
+483     id: str | None = None
+484     """The ID of the response. For chunked responses, it's the ID of the chunk; for non-chunked responses, it's the ID of the response."""
+485     usage: TokenUsage | None = None
+486     """The usage of the response. For chunked responses, it's the usage of the chunk; for non-chunked responses, it's the usage of the response."""
+487 
+488     def __init__(
+489         self,
+490         role: str,
+491         completion_text: str | None = None,
+492         result_chain: MessageChain | None = None,
+493         tools_call_args: list[dict[str, Any]] | None = None,
+494         tools_call_name: list[str] | None = None,
+495         tools_call_ids: list[str] | None = None,
+496         tools_call_extra_content: dict[str, dict[str, Any]] | None = None,
+497         reasoning_content: str | None = None,
+498         reasoning_signature: str | None = None,
+499         raw_completion: ChatCompletion
+500         | Response
+501         | GenerateContentResponse
+502         | AnthropicMessage
+503         | None = None,
+504         is_chunk: bool = False,
+505         id: str | None = None,
+506         usage: TokenUsage | None = None,
+507     ) -> None:
+508         """初始�?LLMResponse
+509 
+510         Args:
+511             role (str): 角色, assistant, tool, err
+512             completion_text (str, optional): 返回的结果文本，已经过时，推荐使�?result_chain. Defaults to "".
+513             result_chain (MessageChain, optional): 返回的消息链. Defaults to None.
+514             tools_call_args (List[Dict[str, any]], optional): 工具调用参数. Defaults to None.
+515             tools_call_name (List[str], optional): 工具调用名称. Defaults to None.
+516             raw_completion (ChatCompletion, optional): 原始响应, OpenAI 格式. Defaults to None.
+517 
+518         """
+519         if tools_call_args is None:
+520             tools_call_args = []
+521         if tools_call_name is None:
+522             tools_call_name = []
+523         if tools_call_ids is None:
+524             tools_call_ids = []
+525         if tools_call_extra_content is None:
+526             tools_call_extra_content = {}
+527 
+528         self.role = role
+529         self.completion_text = completion_text
+530         self.result_chain = result_chain
+531         self.tools_call_args = tools_call_args
+532         self.tools_call_name = tools_call_name
+533         self.tools_call_ids = tools_call_ids
+534         self.tools_call_extra_content = tools_call_extra_content
+535         self.reasoning_content = reasoning_content
+536         self.reasoning_signature = reasoning_signature
+537         self.raw_completion = raw_completion
+538         self.is_chunk = is_chunk
+539 
+540         if id is not None:
+541             self.id = id
+542         if usage is not None:
+543             self.usage = usage
+544 
+545     @property
+546     def completion_text(self):
+547         if self.result_chain:
+548             return self.result_chain.get_plain_text()
+549         return self._completion_text
+550 
+551     @completion_text.setter
+552     def completion_text(self, value) -> None:
+553         if self.result_chain:
+554             self.result_chain.chain = [
+555                 comp
+556                 for comp in self.result_chain.chain
+557                 if not isinstance(comp, Comp.Plain)
+558             ]  # 清空 Plain 组件
+559             self.result_chain.chain.insert(0, Comp.Plain(value))
+560         else:
+561             self._completion_text = value
+562 
+563     @deprecated(reason="Use to_openai_tool_calls_model instead.")
+

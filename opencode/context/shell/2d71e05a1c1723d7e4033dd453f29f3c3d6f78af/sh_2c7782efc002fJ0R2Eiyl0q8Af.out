@@ -1,0 +1,7 @@
+first 执行 at line index 66 char offset 1744
+distinct nonempty lines 179 total nonempty 3305
+sum of top 12 lines 2556 ratio 77.3%
+top12 [('执行', 700), ('�?, 587), ('我调用工�?, 258), ('我调用工具发送图�?, 201), ('发�?, 184), ('先发�?, 169), ('我发送图�?, 97), ('我调�?send_message_to_user', 90), ('我调用工具发送图片到当前会话', 69), ('发送图�?, 68), ('其实直接调用工具。现在执行�?, 67), ('我调�?send_message_to_user 工具', 66)]
+contains 16k? len chars 34436 CJK 18814
+rounded token estimate: 16384
+

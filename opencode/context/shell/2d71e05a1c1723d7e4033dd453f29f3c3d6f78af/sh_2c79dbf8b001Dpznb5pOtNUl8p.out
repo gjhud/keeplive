@@ -1,0 +1,6 @@
+lines 1753
+1442             except Exception as exc:
+1443                 last_error = f"{candidate}：{exc}"
+1444         if not chosen:
+1445             return None, "", f"第 {tile.get('row', 0) + 1} 行第 {tile.get('col', 0) + 1} 列卡格视觉识别失败"
+1446             + (f"（{last_error}）" if last_error else ""), warnings

@@ -1,0 +1,2 @@
+plugins: ['astrbot_plugin_clicker', 'astrbot_plugin_computer_use', 'astrbot_plugin_congling', 'astrbot_plugin_life', 'astrbot_plugin_playwright_tools', 'astrbot_plugin_vote', 'bilikards', 'data', 'kards_match', 'opencode_bridge', 'qwenwork_bridge', 'watchmode', 'web_access']
+

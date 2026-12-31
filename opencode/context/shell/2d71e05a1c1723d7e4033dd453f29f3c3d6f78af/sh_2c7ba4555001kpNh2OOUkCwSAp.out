@@ -1,0 +1,56 @@
+1690:             logger.warning("卡图检索异常: %s", exc)
+1691:             yield event.plain_result("检索出错了，稍后再试")
+1692:             return
+1693: 
+1694:         result = self._gate_low_contrast(result, query)
+1695: 
+1696:         logger.info(
+1697:             "卡图检索: 缓存=%s 变体=%s 结果=%s %.4f",
+1698:             os.path.basename(getattr(searcher, "cache_file", "") or ""),
+1699:             searcher.grids[0].shape[1] if searcher.grids else "?",
+1700:             result.get("best", ("", 0))[0],
+1701:             result.get("best", ("", 0))[1],
+1702:         )
+1703:         logger.info(
+1704:             "卡图检索门控: verdict=%s std=%s gated=%s channel=%s",
+1705:             result.get("verdict"),
+1706:             result.get("input_std"),
+1707:             bool(result.get("gated")),
+1708:             result.get("channel"),
+1709:         )
+1710: 
+1711:         text = self._art_search_result_text(result)
+1712:         if result["verdict"] == "hit":
+1713:             import_id = _art_name_to_id(result["best"][0])
+1714:             state = SearchPage(
+1715:                 query=import_id or "",
+1716:                 ids=[import_id] if import_id else [],
+1717:                 page=1,
+1718:                 expires_at=time.time() + SEARCH_PAGE_TTL,
+1719:             )
+1720:             if import_id and import_id in deck_code.CARDS:
+1721:                 _search_pages[str(event.get_sender_id())] = state
+1722:                 async for chunk in self._send_single_card(event, state, 1, sole=True):
+1723:                     yield chunk
+1724:                 return
+1725:         yield event.plain_result(text)
+1726: 
+1727:     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1728:         """Cache the newest image so a later text-only request can still find it.
+1729: 
+1730:         Users often send the picture first and then type 「认卡」 separately.
+1731:         Images are stored per session+sender for a few minutes.
+1732:         """
+1733:         images = [item for item in event.get_messages() if isinstance(item, Image)]
+1734:         if not images:
+1735:             return
+1736:         if _diy_mode_key(event) in _diy_mode:
+1737:             return
+1738:         # 本条消息自身带识图指令时交给指令处理，避免重复响应
+1739:         text_now = event.get_message_str() or ""
+1740:         if re.search(r"(^|[\s/#])art\b", text_now, re.IGNORECASE) or any(
+1741:             word in text_now for word in MANUAL_ART_SEARCH_ALIASES
+1742:         ):
+1743:             return
+1744:         try:
+1745:             local_path = await images[-1].convert_to_file_path()

@@ -1,0 +1,116 @@
+[23:43:04.110] [Core] [INFO] [bilikards.main:36]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=192331
+[23:43:04.143] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[23:43:04.160] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[23:43:04.183] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[23:43:04.202] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[23:43:04.209] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[23:43:04.228] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[23:43:04.240] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[23:43:04.263] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[23:43:04.280] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[23:43:04.298] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[23:43:04.330] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[23:43:04.351] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[23:43:04.372] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[23:43:04.941] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[23:43:04.941] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[23:43:04.957] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[23:43:04.973] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[23:43:04.989] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[23:43:05.004] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[23:43:05.020] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[23:43:05.036] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[23:43:05.886] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[23:43:05.902] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[23:43:05.918] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[23:43:05.933] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[23:43:05.933] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[23:43:05.949] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[23:43:05.965] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[23:43:05.980] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[23:43:05.996] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[23:43:05.996] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:43:06.012] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:43:06.027] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:43:06.043] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:43:06.059] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:43:06.075] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:43:06.075] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+==== sample_cards.jpg time 55.88 ok True err None
+{
+ "code": "%%53|5ucCbn;bObjcA6Ldi5Wct;d7dd6Q7qcEd4;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9665,
+ "layout": {
+  "source": "bilikards_fast",
+  "rows": 4,
+  "cols": 10,
+  "cell_w": 120.0,
+  "cell_h": 168.0,
+  "step_x": 120.0,
+  "step_y": 168.0,
+  "box_count": 40
+ },
+ "hq": {
+  "source": "placeholder_color",
+  "faction": "USA",
+  "color_distance": 14.35
+ },
+ "unresolved": [],
+ "warnings": []
+}
+cards 17 39 lowest scores [0.944, 0.944, 0.957, 0.957]
+==== external_layout_a.jpg time 2.1 ok True err None
+{
+ "code": "%%53|5ucCbn;6L5WbObjdicAct;d4cEd76Qdd7q;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9452,
+ "layout": {
+  "source": "generic",
+  "rows": 5,
+  "cols": 8,
+  "cell_w": 154.0,
+  "cell_h": 216.0,
+  "step_x": 182.0,
+  "step_y": 244.0,
+  "box_count": 40
+ },
+ "hq": {
+  "source": "inferred",
+  "faction": "USA"
+ },
+ "unresolved": [],
+ "warnings": [
+  "HQ 卡面未能在本地模板中确认，已按 39 张普通卡识别主国；如主国不符请核对 HQ 格",
+  "未检测到明确 HQ，主国按卡牌阵营多数推导为美国"
+ ]
+}
+cards 17 39 lowest scores [0.8905, 0.8907, 0.9238, 0.9238]
+==== external_layout_b.jpg time 1.75 ok True err None
+{
+ "code": "%%53|5ucCbn;6L5WbObjdicAct;d4cEd76Qdd7q;cy",
+ "main_faction": "USA",
+ "ally_faction": "Japan",
+ "confidence": 0.9794,
+ "layout": {
+  "source": "generic",
+  "rows": 4,
+  "cols": 10,
+  "cell_w": 143.18,
+  "cell_h": 200.24,
+  "step_x": 158.22,
+  "step_y": 222.02,
+  "box_count": 39
+ },
+ "hq": {
+  "source": "inferred",
+  "faction": "USA"
+ },
+ "unresolved": [],
+ "warnings": [
+  "未检测到明确 HQ，主国按卡牌阵营多数推导为美国"
+ ]
+}
+cards 17 39 lowest scores [0.9582, 0.9584, 0.9715, 0.9733]

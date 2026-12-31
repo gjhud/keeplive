@@ -1,0 +1,70 @@
+astr_agent_hooks.py 25 if llm_response and llm_response.reasoning_content:
+astr_agent_hooks.py 28 "_llm_reasoning_content", llm_response.reasoning_content
+agent\runners\tool_loop_agent_runner.py 213 if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+agent\runners\tool_loop_agent_runner.py 216 think=llm_resp.reasoning_content or "",
+agent\runners\tool_loop_agent_runner.py 876 if llm_response.reasoning_content:
+agent\runners\tool_loop_agent_runner.py 881 llm_response.reasoning_content,
+agent\runners\tool_loop_agent_runner.py 965 if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+agent\runners\tool_loop_agent_runner.py 968 think=llm_resp.reasoning_content or "",
+agent\runners\tool_loop_agent_runner.py 996 if llm_resp.reasoning_content:
+agent\runners\tool_loop_agent_runner.py 1001 llm_resp.reasoning_content,
+agent\runners\tool_loop_agent_runner.py 1030 if llm_resp.reasoning_content:
+agent\runners\tool_loop_agent_runner.py 1035 llm_resp.reasoning_content,
+agent\runners\tool_loop_agent_runner.py 1056 if llm_resp.reasoning_content:
+agent\runners\tool_loop_agent_runner.py 1061 llm_resp.reasoning_content,
+agent\runners\tool_loop_agent_runner.py 1152 if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+agent\runners\tool_loop_agent_runner.py 1155 think=llm_resp.reasoning_content or "",
+pipeline\result_decorate\stage.py 296 and event.get_extra("_llm_reasoning_content")
+pipeline\result_decorate\stage.py 299 reasoning_content = str(event.get_extra("_llm_reasoning_content"))
+pipeline\result_decorate\stage.py 308 "content": reasoning_content,
+pipeline\result_decorate\stage.py 314 0, Plain(f"🤔 思�? {reasoning_content}\n\n────\n")
+platform\sources\lark\lark_event.py 407 reasoning_content: str,
+platform\sources\lark\lark_event.py 431 "content": reasoning_content,
+platform\sources\lark\lark_event.py 437 def _build_reasoning_collapsible_panel(reasoning_content: str, title: str) -> dict:
+platform\sources\lark\lark_event.py 443 reasoning_content=reasoning_content,
+platform\sources\lark\lark_event.py 458 reasoning_content = str(comp.data.get("content", "")).strip()
+platform\sources\lark\lark_event.py 459 if not reasoning_content:
+platform\sources\lark\lark_event.py 463 reasoning_content=reasoning_content,
+platform\sources\lark\lark_event.py 622 reasoning_content: str,
+platform\sources\lark\lark_event.py 630 if not reasoning_content:
+platform\sources\lark\lark_event.py 633 reasoning_content=reasoning_content,
+platform\sources\lark\lark_event.py 793 reasoning_content=reason_text,
+platform\sources\webchat\webchat_event.py 234 reasoning_content = ""
+platform\sources\webchat\webchat_event.py 285 reasoning_content += chain.get_plain_text()
+platform\sources\webchat\webchat_event.py 294 "reasoning": reasoning_content,
+provider\entities.py 467 reasoning_content: str | None = None
+provider\entities.py 497 reasoning_content: str | None = None,
+provider\entities.py 535 self.reasoning_content = reasoning_content
+provider\sources\anthropic_source.py 50 has_reasoning_output = bool((llm_response.reasoning_content or "").strip())
+provider\sources\anthropic_source.py 196 reasoning_content = ""
+provider\sources\anthropic_source.py 204 reasoning_content = part.get("think")
+provider\sources\anthropic_source.py 209 if reasoning_content and thinking_signature:
+provider\sources\anthropic_source.py 214 "thinking": reasoning_content,
+provider\sources\anthropic_source.py 597 reasoning_content = str(content_block.thinking).strip()
+provider\sources\anthropic_source.py 598 llm_response.reasoning_content = reasoning_content
+provider\sources\anthropic_source.py 614 if not llm_response.reasoning_content:
+provider\sources\anthropic_source.py 670 reasoning_content = ""
+provider\sources\anthropic_source.py 734 reasoning_content=reasoning,
+provider\sources\anthropic_source.py 740 reasoning_content += reasoning
+provider\sources\anthropic_source.py 800 reasoning_content=reasoning_content,
+provider\sources\gemini_source.py 528 def _extract_reasoning_content(self, candidate: types.Candidate) -> str:
+provider\sources\gemini_source.py 563 has_reasoning_output = bool((llm_response.reasoning_content or "").strip())
+provider\sources\gemini_source.py 619 reasoning = self._extract_reasoning_content(candidate)
+provider\sources\gemini_source.py 621 llm_response.reasoning_content = reasoning
+provider\sources\gemini_source.py 636 # _extract_reasoning_content above.  Including them here would
+provider\sources\gemini_source.py 876 llm_response.reasoning_content = accumulated_reasoning + (
+provider\sources\gemini_source.py 877 llm_response.reasoning_content or ""
+provider\sources\gemini_source.py 888 reasoning = self._extract_reasoning_content(chunk.candidates[0])
+provider\sources\gemini_source.py 892 llm_response.reasoning_content = reasoning
+provider\sources\gemini_source.py 925 final_response.reasoning_content = accumulated_reasoning
+provider\sources\groq_source.py 18 """Groq rejects assistant history items that include reasoning_content."""
+provider\sources\groq_source.py 22 message.pop("reasoning_content", None)
+provider\sources\mimo_stt_api_source.py 102 content = message.get("content") or message.get("reasoning_content") or ""
+provider\sources\openai_responses_source.py 625 reasoning_content=str(delta),
+provider\sources\openai_responses_source.py 743 llm_response.reasoning_content = "\n".join(reasoning_parts)
+provider\sources\openai_responses_source.py 770 has_reasoning = bool((llm_response.reasoning_content or "").strip())
+provider\sources\openai_source.py 400 self.reasoning_key = "reasoning_content"
+provider\sources\openai_source.py 476 reasoning_content = msg.get("reasoning_content")
+provider\sources\openai_source.py 479 if not reasoning_content:
+provider\sources\openai_source.py 482 f"过滤�?{idx} 条空 assistant 消息 (�?content | tool_calls | reasoning_content)"
+provider\sources\openai_source.py 486 # �?�?reasoning_content 但没�?content �?tool_calls

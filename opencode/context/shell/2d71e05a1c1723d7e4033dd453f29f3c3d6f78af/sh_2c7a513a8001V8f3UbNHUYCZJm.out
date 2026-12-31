@@ -1,0 +1,12 @@
+[23:50:46.575] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:50:46.595] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:50:46.615] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+rowcenters [229.80625, 451.83125000000007, 673.85625, 895.88125]
+colcenters [155.625, 313.84375000000006, 472.0625, 629.7625, 787.98125, 946.2, 1103.9, 1261.859375, 1419.8187500000001, 1578.0375000000001]
+cell 143.175 200.2375
+cell (2, 9) box (1506.45, 573.7375000000001, 1649.6250000000002, 773.975)
+blank? False std 43.67534831065077
+tile kind card iid 7q score 0.9850128889083862 reason None
+cell (3, 9) box (1506.45, 795.7625, 1649.6250000000002, 996.0)
+blank? False std 42.967359873346616
+tile kind unresolved iid None score 0.5607489347457886 reason 最佳候�?0i 分数 0.561，余�?0.031，低于阈�?

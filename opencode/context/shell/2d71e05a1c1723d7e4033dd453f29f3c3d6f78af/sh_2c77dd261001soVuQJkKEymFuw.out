@@ -1,0 +1,16 @@
+===== astr_agent_hooks.py 77
+26             # we will use this in result_decorate stage to inject reasoning content to chain
+28                 "_llm_reasoning_content", llm_response.reasoning_content
+33             EventType.OnLLMResponseEvent,
+===== pipeline\result_decorate\stage.py 447
+102         self.show_reasoning = provider_cfg.get("display_reasoning_text", False)
+160             EventType.OnDecoratingResultEvent,
+166                     f"hook(on_decorating_result) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+177                         "hook(on_decorating_result) -> "
+289             show_reasoning = self.show_reasoning
+291                 show_reasoning = bool(enable_reasoning)
+295                 and show_reasoning
+296                 and event.get_extra("_llm_reasoning_content")
+298                 # inject reasoning content to chain
+299                 reasoning_content = str(event.get_extra("_llm_reasoning_content"))
+

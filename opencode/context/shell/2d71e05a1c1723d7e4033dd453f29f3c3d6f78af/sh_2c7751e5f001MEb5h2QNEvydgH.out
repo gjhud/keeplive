@@ -1,0 +1,15 @@
+FILE C:\Users\Administrator\Documents\默认项目\data\cmd_config.json
+   display_reasoning_text = False
+   buffer_intermediate_messages = False
+   streaming_response = False
+   show_tool_use_status = False
+   show_tool_call_result = False
+   max_context_tokens = None
+  provider: {'id': 'openai-responses_1/sensenova-6.8-flash-lite', 'model': 'sensenova-6.8-flash-lite', 'max_context_tokens': 128000, 'custom_extra_body': {}, 'rate_limit_retries': 3, 'rate_limit_retry_delay': 20, 'timeout': None, 'max_tokens': None}
+FILE C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+   display_reasoning_text = True
+   buffer_intermediate_messages = False
+   streaming_response = False
+   show_tool_use_status = True
+   show_tool_call_result = True
+   max_context_tokens = None

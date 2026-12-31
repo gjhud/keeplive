@@ -1,0 +1,18 @@
+==== sample_cards.jpg time 2.44 ok True err None match True
+code: %%53|5ucCbn;bObjcA6Ldi5Wct;d7dd6Q7qcEd4;cy
+expected: %%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy
+main/ally: USA Japan
+hq: {'source': 'placeholder_color', 'faction': 'USA', 'color_distance': 15.56}
+warnings: ['图中 两栖进攻、死神降�?存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?]
+==== external_layout_a.jpg time 2.28 ok True err None match True
+code: %%53|5ucCbn;6L5WbObjdicAct;d4cEd76Qdd7q;cy
+expected: %%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy
+main/ally: USA Japan
+hq: {'source': 'placeholder_color', 'faction': 'USA', 'color_distance': 1.0}
+warnings: ['图中 两栖进攻、死神降�?存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?]
+==== external_layout_b.jpg time 1.98 ok True err None match True
+code: %%53|Ah5ucCbn;6L5WbOd4bjdicAct;cEd76Qdd7q;cy
+expected: %%53|cCbn5uAh;bObjcAdictd46L5W;d7ddcE7q6Q;cy
+main/ally: USA Japan
+hq: {'source': 'inferred', 'faction': 'USA'}
+warnings: ['已按 4×10 版式忽略右下角随机图片格（不计入 39 张卡牌）', '图中 两栖进攻、死神降�?存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?, '未检测到明确 HQ，按精英卡所属阵营推断主国为美国']

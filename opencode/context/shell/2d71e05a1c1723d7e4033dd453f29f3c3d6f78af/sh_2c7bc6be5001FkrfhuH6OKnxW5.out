@@ -1,0 +1,24 @@
+ART_RECENT_TTL = 180.0
+767: def _empty_failure(code: str, message: str, **extra: Any) -> dict[str, Any]:
+770: "error_code": code,
+922: return _empty_failure(
+935: return _empty_failure(
+968: return _empty_failure(
+1007: return _empty_failure(
+1021: return _empty_failure(
+1041: return _empty_failure(
+1295: if result.get("ok") or result.get("error_code") in {"UNRESOLVED_TILES", "INCOMPLETE_DECK"}:
+1393: return _empty_failure(
+1401: return _empty_failure(
+1402: "NO_TEMPLATE",
+1413: if fast is not None and fast.get("error_code") == "UNRESOLVED_TILES":
+1423: if generic.get("error_code") == "UNRESOLVED_TILES":
+1426: generic = _empty_failure(
+1436: elif generic.get("error_code") == "INVALID_DECK" and generic.get("_vision_plan") == "full":
+1440: return _empty_failure(
+1778: return _empty_failure(
+1797: return _empty_failure(
+1807: return _empty_failure(
+1877: failure = _empty_failure(
+1901: failure = _empty_failure(
+1921: return _empty_failure("INVALID_IMAGE", f"Õº∆¨Œﬁ∑®∂¡»°£∫{exc}")

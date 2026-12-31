@@ -1,0 +1,17 @@
+1416: @filter.event_message_type(
+1645: def _remember_art_image(self, event: AstrMessageEvent, local_path: str) -> None:
+1803: @filter.event_message_type(
+1806: async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
+1846: self._remember_art_image(event, local_path)
+1865: @filter.event_message_type(
+1875: @filter.event_message_type(
+1950: @filter.event_message_type(
+2862: @filter.event_message_type(
+2870: @filter.event_message_type(
+2880: @filter.event_message_type(
+2981: @filter.event_message_type(
+3006: @filter.event_message_type(
+3103: @filter.event_message_type(
+3134: @filter.event_message_type(
+3194: @filter.event_message_type(
+3970: @filter.event_message_type(

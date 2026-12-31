@@ -1,0 +1,201 @@
+===== 195 235
+195         "如果任务尚未完成，请基于已返回的工具结果继续推进：继续调用合适的工具，"
+196         "或给出下一步的实质结果。\n"
+197         "如果任务已经完成，请给出清晰的最终答复，并在最后一行单独输出：任务已完成。\n"
+198         "不要输出空白内容，不要重复无意义的工具调用。"
+199     )
+200 
+201     def _get_persona_custom_error_message(self) -> str | None:
+202         """Read persona-level custom error message from event extras when available."""
+203         event = getattr(self.run_context.context, "event", None)
+204         return extract_persona_custom_error_message_from_event(event)
+205 
+206     async def _complete_with_assistant_response(self, llm_resp: LLMResponse) -> None:
+207         """Finalize the current step as a plain assistant response with no tool calls."""
+208         self.final_llm_resp = llm_resp
+209         self._transition_state(AgentState.DONE)
+210         self.stats.end_time = time.time()
+211 
+212         parts = []
+213         if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+214             parts.append(
+215                 ThinkPart(
+216                     think=llm_resp.reasoning_content or "",
+217                     encrypted=llm_resp.reasoning_signature,
+218                 )
+219             )
+220         if llm_resp.completion_text:
+221             parts.append(TextPart(text=llm_resp.completion_text))
+222         if len(parts) == 0:
+223             logger.warning("LLM returned empty assistant message with no tool calls.")
+224         self.run_context.messages.append(Message(role="assistant", content=parts))
+225 
+226         try:
+227             await self.agent_hooks.on_agent_done(self.run_context, llm_resp)
+228         except Exception as e:
+229             logger.error(f"Error in on_agent_done hook: {e}", exc_info=True)
+230         self._resolve_unconsumed_follow_ups()
+231 
+232     @override
+233     async def reset(
+234         self,
+235         provider: Provider,
+===== 950 1070
+950             )
+951             return
+952 
+953         if not llm_resp.tools_call_name:
+954             if (
+955                 self._should_retry_after_empty_tool_result(llm_resp)
+956                 and self._empty_after_tool_retries < self.TOOL_RESULT_CONTINUATION_MAX_RETRIES
+957             ):
+958                 self._empty_after_tool_retries += 1
+959                 logger.warning(
+960                     "Tool results were returned but model produced no meaningful output; "
+961                     f"triggering continuation retry {self._empty_after_tool_retries}/{self.TOOL_RESULT_CONTINUATION_MAX_RETRIES}."
+962                 )
+963                 # Keep the empty assistant turn for traceability, then ask model to continue.
+964                 parts = []
+965                 if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+966                     parts.append(
+967                         ThinkPart(
+968                             think=llm_resp.reasoning_content or "",
+969                             encrypted=llm_resp.reasoning_signature,
+970                         )
+971                     )
+972                 if llm_resp.completion_text:
+973                     parts.append(TextPart(text=llm_resp.completion_text))
+974                 # Only echo the assistant turn when it carries content; an empty
+975                 # assistant message can be rejected by some providers.
+976                 if parts:
+977                     self.run_context.messages.append(
+978                         Message(role="assistant", content=parts)
+979                     )
+980                 self.run_context.messages.append(
+981                     Message(
+982                         role="user",
+983                         content=[TextPart(text=self.TOOL_RESULT_CONTINUATION_PROMPT)],
+984                     )
+985                 )
+986                 # Keep RUNNING state; step_until_done() will call step() again.
+987                 return
+988             self._last_tool_round_had_result = False
+989             self._empty_after_tool_retries = 0
+990             await self._complete_with_assistant_response(llm_resp)
+991         else:
+992             # Model produced tool calls; this is meaningful progress.
+993             self._empty_after_tool_retries = 0
+994             self._run_used_tools = True
+995 
+996         if llm_resp.reasoning_content:
+997             yield AgentResponse(
+998                 type="llm_result",
+999                 data=AgentResponseData(
+1000                     chain=MessageChain(type="reasoning").message(
+1001                         llm_resp.reasoning_content,
+1002                     ),
+1003                 ),
+1004             )
+1005         if llm_resp.result_chain:
+1006             yield AgentResponse(
+1007                 type="llm_result",
+1008                 data=AgentResponseData(chain=llm_resp.result_chain),
+1009             )
+1010         elif llm_resp.completion_text:
+1011             yield AgentResponse(
+1012                 type="llm_result",
+1013                 data=AgentResponseData(
+1014                     chain=MessageChain().message(llm_resp.completion_text),
+1015                 ),
+1016             )
+1017 
+1018         # 如果有工具调用，还需处理工具调用
+1019         if llm_resp.tools_call_name:
+1020             if self.tool_schema_mode == "skills_like":
+1021                 requery_resp, _ = await self._resolve_tool_exec(llm_resp)
+1022                 if self._is_stop_requested():
+1023                     yield await self._finalize_aborted_step()
+1024                     return
+1025                 if not requery_resp.tools_call_name:
+1026                     llm_resp = requery_resp
+1027                     logger.warning(
+1028                         "skills_like tool re-query returned no tool calls; fallback to assistant response."
+1029                     )
+1030                     if llm_resp.reasoning_content:
+1031                         yield AgentResponse(
+1032                             type="llm_result",
+1033                             data=AgentResponseData(
+1034                                 chain=MessageChain(type="reasoning").message(
+1035                                     llm_resp.reasoning_content,
+1036                                 ),
+1037                             ),
+1038                         )
+1039                     if llm_resp.result_chain:
+1040                         yield AgentResponse(
+1041                             type="llm_result",
+1042                             data=AgentResponseData(chain=llm_resp.result_chain),
+1043                         )
+1044                     elif llm_resp.completion_text:
+1045                         yield AgentResponse(
+1046                             type="llm_result",
+1047                             data=AgentResponseData(
+1048                                 chain=MessageChain().message(llm_resp.completion_text),
+1049                             ),
+1050                         )
+1051 
+1052                     await self._complete_with_assistant_response(llm_resp)
+1053                     # Re-query uses text_chat(), so its reply has no stream chunks.
+1054                     # Supply them after hooks without changing llm_result ordering.
+1055                     if self.streaming:
+1056                         if llm_resp.reasoning_content:
+1057                             yield AgentResponse(
+1058                                 type="streaming_delta",
+1059                                 data=AgentResponseData(
+1060                                     chain=MessageChain(type="reasoning").message(
+1061                                         llm_resp.reasoning_content,
+1062                                     ),
+1063                                 ),
+1064                             )
+1065                         chain = llm_resp.result_chain
+1066                         if not chain and llm_resp.completion_text:
+1067                             chain = MessageChain().message(llm_resp.completion_text)
+1068                         if chain:
+1069                             yield AgentResponse(
+1070                                 type="streaming_delta",
+===== 1135 1170
+1135                 if used_steps >= max_steps and 100 not in self._step_budget_notified:
+1136                     self._step_budget_notified.add(100)
+1137                     notices.append(self.MAX_STEPS_REACHED_PROMPT)
+1138                 if notices:
+1139                     # Annotate only this round's final result, preserving tool-call IDs.
+1140                     notice = "\n\n" + "\n".join(notices)
+1141                     last_result = tool_call_result_blocks[-1]
+1142                     if isinstance(last_result.content, str):
+1143                         last_result.content += notice
+1144                     else:
+1145                         last_result.content = [
+1146                             *(last_result.content or []),
+1147                             TextPart(text=notice),
+1148                         ]
+1149 
+1150             # 将结果添加到上下文中
+1151             parts = []
+1152             if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+1153                 parts.append(
+1154                     ThinkPart(
+1155                         think=llm_resp.reasoning_content or "",
+1156                         encrypted=llm_resp.reasoning_signature,
+1157                     )
+1158                 )
+1159             if llm_resp.completion_text:
+1160                 parts.append(TextPart(text=llm_resp.completion_text))
+1161             if len(parts) == 0:
+1162                 parts = None
+1163             tool_calls_result = ToolCallsResult(
+1164                 tool_calls_info=AssistantMessageSegment(
+1165                     tool_calls=llm_resp.to_openai_tool_calls_model(),
+1166                     content=parts,
+1167                 ),
+1168                 tool_calls_result=tool_call_result_blocks,
+1169             )
+1170             # record the assistant message with tool calls

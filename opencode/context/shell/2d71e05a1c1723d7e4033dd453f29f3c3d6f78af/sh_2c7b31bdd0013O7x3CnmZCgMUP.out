@@ -1,0 +1,6 @@
+[00:05:54.085] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[00:05:54.095] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[00:05:54.095] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+band1 A-B 0.27199 q-A 0.95176 q-B 0.23481 margin 0.71695 lowres margin 0.70485
+band2 A-B 0.74586 q-A 0.96999 q-B 0.72464 margin 0.24535 lowres margin 0.24171
+band3 A-B 0.33011 q-A 0.93205 q-B 0.29367 margin 0.63838 lowres margin 0.59565

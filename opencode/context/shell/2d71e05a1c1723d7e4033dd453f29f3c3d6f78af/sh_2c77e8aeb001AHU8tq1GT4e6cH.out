@@ -1,0 +1,115 @@
+===== 206 246
+206     async def _complete_with_assistant_response(self, llm_resp: LLMResponse) -> None:
+207         """Finalize the current step as a plain assistant response with no tool calls."""
+208         self.final_llm_resp = llm_resp
+209         self._transition_state(AgentState.DONE)
+210         self.stats.end_time = time.time()
+211 
+212         parts = []
+213         if llm_resp.reasoning_content is not None or llm_resp.reasoning_signature:
+214             parts.append(
+215                 ThinkPart(
+216                     think=llm_resp.reasoning_content or "",
+217                     encrypted=llm_resp.reasoning_signature,
+218                 )
+219             )
+220         if llm_resp.completion_text:
+221             parts.append(TextPart(text=llm_resp.completion_text))
+222         if len(parts) == 0:
+223             logger.warning("LLM returned empty assistant message with no tool calls.")
+224         self.run_context.messages.append(Message(role="assistant", content=parts))
+225 
+226         try:
+227             await self.agent_hooks.on_agent_done(self.run_context, llm_resp)
+228         except Exception as e:
+229             logger.error(f"Error in on_agent_done hook: {e}", exc_info=True)
+230         self._resolve_unconsumed_follow_ups()
+231 
+232     @override
+233     async def reset(
+234         self,
+235         provider: Provider,
+236         request: ProviderRequest,
+237         run_context: ContextWrapper[TContext],
+238         tool_executor: BaseFunctionToolExecutor[TContext],
+239         agent_hooks: BaseAgentRunHooks[TContext],
+240         streaming: bool = False,
+241         # enforce max turns, will discard older turns when exceeded BEFORE compression
+242         # -1 means no limit
+243         enforce_max_turns: int = -1,
+244         # llm compressor
+245         llm_compress_instruction: str | None = None,
+246         llm_compress_keep_recent_ratio: float = 0.15,
+===== 1640 1710
+1640                 # and we will retry once with a stronger instruction that explicitly requires the LLM to either call the tool or give an explanation.
+1641                 if (
+1642                     not llm_resp.tools_call_name
+1643                     and not self._has_meaningful_assistant_reply(llm_resp)
+1644                 ):
+1645                     logger.warning(
+1646                         "skills_like tool re-query returned no tool calls and no explanation; retrying with stronger instruction."
+1647                     )
+1648                     repair_contexts = self._build_tool_requery_context(
+1649                         tool_names,
+1650                         extra_instruction=self.SKILLS_LIKE_REQUERY_REPAIR_INSTRUCTION,
+1651                     )
+1652                     repair_resp = await self._await_or_stop(
+1653                         self.provider.text_chat(
+1654                             contexts=self._sanitize_contexts_for_provider(
+1655                                 repair_contexts
+1656                             ),
+1657                             func_tool=param_subset,
+1658                             model=self.req.model,
+1659                             session_id=self.req.session_id,
+1660                             extra_user_content_parts=self.req.extra_user_content_parts,
+1661                             # tool_choice="required",
+1662                             abort_signal=self._abort_signal,
+1663                             request_max_retries=self.request_max_retries,
+1664                         )
+1665                     )
+1666                     if repair_resp:
+1667                         llm_resp = repair_resp
+1668                         self._sanitize_malformed_tool_calls(llm_resp)
+1669 
+1670         return llm_resp, subset
+1671 
+1672     def done(self) -> bool:
+1673         """检�?Agent 是否已完成工�?""
+1674         return self._state in (AgentState.DONE, AgentState.ERROR)
+1675 
+1676     def request_stop(self) -> None:
+1677         self._abort_signal.set()
+1678 
+1679     def _is_stop_requested(self) -> bool:
+1680         return self._abort_signal.is_set()
+1681 
+1682     def was_aborted(self) -> bool:
+1683         return self._aborted
+1684 
+1685     def get_final_llm_resp(self) -> LLMResponse | None:
+1686         return self.final_llm_resp
+1687 
+1688     async def _finalize_aborted_step(self) -> AgentResponse:
+1689         logger.info("Agent execution was requested to stop by user.")
+1690 
+1691         self.run_context.messages.extend(
+1692             [
+1693                 Message(
+1694                     role="user",
+1695                     content=[TextPart(text=self.USER_INTERRUPTION_REQUEST)],
+1696                 ),
+1697                 Message(
+1698                     role="assistant",
+1699                     content=[TextPart(text=self.USER_INTERRUPTION_MESSAGE)],
+1700                 ),
+1701             ]
+1702         )
+1703 
+1704         interrupted_resp = LLMResponse(
+1705             role="assistant",
+1706             completion_text=self.USER_INTERRUPTION_MESSAGE,
+1707         )
+1708         self.final_llm_resp = interrupted_resp
+1709         self._aborted = True
+1710         self._transition_state(AgentState.DONE)
+

@@ -1,0 +1,10 @@
+[23:51:29.754] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:51:29.769] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:51:29.795] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:51:29.802] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:51:29.822] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:51:29.846] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+err INCOMPLETE_DECK msg 只识别出 38/39 张卡牌，无法生成完整标准卡组码；请确认图片包含完�?39 张牌
+kinds Counter({'card': 38, 'ignored': 1})
+{'slot': 39, 'row': 3, 'col': 9, 'kind': 'ignored', 'hq': None, 'reason': '4×10 版式右下角为随机图片格，已忽�?, 'source': None}
+cards 38

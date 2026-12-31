@@ -1,0 +1,7 @@
+types Counter({'order': 724, 'infantry': 589, 'tank': 149, 'fighter': 148, 'bomber': 101, 'artillery': 57, 'countermeasure': 54, 'HQ': 6})
+HQ_Britain ['HQ_Britain', '英国总部', 'BRITISH HQ', 'Britain', 'HQ', 'Special', 0, 0, 0, 20]
+HQ_France ['HQ_France', '法国总部', 'FRENCH HQ', 'France', 'HQ', 'Special', 0, 0, 0, 20]
+HQ_Germany ['HQ_Germany', '德国总部', 'GERMAN HQ', 'Germany', 'HQ', 'Special', 0, 0, 0, 20]
+HQ_Japan ['HQ_Japan', '日本总部', 'JAPANESE HQ', 'Japan', 'HQ', 'Token', 0, 0, 0, 20]
+HQ_Soviet ['HQ_Soviet', '苏联总部', 'SOVIET HQ', 'Soviet', 'HQ', 'Special', 0, 0, 0, 20]
+HQ_USA ['HQ_USA', '美国总部', 'AMERICAN HQ', 'USA', 'HQ', 'Special', 0, 0, 0, 20]

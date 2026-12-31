@@ -1,0 +1,85 @@
+
+Name                        Length LastWriteTime      
+----                        ------ -------------      
+all_errors_and_5h.py          1973 2026/12/30 1:06:11 
+analyze_18.py                  768 2026/12/29 12:32:43
+analyze_bot_think.py          3061 2026/12/29 12:31:55
+analyze_db_429.py             2198 2026/12/30 1:04:29 
+anomaly_probe1.py             1274 2026/12/30 22:56:16
+anomaly_probe2.py             1886 2026/12/30 22:56:39
+anomaly_probe3.py             2389 2026/12/30 22:56:56
+anomaly_probe4.py             2816 2026/12/30 22:57:14
+anomaly_probe5.py             2271 2026/12/30 22:58:52
+anomaly_probe6.py             2844 2026/12/30 22:59:37
+astrbot_recent_timeline.py    2235 2026/12/30 11:18:39
+check_cron.py                 1183 2026/12/29 12:34:26
+check_cron_act.py             2221 2026/12/30 11:19:22
+check_now.py                  3854 2026/12/29 23:50:14
+check_now2.py                 5567 2026/12/29 23:51:12
+check_now3.py                 5090 2026/12/29 23:51:41
+check_now4.py                 4415 2026/12/29 23:52:10
+check_now5.py                 3251 2026/12/29 23:52:50
+cron_model.py                 1780 2026/12/29 12:38:03
+db_conv.py                    2128 2026/12/29 12:33:18
+db_conv_parse.py              2721 2026/12/29 12:33:34
+db_probe.py                   2324 2026/12/29 12:33:07
+export_leiting.py             2577 2026/12/29 12:35:30
+export_now.py                 6602 2026/12/29 23:55:53
+extract_think.py              1530 2026/12/29 12:32:32
+find_routing.py               2205 2026/12/29 12:39:40
+inspect_bot_send.py           2419 2026/12/29 12:31:31
+inspect_db_errors.py          1809 2026/12/30 1:04:54 
+inspect_huge.py               1957 2026/12/29 12:33:58
+inspect_leiting.py            2646 2026/12/29 12:31:02
+inspect_leiting2.py           1174 2026/12/29 12:31:11
+inspect_part2.py              2589 2026/12/29 12:32:05
+inspect_sends.py              1227 2026/12/29 12:32:14
+list_msgs.py                   800 2026/12/29 12:33:47
+model_resolve_check.py        2703 2026/12/29 12:39:28
+read_conv_ctx.py               931 2026/12/30 11:21:06
+read_conv_ctx2.py             1595 2026/12/30 11:21:12
+read_conv_ctx3.py             1553 2026/12/30 11:21:20
+read_conv_ctx4.py             2789 2026/12/30 11:21:39
+read_conv_ctx5.py              859 2026/12/30 11:21:57
+rolling_usage.py              3462 2026/12/30 1:05:47 
+scan_logs_429.py              1467 2026/12/30 1:04:29 
+scan_logs_429b.py             1743 2026/12/30 1:04:54 
+search_db_text.py             1423 2026/12/30 1:06:58 
+search_leiting.py             1976 2026/12/29 12:29:50
+smoke_model_retry.py          3377 2026/12/30 0:55:35 
+summarize_astrbot_active.py   4778 2026/12/30 11:18:18
+summarize_now.py              2308 2026/12/29 23:50:30
+which_model.py                3853 2026/12/29 12:37:45
+
+
+
+=== C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+provider type list len 0
+ top fallback_provider_ids = None
+ top fallback_provider_id = None
+  provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+  provider_settings.provider_pool = ['*']
+  provider_settings.websearch_provider = tavily
+  provider_settings.max_quoted_fallback_images = 20
+=== C:\Users\Administrator\Documents\默认项目\data\cmd_config.json
+provider type list len 13
+   openai-responses_1/sensenova-6.8-flash-lite True openai-responses_1 sensenova-6.8-flash-lite
+   openai-responses_1/sensenova-6.9-flash True openai-responses_1 sensenova-6.9-flash
+   openai-responses_1/glm-5.3 True openai-responses_1 glm-5.3
+   openai_embedding True None None
+   zhipu/glm-4.7-flash True zhipu glm-4.7-flash
+   zhipu/glm-4-flash-250414 True zhipu glm-4-flash-250414
+   zhipu/glm-z1-flash True zhipu glm-z1-flash
+   zhipu/glm-4.6v-flash True zhipu glm-4.6v-flash
+   zhipu/glm-4v-flash True zhipu glm-4v-flash
+   zhipu/glm-4.1v-thinking-flash True zhipu glm-4.1v-thinking-flash
+   openai-responses_1/sensenova-u1.6-lite True openai-responses_1 sensenova-u1.6-lite
+   9key/gpt-6.2-sol True 9key gpt-6.2-sol
+   1token/deepseek-v4.1-flash-1214 True 1token deepseek-v4.1-flash-1214
+ top fallback_provider_ids = None
+ top fallback_provider_id = None
+  provider_settings.default_image_caption_provider_id = openai-responses_1/sensenova-6.8-flash-lite
+  provider_settings.provider_pool = ['*']
+  provider_settings.websearch_provider = tavily
+  provider_settings.max_quoted_fallback_images = 20
+

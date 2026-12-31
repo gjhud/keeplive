@@ -1,0 +1,4 @@
+Ah ['327th_pathfinders_vet', '第 327 探路者步兵团', '327th PATHFINDERS', 'USA', 'infantry', 'Elite']
+mP ['327th_pathfinders', '第 327 探路者步兵团', '327th PATHFINDERS', 'USA', 'infantry', 'Elite']
+JP elite [('5C', ['desperate_measures', '亡命之计', 'DESPERATE MEASURES'], 'Japan', 'Elite'), ('5M', ['home_defense', '本土决战', 'HOME DEFENSE'], 'Japan', 'Elite'), ('5S', ['isolation', '孤立', 'ISOLATION'], 'Japan', 'Elite'), ('5U', ['last_rites', '最后的仪式', 'LAST RITES'], 'Japan', 'Elite'), ('5V', ['lightning_conquest', '闪电征服', 'LIGHTNING CONQUEST'], 'Japan', 'Elite'), ('5x', ['bombing_raid', '轰炸突袭', 'BOMBING RAID'], 'Japan', 'Elite')]
+DE elite [('2L', ['km_admiral_hipper', 'KM 希佩尔海军上将号', 'KM ADMIRAL HIPPER'], 'Germany', 'Elite'), ('2Q', ['km_bismarck', 'KM 俾斯麦号', 'KM BISMARCK'], 'Germany', 'Elite'), ('30', ['fast_heinz', '古德里安', 'FAST HEINZ'], 'Germany', 'Elite')]

@@ -1,0 +1,32 @@
+[00:04:50.442] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[00:04:50.442] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[00:04:50.464] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[00:04:50.464] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[00:04:50.481] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+iids Ah mP
+cos full 0.9815662503242493 cos art 0.9998199939727783
+327th_pathfinders_vet.webp 327th_pathfinders.webp
+sizes (400, 562) (400, 562)
+mad at142x200 4.280023574829102 max 110.0
+sha 1713d76137cc 8666b032ab02
+pairs full>=.98 47
+(0.99686, 'zU', 'zV', 'retribution_d', 'retribution_e')
+(0.9961, 'zR', 'zV', 'retribution', 'retribution_e')
+(0.99597, 'A0', 'A1', 'retribution_k', 'retribution_l')
+(0.99526, 'zX', 'zY', 'retribution_g', 'retribution_h')
+(0.99482, 'zT', 'zW', 'retribution_c', 'retribution_f')
+(0.99472, 'zS', 'zY', 'retribution_b', 'retribution_h')
+(0.9935, 'mv', 'Bo', 'bt7_1937', 'bt7_1937_vet')
+(0.99342, 'lU', 'Cp', '7_schtzen', '7_schtzen_vet')
+(0.99274, 'nu', 'Cq', '64_panzergrenadier', '64_panzergrenadier_vet')
+(0.99202, 'DC', 'DA', 'tropic_lightning', 'tropic_lightning_vet')
+(0.99187, 'lV', 'Cr', '50_infantry_regiment', '50_infantry_regiment_vet')
+(0.99094, 'rf', 'B8', 'matilda_mk_iv', 'matilda_mk_iv_vet')
+(0.99093, 'lY', 'Ct', '119_grenadier', '119_grenadier_vet')
+(0.99073, 'qU', 'Bi', '190th_guard_rifles', '190th_guard_rifles_vet')
+(0.9904, 'pr', 'Bm', '392nd_rifles', '392nd_rifles_vet')
+(0.98995, 'lX', 'Cs', '35_grenadier', '35_grenadier_vet')
+(0.98987, 'su', 'Ag', '22nd_marines', '22nd_marines_vet')
+(0.98986, '12', 'Ba', '22nd_guards_brigade', '22nd_guards_brigade_vet')
+(0.98961, 'kt', '2o', 'frappe', 'sortie')
+(0.9896, 'DG', 'DF', '7th_brigade', '7th_brigade_vet')

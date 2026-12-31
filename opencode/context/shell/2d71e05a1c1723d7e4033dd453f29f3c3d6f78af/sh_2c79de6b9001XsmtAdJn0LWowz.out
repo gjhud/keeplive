@@ -1,0 +1,15 @@
+defs 50 dups []
+1436                 if not name:
+1437                     raise ValueError("视觉模型没有返回卡牌名称")
+1438                 chosen = candidate
+1439                 break
+1440             except asyncio.TimeoutError:
+1441                 last_error = f"{candidate} 识别超时"
+1442             except Exception as exc:
+1443                 last_error = f"{candidate}：{exc}"
+1444         if not chosen:
+1445             return None, "", f"第 {tile.get('row', 0) + 1} 行第 {tile.get('col', 0) + 1} 列卡格视觉识别失败"
+1446             + (f"（{last_error}）" if last_error else ""), warnings
+1447         name = _pick_vision_name(fields)
+1448         import_id = map_card_name(name)
+1449         if not import_id:

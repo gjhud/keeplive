@@ -1,0 +1,50 @@
+[23:37:39.032] [Core] [INFO] [bilikards.main:36]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=192331
+[23:37:39.064] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[23:37:39.081] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[23:37:39.096] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[23:37:39.096] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[23:37:39.123] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[23:37:39.129] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[23:37:39.149] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[23:37:39.165] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[23:37:39.182] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[23:37:39.194] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[23:37:39.212] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[23:37:39.233] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[23:37:39.242] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[23:37:39.259] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[23:37:39.279] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[23:37:39.291] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[23:37:39.308] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[23:37:39.323] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[23:37:39.334] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[23:37:39.340] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[23:37:39.360] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[23:37:39.372] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[23:37:39.388] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[23:37:39.412] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[23:37:39.421] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[23:37:39.439] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[23:37:39.453] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[23:37:39.470] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[23:37:39.486] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[23:37:39.502] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[23:37:39.518] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:37:39.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:37:39.550] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:37:39.569] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:37:39.599] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:37:39.615] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:37:39.632] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+templates 1742 build 46.78
+bad 0 min top 4176.0908203125 min margin 700.72216796875 mean 4272.364182692308
+(4285.81005859375, 1715.22802734375, 'usace', 'bO', 'bO', True)
+(4285.62451171875, 1715.613037109375, 'usace', 'bO', 'bO', True)
+(4319.21240234375, 1248.9296875, 'awoken_giant', 'bj', 'bj', True)
+(4319.01416015625, 1247.80224609375, 'awoken_giant', 'bj', 'bj', True)
+(4304.3662109375, 1035.4892578125, '463rd_battalion', 'cA', 'cA', True)
+(4304.6064453125, 1035.2021484375, '463rd_battalion', 'cA', 'cA', True)
+(4265.083984375, 1002.60009765625, 'm8_greyhound', 'd7', 'd7', True)
+(4265.24755859375, 1002.989013671875, 'm8_greyhound', 'd7', 'd7', True)
+lowest [(4176.0908203125, 1544.22705078125, 't19_howitzer', 'di', 'di', True), (4176.306640625, 1545.1708984375, 't19_howitzer', 'di', 'di', True), (4233.56884765625, 1355.98193359375, 'akita_regiment', '6L', '6L', True), (4233.62255859375, 1356.830322265625, 'akita_regiment', '6L', '6L', True), (4242.904296875, 1429.626953125, '75mm_pack_howitzer', 'cC', 'cC', True)]
+hq corner (71, 177, 115) (46, 191, 100) (0, 55, 23) target (34, 197, 94)

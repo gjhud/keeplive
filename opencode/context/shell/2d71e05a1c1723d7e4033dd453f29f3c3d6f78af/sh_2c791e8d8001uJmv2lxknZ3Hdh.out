@@ -1,0 +1,98 @@
+
+Name                                        Length LastWriteTime      
+----                                        ------ -------------      
+.git                                               2026/12/26 12:00:34
+assets                                             2026/12/13 18:33:39
+backups                                            2026/12/22 16:39:36
+data                                               2026/12/20 0:48:14 
+diag_out                                           2026/12/20 19:35:43
+fonts                                              2026/11/28 19:50:49
+tests                                              2026/12/23 11:19:02
+tools                                              2026/11/26 15:46:17
+update_log                                         2026/11/26 15:46:17
+views                                              2026/11/28 19:26:49
+__pycache__                                        2026/12/30 0:57:18 
+.gitignore                                  76     2026/11/26 15:46:17
+art_search_standalone.py                    2647   2026/12/23 13:59:55
+backup_purge_manifest_20261226.txt          5303   2026/12/26 9:13:01 
+bili_fetch.py                               5402   2026/11/26 15:46:17
+card_adversarial_search.py                  42152  2026/12/23 8:59:02 
+card_art_source.py                          2888   2026/12/22 0:58:17 
+card_crop.py                                22756  2026/11/28 14:56:19
+card_template.py                            45491  2026/12/18 16:12:18
+CHANGELOG.md                                39209  2026/12/28 20:17:39
+CHANGELOG_return.txt                        942    2026/12/14 9:23:07 
+data_paths.py                               4308   2026/12/16 8:00:44 
+deck_cards.json                             328010 2026/12/18 9:29:15 
+deck_cards.json.bak.zouaves_20261214_085925 441887 2026/12/9 9:33:41  
+deck_code.py                                18468  2026/12/13 14:40:45
+deck_image.py                               49113  2026/12/18 22:09:55
+deck_image.py.bak_deckimg_20261215          43192  2026/12/13 18:33:48
+deck_image.py.bak_workspace_20261215        43192  2026/12/13 18:33:48
+diy_card.py                                 11219  2026/12/7 14:22:49 
+dynamic_docx.py                             6326   2026/12/25 7:38:40 
+dynamic_fetch.py                            37443  2026/12/25 1:33:58 
+dynamic_render.py                           4706   2026/11/26 15:46:17
+help.txt                                    12057  2026/11/28 23:39:57
+main.py                                     192331 2026/12/28 20:42:22
+main.py.bak_deckimg_20261215                130844 2026/12/14 9:24:59 
+manual_deck.py                              65426  2026/12/26 9:00:44 
+media_cache.py                              12888  2026/12/25 1:36:33 
+metadata.yaml                               625    2026/11/28 23:10:39
+opus_detail_parse.py                        4311   2026/12/25 7:47:03 
+README.md                                   34541  2026/11/30 14:48:09
+rebuild_art_cache.py                        3728   2026/12/22 1:03:07 
+rebuild_cache.py                            978    2026/12/20 16:19:55
+requirements.txt                            36     2026/11/26 15:46:17
+test_adversarial.py                         6850   2026/12/22 8:06:51 
+UPDATE_LOG_20261221.txt                     5509   2026/12/21 1:34:54 
+UPDATE_LOG_search_negate_20261226.txt       7754   2026/12/26 9:01:46 
+web_api.py                                  45073  2026/12/7 14:25:39 
+_conf_schema.json                           1826   2026/12/25 1:43:58 
+__init__.py                                 41     2026/11/26 15:46:17
+更新日志_20261225.md                            6857   2026/12/25 7:48:21 
+
+
+
+
+FullName                                                                                                       Length
+--------                                                                                                       ------
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\backups\pre_altart_filter_20261222\manual_deck.py  59942
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\backups\manual_deck_id_filter_subtype.py           59852
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\backups\manual_deck_subtype_search.py              58877
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\fonts\font_profile.json                             1075
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests\test_deck_code.py                             2510
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tests\test_vision_candidates.py                     2842
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tools\monitor_dynamics.py                           4731
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\tools\sync_deck_cards.py                            8372
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\art_search_standalone.py                            2647
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\bili_fetch.py                                       5402
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_adversarial_search.py                         42152
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_art_source.py                                  2888
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_crop.py                                       22756
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\card_template.py                                   45491
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\CHANGELOG.md                                       39209
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\data_paths.py                                       4308
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_cards.json                                   328010
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_code.py                                       18468
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\deck_image.py                                      49113
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\diy_card.py                                        11219
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\dynamic_docx.py                                     6326
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\dynamic_fetch.py                                   37443
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\dynamic_render.py                                   4706
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py                                           192331
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\manual_deck.py                                     65426
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\media_cache.py                                     12888
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\metadata.yaml                                        625
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\opus_detail_parse.py                                4311
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\README.md                                          34541
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\rebuild_art_cache.py                                3728
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\rebuild_cache.py                                     978
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\test_adversarial.py                                 6850
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\web_api.py                                         45073
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\_conf_schema.json                                   1826
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\__init__.py                                           41
+C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\更新日志_20261225.md                                    6857
+
+
+

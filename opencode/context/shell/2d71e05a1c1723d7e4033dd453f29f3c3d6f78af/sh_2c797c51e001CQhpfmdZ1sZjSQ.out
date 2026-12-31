@@ -1,0 +1,23 @@
+499 MANUAL_SEARCH_ALIASES = {"s", "ks", "search", "find", "搜索", "查卡"}
+500 MANUAL_ALIAS_ALIASES = {"alias", "aliases", "别名"}
+501 MANUAL_IMPORT_ALIASES = {"import", "cardupdate", "导入卡牌", "更新卡牌"}
+502 MANUAL_UPDATE_ALIASES = {"update", "更新"}
+503 MANUAL_SETID_ALIASES = {"setid", "id", "permanentid", "永久id", "设置id", "设id"}
+504 MANUAL_FIX_ALIASES = {"fix", "correct", "修正", "修改", "改卡", "纠错"}
+505 MANUAL_DECK_ADD_ALIASES = {"add", "加卡", "加入卡组", "卡组加"}
+506 MANUAL_DECK_REMOVE_ALIASES = {"del", "delete", "remove", "删卡", "移除卡", "卡组删"}
+507 MANUAL_DECK_LIST_ALIASES = {"list", "ls", "卡组列表", "查看卡组", "卡组详情"}
+508 MANUAL_DECK_CLEAR_ALIASES = {"clear", "清空", "清空卡组"}
+509 MANUAL_DECK_SHOW_ALIASES = {"show", "render", "卡组图", "生成卡组图"}
+510 MANUAL_DECK_MAIN_ALIASES = {"setmain", "主国", "设置主国"}
+511 MANUAL_DECK_ALLY_ALIASES = {"setally", "盟国", "设置盟国"}
+512 MANUAL_DIY_ALIASES = {"diy", "diycard", "diykards", "自制卡", "diy卡"}
+513 MANUAL_CONFIRM_ALIASES = {"confirm", "确认导入", "同意导入"}
+514 MANUAL_CANCEL_ALIASES = {"cancel", "取消导入"}
+515 MANUAL_REVIEW_ALIASES = {"review", "reviews", "审核", "待审", "审核列表"}
+516 MANUAL_APPROVE_ALIASES = {"approve", "批准", "通过", "审核通过"}
+517 MANUAL_REJECT_ALIASES = {"reject", "驳回", "审核驳回"}
+518 MANUAL_BUG_ALIASES = {"bug", "反馈", "bug反馈", "问题反馈"}
+519 MANUAL_ART_SEARCH_ALIASES = {"art", "识图", "认卡", "卡图识别", "猜卡"}
+3908     @llm_tool(name="kards_deck_parse")
+3909     async def tool_deck_parse(self, event: AstrMessageEvent, code: str):

@@ -1,0 +1,60 @@
+19 from . import card_crop, data_paths, deck_code, deck_image, diy_card, manual_deck
+26 # configured vision provider through the plugin context.
+36 # Kept empty on purpose: `_vision_candidates()` appends every image-capable
+38 # available vision models act as fallbacks and a newly added provider is picked
+45 VISION_TIMEOUT = 75
+61 async def get_catalog():
+97 async def get_aliases():
+119 async def add_alias():
+138 async def fix_card():
+156 async def remove_alias():
+175 async def import_cards():
+207 async def get_deck():
+213 async def add_card():
+227 async def remove_card():
+238 async def set_factions():
+259 async def clear_deck():
+268 async def render_deck():
+273         cards_path, info_path = await deck_image.render_deck_images(decoded)
+295 async def card_thumb():
+323     Search order matches the chat renderer ``deck_image._local_thumb``:
+346 async def card_image_data():
+356 def _normalize_image(raw: bytes) -> tuple[bytes, str]:
+386 def _decode_upload_image(data_url: object) -> tuple[bytes, str]:
+407     return _normalize_image(raw)
+410 def _vision_providers() -> list[dict]:
+433 async def get_vision_providers():
+435     configured = str(_plugin_config.get("vision_provider_id") or "").strip()
+436     providers = _vision_providers()
+471 def _normalize_keywords(values: object) -> list[str]:
+511 def _normalize_rarity(value: object) -> str:
+525 def _vision_prompt() -> str:
+572 def _vision_candidates(preferred: object = "") -> list[str]:
+583         for item in _vision_providers()
+595     add(_plugin_config.get("vision_provider_id"))
+604 async def _recognize_with_provider(chosen: str, image_url: str) -> tuple[dict, str]:
+605     """Ask one vision provider to read a card image.
+620         _context.llm_generate(
+622             prompt=_vision_prompt(),
+625         timeout=VISION_TIMEOUT,
+643 async def _recognize_one_card(
+655         provider: Optional vision provider id.
+668     candidates = _vision_candidates(provider)
+672             "或在本插件配置里填写 vision_provider_id"
+703             "视觉模型识别失败，请稍后重试或更�?vision_provider_id"
+867 async def recognize_card(
+877         provider: Optional vision provider id; falls back to plugin config.
+899             image_bytes, _ = _normalize_image(bytes(image))
+901             image_bytes, _ = _decode_upload_image(image)
+914             reference_image_path=reference_card_path,
+924     # 手动裁剪卡图（使用与 crop_card_images 相同的逻辑�?
+986 async def import_card_image():
+987     """Read a card image with the vision model and merge it into the table."""
+1096 async def diy_load():
+1107 async def diy_render():
+1124 async def diy_save():
+1143 async def diy_list():
+1162         import_card_image,
+1167         "manual/vision/providers",
+1168         get_vision_providers,
+1179     ("manual/card-image", card_image_data, ["GET"], "手动卡组：单卡预览图"),

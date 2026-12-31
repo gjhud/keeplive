@@ -1,0 +1,25 @@
+log lines now: 12340
+12326 [23:11:09.956] [Core] [INFO] [services.plugin_service:1713]: Installing uploaded plugin output_guard.zip
+12327 [23:11:10.568] [Core] [INFO] [star.updater:495]: Extracting archive: C:\Users\Administrator\Documents\默认项目\data\temp\plugin_upload_output_guard.zip
+12330 [23:11:10.906] [Core] [INFO] [star.star_manager:1131]: Loading plugin output_guard ...
+12331 [23:11:11.175] [Core] [INFO] [output_guard.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response）
+12332 [23:11:11.210] [Core] [INFO] [star.star_manager:1215]: Plugin output_guard (1.0.0) by OpenCode: 在 OpenAI Responses 适配层检测高重复文本以及 incomplete / max_output_tokens 截断。
+12336 [23:11:11.620] [Core] [INFO] [star.base:44]: Plugin output_guard log level: INFO.
+12337 [23:11:11.620] [output_guard] [INFO] [output_guard.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response）
+12338 [23:11:11.620] [output_guard] [INFO] [output_guard.main:212]: [output_guard] 插件已加载：不修改 display_reasoning_text 与 buffer_intermediate_messages
+12340 [23:11:12.203] [Core] [INFO] [services.plugin_service:1733]: Installed plugin output_guard.zip successfully.
+
+Name          Length LastWriteTime      
+----          ------ -------------      
+__pycache__          2026/12/30 23:11:11
+main.py       8197   2026/12/30 23:11:10
+metadata.yaml 634    2026/12/30 23:11:10
+__init__.py   43     2026/12/30 23:11:10
+
+
+
+LocalPort  State OwningProcess
+---------  ----- -------------
+     6185 Listen          3472
+
+

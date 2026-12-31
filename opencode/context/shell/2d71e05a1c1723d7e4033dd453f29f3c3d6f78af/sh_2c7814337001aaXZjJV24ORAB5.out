@@ -1,0 +1,5 @@
+log lines before: 12325
+tail: [23:11:01.859] [Core] [INFO] [runners.tool_loop_agent_runner:1310]: 使用工具：astrbot_shell_session，参数：{'action': 'poll', 'session_id': 'sh_3c67d2a49ff441dc', 'yield
+URL http://127.0.0.1:6185/api/v1/plugins/install/upload STATUS 200
+{"status":"ok","message":"安装成功�?,"data":{"repo":null,"readme":null,"name":"output_guard"}}
+

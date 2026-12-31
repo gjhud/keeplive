@@ -1,0 +1,21 @@
+===== C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\process_stage\method\agent_sub_stages\internal.py
+109         self.show_reasoning = settings.get("display_reasoning_text", False)
+179             show_reasoning = self.show_reasoning
+180             if (enable_reasoning := event.get_extra("enable_reasoning")) is not None:
+181                 show_reasoning = bool(enable_reasoning)
+374                                     show_reasoning=show_reasoning,
+405                                     show_reasoning=show_reasoning,
+436                             show_reasoning=show_reasoning,
+===== C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\pipeline\result_decorate\stage.py
+102         self.show_reasoning = provider_cfg.get("display_reasoning_text", False)
+289             show_reasoning = self.show_reasoning
+290             if (enable_reasoning := event.get_extra("enable_reasoning")) is not None:
+291                 show_reasoning = bool(enable_reasoning)
+295                 and show_reasoning
+296                 and event.get_extra("_llm_reasoning_content")
+298                 # inject reasoning content to chain
+299                 reasoning_content = str(event.get_extra("_llm_reasoning_content"))
+305                                 "type": "lark_collapsible_panel_reasoning",
+306                                 "title": "💭 Thinking",
+308                                 "content": reasoning_content,
+314                         0, Plain(f"🤔 思�? {reasoning_content}\n\n────\n")

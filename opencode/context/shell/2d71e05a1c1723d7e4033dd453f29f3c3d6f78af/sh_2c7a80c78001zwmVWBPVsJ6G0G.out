@@ -1,0 +1,12 @@
+[23:54:01.438] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:54:01.459] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+crop (141, 199) box (84.03750000000001, 129.6875, 227.21250000000003, 330.9625)
+{'card_id': '327th_pathfinders_vet', 'import_id': 'Ah', 'score': 0.9745751023292542}
+{'card_id': '327th_pathfinders', 'import_id': 'mP', 'score': 0.9607426524162292}
+{'card_id': 'osaka_regiment', 'import_id': '75', 'score': 0.6790866255760193}
+{'card_id': '152mm_howitzer_gun', 'import_id': 'iV', 'score': 0.6700884103775024}
+{'card_id': '2nd_marines_battalion', 'import_id': 'iX', 'score': 0.664926290512085}
+full crop
+{'card_id': '327th_pathfinders_vet', 'import_id': 'Ah', 'score': 0.9937990307807922}
+{'card_id': '327th_pathfinders', 'import_id': 'mP', 'score': 0.993669867515564}
+{'card_id': 'osaka_regiment', 'import_id': '75', 'score': 0.6704009771347046}

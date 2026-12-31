@@ -1,0 +1,14 @@
+[00:05:25.262] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[00:05:25.276] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[00:05:25.283] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+synthetic fit scores
+{'card_id': '327th_pathfinders_vet', 'import_id': 'Ah', 'score': 0.978169322013855}
+{'card_id': '327th_pathfinders', 'import_id': 'mP', 'score': 0.9779298305511475}
+{'card_id': 'osaka_regiment', 'import_id': '75', 'score': 0.6736001968383789}
+{'card_id': '152mm_howitzer_gun', 'import_id': 'iV', 'score': 0.6663997769355774}
+{'card_id': '2nd_marines_battalion', 'import_id': 'iX', 'score': 0.660088837146759}
+margin 0.00023949146270751953
+total diff 4.2899528
+rows bands (10): [1.76, 1.56, 1.81, 2.03, 2.18, 1.96, 1.99, 1.8, 22.31, 5.49]
+cols bands (10): [2.37, 4.88, 3.45, 4.84, 5.52, 6.08, 4.94, 4.18, 4.07, 2.61]
+top diff points [(55, 161, 98.0), (66, 164, 99.7), (66, 162, 100.0), (55, 163, 101.0), (72, 181, 102.0), (55, 160, 102.3), (57, 162, 103.7), (80, 160, 105.3)]

@@ -1,0 +1,16 @@
+api\plugins.py 856 @router.post("/plugins/reload")
+api\plugins.py 857 async def reload_plugin_by_id(
+api\plugins.py 960 @router.post("/plugins/failed/{plugin_id}/reload")
+api\plugins.py 961 async def reload_failed_plugin(
+api\plugins.py 1106 @router.post("/plugins/{plugin_id}/reload")
+api\plugins.py 1107 async def reload_plugin(
+api\plugins.py 1394 @legacy_router.post("/api/plugin/reload-failed")
+api\plugins.py 1395 async def dashboard_reload_failed_plugin(
+api\plugins.py 1407 @legacy_router.post("/api/plugin/reload")
+api\plugins.py 1408 async def dashboard_reload_plugin(
+services\config_service.py 2000 async def _reload_providers_for_source(self, source_id: str) -> None:
+services\config_service.py 2021 async def _reload_providers(self, providers: list[dict]) -> None:
+services\plugin_service.py 141 async def reload_failed_plugin(self, data: object) -> tuple[None, str]:
+services\plugin_service.py 154 async def reload_plugin(self, data: object) -> tuple[None, str]:
+services\t2i_service.py 24 async def reload_all_pipeline_schedulers(self) -> None:
+

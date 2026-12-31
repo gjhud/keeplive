@@ -1,0 +1,21 @@
+
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\builtin_stars\astrbot\main.py
+LineNumber : 41
+Line       :     @filter.event_message_type(filter.EventMessageType.ALL, priority=maxsize - 1)
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\builtin_stars\astrbot\main.py
+LineNumber : 138
+Line       :     @filter.event_message_type(
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\builtin_stars\astrbot\main.py
+LineNumber : 184
+Line       :     @filter.event_message_type(
+
+Path       : C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\register\star_handler.py
+LineNumber : 263
+Line       : def register_event_message_type(event_message_type: EventMessageType, **kwargs):
+
+
+
+

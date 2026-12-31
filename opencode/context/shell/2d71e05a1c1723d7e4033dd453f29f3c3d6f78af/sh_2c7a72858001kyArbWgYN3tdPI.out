@@ -1,0 +1,7 @@
+[23:53:03.904] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:53:03.928] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+box00 {'x': 84.03750000000001, 'y': 129.6875, 'w': 143.175, 'h': 201.275, 'cx': 155.625, 'cy': 230.325, 'area': 28115.731250000004, 'fill': 0.9756461975197968}
+{'kind': 'hq', 'import_id': None, 'score': None, 'hq': {'source': 'placeholder_color', 'faction': 'Germany', 'color_distance': 22.0}, 'reason': None}
+cands None
+hq final {'source': 'placeholder_color', 'faction': 'Germany', 'color_distance': 22.0}
+warnings ['已按 4×10 版式忽略右下角随机图片格（不计入 39 张卡牌）']

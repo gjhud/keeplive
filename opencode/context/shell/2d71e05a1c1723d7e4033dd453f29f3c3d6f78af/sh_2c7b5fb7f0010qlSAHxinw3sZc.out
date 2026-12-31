@@ -1,0 +1,22 @@
+==== sample_cards.jpg time 2.14 ok False err UNRESOLVED_TILES match None
+code: None
+expected: %%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy
+main/ally: None None
+hq: None
+warnings: ['图中 两栖进攻、死神降�?存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?]
+message: �?2 个卡格无法确定（已尝试本地卡图匹配）
+unresolved: [{'slot': 12, 'row': 2, 'col': 2, 'box': [170, 288, 290, 456], 'reason': '最佳候�?di 分数 0.859，余�?0.373，低于阈�?}, {'slot': 13, 'row': 2, 'col': 3, 'box': [290, 288, 410, 456], 'reason': '最佳候�?di 分数 0.859，余�?0.373，低于阈�?}]
+==== external_layout_a.jpg time 2.59 ok False err UNRESOLVED_TILES match None
+code: None
+expected: %%53|5ucCbn;5W6LctbjdicAbO;6Q7qcEd7ddd4;cy
+main/ally: None None
+hq: None
+warnings: ['图中检测到多个不同�?HQ 标记，已采用最先识别的德国', '图中 死神降临 存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?]
+message: �?5 个卡格无法确定（已尝试本地卡图匹配）
+unresolved: [{'slot': 4, 'row': 1, 'col': 4, 'box': [658, 160, 812, 376], 'reason': '最佳候�?5u 分数 0.840，余�?0.415，低于阈�?}, {'slot': 6, 'row': 1, 'col': 6, 'box': [1022, 160, 1176, 376], 'reason': '最佳候�?5W 分数 0.857，余�?0.378，低于阈�?}, {'slot': 8, 'row': 1, 'col': 8, 'box': [1386, 160, 1540, 376], 'reason': '最佳候�?5W 分数 0.857，余�?0.377，低于阈�?}, {'slot': 18, 'row': 3, 'col': 2, 'box': [294, 648, 448, 864], 'reason': '最佳候�?di 分数 0.814，余�?0.347，低于阈�?}, {'slot': 35, 'row': 5, 'col': 3, 'box': [476, 1136, 630, 1352], 'reason': '最佳候�?di 分数 0.814，余�?0.347，低于阈�?}]
+==== external_layout_b.jpg time 1.78 ok True err None match True
+code: %%53|Ah5ucCbn;6L5WbOd4bjdicAct;cEd76Qdd7q;cy
+expected: %%53|cCbn5uAh;bObjcAdictd46L5W;d7ddcE7q6Q;cy
+main/ally: USA Japan
+hq: {'source': 'inferred', 'faction': 'USA'}
+warnings: ['已按 4×10 版式忽略右下角随机图片格（不计入 39 张卡牌）', '图中 两栖进攻、死神降�?存在异画印版；异画与原型共用卡图/卡码，无法从卡面区分，已统一按原型卡码输出，请核�?, '未检测到明确 HQ，按精英卡所属阵营推断主国为美国']

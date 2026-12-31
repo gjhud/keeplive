@@ -1,0 +1,30 @@
+1860     @filter.event_message_type(
+1861         filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+1862     )
+1863     async def search_pick_card(self, event: AstrMessageEvent, *args, **kwargs):
+1864         """Send a single card image plus JSON when the user types `#第N个`."""
+1865         raw = str(getattr(event.message_obj, "message_str", "") or "").strip()
+1866         # Strip wake prefixes in any order: `#第1个`, `##第1个`, `/#第1个`.
+1867         while True:
+1868             stripped = False
+1869             for prefix in ("#", "／", "/"):
+1870                 if raw.startswith(prefix):
+1871                     raw = raw[len(prefix) :].strip()
+1872                     stripped = True
+1873             if not stripped:
+1874                 break
+1875         match = re.fullmatch(r"第\s*(\d+)\s*个", raw)
+1876         if not match:
+1877             return
+1878 
+1879         sender = str(event.get_sender_id())
+1880         state = _search_pages.get(sender)
+1881         if not state:
+1882             return
+1883         if time.time() > state.expires_at:
+1884             _search_pages.pop(sender, None)
+1885             yield event.plain_result("搜索结果已过期，请重新发送 kards s 关键词")
+1886             return
+1887         async for result in self._send_single_card(event, state, int(match.group(1))):
+1888             yield result
+1889 

@@ -1,0 +1,81 @@
+== big assistant messages across all conversations (len>=6000 chars) ==
+conv=d3617f2a user=4D11CEF91CC938C59FE5 msg=90 role=assistant part=text len=34436 lines=3305 top='执行'x700 tool_calls=False
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=22 role=assistant part=think len=9581 lines=60 top='Now I have a clear picture. Let me summa'x1 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=32 role=assistant part=think len=7859 lines=47 top='Now I have a fairly clear picture:'x1 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=34 role=assistant part=think len=18188 lines=69 top='Now the situation is completely clear:'x1 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=36 role=assistant part=think len=16884 lines=83 top='Now I have a complete picture. Let me su'x1 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=38 role=assistant part=think len=29345 lines=106 top='```'x4 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=45 role=assistant part=think len=25879 lines=142 top='- 20261202051500_blob_hash_cleanup'x2 tool_calls=True
+conv=d13e972e user=d5-b28c-b4bca6d9b5be msg=97 role=assistant part=think len=21047 lines=113 top='Now I understand the picture better. The'x1 tool_calls=True
+
+== provider_stats turns with output >= 4000 tokens or duration >= 120s (since 2026-12-29) ==
+2303 2026-12-29 04:28:58.025091 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 127442 cached= 435712 out= 4387 dur=129s status= completed
+2308 2026-12-29 04:48:41.237375 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 76355 cached= 222208 out= 4947 dur=277s status= completed
+2310 2026-12-29 11:30:56.874915 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 493603 cached= 3581952 out= 43246 dur=1186s status= completed
+2312 2026-12-29 13:20:36.229445 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 40640 cached= 1037312 out= 4035 dur=159s status= completed
+2313 2026-12-29 13:28:43.417274 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 186125 cached= 2273024 out= 6577 dur=328s status= completed
+2315 2026-12-29 14:10:43.119441 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 641140 cached= 2009344 out= 11238 dur=984s status= completed
+2318 2026-12-29 14:52:06.410335 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 259810 cached= 604416 out= 6161 dur=237s status= completed
+2319 2026-12-29 15:40:42.026340 sensenova-6.8-flash 09958429924D11CEF91CC938C59FE5 in_other= 1876068 cached= 6693120 out= 40193 dur=2832s status= error
+2322 2026-12-29 17:37:05.715508 sensenova-6.9-flash 09958429924D11CEF91CC938C59FE5 in_other= 912276 cached= 4810752 out= 35524 dur=2276s status= error
+2323 2026-12-29 23:21:51.164545 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 532274 cached= 2764800 out= 14913 dur=438s status= completed
+2324 2026-12-29 23:57:52.017788 sensenova-6.9-flash 09958429924D11CEF91CC938C59FE5 in_other= 207951 cached= 397568 out= 6735 dur=252s status= error
+2329 2026-12-30 01:46:02.454035 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 168631 cached= 943872 out= 10738 dur=311s status= completed
+2333 2026-12-30 02:20:38.238267 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 99182 cached= 712192 out= 10397 dur=254s status= completed
+2334 2026-12-30 02:51:21.057802 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 1081285 cached= 5023232 out= 25329 dur=1609s status= aborted
+2338 2026-12-30 02:56:06.169546 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 112490 cached= 180736 out= 1797 dur=132s status= completed
+2339 2026-12-30 03:10:59.157881 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 165724 cached= 803328 out= 21771 dur=648s status= completed
+2341 2026-12-30 03:30:27.817593 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 32600 cached= 212224 out= 4098 dur=134s status= completed
+2343 2026-12-30 07:30:30.175321 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 2930378 cached= 9081344 out= 85075 dur=14120s status= completed
+2344 2026-12-30 07:41:18.464734 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 282394 cached= 374784 out= 2607 dur=480s status= completed
+2345 2026-12-30 07:55:34.234388 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 305264 cached= 324608 out= 2563 dur=736s status= aborted
+2348 2026-12-30 08:15:31.563962 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 202812 cached= 510720 out= 3300 dur=206s status= aborted
+2350 2026-12-30 08:28:22.436352 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 632963 cached= 1086208 out= 25628 dur=749s status= completed
+2351 2026-12-30 08:48:19.517626 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 41740 cached= 272896 out= 5494 dur=297s status= completed
+2352 2026-12-30 09:04:23.929778 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 67536 cached= 1310720 out= 5511 dur=574s status= completed
+2353 2026-12-30 09:37:02.209759 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 732238 cached= 4947200 out= 26658 dur=1659s status= completed
+2354 2026-12-30 10:33:51.225675 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 35708 cached= 218880 out= 6821 dur=221s status= completed
+2355 2026-12-30 10:48:52.860763 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 6795 cached= 179712 out= 3778 dur=126s status= completed
+2356 2026-12-30 11:26:52.486789 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 19130 cached= 413440 out= 5027 dur=166s status= completed
+2358 2026-12-30 11:53:13.252694 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 1653409 cached= 4085760 out= 40714 dur=1552s status= completed
+2370 2026-12-30 12:06:59.535522 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 23915 cached= 1075712 out= 5355 dur=165s status= completed
+2372 2026-12-30 12:10:05.074688 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 90402 cached= 743424 out= 3909 dur=183s status= completed
+2380 2026-12-30 12:44:46.720528 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 17592 cached= 1483776 out= 6170 dur=350s status= completed
+2381 2026-12-30 13:49:26.238884 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 22506 cached= 1260800 out= 5922 dur=150s status= completed
+2383 2026-12-30 14:02:06.126889 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 106656 cached= 2182400 out= 11793 dur=503s status= completed
+2385 2026-12-30 14:22:31.650950 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 73499 cached= 1143808 out= 6521 dur=444s status= completed
+2397 2026-12-30 14:53:57.867200 sensenova-6.8-flash-lite 09958429924D11CEF91CC938C59FE5 in_other= 116295 cached= 852992 out= 23747 dur=436s status= completed
+
+== provider_stats today 12-30 all turns (summary) ==
+turns: 73 max out: 85075 max dur: 14120.321964263916
+2328 2026-12-30 01:38:13.433949 out= 2273 in_other= 32242 cached= 46592 dur=57s
+2329 2026-12-30 01:46:02.454035 out= 10738 in_other= 168631 cached= 943872 dur=311s
+2332 2026-12-30 02:14:16.414282 out= 2164 in_other= 36987 cached= 60416 dur=49s
+2333 2026-12-30 02:20:38.238267 out= 10397 in_other= 99182 cached= 712192 dur=254s
+2334 2026-12-30 02:51:21.057802 out= 25329 in_other= 1081285 cached= 5023232 dur=1609s
+2338 2026-12-30 02:56:06.169546 out= 1797 in_other= 112490 cached= 180736 dur=132s
+2339 2026-12-30 03:10:59.157881 out= 21771 in_other= 165724 cached= 803328 dur=648s
+2341 2026-12-30 03:30:27.817593 out= 4098 in_other= 32600 cached= 212224 dur=134s
+2343 2026-12-30 07:30:30.175321 out= 85075 in_other= 2930378 cached= 9081344 dur=14120s
+2344 2026-12-30 07:41:18.464734 out= 2607 in_other= 282394 cached= 374784 dur=480s
+2345 2026-12-30 07:55:34.234388 out= 2563 in_other= 305264 cached= 324608 dur=736s
+2348 2026-12-30 08:15:31.563962 out= 3300 in_other= 202812 cached= 510720 dur=206s
+2350 2026-12-30 08:28:22.436352 out= 25628 in_other= 632963 cached= 1086208 dur=749s
+2351 2026-12-30 08:48:19.517626 out= 5494 in_other= 41740 cached= 272896 dur=297s
+2352 2026-12-30 09:04:23.929778 out= 5511 in_other= 67536 cached= 1310720 dur=574s
+2353 2026-12-30 09:37:02.209759 out= 26658 in_other= 732238 cached= 4947200 dur=1659s
+2354 2026-12-30 10:33:51.225675 out= 6821 in_other= 35708 cached= 218880 dur=221s
+2355 2026-12-30 10:48:52.860763 out= 3778 in_other= 6795 cached= 179712 dur=126s
+2356 2026-12-30 11:26:52.486789 out= 5027 in_other= 19130 cached= 413440 dur=166s
+2358 2026-12-30 11:53:13.252694 out= 40714 in_other= 1653409 cached= 4085760 dur=1552s
+2369 2026-12-30 12:04:00.706539 out= 2355 in_other= 34095 cached= 191744 dur=65s
+2370 2026-12-30 12:06:59.535522 out= 5355 in_other= 23915 cached= 1075712 dur=165s
+2372 2026-12-30 12:10:05.074688 out= 3909 in_other= 90402 cached= 743424 dur=183s
+2373 2026-12-30 12:27:37.550856 out= 1563 in_other= 58276 cached= 585728 dur=106s
+2380 2026-12-30 12:44:46.720528 out= 6170 in_other= 17592 cached= 1483776 dur=350s
+2381 2026-12-30 13:49:26.238884 out= 5922 in_other= 22506 cached= 1260800 dur=150s
+2382 2026-12-30 13:51:21.629753 out= 2236 in_other= 53848 cached= 239360 dur=104s
+2383 2026-12-30 14:02:06.126889 out= 11793 in_other= 106656 cached= 2182400 dur=503s
+2385 2026-12-30 14:22:31.650950 out= 6521 in_other= 73499 cached= 1143808 dur=444s
+2397 2026-12-30 14:53:57.867200 out= 23747 in_other= 116295 cached= 852992 dur=436s
+

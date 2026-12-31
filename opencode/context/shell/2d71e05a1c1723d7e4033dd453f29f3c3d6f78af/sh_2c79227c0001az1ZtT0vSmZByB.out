@@ -1,0 +1,43 @@
+ M .gitignore
+ M CHANGELOG.md
+ M README.md
+ M _conf_schema.json
+ M card_adversarial_search.py
+ M card_template.py
+ M data_paths.py
+ M deck_cards.json
+ M deck_code.py
+ M deck_image.py
+ M diy_card.py
+ M dynamic_fetch.py
+ M main.py
+ M manual_deck.py
+ M media_cache.py
+ M tests/test_deck_code.py
+ M views/diy_editor/index.html
+ M views/manual_deck/index.html
+ M web_api.py
+?? CHANGELOG_return.txt
+?? UPDATE_LOG_20261221.txt
+?? UPDATE_LOG_search_negate_20261226.txt
+?? art_search_standalone.py
+?? assets/
+?? backup_purge_manifest_20261226.txt
+?? backups/
+?? card_art_source.py
+?? deck_image.py.bak_deckimg_20261215
+?? deck_image.py.bak_workspace_20261215
+?? diag_out/
+?? dynamic_docx.py
+?? fonts/
+?? main.py.bak_deckimg_20261215
+?? opus_detail_parse.py
+?? rebuild_art_cache.py
+?? test_adversarial.py
+?? tests/test_vision_candidates.py
+?? "\346\233\264\346\226\260\346\227\245\345\277\227_20261225.md"
+ea7c983 识图：黑白灰度攻击修复——无彩色图跳过色彩调制
+1786886 识图：新增马赛克攻击通道（碎块打乱重排）
+c26f815 识图：插画小窗族+全局色彩特征，修「截段+反色」攻击漏检
+d29c415 kardsamiya 出题自动接题：不抢答，@我才揭晓
+73b75a3 识图：插画区改为滑动窗口变体，缓存升 v5

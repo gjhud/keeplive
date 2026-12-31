@@ -1,0 +1,6 @@
+361 self.stats.start_time = time.time()
+857 token_usage = self.req.conversation.token_usage if self.req.conversation else 0
+862 trusted_token_usage=token_usage,
+874 self.stats.time_to_first_token = time.time() - self.stats.start_time
+908 self.stats.token_usage += llm_response.usage
+911 self.req.conversation.token_usage = llm_response.usage.total

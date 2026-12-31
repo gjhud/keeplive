@@ -1,0 +1,46 @@
+
+Path                                                                                                              LineNumber Line                                                                                  
+----                                                                                                              ---------- ----                                                                                  
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py         17 from astrbot.core.star.star_handler import StarHandlerMetadata, star_handlers_registry
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        264     for handler in star_handlers_registry:                                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        351     handler = star_handlers_registry.get_handler_by_full_name(full_name)              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        392     for handler in star_handlers_registry:                                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        512     target_handler_full_name: str,                                                    
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        516     for handler in star_handlers_registry:                                            
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\command_management.py        517         if handler.handler_full_name == target_handler_full_name:                     
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                    54 from .star_handler import EventType, StarHandlerMetadata, star_handlers_registry      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                   757         tool_name = {tool.name for tool in self.provider_manager.llm_tools.func_list} 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                   772             self.provider_manager.llm_tools.func_list.append(tool)                    
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                   892         star_handlers_registry.append(md)                                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                   946                 CommandFilter(command_name=command_name, handler_md=md),              
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\context.py                   948         star_handlers_registry.append(md)                                             
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               14 class StarHandlerRegistry(Generic[T]):                                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               33     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               41     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               49     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               59     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               67     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               75     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               83     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               91     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py               99     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              109     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              117     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              125     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              133     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              141     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              150     def get_handlers_by_event_type(                                                   
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              188     def get_handler_by_full_name(self, full_name: str) -> StarHandlerMetadata | None: 
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              191     def get_handlers_by_module_name(                                                  
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_handler.py              216 star_handlers_registry = StarHandlerRegistry()  # type: ignore                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py               56 from .star_handler import EventType, star_handlers_registry                           
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              283         clsmembers = inspect.getmembers(arg, inspect.isclass)                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              806         for handler in list(star_handlers_registry):                                  
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              808                 star_handlers_registry.remove(handler)                                
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              812         for tool in list(llm_tools.func_list):                                        
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              815                 llm_tools.func_list.remove(tool)                                      
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py              945         for func_tool in llm_tools.func_list:                                         
+C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Lib\site-packages\astrbot\core\star\star_manager.py             1054                 star_handlers_registry.clear()                                        
+
+
+

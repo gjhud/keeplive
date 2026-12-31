@@ -1,0 +1,60 @@
+950 @register(
+951     "bilikards",
+952     "Fma",
+953     "KARDS B站动态、视频查询与卡组代码图片解析",
+954     "v2.0.0",
+955 )
+956 class BiliKards(Star):
+957     def __init__(self, context, config=None):
+958         super().__init__(context, config)
+959         self.config = config or {}
+960         self.sess = None
+961         self._browser_service = None
+962         # 获取知识库管理器
+963         self.kb_mgr = getattr(context, 'kb_manager', None)
+964         self.dyn = df.DynamicClient(
+965             uid=self.config.get("kards_uid") or DEFAULT_UID,
+966             cache_ttl=_int_option(
+967                 self.config, "cache_ttl", DEFAULT_CACHE_TTL, minimum=0
+968             ),
+969             proxy=self.config.get("bili_proxy") or None,
+970             cookie=self.config.get("bili_cookie") or None,
+971             browser_plugin="bilikards",
+972         )
+973         self.dyn.browser_service = self._get_browser_service
+974         self.images = ImageCache(
+975             max_images=_int_option(
+976                 self.config, "max_pics_per_item", DEFAULT_MAX_PICS, minimum=0
+977             ),
+978             max_bytes=_int_option(
+979                 self.config, "max_cache_bytes", 20 * 1024 * 1024, minimum=0
+980             ),
+981         )
+982         try:
+983             web_api.register(self.context, self.config)
+984         except Exception as exc:
+985             self.logger.warning("Manual deck Web API registration failed: %s", exc)
+986 
+987         # 每 4 小时清扫一次图片缓存，避免长期无人出图时过期文件堆积。
+988         self._cache_sweeper = asyncio.create_task(
+989             deck_image.sweep_caches_forever(logger=self.logger)
+990         )
+991 
+992     def _get_browser_service(self):
+993         """Lazily locate the PlaywrightTool shared browser service (Star lookup)."""
+994         if self._browser_service is not None:
+995             return self._browser_service
+996         meta = None
+997         for name in ("PlaywrightTool", "astrbot_plugin_playwright_tools"):
+998             try:
+999                 meta = self.context.get_registered_star(name)
+1000             except Exception:
+1001                 meta = None
+1002             if meta is not None:
+1003                 break
+1004         if meta is None or getattr(meta, "star_cls", None) is None:
+1005             self.logger.warning("PlaywrightTool star not found, browser fetch disabled")
+1006             return None
+1007         service = getattr(meta.star_cls, "service", None)
+1008         if service is None:
+1009             self.logger.warning("PlaywrightTool service missing, browser fetch disabled")

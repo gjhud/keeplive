@@ -1,0 +1,50 @@
+[23:46:29.330] [Core] [INFO] [bilikards.main:36]: [诊断] bilikards.main 已加载，文件=C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\main.py 字节=192331
+[23:46:29.364] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_help
+[23:46:29.377] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_parse
+[23:46:29.394] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news
+[23:46:29.414] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_news_refresh
+[23:46:29.431] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_video_search
+[23:46:29.443] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_card_search
+[23:46:29.459] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_art_search
+[23:46:29.475] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_add
+[23:46:29.491] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_diy
+[23:46:29.507] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_list
+[23:46:29.523] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_alias_delete
+[23:46:29.523] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_import
+[23:46:29.543] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_update
+[23:46:29.569] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_setid
+[23:46:29.575] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_fix
+[23:46:29.595] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_add
+[23:46:29.605] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_remove
+[23:46:29.631] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_list
+[23:46:29.647] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_show
+[23:46:29.654] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_clear
+[23:46:29.673] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_main_faction
+[23:46:29.686] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_ally_faction
+[23:46:29.703] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_confirm
+[23:46:29.725] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_cancel
+[23:46:29.735] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: question
+[23:46:29.751] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_review
+[23:46:29.767] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_approve
+[23:46:29.783] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_reject
+[23:46:29.803] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_report
+[23:46:29.820] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_list
+[23:46:29.832] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_detail
+[23:46:29.848] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_close
+[23:46:29.865] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_delete
+[23:46:29.865] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_bug_undo
+[23:46:29.896] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_search
+[23:46:29.913] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:46:29.929] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+br box {'x': 1389.0, 'y': 1139.0, 'w': 148.0, 'h': 210.0, 'cx': 1463.0, 'cy': 1244.0, 'area': 30369.0, 'fill': 0.9771235521235522}
+tile size (148, 210) placeholder None
+w,h,bx,by 148 210 5 4
+left px [ 4. 47. 28.] [ 4. 47. 28.] right [ 1. 48. 28.]
+top [ 58. 183. 107.] bottom [ 58. 183. 107.]
+center median [26. 33. 43.]
+FACTION (34, 197, 94)
+bO 陆军工程兵团 Standard
+bn 死神降临 Limited
+cy 旧金山属团 Standard
+d4 M4 谢尔曼 Standard
+24 死神降临-异画 Limited

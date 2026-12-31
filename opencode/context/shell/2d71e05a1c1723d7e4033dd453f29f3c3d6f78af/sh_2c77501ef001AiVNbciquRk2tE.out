@@ -1,0 +1,22 @@
+PROVIDER /provider/0 {
+ "id": "openai-responses_1/sensenova-6.8-flash-lite",
+ "enable": true,
+ "provider_source_id": "openai-responses_1",
+ "model": "sensenova-6.8-flash-lite",
+ "modalities": [
+  "text",
+  "image",
+  "tool_use"
+ ],
+ "custom_extra_body": {},
+ "max_context_tokens": 128000,
+ "rate_limit_retries": 3,
+ "rate_limit_retry_delay": 20
+}
+display_reasoning_text = None
+buffer_intermediate_messages = None
+max_context = None
+context = None
+max_tokens = None
+streaming_response = None
+provider_settings = {'enable': True, 'default_image_caption_provider_id': 'openai-responses_1/sensenova-6.8-flash-lite', 'image_caption_prompt': 'Please describe the image using Chinese.', 'provider_pool': ['*'], 'wake_prefix': '', 'web_search': False, 'websearch_provider': 'tavily', 'websearch_tavily_key': [], 'websearch_bocha_key': [], 'websearch_brave_key': [], 'websearch_baidu_app_builder_key': '', 'websearch_firecrawl_key': [], 'websearch_exa_key': [], 'websearch_anysearch_key': [], 'websearch_deepseek_key': [], 'websearch_serpapi_key': [], 'web_search_link': False, 'display_reasoning_text': False, 'identifier': True, 'group_name_display': False, 'datetime_system_prompt': True, 'persona_pool': ['*'], 'prompt_prefix': '{{prompt}}', 'streaming_response': False, 'show_tool_use_status': False, 'show_tool_call_result': False, 'buffer_intermediate_messages': False, 'max_quoted_fallback_images': 20, 'quoted_message_parser': {'max_component_chain_depth': 4, 'max_forward_node_depth': 6, 'max_forward_fetch': 32, 'warn_on_action_failure': False}, 'unsupported_streaming_strategy': 'realtime_segmenting', 'reachability_check': False, 'file_extract': {'enable': False, 'provider': 'moonshotai', 'moonshotai_api_key': ''}, 'proactive_capability': {'add_cron_tools': False}, 'computer_use_runtime': 'local', 'computer_use_local_permissions': {'member': {'allow_execution': False, 'allow_network': False, 'filesystem_scope': 'workspace'}, 'admin': {'allow_execution': True, 'allow_network': True, 'filesystem_scope': 'host'}}, 'computer_use_require_admin': True, 'sandbox': {'booter': 'shipyard_neo', 'shipyard_endpoint': '', 'shipyard_access_token': '', 'shipyard_ttl': 3600, 'shipyard_max_sessions': 10, 'shipyard_neo_endpoint': '', 'shipyard_neo_access_token': '', 'shipyard_neo_profile': 'python-default', 'shipyard_neo_ttl': 3600, 'cua_image': 'linux', 'cua_os_type': 'linux', 'cua_idle_timeout': 0, 'cua_telemetry_enabled': False, 'cua_local': True, 'cua_api_key': ''}, 'image_compress_options': {'max_size': 1280}}

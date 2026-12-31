@@ -1,0 +1,14 @@
+FOUND {'name': 'output_guard', 'display_name': '模型输出复读守卫', 'version': '1.0.0', 'activated': True, 'author': 'OpenCode', 'astrbot_version': '>=4.25.0', 'install_source': {'schema_version': 1, 'root_dir_name': 'output_guard', 'install_method': 'upload', 'registry_url': None, 'registry_name': 'Default', 'repo': '', 'download_url': '', 'installed_at': '2026-12-30T15:11:11.863394+00:00'}}
+RELOAD STATUS 200 {"status":"ok","message":"重载成功�?,"data":{}}
+
+log lines now: 12354
+12341 [23:11:32.186] [Core] [INFO] [star.star_manager:1934]: Terminating plugin output_guard ...
+12345 [23:11:34.169] [Core] [INFO] [star.star_manager:1131]: Loading plugin output_guard ...
+12346 [23:11:34.207] [Core] [INFO] [output_guard.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response�?
+12347 [23:11:34.274] [Core] [INFO] [star.star_manager:1215]: Plugin output_guard (1.0.0) by OpenCode: �?OpenAI Responses 适配层检测高重复文本以及 incomplete / max_output_tokens 截断�?
+12351 [23:11:34.283] [Core] [INFO] [star.base:44]: Plugin output_guard log level: INFO.
+12352 [23:11:34.304] [output_guard] [INFO] [output_guard.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response�?
+12353 [23:11:34.310] [output_guard] [INFO] [output_guard.main:212]: [output_guard] 插件已加载：不修�?display_reasoning_text �?buffer_intermediate_messages
+cmd_config.json display_reasoning_text= False buffer_intermediate_messages= False
+abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json display_reasoning_text= True buffer_intermediate_messages= False
+

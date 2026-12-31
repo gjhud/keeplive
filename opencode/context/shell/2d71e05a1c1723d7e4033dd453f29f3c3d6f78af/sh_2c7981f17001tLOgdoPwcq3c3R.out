@@ -1,0 +1,47 @@
+27 FACTION_CODE = {
+40 CODE_FACTION = {v: k for k, v in FACTION_CODE.items()}
+42 FACTION_CN = {
+152 HQ_COUNT = 1
+184 class DecodedDeck:
+191     total: int = 0
+192     warnings: list[str] = field(default_factory=list)
+258         raise DeckCodeError("卡组码为�?)
+318             raise DeckCodeError("卡组码必须以 %% 开头，或形�?53|...（也接受 ～）")
+336         raise DeckCodeError(f"卡牌短码错位：剩�?“{one}�?无法解析（每个短码应�?2 位）")
+340 def decode_deck_code(text: str, allow_partial: bool = True) -> DecodedDeck:
+348         The decoded deck, including validation warnings.
+356         raise DeckCodeError("卡组码缺�?| 分隔符（也可�?～）")
+360         raise DeckCodeError(f"阵营头长度异常：{header!r}（应�?1~2 个字符）")
+367         raise DeckCodeError(f"未知主国编号：{main_code}")
+369         raise DeckCodeError(f"未知盟国编号：{ally_code}")
+375         raise DeckCodeError(f"分号�?{len(groups) - 1} 个，导入码最�?3 �?)
+425     total = sum(card.count for card in cards)
+426     warnings: list[str] = []
+428         warnings.append("本地卡表未收录短码：" + "�?.join(sorted(unknown)))
+429     if not allow_partial and total != DECK_SIZE - HQ_COUNT:
+430         raise DeckCodeError(
+431             f"码里�?{total} 张，标准导入码应�?{DECK_SIZE - HQ_COUNT} �?
+433     if total != DECK_SIZE - HQ_COUNT:
+434         warnings.append(
+435             f"码里 {total} 张，标准卡组应为 {DECK_SIZE - HQ_COUNT} 张（HQ 不进码）"
+452     card_total_counts = {}
+461         total_count = card_total_counts.get(card.import_id, 0) + card.count
+462         card_total_counts[card.import_id] = total_count
+484         if cap and total_count > cap:
+485             warnings.append(
+486                 f"{card.display_name} �?{total_count} 张，"
+497         warnings.append(
+503         warnings.append(
+509         warnings.append(
+514         warnings.append(f"盟国 {ally_cards} 张，上限 {ALLY_MAX} �?)
+515     main_cards = total - ally_cards + HQ_COUNT
+517         warnings.append(f"主国 {main_cards} 张（�?HQ），至少 {MAIN_MIN} �?)
+536         total=total,
+537         warnings=warnings,
+541 def format_deck(deck: DecodedDeck) -> str:
+550     main_cn = FACTION_CN.get(deck.main_faction, deck.main_faction)
+552         FACTION_CN.get(deck.ally_faction, deck.ally_faction)
+559         f"合计：{deck.total} 张（�?HQ {deck.total + HQ_COUNT} 张）",
+577         faction_cn = FACTION_CN.get(faction, faction or "未知阵营")
+599     if deck.warnings:
+601         lines.append("提示�? + "�?.join(deck.warnings))

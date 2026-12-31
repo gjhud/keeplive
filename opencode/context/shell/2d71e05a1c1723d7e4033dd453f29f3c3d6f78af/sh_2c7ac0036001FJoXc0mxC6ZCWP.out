@@ -1,0 +1,50 @@
+655             ally = inferred_ally or ""
+656     if ally and ally not in deck_code.FACTION_CODE:
+657         ally = ""
+658     if ally == main:
+659         ally = ""
+660     return main, ally or None
+661 
+662 
+663 def _synthesize_code(cards: dict[str, int], main: str, ally: str | None) -> str:
+664     temp_ids = [cid for cid in cards if not re.fullmatch(r"[0-9A-Za-z]{2}", str(cid))]
+665     if temp_ids:
+666         shown = "、".join(temp_ids[:5])
+667         if len(temp_ids) > 5:
+668             shown += f" 等 {len(temp_ids)} 个"
+669         raise ValueError(
+670             "卡组中存在临时卡牌 ID，无法生成标准卡组码，请先设置永久 ID：" + shown
+671         )
+672     header = deck_code.FACTION_CODE.get(main, "0")
+673     if ally and ally != main:
+674         header += deck_code.FACTION_CODE.get(ally, "")
+675     groups: dict[int, list[str]] = {1: [], 2: [], 3: [], 4: []}
+676     for import_id, count in cards.items():
+677         groups[min(max(int(count), 1), 4)].append(str(import_id))
+678     # 四段式恒定3个分号：1;2;3;4，空段也保留分号占位
+679     parts = ["".join(groups[idx]) for idx in (1, 2, 3, 4)]
+680     body = ";".join(parts)
+681     return f"%%{header}|{body}"
+682 
+683 
+684 def build_decoded(deck: dict) -> deck_code.DecodedDeck:
+685     """Build a decoded deck from the manual deck data.
+686 
+687     Args:
+688         deck: Deck dictionary returned by :func:`load_deck`.
+689 
+690     Returns:
+691         A decoded deck that can be passed to the image renderer.
+692 
+693     Raises:
+694         ValueError: If the manual deck is empty.
+695     """
+696     cards = deck.get("cards") or {}
+697     if not cards:
+698         raise ValueError("手动卡组还是空的，先添加几张卡吧")
+699     
+700     main, ally = resolve_factions(deck)
+701     code = _synthesize_code(cards, main, ally)
+702     
+703     # 调用 decode_deck_code 进行验证和过滤
+704     decoded = deck_code.decode_deck_code(code)

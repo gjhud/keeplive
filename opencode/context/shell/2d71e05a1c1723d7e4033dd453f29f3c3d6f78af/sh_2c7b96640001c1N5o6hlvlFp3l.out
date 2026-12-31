@@ -1,0 +1,11 @@
+orig size (1300, 842)
+jpeg q=75 ok=True err=None match=True time=1.95
+jpeg q=55 ok=True err=None match=True time=1.47
+scale=0.9 size=(1170, 757) ok=True err=None match=True vision_plan=None time=1.31
+scale=0.75 size=(975, 631) ok=True err=None match=True vision_plan=None time=1.41
+scale=0.65 size=(845, 547) ok=False err=UNSUPPORTED_LAYOUT match=None vision_plan=None time=1.46
+scale=0.55 size=(715, 463) ok=False err=UNSUPPORTED_LAYOUT match=None vision_plan=None time=1.63
+noise4x4 False UNSUPPORTED_LAYOUT 未能在图中定位到规则的卡牌网格（需要清晰的卡牌矩形边界，不能倾斜、遮挡或严重透视�?
+simple_picture False UNSUPPORTED_LAYOUT 未能在图中定位到规则的卡牌网格（需要清晰的卡牌矩形边界，不能倾斜、遮挡或严重透视�?
+tiny False LOW_RESOLUTION 图片分辨率过低（320×210），请提供至�?650×420 的高清卡组图
+bad_bytes False INVALID_IMAGE 图片无法读取：cannot identify image file <_io.BytesIO object at 0x0

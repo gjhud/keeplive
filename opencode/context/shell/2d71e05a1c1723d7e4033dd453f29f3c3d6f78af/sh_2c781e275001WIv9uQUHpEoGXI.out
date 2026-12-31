@@ -1,0 +1,14 @@
+total lines 12355 last ts [23:11:35.523
+12350 
+12351 [23:11:34.283] [Core] [INFO] [star.base:44]: Plugin output_guard log level: INFO.
+12352 [23:11:34.304] [output_guard] [INFO] [output_guard.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response）
+12353 [23:11:34.310] [output_guard] [INFO] [output_guard.main:212]: [output_guard] 插件已加载：不修改 display_reasoning_text 与 buffer_intermediate_messages
+12354 [23:11:34.499] [Core] [INFO] [computer.computer_client:673]: [Computer] Syncing skills to 0 active sandbox(es)
+12355 [23:11:35.523] [Core] [INFO] [respond.stage:237]: Prepare to send - /9409958429924D11CEF91CC938C59FE5: 已插话到 OpenCode AstrBot 部署（…AqGMV），会在下一步生效；回复照常推送。 [图片]
+--- errors mentioning output_guard: 0
+
+  Id Responding        CPU StartTime          
+  -- ----------        --- ---------          
+3472       True 323.578125 2026/12/30 18:44:26
+
+

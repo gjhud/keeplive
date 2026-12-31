@@ -1,0 +1,54 @@
+48 TILE_HIT = 0.86
+52 TILE_MARGIN = 0.002
+53 AMBIGUOUS_MARGIN = 0.02
+76 def _norm_name(value: Any) -> str:
+82 def _canonical_import_map() -> dict[str, str]:
+102 def _alt_import_ids() -> set[str]:
+111 def _load_cache_signature() -> str:
+136 def _zscore_unit(gray: Image.Image, size: tuple[int, int]) -> np.ndarray:
+150 def _art_crop(image: Image.Image) -> Image.Image:
+164 def _features_for(image: Image.Image) -> tuple[np.ndarray, np.ndarray]:
+172 def _build_templates(signature: str) -> dict[str, Any]:
+249 def _load_templates(force_rebuild: bool = False) -> dict[str, Any]:
+301 def _match_candidates(
+333 def _score_for_iid(
+363 def load_image(source: Any) -> Image.Image:
+387 def _is_neutral(faction: Any) -> bool:
+391 def _hq_faction_from_card_id(card_id: Any) -> str | None:
+402 def _rgb_distance(a: np.ndarray, b: Any) -> float:
+407 def _classify_placeholder_hq(tile: Image.Image) -> tuple[str, float] | None:
+459 def _tile_is_blank(tile: Image.Image) -> bool:
+475 def _parse_contours(contours) -> list[dict[str, float]]:
+479 def _boxes_from_mask(
+517 def _dedup_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
+546 def _detect_card_boxes(image: Image.Image) -> list[dict[str, float]]:
+604 def _cluster_1d(values: list[float], tol: float) -> list[dict[str, Any]]:
+620 def _reconstruct_grid(boxes: list[dict[str, float]]) -> dict[str, Any] | None:
+702 def _empty_failure(code: str, message: str, **extra: Any) -> dict[str, Any]:
+714 def _infer_main_from_counts(cards: list[dict[str, Any]]) -> tuple[str | None, dict[str, int]]:
+730 def _infer_main_from_deck(
+774 def _infer_ally(cards: list[dict[str, Any]], main: str) -> tuple[str | None, list[str]]:
+797 def _finalize_local(
+1007 def _make_tile(
+1086 def _collect_hq_and_warnings(tiles: list[dict[str, Any]], hq_info: dict[str, Any] | None, warnings: list[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+1108 def _analyze_fast(
+1164 def _analyze_generic(
+1253 def _looks_like_hq_placeholder_anywhere(image: Image.Image) -> bool:
+1269 def analyze_image(image: Image.Image) -> dict[str, Any]:
+1332 def _vision_candidates(provider: str = "") -> list[str]:
+1341 def _vision_context_available() -> bool:
+1350 async def _call_vision_json(
+1380 def _name_index() -> dict[str, Any]:
+1399 def map_card_name(name: Any) -> str | None:
+1433 def _map_faction(value: Any) -> str | None:
+1447 def _tile_prompt() -> str:
+1456 def _full_prompt() -> str:
+1467 def _pick_vision_name(fields: dict[str, Any]) -> str:
+1475 def _crop_for_vision(image: Image.Image, box: list[float] | tuple[float, ...]) -> Image.Image:
+1491 async def _vision_fill_tiles(
+1564 async def _vision_full_image(
+1624 def _build_vision_result(vision: dict[str, Any], provider: str) -> dict[str, Any]:
+1713 def _clean_public(result: dict[str, Any]) -> dict[str, Any]:
+1717 async def recognize_image(
+1776 async def recognize_deck_image(
+1792 def format_result(result: dict[str, Any]) -> str:

@@ -1,0 +1,115 @@
+1706     async def install_plugin_upload(
+1707         self,
+1708         *,
+1709         upload_file,
+1710         ignore_version_check: bool,
+1711     ) -> tuple[dict, str]:
+1712         self._ensure_not_demo()
+1713         logger.info(f"Installing uploaded plugin {upload_file.filename}")
+1714         filename = str(upload_file.filename or "plugin.zip").replace("\\", "/")
+1715         file_path = os.path.join(
+1716             get_astrbot_temp_path(),
+1717             f"plugin_upload_{os.path.basename(filename) or 'plugin.zip'}",
+1718         )
+1719         await upload_file.save(file_path)
+1720         try:
+1721             plugin_info = await self.plugin_manager.install_plugin_from_file(
+1722                 file_path,
+1723                 ignore_version_check=ignore_version_check,
+1724             )
+1725             await self.persist_plugin_install_source(
+1726                 plugin_info,
+1727                 {},
+1728                 fallback_method="upload",
+1729                 repo_url="",
+1730                 download_url="",
+1731             )
+1732             await self.sync_skills_after_plugin_change()
+1733             logger.info(f"Installed plugin {upload_file.filename} successfully.")
+1734             return plugin_info or {}, "安装成功�?
+1735         except PluginVersionUnsupportedError as exc:
+1736             raise PluginServiceWarning(
+1737                 str(exc),
+1738                 {
+1739                     "warning_type": "astrbot_version_unsupported",
+1740                     "can_ignore": True,
+1741                 },
+1742                 public_message="当前 AstrBot 版本不满足插件要�?,
+1743             ) from exc
+1744 
+1745     async def install_plugin_upload_from_dashboard_form(
+1746         self,
+1747         *,
+1748         upload_file,
+1749         ignore_version_check,
+1750     ) -> tuple[dict, str]:
+1751         return await self.install_plugin_upload(
+1752             upload_file=upload_file,
+1753             ignore_version_check=self._to_bool(ignore_version_check),
+1754         )
+1755 
+1756     async def uninstall_plugin(self, data: object) -> tuple[None, str]:
+===== star_manager install_plugin_from_file 2001-2060
+2001     async def install_plugin_from_file(
+2002         self, zip_file_path: str, ignore_version_check: bool = False
+2003     ):
+2004         """Install an uploaded archive or replace the same installed plugin.
+2005 
+2006         Args:
+2007             zip_file_path: Path to the uploaded plugin archive.
+2008             ignore_version_check: Whether to bypass AstrBot version compatibility.
+2009 
+2010         Returns:
+2011             Installed plugin repository, README, and name, if registered.
+2012 
+2013         Raises:
+2014             Exception: If validation, dependency installation, or loading fails.
+2015         """
+2016         async with self._pm_lock:
+2017             temp_root = Path(get_astrbot_system_tmp_path())
+2018             temp_root.mkdir(parents=True, exist_ok=True)
+2019             with tempfile.TemporaryDirectory(
+2020                 dir=temp_root, prefix=".plugin-upload-"
+2021             ) as staging_dir:
+2022                 plugin_path = Path(staging_dir) / "plugin"
+2023                 self._updater._extract_plugin_archive(zip_file_path, str(plugin_path))
+2024                 plugin_info = await self._install_plugin_from_directory(
+2025                     str(plugin_path), ignore_version_check=ignore_version_check
+2026                 )
+2027             try:
+2028                 Path(zip_file_path).unlink(missing_ok=True)
+2029             except OSError as exc:
+2030                 logger.warning("Failed to delete the plugin archive: %s", exc)
+2031             if plugin_info and plugin_info.get("repo"):
+2032                 asyncio.create_task(
+2033                     Metric.upload(et="install_star_f", repo=plugin_info["repo"])
+2034                 )
+2035             return plugin_info
+2036 
+2037     async def _install_plugin_from_directory(
+2038         self, plugin_path: str, ignore_version_check: bool = False
+2039     ):
+2040         """Install a staged plugin directory, restoring old code on update failure.
+2041 
+2042         The caller holds the plugin manager lock and owns the staging directory.
+2043         Only failed first installs moved to a permanent directory are tracked.
+2044 
+2045         Args:
+2046             plugin_path: Extracted or cloned plugin in a temporary directory.
+2047             ignore_version_check: Whether to bypass AstrBot version compatibility.
+2048 
+2049         Returns:
+2050             Installed plugin repository, README, and name, if registered.
+2051 
+2052         Raises:
+2053             Exception: If validation, dependency installation, or loading fails.
+2054         """
+2055         desti_dir = plugin_path
+2056         dir_name = Path(plugin_path).name
+2057         track_failed_install = False
+2058         try:
+2059             metadata_dir_name = self._get_plugin_dir_name_from_metadata(desti_dir)
+2060             plugin = next(
+2061                 (
+2062                     star
+

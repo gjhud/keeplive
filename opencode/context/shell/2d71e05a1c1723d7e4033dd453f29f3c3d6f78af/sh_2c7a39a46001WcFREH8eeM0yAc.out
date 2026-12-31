@@ -1,0 +1,8 @@
+[23:49:11.105] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_similar
+[23:49:11.125] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_kb_add
+boxes 38
+rows/cols 4 10 mapped 38
+row 0 [(0, 'Y'), (1, 'Y'), (2, 'Y'), (3, 'Y'), (4, 'Y'), (5, 'Y'), (6, 'Y'), (7, 'Y'), (8, 'Y'), (9, 'Y')]
+row 1 [(0, 'Y'), (1, 'Y'), (2, 'Y'), (3, 'Y'), (4, 'Y'), (5, 'Y'), (6, 'Y'), (7, 'Y'), (8, 'Y'), (9, 'Y')]
+row 2 [(0, 'Y'), (1, 'Y'), (2, 'Y'), (3, 'Y'), (4, 'Y'), (5, 'Y'), (6, 'Y'), (7, 'Y'), (8, 'Y'), (9, '-')]
+row 3 [(0, 'Y'), (1, 'Y'), (2, 'Y'), (3, 'Y'), (4, 'Y'), (5, 'Y'), (6, 'Y'), (7, 'Y'), (8, 'Y'), (9, '-')]

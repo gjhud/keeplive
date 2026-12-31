@@ -24,7 +24,7 @@ from astrbot.core.message.components import Image, Plain
 from astrbot.core.star.filter.command import GreedyStr
 
 from . import bili_fetch as bf
-from . import data_paths, deck_code, deck_image, diy_card, manual_deck, web_api
+from . import data_paths, deck_code, deck_image, deck_image_reader, diy_card, manual_deck, web_api
 from . import dynamic_fetch as df
 from . import dynamic_render as dr
 from . import dynamic_docx as ddx
@@ -54,6 +54,9 @@ ART_RECENT_TTL = 180.0
 # key 同 _art_recent_images，value 为到期时间戳。等待期内该用户发图即自动识别
 _art_awaiting_image: dict[str, float] = {}
 ART_AWAIT_TTL = 60.0
+# 「kards deckimg」先发命令后补图的等待状态：key 同 _art_awaiting_image
+_deckimg_awaiting: dict[str, float] = {}
+DECKIMG_AWAIT_TTL = 60.0
 # kardsamiya 出题自动应答的暂存答案：
 # key 同 _art_recent_images，value 为 (卡名, 相似度, 判定, 时间戳)
 # 机器人自动认了但绝不抢答，等人主动求助时再从 _run_challenge_answer 之外揭示
@@ -517,6 +520,14 @@ MANUAL_APPROVE_ALIASES = {"approve", "批准", "通过", "审核通过"}
 MANUAL_REJECT_ALIASES = {"reject", "驳回", "审核驳回"}
 MANUAL_BUG_ALIASES = {"bug", "反馈", "bug反馈", "问题反馈"}
 MANUAL_ART_SEARCH_ALIASES = {"art", "识图", "认卡", "卡图识别", "猜卡"}
+MANUAL_DECKIMG_ALIASES = {
+    "deckimg",
+    "deckimage",
+    "识卡组",
+    "识卡组码",
+    "卡组识码",
+    "卡组图识别",
+}
 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
 
 KB_ALIASES = {"kbadd", "知识库", "添加知识库", "加知识库"}
@@ -531,7 +542,7 @@ fix_field_key = manual_deck.fix_field_key
 HELP_TEXT = (
     "KARDS 助手\n"
     "动态 kards news｜视频 kards now 词\n"
-    "卡组码 kards deck 码\n"
+    "卡组码 kards deck 码｜识卡组 kards deckimg 图\n"
     "搜卡 kards s 词｜认图 发图+识图\n"
     "别名 kards alias 卡名～别名\n"
     "卡组 add/del/list/show/clear\n"
@@ -1538,6 +1549,7 @@ class BiliKards(Star):
             for k in list(_art_awaiting_image):
                 if now - _art_awaiting_image[k] > ART_AWAIT_TTL:
                     _art_awaiting_image.pop(k, None)
+            _deckimg_awaiting.pop(key, None)
             _art_awaiting_image[key] = time.time() + ART_AWAIT_TTL
             yield event.plain_result(
                 "好，发图吧（60 秒内有效），收到就认"
@@ -1559,6 +1571,76 @@ class BiliKards(Star):
         self._forget_recent_art_image(event)
         async for result in self._run_art_search(event, local_path):
             yield result
+
+    async def _manual_deckimg(self, event: AstrMessageEvent, payload: str = ""):
+        """识别高清卡组图并生成卡组码；无图时等待同一用户 60 秒内补图。"""
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        local_path = ""
+        if images:
+            try:
+                local_path = await images[-1].convert_to_file_path()
+            except Exception as exc:
+                logger.warning("卡组图下载失败: %s", exc)
+                yield event.plain_result("图片下载失败，重发一次试试")
+                return
+        else:
+            # 也兼容先发图、再发指令：复用最近暂存的图片
+            local_path = self._take_recent_art_image(event)
+
+        if not local_path:
+            key = self._art_key(event)
+            now = time.time()
+            for k in list(_deckimg_awaiting):
+                if now >= _deckimg_awaiting[k]:
+                    _deckimg_awaiting.pop(k, None)
+            _art_awaiting_image.pop(key, None)
+            _deckimg_awaiting[key] = now + DECKIMG_AWAIT_TTL
+            yield event.plain_result(
+                "好，请发卡组图（60 秒内有效），收到就识别并生成卡组码。\n"
+                "支持 4×10 排列（右下角随机图会忽略）、HQ 占位色框，"
+                "以及 HQ 按精英卡出现时按精英卡阵营/各国卡牌数量推断主国。"
+            )
+            return
+
+        self._forget_recent_art_image(event)
+        _deckimg_awaiting.pop(self._art_key(event), None)
+        _art_awaiting_image.pop(self._art_key(event), None)
+        async for result in self._run_deck_image_recognize(event, local_path):
+            yield result
+
+    async def _run_deck_image_recognize(
+        self, event: AstrMessageEvent, local_path: str, provider: str = ""
+    ):
+        """跑一次卡组图识别，并把结构化结果格式化成聊天/工具文本。"""
+        try:
+            result = await deck_image_reader.recognize_deck_image(
+                local_path, provider=provider
+            )
+        except Exception as exc:
+            self.logger.warning("卡组图识别异常: %s", exc)
+            yield event.plain_result("卡组图识别出错了，请稍后重试或换一张更清晰的图")
+            return
+        layout = result.get("layout") or {}
+        self.logger.info(
+            "卡组图识别: ok=%s err=%s main=%s ally=%s layout=%s provider=%s",
+            result.get("ok"),
+            result.get("error_code") or "-",
+            result.get("main_faction") or "-",
+            result.get("ally_faction") or "-",
+            layout.get("source") or "-",
+            result.get("provider") or "-",
+        )
+        yield event.plain_result(deck_image_reader.format_result(result))
+
+    async def _deck_image_tool_reply(
+        self, event: AstrMessageEvent, local_path: str, provider: str = ""
+    ) -> str:
+        results = []
+        async for result in self._run_deck_image_recognize(
+            event, local_path, provider=provider
+        ):
+            results.append(result)
+        return self._collect_tool_text(results) or "卡组图识别失败"
 
     # ---------- 识图辅助 ----------
 
@@ -1724,6 +1806,9 @@ class BiliKards(Star):
                 return
         yield event.plain_result(text)
 
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
     async def remember_art_image(self, event: AstrMessageEvent, *args, **kwargs):
         """Cache the newest image so a later text-only request can still find it.
 
@@ -1737,8 +1822,11 @@ class BiliKards(Star):
             return
         # 本条消息自身带识图指令时交给指令处理，避免重复响应
         text_now = event.get_message_str() or ""
-        if re.search(r"(^|[\s/#])art\b", text_now, re.IGNORECASE) or any(
-            word in text_now for word in MANUAL_ART_SEARCH_ALIASES
+        if (
+            re.search(r"(^|[\s/#])art\b", text_now, re.IGNORECASE)
+            or re.search(r"(^|[\s/#])deckimg\b", text_now, re.IGNORECASE)
+            or any(word in text_now for word in MANUAL_ART_SEARCH_ALIASES)
+            or any(word in text_now for word in MANUAL_DECKIMG_ALIASES)
         ):
             return
         try:
@@ -1768,7 +1856,15 @@ class BiliKards(Star):
         key = self._art_key(event)
         expires_at = _art_awaiting_image.pop(key, 0.0)
         if expires_at and time.time() <= expires_at:
+            _deckimg_awaiting.pop(key, None)
             async for result in self._run_art_search(event, local_path):
+                yield result
+            return
+        # 若此前发过 kards deckimg 并在等待窗口内，直接识别这张卡组图
+        deckimg_expires = _deckimg_awaiting.pop(key, 0.0)
+        if deckimg_expires and time.time() <= deckimg_expires:
+            self._forget_recent_art_image(event)
+            async for result in self._run_deck_image_recognize(event, local_path):
                 yield result
             return
 
@@ -1779,6 +1875,16 @@ class BiliKards(Star):
     async def art_search(self, event: AstrMessageEvent, kw: GreedyStr):
         """独立识图指令：#art，配合图片识别卡牌。"""
         async for result in self._manual_art_search(event, (kw or "").strip()):
+            yield result
+        return
+
+    @filter.event_message_type(
+        filter.EventMessageType.PRIVATE_MESSAGE | filter.EventMessageType.GROUP_MESSAGE
+    )
+    @filter.command("deckimg")
+    async def deckimg_search(self, event: AstrMessageEvent, kw: GreedyStr):
+        """独立识卡组指令：#deckimg，配合高清卡组图生成卡组码。"""
+        async for result in self._manual_deckimg(event, (kw or "").strip()):
             yield result
         return
 
@@ -3130,6 +3236,7 @@ class BiliKards(Star):
             | MANUAL_DECK_SHOW_ALIASES
             | MANUAL_DECK_MAIN_ALIASES
             | MANUAL_DECK_ALLY_ALIASES
+            | MANUAL_DECKIMG_ALIASES
             | MANUAL_DIY_ALIASES
             | MANUAL_BUG_ALIASES
         )
@@ -3248,6 +3355,11 @@ class BiliKards(Star):
 
         if sub in MANUAL_ART_SEARCH_ALIASES:
             async for result in self._manual_art_search(event, kw):
+                yield result
+            return
+
+        if sub in MANUAL_DECKIMG_ALIASES:
+            async for result in self._manual_deckimg(event, kw):
                 yield result
             return
 
@@ -4027,6 +4139,47 @@ class BiliKards(Star):
             type(self).__mro__[0].__name__,
         )
         return self._collect_tool_text(results) or "没认出来"
+
+    @llm_tool(name="kards_deck_image_to_code")
+    async def tool_deck_image_to_code(
+        self, event: AstrMessageEvent, image_path: str = "", provider: str = ""
+    ):
+        """从 KARDS 卡组图识别卡牌并生成卡组码。
+
+        支持 bilikards 固定 10×4 卡组图，也兼容外部工具的任意行列、边距和
+        卡格尺寸；4×10 版式右下角随机图片会忽略。HQ 既支持色框占位，也支持
+        无明确 HQ 时按精英卡所属阵营、再按各国卡牌数量推断主国。
+        优先本地卡图模板匹配，必要时调用视觉模型补全；无法确定时明确报错。
+
+        Args:
+            image_path(string): 卡组图在本地的绝对路径（或相对插件目录的路径）；留空则取本条消息的图片或该用户最近发送的图片。
+            provider(string): 可选视觉模型 ID；留空使用默认视觉模型。
+        """
+        path = (image_path or "").strip().strip('"').strip("'")
+        if path:
+            if not Path(path).exists():
+                alt = Path(__file__).parent / path
+                if alt.exists():
+                    path = str(alt)
+                else:
+                    return f"找不到这张图：{path}"
+            return await self._deck_image_tool_reply(event, path, provider)
+
+        images = [item for item in event.get_messages() if isinstance(item, Image)]
+        if not images:
+            recent = self._take_recent_art_image(event)
+            if recent:
+                return await self._deck_image_tool_reply(event, recent, provider)
+            return (
+                "本条消息没有图片。请让用户发送高清卡组图，"
+                "或把图片保存到本地后通过 image_path 传入绝对路径。"
+            )
+        try:
+            local_path = await images[-1].convert_to_file_path()
+        except Exception as exc:
+            logger.warning("卡组图下载失败: %s", exc)
+            return "图片下载失败，让用户重发一次"
+        return await self._deck_image_tool_reply(event, local_path, provider)
 
     @llm_tool(name="kards_alias_add")
     async def tool_alias_add(self, event: AstrMessageEvent, card: str, alias: str):

@@ -1,0 +1,139 @@
+--- 107
+107     def _is_session_on(self, event: AstrMessageEvent) -> bool:
+108         """拦截只对发过 #watch on 的会话生效：全局开�?+ 会话开关双闸�?""
+109         if not self._on:
+110             return False
+111         key = self._session_key(event)
+112         if not key:
+113             return False
+114         return key in self._sessions_enabled()
+115 
+116     def _is_send_on(self, session) -> bool:
+117         """直接发送路径（platform send_by_session）：按会�?key 查会话开关�?""
+118         if not self._on:
+119             return False
+120         key = str(session)
+121         return key in self._sessions_enabled()
+122 
+123     def _question_prefixes(self) -> tuple:
+124         values = self.config.get("question_prefixes")
+125         if not isinstance(values, list) or not values:
+126             values = ["【需答复�?]
+127         return tuple(str(value) for value in values if value)
+128 
+129     def _is_question_text(self, text: str) -> bool:
+130         """阻塞式问题合并成一张不截断图片，方便集中查看并一次答复�?""
+131         raw = (text or "").lstrip()
+132         return bool(raw) and raw.startswith(self._question_prefixes())
+133 
+134     def _set_on(self, value: bool) -> None:
+135         self._on = bool(value)
+136         self.state["enabled"] = self._on
+137         self.state["updated_at"] = int(time.time())
+138         self._save_state()
+139 
+140     def _allowed(self, event: AstrMessageEvent) -> bool:
+141         allowed = self.config.get("allowed_senders") or []
+142         if not isinstance(allowed, list):
+143             return True
+144         allowed = {str(item) for item in allowed}
+145         if not allowed:
+146             return True
+147         try:
+148             return str(event.get_sender_id() or "") in allowed
+149         except Exception:
+150             return False
+151 
+--- 159
+159     def _components(chain) -> list:
+160         """AstrBot �?chain_result() 给的�?list，不�?MessageChain�?""
+161         if isinstance(chain, list):
+162             return chain
+163         return list(getattr(chain, "chain", None) or [])
+164 
+165     def _render(self, text: str) -> Path:
+166         filename = f"watch_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}.png"
+167         path = self.image_dir / filename
+168         render_text_image(
+169             text,
+170             path,
+171             size=int(self._cfg("image_size", 1080)),
+172             font_size=int(self._cfg("font_size", 36)),
+173             min_font_size=int(self._cfg("min_font_size", 16)),
+174             margin=int(self._cfg("margin", 64)),
+175             line_spacing=float(self._cfg("line_spacing", 1.4)),
+176             font_path=str(self._cfg("font_path", "") or ""),
+177             allow_grow=bool(self._cfg("allow_grow", True)),
+178         )
+179         self._prune_images()
+180         return path
+181 
+182     def _split_text_chunks(self, text: str) -> list[str]:
+183         """Split long text into page chunks so every image stays legible.
+184 
+185         Splitting happens only on existing line boundaries: no character is
+186         dropped, reordered or rewritten. ``max_lines_per_image`` controls the
+187         page length; a value <= 0 disables splitting and keeps the old single
+188         tall image behaviour.
+189         """
+190         try:
+191             limit = int(self._cfg("max_lines_per_image", 12))
+192         except (TypeError, ValueError):
+193             limit = 12
+194         lines = str(text or "").splitlines() or [""]
+195         if limit <= 0 or len(lines) <= limit:
+196             return ["\n".join(lines)]
+197         return [
+198             "\n".join(lines[start : start + limit])
+199             for start in range(0, len(lines), limit)
+200         ]
+201 
+202     def _render_question(self, text: str) -> Path:
+203         """问题单独渲染：画布自动增高，尾部绝不截断�?""
+--- 235
+235     def _to_image_chain(self, chain):
+236         """纯文本追加白底图片；已有图片或非文本组件则原样发送�?""
+237         comps = self._components(chain)
+238 
+239         # 含图片或其他组件的消息（�?kards s 的卡图网格）必须原样保留
+240         if any(not isinstance(comp, Plain) for comp in comps):
+241             return chain
+242 
+243         texts = [
+244             comp.text
+245             for comp in comps
+246             if isinstance(comp, Plain) and comp.text and comp.text.strip()
+247         ]
+248         if not texts:
+249             return None
+250 
+251         # 阻塞式问题合并为一张不截断图片，只发图片�?
+252         if any(self._is_question_text(item) for item in texts):
+253             return self._question_chain(texts)
+254 
+255         # 使用固定的本地图�?
+256         # 路径：data/plugins/watchmode/white_image.png
+257         image_path = BASE_DIR / "plugins" / "watchmode" / "white_image.png"
+258         
+259         # 如果图片不存在，尝试使用之前的白底图�?
+260         if not image_path.exists():
+261             image_path = self.image_dir / "white_image.png"
+262             image_path.parent.mkdir(parents=True, exist_ok=True)
+263             # 如果没有图片，就创建一�?
+264             if not image_path.exists():
+265                 # 创建一个简单的白底图片
+266                 from PIL import Image as PILImage
+267                 img = PILImage.new("RGB", (1080, 1080), "white")
+268                 img.save(image_path, format="PNG")
+269 
+270         # 返回包含图片和文本的新链（图片放在最后）
+271         image = Image.fromFileSystem(str(image_path))
+272         if isinstance(chain, list):
+273             return chain + [image]
+274         return chain.derive(comps + [image])
+275 
+276     # ---------- pipeline hook: LLM / plugin replies ----------
+277 
+278     @filter.on_decorating_result(priority=sys.maxsize)
+279     async def intercept_result(self, event: AstrMessageEvent) -> None:
+

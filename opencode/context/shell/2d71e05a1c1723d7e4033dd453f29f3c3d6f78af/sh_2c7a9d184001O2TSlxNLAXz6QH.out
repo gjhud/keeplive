@@ -1,0 +1,7 @@
+531 HELP_TEXT = (
+542 DIY_HELP_TEXT = (
+2541             yield event.plain_result(DIY_HELP_TEXT)
+2622             yield event.plain_result(DIY_HELP_TEXT)
+3081                 yield event.plain_result(DIY_HELP_TEXT)
+3438             yield event.plain_result(HELP_TEXT)
+3906         return HELP_TEXT

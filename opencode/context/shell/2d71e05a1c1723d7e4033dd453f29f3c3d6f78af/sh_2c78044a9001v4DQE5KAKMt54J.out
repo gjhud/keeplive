@@ -1,0 +1,18 @@
+import ok; wrapper installed: True
+[23:10:47.905] [Core] [INFO] [output_guard_src.main:192]: [output_guard] 已挂载到 ProviderOpenAIResponses._parse_response（original=ProviderOpenAIResponses._parse_response�?
+1) real spam stats: {'kind': 'lines', 'chars': 34434, 'lines': 3305, 'distinct_lines': 179, 'top_ratio': 0.773, 'distinct_ratio': 0.054, 'top_line': '执行', 'top_line_count': 700}
+1) raised as expected: 检测到模型输出重复循环（原�?34436 字符，高频片段「执行」出�?700 次），已中止本次生成并切换回退模型�?
+[23:10:47.948] [Core] [WARN] [v4.29.4] [output_guard_src.main:146]: [output_guard] 检测到正文重复：{'kind': 'lines', 'chars': 34434, 'lines': 3305, 'distinct_lines': 179, 'top_ratio': 0.773, 'distinct_ratio': 0.054, 'top_line': '执行', 'top_line_count': 700}
+2) flagged across DB: [('d3617f2a', 90, 'text')]
+3) think-only cleaned: （思考内容重复已拦截：原�?34436 字符，高频片段「执行」出�?700 次；思考内容已截短，正文不受影响。）
+4) tool-call kept, text cleared: ['send_message_to_user'] ''
+5) periodic stats: {'kind': 'periodic', 'chars': 3200, 'lines': 1, 'period': 4, 'periodicity': 1.0}
+[23:10:48.407] [Core] [WARN] [v4.29.4] [output_guard_src.main:127]: [output_guard] 检测到思考内容重复：{'kind': 'lines', 'chars': 34434, 'lines': 3305, 'distinct_lines': 179, 'top_ratio': 0.773, 'distinct_ratio': 0.054, 'top_line': '执行', 'top_line_count': 700}；已截短思考内�?
+6) normal long text flagged: None
+[23:10:48.407] [Core] [WARN] [v4.29.4] [output_guard_src.main:146]: [output_guard] 检测到正文重复：{'kind': 'lines', 'chars': 34434, 'lines': 3305, 'distinct_lines': 179, 'top_ratio': 0.773, 'distinct_ratio': 0.054, 'top_line': '执行', 'top_line_count': 700}
+[23:10:48.413] [Core] [WARN] [v4.29.4] [output_guard_src.main:149]: [output_guard] 正文重复但存在工具调用，已清空重复正文并保留工具调用
+7) truncation notice appended: '段很长但未复读的正文。\n\n（系统提示：本次回复达到输出长度上限，后文已被截断。）'
+ALL TESTS PASSED
+[23:10:48.455] [Core] [WARN] [v4.29.4] [output_guard_src.main:164]: [output_guard] 模型响应未完成：status=incomplete reason=max_output_tokens
+
+py_compile exit=0

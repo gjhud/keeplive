@@ -1,0 +1,9 @@
+206 async def _complete_with_assistant_response(self, llm_resp: LLMResponse) -> None:
+208 self.final_llm_resp = llm_resp
+301 self.final_llm_resp = None
+937 self.final_llm_resp = llm_resp
+990 await self._complete_with_assistant_response(llm_resp)
+1052 await self._complete_with_assistant_response(llm_resp)
+1686 return self.final_llm_resp
+1708 self.final_llm_resp = interrupted_resp
+

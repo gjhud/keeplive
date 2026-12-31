@@ -1,0 +1,10 @@
+FILE C:\Users\Administrator\Documents\默认项目\data\cmd_config.json
+  provider_settings.display_reasoning_text = False buffer = False
+   openai-responses_1/sensenova-6.8-flash-lite enable True ctx 128000 custom {}
+   openai-responses_1/sensenova-6.9-flash enable True ctx 128000 custom {}
+   openai-responses_1/sensenova-u1.6-lite enable True ctx 128000 custom {}
+  fallback: None
+FILE C:\Users\Administrator\Documents\默认项目\data\config\abconf_c33aa626-ef8c-4f07-8dda-7ed7c5b0e9ca.json
+  provider_settings.display_reasoning_text = True buffer = False
+  fallback: None
+

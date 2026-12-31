@@ -1,0 +1,34 @@
+C:\Users\Administrator\Documents\默认项目\data\plugins\watchmode\main.py ['on_decorating_result', 'on_platform_loaded', 'event_message_type', 'command']
+
+register\star_handler.py
+   76 def register_command(
+   130 def register_custom_filter(custom_type_filter, *args, **kwargs):
+   209 def register_command_group(
+   263 def register_event_message_type(event_message_type: EventMessageType, **kwargs):
+   278 def register_button_action(action_id: str | None = None, **kwargs):
+   301 def register_platform_adapter_type(
+   321 def register_regex(regex: str | re.Pattern, **kwargs):
+   336 def register_permission_type(
+   361 def register_on_astrbot_loaded(**kwargs):
+   371 def register_on_platform_loaded(**kwargs):
+   381 def register_on_plugin_error(**kwargs):
+   399 def register_on_plugin_loaded(**kwargs):
+   416 def register_on_plugin_unloaded(**kwargs):
+   433 def register_on_waiting_llm_request(**kwargs):
+   457 def register_on_llm_request(**kwargs):
+   480 def register_on_llm_response(**kwargs):
+   487 @on_llm_response()
+   503 def register_on_agent_begin(**kwargs):
+   531 def register_on_agent_done(**kwargs):
+   561 def register_on_using_llm_tool(**kwargs):
+   585 def register_on_llm_tool_respond(**kwargs):
+   610 def register_llm_tool(name: str | None = None, **kwargs):
+   721 def register_agent(
+   754 def register_on_decorating_result(**kwargs):
+   768 def register_after_message_sent(**kwargs):
+register\__init__.py
+   14 register_on_decorating_result,
+   16 register_on_llm_response,
+   41 "register_on_decorating_result",
+   43 "register_on_llm_response",
+

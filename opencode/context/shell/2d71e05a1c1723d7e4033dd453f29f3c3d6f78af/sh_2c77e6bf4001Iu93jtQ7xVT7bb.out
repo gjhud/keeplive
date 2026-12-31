@@ -1,0 +1,127 @@
+===== 594 607
+594 @router.post("/plugins/install/upload")
+595 async def install_plugin_from_upload(
+596     request: Request,
+597     _auth: AuthContext = Depends(require_plugin_scope),
+598     service: PluginService = Depends(get_service),
+599 ):
+600     return await _install_plugin_upload(
+601         request,
+602         service,
+603         log_label="/api/plugin/install-upload",
+604     )
+605 
+606 
+607 @router.get("/plugins/market")
+===== 850 884
+850     return await _run_service(
+851         lambda: service.get_plugin_changelog(plugin_id),
+852         log_label="/api/plugin/changelog",
+853     )
+854 
+855 
+856 @router.post("/plugins/reload")
+857 async def reload_plugin_by_id(
+858     payload: PluginByIdRequest,
+859     _auth: AuthContext = Depends(require_plugin_scope),
+860     service: PluginService = Depends(get_service),
+861 ):
+862     plugin_id = _plugin_id_from_body(_model_dict(payload))
+863     return await _run_service(
+864         service.reload_plugin({"name": plugin_id}),
+865         log_label="/api/plugin/reload",
+866     )
+867 
+868 
+869 @router.patch("/plugins/enabled")
+870 async def set_plugin_enabled_by_id(
+871     payload: PluginEnabledRequest,
+872     _auth: AuthContext = Depends(require_plugin_scope),
+873     service: PluginService = Depends(get_service),
+874 ):
+875     body = _model_dict(payload)
+876     plugin_id = _plugin_id_from_body(body)
+877     return await _run_service(
+878         service.set_plugin_enabled(
+879             {"name": plugin_id}, enabled=bool(body.get("enabled"))
+880         ),
+881         log_label="/api/plugin/on" if body.get("enabled") else "/api/plugin/off",
+882     )
+883 
+884 
+===== 1100 1120
+1100     return await _run_service(
+1101         lambda: service.get_plugin_changelog(plugin_id),
+1102         log_label="/api/plugin/changelog",
+1103     )
+1104 
+1105 
+1106 @router.post("/plugins/{plugin_id}/reload")
+1107 async def reload_plugin(
+1108     plugin_id: str,
+1109     _auth: AuthContext = Depends(require_plugin_scope),
+1110     service: PluginService = Depends(get_service),
+1111 ):
+1112     return await _run_service(
+1113         service.reload_plugin({"name": plugin_id}),
+1114         log_label="/api/plugin/reload",
+1115     )
+1116 
+1117 
+1118 @router.post("/plugins/{plugin_id}/source")
+1119 async def bind_plugin_source(
+1120     plugin_id: str,
+===== 1275 1302
+1275 @legacy_router.post("/api/plugin/install")
+1276 async def dashboard_install_plugin(
+1277     request: Request,
+1278     _username: str = Depends(require_dashboard_user),
+1279     service: PluginService = Depends(get_service),
+1280 ):
+1281     return await _run_json(
+1282         request,
+1283         service.install_plugin,
+1284         log_label="/api/plugin/install",
+1285     )
+1286 
+1287 
+1288 @legacy_router.post("/api/plugin/install-upload")
+1289 async def dashboard_install_plugin_upload(
+1290     request: Request,
+1291     _username: str = Depends(require_dashboard_user),
+1292     service: PluginService = Depends(get_service),
+1293 ):
+1294     return await _install_plugin_upload(
+1295         request,
+1296         service,
+1297         log_label="/api/plugin/install-upload",
+1298     )
+1299 
+1300 
+1301 @legacy_router.post("/api/plugin/update")
+1302 async def dashboard_update_plugin(
+===== 1400 1422
+1400     return await _run_json(
+1401         request,
+1402         service.reload_failed_plugin,
+1403         log_label="/api/plugin/reload-failed",
+1404     )
+1405 
+1406 
+1407 @legacy_router.post("/api/plugin/reload")
+1408 async def dashboard_reload_plugin(
+1409     request: Request,
+1410     _username: str = Depends(require_dashboard_user),
+1411     service: PluginService = Depends(get_service),
+1412 ):
+1413     return await _run_json(
+1414         request,
+1415         service.reload_plugin,
+1416         log_label="/api/plugin/reload",
+1417     )
+1418 
+1419 
+1420 @legacy_router.get("/api/plugin/readme")
+1421 async def dashboard_get_plugin_readme(
+1422     request: Request,
+

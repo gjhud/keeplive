@@ -1,0 +1,40 @@
+51 _art_recent_images: dict[str, tuple[str, float]] = {}
+54 # key 同 _art_recent_images，value 为到期时间戳。等待期内该用户发图即自动识别
+55 _art_awaiting_image: dict[str, float] = {}
+58 # key 同 _art_recent_images，value 为 (卡名, 相似度, 判定, 时间戳)
+1405     @filter.event_message_type(
+1408     @filter.command("ks")
+1528     async def _manual_art_search(self, event: AstrMessageEvent, payload: str):
+1538             for k in list(_art_awaiting_image):
+1539                 if now - _art_awaiting_image[k] > ART_AWAIT_TTL:
+1540                     _art_awaiting_image.pop(k, None)
+1541             _art_awaiting_image[key] = time.time() + ART_AWAIT_TTL
+1566     def _art_key(event: AstrMessageEvent) -> str:
+1569     def _remember_art_image(self, event: AstrMessageEvent, local_path: str) -> None:
+1573         for key, (_, ts) in list(_art_recent_images.items()):
+1575                 _art_recent_images.pop(key, None)
+1576         _art_recent_images[self._art_key(event)] = (local_path, now)
+1580         item = _art_recent_images.get(key)
+1585             _art_recent_images.pop(key, None)
+1588             _art_recent_images.pop(key, None)
+1593         _art_recent_images.pop(self._art_key(event), None)
+1665     async def _run_art_search(self, event: AstrMessageEvent, local_path: str):
+1769         expires_at = _art_awaiting_image.pop(key, 0.0)
+1775     @filter.event_message_type(
+1778     @filter.command("art")
+1785     @filter.event_message_type(
+1860     @filter.event_message_type(
+2772     @filter.event_message_type(
+2775     @filter.command("kardsdeck")
+2776     async def kardsdeck(self, event: AstrMessageEvent, code: GreedyStr):
+2780     @filter.event_message_type(
+2783     @filter.command("kd")
+2790     @filter.event_message_type(
+2891     @filter.event_message_type(
+2916     @filter.event_message_type(
+3013     @filter.event_message_type(
+3044     @filter.event_message_type(
+3104     @filter.event_message_type(
+3107     @filter.command("kards")
+3108     async def kards(self, event: AstrMessageEvent, args: GreedyStr):
+3874     @filter.event_message_type(

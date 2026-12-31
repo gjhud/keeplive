@@ -1,0 +1,114 @@
+156                     yield
+157 
+158         # 发送消息前事件钩子
+159         handlers = star_handlers_registry.get_handlers_by_event_type(
+160             EventType.OnDecoratingResultEvent,
+161             plugins_name=event.plugins_name,
+162         )
+163         for handler in handlers:
+164             try:
+165                 logger.debug(
+166                     f"hook(on_decorating_result) -> {star_map[handler.handler_module_path].name} - {handler.handler_name}",
+167                 )
+168                 if is_stream:
+169                     logger.warning(
+170                         "Plugins that depend on the pre-send event hook may not work "
+171                         "correctly when streaming output is enabled.",
+172                     )
+173                 await handler.handler(event)
+174 
+175                 if (result := event.get_result()) is None or not result.chain:
+176                     logger.debug(
+177                         "hook(on_decorating_result) -> "
+178                         f"{star_map[handler.handler_module_path].name} - "
+179                         f"{handler.handler_name} cleared the message result.",
+180                     )
+181             except BaseException:
+182                 logger.error(traceback.format_exc())
+183 
+184             if event.is_stopped():
+185                 logger.info(
+186                     f"{star_map[handler.handler_module_path].name} - "
+187                     f"{handler.handler_name} stopped event propagation.",
+188                 )
+189                 return
+190 
+191         # 流式输出不执行下面的逻辑
+192         if is_stream:
+193             return
+194 
+195         # 需要再获取一次。插件可能直接对 chain 进行了替换�?
+196         result = event.get_result()
+197         if result is None:
+198             return
+199 
+200         if len(result.chain) > 0:
+201             # 回复前缀
+202             if self.reply_prefix:
+203                 for comp in result.chain:
+204                     if isinstance(comp, Plain):
+205                         comp.text = self.reply_prefix + comp.text
+206                         break
+207 
+208             # 分段回复
+209             if self.enable_segmented_reply and event.get_platform_name() not in [
+210                 "qq_official_webhook",
+211                 "weixin_official_account",
+212                 "dingtalk",
+213             ]:
+214                 if (
+215                     self.only_llm_result and result.is_model_result()
+216                 ) or not self.only_llm_result:
+217                     new_chain = []
+218                     for comp in result.chain:
+219                         if isinstance(comp, Plain):
+220                             if len(comp.text) > self.words_count_threshold:
+221                                 # 不分段回�?
+222                                 new_chain.append(comp)
+223                                 continue
+224 
+225                             # 根据 split_mode 选择分段方式
+226                             if self.split_mode == "words":
+227                                 split_response = self._split_text_by_words(comp.text)
+228                             else:  # regex 模式
+229                                 try:
+230                                     split_response = re.findall(
+231                                         self.regex,
+232                                         comp.text,
+233                                         re.DOTALL | re.MULTILINE,
+234                                     )
+235                                 except re.error:
+===== star_handler 470-500
+471     """
+472 
+473     def decorator(awaitable):
+474         _ = get_handler_or_create(awaitable, EventType.OnLLMRequestEvent, **kwargs)
+475         return awaitable
+476 
+477     return decorator
+478 
+479 
+480 def register_on_llm_response(**kwargs):
+481     """当有 LLM 请求后的事件
+482 
+483     Examples:
+484     ```py
+485     from astrbot.api.provider import LLMResponse
+486 
+487     @on_llm_response()
+488     async def test(self, event: AstrMessageEvent, response: LLMResponse) -> None:
+489         ...
+490     ```
+491 
+492     请务必接收两个参数：event, request
+493 
+494     """
+495 
+496     def decorator(awaitable):
+497         _ = get_handler_or_create(awaitable, EventType.OnLLMResponseEvent, **kwargs)
+498         return awaitable
+499 
+500     return decorator
+501 
+502 
+

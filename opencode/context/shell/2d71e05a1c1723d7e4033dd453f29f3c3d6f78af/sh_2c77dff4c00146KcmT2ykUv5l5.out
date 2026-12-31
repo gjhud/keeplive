@@ -1,0 +1,10 @@
+208 self.final_llm_resp = llm_resp
+227 await self.agent_hooks.on_agent_done(self.run_context, llm_resp)
+229 logger.error(f"Error in on_agent_done hook: {e}", exc_info=True)
+301 self.final_llm_resp = None
+937 self.final_llm_resp = llm_resp
+1686 return self.final_llm_resp
+1708 self.final_llm_resp = interrupted_resp
+1714 await self.agent_hooks.on_agent_done(self.run_context, interrupted_resp)
+1716 logger.error(f"Error in on_agent_done hook: {e}", exc_info=True)
+

@@ -1,0 +1,20 @@
+27 _context = None
+32 DEFAULT_VISION_PROVIDER = "openai-responses/Sage-S2.1-Flash"
+45 VISION_TIMEOUT = 75
+46 VISION_MAX_ATTEMPTS = 3
+356 def _normalize_image(raw: bytes) -> tuple[bytes, str]:
+412     manager = getattr(_context, "provider_manager", None)
+439     if not default and DEFAULT_VISION_PROVIDER in known:
+440         default = DEFAULT_VISION_PROVIDER
+452 def _extract_json_object(text: str) -> dict:
+572 def _vision_candidates(preferred: object = "") -> list[str]:
+579         Up to :data:`VISION_MAX_ATTEMPTS` provider ids that accept images.
+596     add(DEFAULT_VISION_PROVIDER)
+601     return ordered[:VISION_MAX_ATTEMPTS]
+620         _context.llm_generate(
+625         timeout=VISION_TIMEOUT,
+889     if _context is None:
+912             context=_context,
+913             provider=provider or DEFAULT_VISION_PROVIDER,
+1194     global _context, _plugin_config
+1195     _context = context

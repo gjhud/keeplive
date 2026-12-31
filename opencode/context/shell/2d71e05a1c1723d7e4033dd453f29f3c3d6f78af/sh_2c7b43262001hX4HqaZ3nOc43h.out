@@ -1,0 +1,24 @@
+56: TILE_MARGIN = 0.01
+57: AMBIGUOUS_MARGIN = 0.03
+176: def _features_for(
+223: "feats_detail": np.zeros((0, DETAIL_SIZE[0] * DETAIL_SIZE[1]), dtype=np.float32),
+246: full, art, detail = _features_for(rgb)
+260: feats_detail = np.stack(detail_list).astype(np.float32)
+264: feats_detail = np.zeros((0, DETAIL_SIZE[0] * DETAIL_SIZE[1]), dtype=np.float32)
+272: "feats_detail": feats_detail,
+293: if saved_sig == signature and "feats_detail" in data:
+301: "feats_detail": data["feats_detail"].astype(np.float32),
+322: feats_detail=result["feats_detail"],
+335: full, art, detail = _features_for(image)
+342: detail_scores = templates["feats_detail"] @ detail
+387: full, art, detail = _features_for(image)
+395: float(templates["feats_detail"][i] @ detail),
+753: def _infer_main_from_counts(cards: list[dict[str, Any]]) -> tuple[str | None, dict[str, int]]:
+769: def _infer_main_from_deck(
+805: majority, _counts = _infer_main_from_counts(cards)
+870: hq = {"source": "unknown_hq_card", "faction": ""}
+927: inferred = _infer_main_from_deck(resolved, warnings)
+941: majority, _counts = _infer_main_from_counts(resolved)
+1081: if top and score >= TILE_HIT and margin >= TILE_MARGIN:
+1095: "ambiguous": margin < AMBIGUOUS_MARGIN,
+1720: inferred = _infer_main_from_deck(pseudo_cards, warnings)

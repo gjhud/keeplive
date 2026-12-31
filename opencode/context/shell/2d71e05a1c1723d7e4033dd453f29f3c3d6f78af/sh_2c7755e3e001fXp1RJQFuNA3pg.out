@@ -1,0 +1,64 @@
+lines 851
+31     _REASONING_STATE_TYPE = "openai_responses_reasoning"
+33     # context window for completion when max_output_tokens is omitted, which
+49         self.preserve_reasoning_items = self._read_bool_setting(
+50             "preserve_reasoning_items", False
+58         ``Unsupported Responses input item type: 'reasoning'``, so replay is
+59         disabled by default. Set ``preserve_reasoning_items`` to true on a
+141         raw_value = extra_body.get("max_output_tokens")
+143             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+148             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+151             extra_body["max_output_tokens"] = self._MAX_OUTPUT_TOKENS
+156         include_reasoning: bool | None = None,
+160         Function call IDs are always preserved. Serialized reasoning output
+162         because several Responses-compatible models reject reasoning items in
+167             include_reasoning: Override the provider's reasoning replay setting.
+172         if include_reasoning is None:
+173             include_reasoning = self.preserve_reasoning_items
+207             reasoning_items: list[dict] = []
+219                         if not include_reasoning:
+239                             reasoning_items.extend(restored_items)
+241                             reasoning_items.append(
+243                                     "type": "reasoning",
+246                                             "type": "reasoning_text",
+294             response_input.extend(reasoning_items)
+454     async def _query(
+494         if max_tokens is not None and "max_output_tokens" not in extra_body:
+495             extra_body["max_output_tokens"] = max_tokens
+497         reasoning_effort = extra_body.pop("reasoning_effort", None)
+498         if reasoning_effort is not None and "reasoning" not in extra_body:
+499             extra_body["reasoning"] = {"effort": reasoning_effort}
+525     async def _query_stream(
+541             Text/reasoning deltas followed by one complete normalized response.
+565         if max_tokens is not None and "max_output_tokens" not in extra_body:
+566             extra_body["max_output_tokens"] = max_tokens
+568         reasoning_effort = extra_body.pop("reasoning_effort", None)
+569         if reasoning_effort is not None and "reasoning" not in extra_body:
+570             extra_body["reasoning"] = {"effort": reasoning_effort}
+604                 "response.output_text.delta",
+618                 "response.reasoning_text.delta",
+619                 "response.reasoning_summary_text.delta",
+625                         reasoning_content=str(delta),
+632                 "response.completed",
+647     async def _parse_response(
+685         reasoning_parts: list[str] = []
+686         serialized_reasoning_items: list[dict] = []
+693                     if content_type == "output_text":
+699             if item_type == "reasoning":
+707                     serialized_reasoning_items.append(serialized_item)
+709                 item_reasoning: list[str] = []
+711                     if self._field(content, "type") == "reasoning_text":
+712                         item_reasoning.append(str(self._field(content, "text", "")))
+713                 if not item_reasoning:
+717                             item_reasoning.append(str(summary_text))
+718                 reasoning_parts.extend(item_reasoning)
+742         if reasoning_parts:
+743             llm_response.reasoning_content = "\n".join(reasoning_parts)
+744         if serialized_reasoning_items:
+745             llm_response.reasoning_signature = json.dumps(
+748                     "items": serialized_reasoning_items,
+770         has_reasoning = bool((llm_response.reasoning_content or "").strip())
+771         if not has_text and not has_reasoning and not llm_response.tools_call_args:
+832         omit_reasoning = (
+834             and "reasoning" in str(error)
+839                 include_reasoning=False if omit_reasoning else None,

@@ -1,0 +1,36 @@
+3183         if sub in MANUAL_APPROVE_ALIASES:
+3188         if sub in MANUAL_REJECT_ALIASES:
+3193         if sub in MANUAL_SETID_ALIASES:
+3198         if sub in MANUAL_FIX_ALIASES:
+3203         if sub in MANUAL_DECK_ADD_ALIASES:
+3208         if sub in MANUAL_DECK_REMOVE_ALIASES:
+3213         if sub in MANUAL_DECK_LIST_ALIASES:
+3218         if sub in MANUAL_DECK_CLEAR_ALIASES:
+3223         if sub in MANUAL_DECK_SHOW_ALIASES:
+3228         if sub in MANUAL_DECK_MAIN_ALIASES:
+3233         if sub in MANUAL_DECK_ALLY_ALIASES:
+3238         if sub in MANUAL_DIY_ALIASES:
+3243         if sub in MANUAL_BUG_ALIASES:
+3249         if sub in MANUAL_ART_SEARCH_ALIASES:
+3254         if sub in KB_ALIASES:
+3259         if sub in KB_ALIASES:
+3267             if kw_sub in {"undo", "撤销", "撤回"}:
+3272             if kw_sub in {"list", "列表"} and not kw_rest:
+3276             if kw_sub in {"list", "列表"} and kw_rest:
+3280             if kw_sub in {"close", "关闭"}:
+3287             if kw_sub in {"del", "delete", "删除"}:
+3303         if sub in DECK_ALIASES:
+3304             async for result in self._deck_reply(event, kw):
+3308         if sub in NEWS_REFRESH_ALIASES:
+3312         if sub in NEWS_LIST_ALIASES:
+3315         if sub in NEWS_ALIASES:
+3506                     info = deck_code.CARDS.get(card_id)
+3576         kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+3577         if not kb_helper:
+3583             doc = await kb_helper.upload_from_url(
+3807                         kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+3808                         if kb_helper:
+3809                             doc = await kb_helper.upload_from_url(
+3825                         kb_helper = await self.kb_mgr.get_kb_by_name(kb_name)
+3826                         if kb_helper:
+3827                             doc = await kb_helper.upload_from_url(

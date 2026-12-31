@@ -1,0 +1,13 @@
+sample cache names ['1005th_rifles.webp', '101st_airborne.webp', '101st_bezhitsa.webp', '101_infantry_regiment.webp', '102nd_rifles.webp', '102nd_rifles_vet.webp', '102_grenadier.webp', '102_grenadier_vet.webp', '103rd_cavalry_recon.webp', '104th_infantry_regiment.webp', '104_panzergrenadier.webp', '106th_infantry_regiment.webp', '106th_quartermasters.webp', '1081st_smolensk.webp', '108_panzergrenadier.webp', '1097_volksgrenadier.webp', '109th_combat_engineers.webp', '10th_engineers_battalion.webp', '10th_guards_regiment.webp', '10th_para_battalion.webp']
+import_ids 1828 unique card_ids 1769 card_id shared by multiple import_ids 58
+carpet_bombing ['06', '0_'] ['地毯式轰炸', '地毯式轰炸-异画']
+close_air_support ['07', '2s'] ['近距离空中支援', '近距离空中支援-异画']
+mi5 ['0l', '0R'] ['军情五处', '军情五处-异画']
+monty ['0m', '2f'] ['蒙哥马利', '蒙哥马利-异画']
+naval_support ['0p', '25'] ['海军支援', '海军支援-异画']
+5th_brigade ['17', '2K'] ['第 5 步兵旅', '第 5 步兵旅-异画']
+85_pioneer_company ['19', '2c'] ['第 85 先锋连', '第 85 先锋连-异画']
+p40_kittyhawk ['1D', '0J'] ['P-40 小鹰', 'P-40 小鹰-异画']
+swordfish_mk_i ['1O', '0T'] ['剑鱼 Mk I', '剑鱼 Mk I-异画']
+churchill_mk_iv ['1g', '0L'] ['丘吉尔 Mk IV', '丘吉尔 Mk IV-异画']
+meta fields ['card_id', 'name_zh', 'name_en', 'faction', 'card_type', 'rarity', 'kredits', 'operation_cost', 'attack', 'defense', 'description', 'keywords', 'tags']

@@ -1,0 +1,7 @@
+shared 58
+all pairs alt suffix? True
+5u ['amphibious_assault', '两栖进攻', 'AMPHIBIOUS ASSAULT', 'Japan', 'order', 'Limited', 3, 0, 0, 0, '消灭 1 个攻击力不大于 3 的敌方单位。', [], []]
+5W ['naval_operation', '海军行动', 'NAVAL OPERATION', 'Japan', 'order', 'Standard', 3, 0, 0, 0, '压制所有敌方陆军，对其造成 1 点伤害。', [], []]
+6Q ['ki43_hayabusa', 'Ki-43 一式战 隼', 'Ki-43 HAYABUSA', 'Japan', 'fighter', 'Standard', 4, 2, 4, 3, '亡计：对敌方总部造成 2 点伤害。', [], []]
+cy ['30th_regiment', '旧金山属团', '30th REGIMENT', 'USA', 'infantry', 'Standard', 3, 1, 4, 4, '', [], []]
+2K ['5th_brigade', '第 5 步兵旅-异画', '5th BRIGADE-异画', 'Britain', 'infantry', 'Standard', 2, 1, 1, 5, '', ['guard'], ['异画']]

@@ -1,0 +1,123 @@
+376     )
+377 
+378 
+379 async def _install_plugin_upload(
+380     request: Request,
+381     service: PluginService,
+382     *,
+383     log_label: str,
+384 ):
+385     async def operation():
+386         form, files = await multipart_parts(request)
+387         upload_file = files.get("file")
+388         if upload_file is None:
+389             raise PluginServiceError("缺少插件文件")
+390         return await service.install_plugin_upload_from_dashboard_form(
+391             upload_file=upload_file,
+392             ignore_version_check=form.get("ignore_version_check", "false"),
+393         )
+394 
+395     return await _run_service(operation, log_label=log_label)
+396 
+397 
+398 @router.get("/plugins/extensions/{plugin_path:path}")
+===== plugin_service
+141 async def reload_failed_plugin(self, data: object) -> tuple[None, str]:
+154 async def reload_plugin(self, data: object) -> tuple[None, str]:
+319 def get_plugin_installed_at(self, plugin: StarMetadata) -> str | None:
+364 async def get_plugin_install_sources() -> dict[str, dict[str, Any]]:
+378 async def save_plugin_install_sources(
+389 def resolve_plugin_install_source(
+407 def resolve_effective_plugin_install_source(
+517 def build_install_source_record(
+564 async def persist_plugin_install_source(
+605 async def remove_plugin_install_source(self, root_dir_name: str | None) -> None:
+1276 async def resolve_market_install_info(
+1542 async def refresh_plugin_install_source_after_update(
+1582 async def install_plugin(self, data: object) -> tuple[dict, str]:
+1706 async def install_plugin_upload(
+1745 async def install_plugin_upload_from_dashboard_form(
+1756 async def uninstall_plugin(self, data: object) -> tuple[None, str]:
+1775 async def uninstall_failed_plugin(self, data: object) -> tuple[None, str]:
+--- 1582
+1582     async def install_plugin(self, data: object) -> tuple[dict, str]:
+1583         self._ensure_not_demo()
+1584         payload = data if isinstance(data, dict) else {}
+1585         repo_url = str(payload.get("url") or "").strip()
+1586         download_url = str(payload.get("download_url") or "").strip()
+1587         ignore_version_check = bool(payload.get("ignore_version_check", False))
+1588         market_install_info = await self.resolve_market_install_info(payload)
+1589         if market_install_info:
+1590             repo_url = market_install_info["repo"]
+1591             download_url = market_install_info["download_url"]
+1592             payload = {
+1593                 **payload,
+1594                 "registry_url": market_install_info["registry_url"] or None,
+1595                 "market_plugin_id": market_install_info["market_plugin_id"],
+1596             }
+1597         if not repo_url:
+1598             raise PluginServiceError("缺少插件仓库地址")
+1599 
+1600         try:
+1601             repo_url = normalize_repository_url(repo_url)
+1602             repository = parse_repository_url(repo_url)
+1603         except ValueError as exc:
+1604             raise PluginServiceError(
+1605                 str(exc),
+1606                 public_message="请输入有效的 Git 仓库地址�?,
+1607             ) from exc
+1608 
+1609         expected_transport = str(payload.get("repository_transport") or "").strip()
+1610         if expected_transport == "github" and (
+1611             repository.provider != "github" or repository.transport != "archive"
+1612         ):
+1613             raise PluginServiceError(
+1614                 "GitHub archive endpoint received a non-GitHub repository.",
+1615                 public_message="请输入有效的 GitHub HTTP(S) 仓库地址�?,
+1616             )
+1617         if expected_transport == "git" and repository.transport != "git":
+1618             raise PluginServiceError(
+1619                 "Git clone endpoint received a GitHub archive repository.",
+1620                 public_message="该地址应通过 GitHub 仓库安装入口处理�?,
+1621             )
+1622 
+1623         proxy: str | None = payload.get("proxy", None)
+1624         if proxy:
+1625             proxy = proxy.removesuffix("/")
+1626 
+1627         try:
+1628             logger.info(f"Installing plugin {repo_url}")
+1629             plugin_info = await self.plugin_manager.install_plugin(
+1630                 repo_url,
+1631                 proxy or "",
+1632                 ignore_version_check=ignore_version_check,
+1633                 download_url=download_url,
+1634             )
+1635             await self.persist_plugin_install_source(
+1636                 plugin_info,
+1637                 payload,
+1638                 fallback_method="repository"
+1639                 if self.repo_identifier_from_url(repo_url)
+1640                 else "url",
+1641                 repo_url=repo_url,
+1642                 download_url=download_url,
+1643             )
+1644             await self.sync_skills_after_plugin_change()
+1645             logger.info(f"Installed plugin {repo_url} successfully.")
+1646             return plugin_info or {}, "安装成功�?
+1647         except PluginVersionUnsupportedError as exc:
+1648             raise PluginServiceWarning(
+1649                 str(exc),
+1650                 {
+1651                     "warning_type": "astrbot_version_unsupported",
+1652                     "can_ignore": True,
+1653                 },
+1654                 public_message="当前 AstrBot 版本不满足插件要�?,
+1655             ) from exc
+1656         except GitUnavailableError as exc:
+1657             raise PluginServiceError(str(exc), public_message=str(exc)) from exc
+1658 
+1659     async def validate_plugin_repo(self, data: object) -> tuple[dict[str, Any], str]:
+1660         """Validate whether a repository contains AstrBot plugin metadata.
+1661 
+

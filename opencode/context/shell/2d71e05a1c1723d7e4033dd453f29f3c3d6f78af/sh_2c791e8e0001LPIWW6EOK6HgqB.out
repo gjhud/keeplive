@@ -1,0 +1,379 @@
+
+Name       
+----       
+.git       
+assets     
+backups    
+data       
+diag_out   
+fonts      
+tests      
+tools      
+update_log 
+views      
+__pycache__
+
+
+===== C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\CHANGELOG.md
+# bilikards 更新日志
+
+## 2026-12-28 DIY 工具不再劫持聊天会话 + 字段失败提示可读化
+
+### 问题一：模型调用 `kards_diy` 后，主人的聊天被拖进 DIY 编辑模式
+
+现象：模型为查看一张已保存的 DIY 卡调用 `kards_diy`（spec=`show DIY-15`），
+之后主人正常发的每条消息都被当成卡字段吃掉，包括「退出」以外的日常对话。
+
+根因：`tool_diy` 直接转调 `_manual_diy(event, spec)`，而 `_manual_diy` 的
+`show` 分支在渲染完后无条件调用 `_diy_enter_mode(...)`。`show` 语义是
+「预览」，不应绑定编辑会话；但工具路径没有「聊天用户主动请求」这个前提，
+于是模型的一次只读查看把主人的会话绑进了连续编辑模式。
+
+注意：主人的「退出」其实生效了，只是模型已不在该上下文中接话，
+看起来像没反应。
+
+### 修复方案
+给 `_manual_diy` 增加 `readonly: bool = False` 参数；工具入口
+`tool_diy` 固定传 `readonly=True`。五处 `_diy_enter_mode` 调用点逐一点名
+处理，而不是笼统全拦：
+
+| 调用点 | 分支 | 处理 |
+|---|---|---|
+| new/无参 | 新建并进入编辑 | 加守卫 |
+| last | 继续编辑上一张 | **不加守卫**（用户明确要进编辑） |
+| show | 预览已保存卡 | 加守卫 |
+| load | 从本地卡表载入 | 加守卫 |
+| 尾部字段解析 | 字段=值 新建并渲染 | 加守卫 |
+
+`show` 分支回执文案也按 `readonly` 区分：`查看：<ID>` / `继续编辑：<ID>`，
+只读时不再追加 DIY_MODE_TIP，避免误导用户以为已进入模式。
+
+默认值 `readonly=False` 保证聊天命令 `kards diy` 的所有行为完全不变。
+
+### 问题二：字段识别失败提示不可读
+
+现象：输入 `稀读度=普通 行=1.2` 这类笔误时，返回固定一句
+「没识别到字段，发送 kards diy 查看用法」加一整屏 DIY_HELP_TEXT，
+用户要扫 20 行帮助才能定位是哪几个字写错。
+
+### 改动
+- `import difflib`（标准库）
+- 新增 `_diy_unknown_hint(raw)`：只对分隔符左侧的字段名做匹配，
+  值不参与（避免把「闪电部队」「德国」这类合法值报成错误字段）；
+  对不认识的键用 `difflib.get_close_matches(cutoff=0.55)` 给出猜测。
+  全部键都认识时返回空串，回落原通用文案，不产生「这些词不是字段：」
+  后面挂空的句子。
+- 失败文案改为：`没识别到字段：<诊断>。发「kards diy help」看全部字段`，
+  不再每次甩整屏帮助。
+
+### 效果示例
+- `名=闪电部队 类型=坦 稀有=精英 费=3`
+  → 这些词不是字段：稀有｜你是不是想写：稀有→稀有度
+- `稀读度=普通 行=1.2`
+  → 这些词不是字段：稀读度、行｜你是不是想写：稀读度→稀有度、行→行距
+- `名=测试卡 阵营=美国 费=3`（合法输入）→ 不产生提示，正常渲染
+
+### 改动文件
+- `data/plugins/bilikards/main.py`
+
+### 备份
+- `桌面\备份\bilikards_main_diyfix_20261228_1955.py`（问题一改动前）
+- `桌面\备份\bilikards_main_fieldhint_20261228_2009.py`（问题二改动前）
+- `桌面\备份\bilikards_CHANGELOG_20261228_2015.md`（本文件改动前）
+
+### 备注
+- 过程中一次失误：`show` 与 `last` 两个分支代码文本完全一致，
+  首次文本替换命中了 `last`，导致守卫加错分支。已还原 `last` 并把
+  守卫正确加到 `show`，最终以分支入口位置逐处核对确认。
+- 未重载插件，需主人确认后执行 dashboard reload。
+
+# bilikards 更新日志
+
+## 2026-12-12 B 站动态登录态修复（v2.0.0 增量）
+
+### 问题
+`kards_news` 长期报「官方动态拉取失败」：bilikards 自己的 API 请求被 B 站风控拦截
+（HTTP 412，重试 4 次均失败），退回 Camoufox 抓页面又拿不到标题，错误文本直接发给用户。
+根因是匿名请求没有登录态，B 站 feed/space 接口对无 Cookie 请求直接拒掉。
+
+### 修复方案
+不走「往配置里手贴 SESSDATA」的老路，改为运行时自动同步：
+playwright_tools 插件的共享浏览器里已有扫码登录态（isLogin=true，
+账号 想长眠于海aaa），让 bilikards 在拉动态前从该浏览器导出 Cookie 拼进请求头。
+
+### 改动文件
+- `data/plugins/astrbot_plugin_playwright_tools/adapts/camoufox_adapter.py`：
+  新增 `export_cookies(file_path)`，遍历适配器上所有已存在浏览器上下文合并 Cookie
+  （去重按 name+domain+path），写入 JSON 并返回路径；空浏览器返回空串。
+  另加 `_owner_plugin` 反查钩子，兜底从插件主类的 `service.context_manager.contexts`
+  多租户上下文池读取 `browser_context` 的 Cookie。
+- `data/plugins/astrbot_plugin_playwright_tools/main.py`：
+  初始化适配器后 `setattr(self.adapter, "_owner_plugin", self)`；
+  新增管理员命令 `/cookieexport [域名过滤]`，可手动导出 Cookie 到工作目录
+  `pw_cookies.json`（注意保管，含登录凭证）。
+- `data/plugins/bilikards/dynamic_fetch.py`：
+  新增 `_sync_cookie_from_browser()`，在 `fetch_latest` 拿锁后、缓存判断前调用；
+  仅在 `self.cookie` 为空时执行，从 playwright_tools 共享浏览器导出 Cookie，
+  过滤 bilibili.com 域后拼成 `k=v; k=v` 请求头字符串赋给 `self.cookie`，
+  后续 API 请求自动带上登录态。成功时日志记「已从共享浏览器同步 N 条 B 站 Cookie」。
+
+### 验证
+- 两插件热重载通过（dashboard /api/v1/plugins/reload 返回 ok）。
+- `kards_news list` 成功返回最新 20 条官方动态标题；
+  `kards_news 1` / `kards_news 2` 能正常查看单条动态详情。
+- 临时 Cookie 文件用完即删（含登录凭证，不落盘）。
+
+### 备注
+- Cookie 同步是运行时行为，bilikards 配置里的 `bili_cookie` 字段仍留空，
+  手动配置该字段会跳过自动同步（以手动值为准）。
+- 登录态失效时（Cookie 过期）需重新扫码：用 playwright_tools 开 B 站页面扫码登录即可，
+  bilikards 下次拉动态会自动拿新 Cookie。
+- 备份：桌面/备份/pw_main.py.bak_20261212、camoufox_adapter.py.bak_20261212、
+  camoufox_adapter.py.bak2_20261212、camoufox_adapter.py.bak3_20261212、
+  pw_main.py.bak2_20261212、dynamic_fetch.py.bak_20261212。
+
+## 2026-11-28 管理员权限与审核流程（v2.0.0 增量）
+
+### 新增
+===== C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\README.md
+# bilikards
+
+KARDS 社区向 AstrBot 插件。它把 KARDS 官方 B 站动态、相关视频、卡组导入码解析
+和手动组卡集中到 QQ 聊天与 AstrBot 仪表盘里。
+
+- 插件名：`bilikards`（目录名 `astrbot_plugin_bili_kards`，两者都能用）
+- 作者：Fma
+- 当前版本：`v2.0.0`
+- 运行环境：AstrBot `v4.x`、Python `3.10+`
+
+## 功能一览
+
+| 功能 | 入口 | 说明 |
+| --- | --- | --- |
+| 官方动态 | `kards news` | 拉取 KARDS 官方 B 站时间线，文字和配图一起发送 |
+| 视频搜索 | `kards now 关键词` | 走 B 站 wbi 搜索接口，按播放量展示前 3 条 |
+| 卡组码出图 | `kards deck <卡组码>` | 解析导入码，生成「卡图墙 + 信息图」两张图片 |
+| 手动卡组 | 插件页面 | 逐张加卡、减卡、设置主国盟国，生成同样的两张图（聊天中不提供组建卡组指令） |
+| 卡牌搜索 | 插件页面 / `kards s` | 按名称、别名、关键字、阵营、类型、稀有度、费用/攻防范围筛选；QQ 返回卡图拼图 |
+| 别名库 | 插件页面 / `kards alias` | 给卡牌起常用别名，聊天和页面搜索都能用 |
+| 卡牌更新 | 插件页面 / `kards import` / `kards update` | 上传卡图自动识别，或导入官方新卡 JSON；不带参数会生成二位临时短码，识别后需“同意”才同步正式卡表；`kards update` 在 DIY 模式内改为保存并渲染当前卡 |
+| 本地卡表 | `deck_cards.json` | 1646 张卡的离线数据，含描述与关键字，解析卡组码不依赖网络 |
+| DIY 卡编辑器 | 插件页面 `diy_editor` / `kards diy` | 用真实 KARDS 模板出图：卡名/阵营/类型/稀有度/费用/攻防/描述/关键词/卡图，实时预览并保存设计；聊天端 `kards diy` 进入连续出图模式，单独发「退出」/`exit`/`结束` 或 `kards diy exit` 退出；`kards diy last` 继续最近一张、`kards diy new` 强制新建；不写入官方卡表 |
+| 管理员审核 | `kards review` / `kards approve` / `kards reject` | `import`、`confirm`、`cancel`、`fix`、`setid` 只有管理员可直接执行；其他人提交后进入审核队列，卡表不改动，由管理员批准或驳回 |
+
+## 安装
+
+把整个目录放到 AstrBot 的插件目录：
+
+```text
+AStrBot/
+└── data/
+    └── plugins/
+        └── astrbot_plugin_bili_kards/
+            ├── main.py
+            ├── metadata.yaml
+            ├── _conf_schema.json
+            └── ...
+```
+
+重启 AstrBot，日志出现下面两行即加载成功：
+
+```text
+Plugin bilikards (v2.0.0) by Fma: ...
+[bilikards] Manual deck Web API routes registered
+```
+
+依赖：
+
+- `aiohttp`：AstrBot 已自带。
+- `Pillow`：卡组图片和动态长图需要。AstrBot 环境通常已安装；缺失时卡组码会
+  自动退回文字卡表，动态配图会跳过拼接。
+- 中文字体：自动检测系统字体。Windows 使用黑体，macOS 使用 PingFang，
+  Linux 使用文泉驿正黑。找不到时回退到 Pillow 默认字体，中文可能显示为方块。
+  Linux 如需更好支持可安装 `fonts-wqy-zenhei` 或 `fonts-wqy-microhei`。
+- DIY 卡字体：由视觉模型分析现有卡图后生成，随插件附带，无需系统字体：
+  - `fonts/kards_card_font.ttf`（内部名称 `KARDS Card Font`，中文标题/正文）
+  - `fonts/kards_card_number.ttf`（内部名称 `KARDS Card Number`，费用/攻防数字）
+  - `fonts/font_profile.json` 记录模型、分析结论、推荐字体与生成参数。
+  系统字体仍作为兜底，方便外部工具或临时替换。
+- DIY 真实模板素材：`assets/kards_builder/`（55 个文件，约 2.6 MB），来自非官方粉丝项目
+  `KARDS-Card-Builder`（Babaika328，基于 1939 Games Community Content Policy，非商业个人使用）。
+  含单位/指令/反制模板、国家横幅、稀有度标记与配套字体；`card_template.py` 按需单张加载，
+  用完即释放，字体缓存上限 128 条，避免常驻高内存。素材缺失时自动回退到自绘卡面。
+  卡名字号按上游 `index.html` 校准：单位 `47`（最大宽度 255，自动缩到 6），
+  指令/反制 `40`（最大宽度 410，深色 `#44474d`），中文用自带字体渲染。
+  指令/反制卡名再上移 10 px（最终出图像素口径）；效果描述字号按文字量自适应，
+  短文本最大 `20`、长文本最小 `11`，始终排在卡框内，超出时末行以 `…` 截断。
+   描述绘制使用默认基线，中文标点 `，。：、！？` 留在行底，不再被 `anchor="lt"` 顶到字上方
+   而看起来像单引号。
+
+### DIY 卡聊天用法
+
+```text
+kards diy                              新建一张卡并进入模式（每次修改自动保存）
+名=闪电部队 阵营=德国 类型=坦克 费=3 攻=4 防=2 描述=闪击   ← 模式内直接发，只修改这张卡
+描述=闪击，部署时抽一张牌                                      ← 继续补字段，之前的字段保留
+插画=1，9~1.2                                                   ← 紧凑写法：左移 1px、上移 9px、放大 1.2 倍
+插画x=1 插画y=9 缩放=1.2                                       ← 等价的独立字段写法，二者可混用
+退出 / exit / 结束 / quit / bye         ← 模式内单独发即可退出并保存（#、/ 前缀也识别）
+kards diy exit                         退出模式（同上，卡片保留）
+kards diy last                         继续编辑最近保存的一张
+kards diy new                          强制新建一张（不用上次的）
+kards diy help                         查看用法
+kards diy list                         列出已保存的 DIY 卡
+kards diy show <ID>                    渲染并继续编辑这张已保存的卡
+kards diy load <卡名/ID>               读取本地卡表 JSON 与卡图，存为新 DIY 卡并进入模式
+kards diy save 字段=值 ...             保存并渲染，如 save 名=闪电部队 阵营=德国 费=3
+kards update                           保存并渲染当前 DIY 卡（无需字段）；模式外同 kards import
+kards diy 字段=值 ...                  新建一张卡，保存并渲染后进入模式
+kards diy {"name":"测试卡","faction":"USA","cost":2}
+```
+
+模式说明：一次进入只编一张卡，模式内每条普通消息都是**增量修改**（只写本次提到的字段，
+其他字段保留），并立即写回 `diy_cards.json`；保存提示文字与卡图在**同一条消息**里发出；
+附图会作为这张卡的卡图；
+退出时再做一次防御性保存，回执写明「卡片 ID + 卡名 + 是否含卡图 + 继续编辑命令」，
+避免看起来像没保存。重新进入时 `kards diy` 仍新建空白卡，要接着编辑请用
+`kards diy last` 或 `kards diy show <ID>`。
+单独发「退出」「exit」「结束」「quit」「bye」「退出diy」也能退出（`kards diy` 前缀不需要）；
+`kards diy help/list/show/last/new/exit` 与 `kards update` 等命令不会被当成字段。按会话 + 发送者区分，群聊里多人互不干扰。
+模式本身保存在进程内存中，插件重载后自动清空，已保存的卡不受影响。
+
+读取本地卡表原有卡牌：聊天端用 `kards diy load <卡名/ID>`，网页编辑器点「读取 JSON + 卡图」。
+两者都会把卡表 13 字段（卡名、阵营、类型、稀有度、费用/行动费、攻防、描述、关键词、标签）
+完整转成 DIY 字段，并从本地 `deck_card_thumbs` / `deck_card_cache` 读取卡图转成 data URL；
+不联网、不改官方卡表。载入后存为新的 `DIY-NN`，可继续增量编辑。
+聊天端会先把原始 JSON 完整发出来，再发「JSON + 卡图」同条预览。
+本地卡图是 400×562 的整卡图，插画缩放沿用 `art_scale` / `插画=~z`，比例可按需要调整。
+
+插画存储位置：
+- **DIY 卡**（`kards diy` 建的卡）：附图会以 `data:image/png;base64,...` 或
+  `data:image/jpeg;base64,...` 的 data URL 直接写进
+  `C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\diy_cards.json`
+  的 `art` 字段，不单独落图片文件；渲染时由 `web_api._diy_art()` 解码。
+  同一条消息附图、或模式内只发一张图都会保存；`插画x/插画y/缩放` 只是位置参数，
+  不替代图片本身。
+- **截图导入的卡**（`kards import`，含 `DIY-` 临时 ID）：卡面 JPEG 缩略图写到
+  `C:\Users\Administrator\Documents\默认项目\data\plugin_data\bilikards\deck_card_thumbs\<card_id>.jpg`，
+  卡牌字段写进 `deck_cards.json` / `manual_decks.sqlite3`；这部分属于卡表，不是 `diy_cards.json`。
+===== C:\Users\Administrator\Documents\默认项目\data\plugins\bilikards\更新日志_20261225.md
+# bilikards 更新日志
+
+## 2026-12-25 01:45 动态改为 docx 整包发送（含原位置配图）
+
+### 背景
+动态原本是「文字 + 图片合并成长图」一条一条发。改成：把一条动态连正文带配图，
+按图片在原动态里的位置混排，导出成一个 .docx 整包发送。QQ 官方机器人只能整包发
+文件，docx 是它原生能识别的格式。
+
+### 改动清单
+
+**1. 还原图片在动态里的原始位置（原先只存 URL 列表，位置信息丢了）**
+
+- dynamic_fetch.py 新增 _detail_blocks(item)：遍历 opus detail 的 paragraphs，
+  每个段落返回 {"text": ..., "pics": [...]}，图挂在它所在段落的块上，原顺序保留。
+- _detail_content 改为由 _detail_blocks 推导，仍返回 (text, pics)，旧调用方不受影响。
+- _opus_detail / _full_text 返回值从二元组 (text, pics) 变三元组
+  (text, pics, blocks)。archive / article / 无类型三条分支补了空 blocks，保持同一签名。
+- _fill_full 把 blocks 写进 info；转发动态时把转发原文的 blocks 排前面，
+  自己那句话（own）插到最前，块顺序与拼接后的 body 文本一致。
+- 已确认：592x9 的装饰分隔线照旧按宽高管过滤，不会进 docx。
+
+**2. 新增 dynamic_docx.py（新文件）**
+
+- 一条动态 -> 一个 .docx，图按原位置插进正文中间。
+- 标题用「作者 · 类型 · 时间」，正文从 title 开始，末尾附原帖链接。
+- 图片按原始比例缩放，宽上限 468pt、高上限 1200pt，避免大图撑破版面。
+- python-docx / Pillow 缺失时 available() 返回 False，调用方退回图片直发。
+
+**3. 发送分支（main.py kards news）**
+
+- 新增 _send_as_docx()（读 news_as_docx，默认开）、_watch_on(session_id)、
+  _blocks_local(item, url_to_local)、_docx_dir()。
+- 发送段：先照旧 cache_item 下载图，再把 blocks 里的 URL 经 images.lookup
+  换成本地路径，交给 ddx.build_docx 生成 docx，用 event.file_result 发送。
+- 生成失败会打日志并退回原来的「长图 + 文字」路径，不会把消息吞掉。
+
+**4. 私聊开了手表模式的会话仍走图片直发**
+
+- _watch_on 直接读 watchmode / watch_mode 两个插件的 state.json，
+  不依赖插件加载顺序（AstrBot 没有 get_loaded_plugins 这种全局表）。
+- 只匹配 key 里带 FriendMessage 的私聊会话；群里的 session 不受影响。
+- 原因：手表模式会把纯文本合并成白底图，动态本来就长，再叠一层会把内容压扁。
+- 实测：自己的私聊 key 判 True（走图片），群 key 判 False（走 docx）。
+
+**5. 动态配图缓存加 20MB 磁盘预算（原先只增不删）**
+
+- media_cache.py 新增 DEFAULT_MAX_BYTES = 20MB、used_bytes()、evict_to_budget()。
+- 索引每条写入 at 时间戳，lookup 命中时刷新 at，实现 LRU。
+- cache_item 下载完成后在锁内调用 evict_to_budget，淘汰最久未用的图。
+- 实测：缓存从 26.50MB 降到 19.22MB，删了 12 个文件、释放 7.28MB。
+- 旧的 30 条索引没有 at 字段，已用文件 mtime 回填 18 条（另 12 条已淘汰），
+  淘汰顺序现在真的按访问时间。
+
+**6. 配置项（_conf_schema.json）**
+
+- news_as_docx：动态是否整包导出为 docx 发送，默认 true。
+- max_cache_bytes：动态配图缓存磁盘预算，默认 20971520（20MB）。
+
+**7. docx 输出目录自清理**
+
+- _docx_dir() 顺手删掉 24 小时前的旧 docx，避免越攒越多。
+
+### 空间预测（按现有缓存数据推算）
+- 现状：10 条动态、30 张图、26.50MB；均值单张 905KB、单条动态 2.65MB。
+- 20 条动态预估 53MB，超出 20MB 预算；20MB 约可容纳 7.5 条近期动态。
+- 单条最大 11.27MB（多图长图），属异常值，必须靠 LRU 淘汰。
+
+### 备份
+C:\Users\Administrator\Desktop\备份\bilikards_20261225_013122
+（main.py / dynamic_fetch.py / dynamic_render.py / media_cache.py）
+
+### 未验证项
+- B 站接口当前风控（HTTP 412），本轮真实动态拉取失败，动态解析逻辑用
+  与 opus detail 同构的 mock 数据单测通过，尚未在真机动态上跑过。
+- QQ 官方机器人文件通道对 .docx 扩展名的白名单与单文件大小上限取决于
+  腾讯开放平台文档，本机无法访问，属未验证。实测最大生成物 2.85MB。
+
+### 待办
+- 重载 bilikards 插件使改动生效（等创造者同意）
+
+
+## 追加 07:35 实测与修复（docx 图片漏插、详情页通道）
+
+### 发现 1：docx 里图片几乎插不进去（本轮真凶）
+
+上一轮重载成功，但产物里每条动态只嵌进 1 张图。根因两个，都是我自己上一轮引入/忽略的：
+
+- `para.alignment = WD_ALIGN_PARAGRAPH` 少了 `.CENTER`。赋的是枚举类本身，
+  赋值瞬间就抛 `ValueError: <enum 'WD_PARAGRAPH_ALIGNMENT'> is not a valid
+  WD_PARAGRAPH_ALIGNMENT`，被 except 吞掉，看起来像「图片被拒」。
+  已改成 `WD_ALIGN_PARAGRAPH.CENTER`。
+- B 站配图几乎都是 progressive JPEG，python-docx 只认基线编码，直接抛
+  `UnrecognizedImageError`。新增 `_recolor_for_docx()`，用 Pillow 重编码成
+  基线 JPEG（透明 PNG 合成白底），失败时兜底重试一次。
+
+修完实测：KARDS x 闪魂 那条 8 图动态，8 张全部嵌入，图文交错顺序与原文一致。
+
+### 发现 2：列表页被封，但单条详情页游客可见
+
+列表页的 feed 接口在本机是 IP 级 412，带游客 buvid cookie 也无效。
+但 `https://www.bilibili.com/opus/<dynamic_id>` 详情页游客直接能看，
+标题、正文、时间、配图全在 HTML 里。dynamic_id 能从图片缓存索引里拿到。
+
+新增 `opus_detail_parse.py`：
+- `parse_opus_detail_blocks(html)` 返回与接口同构的保序 blocks
+- `parse_opus_detail_meta(html)` 取标题 / 作者 / 时间
+- 正文容器按 div 深度匹配定位（正文容器后没有干净的结束标记，
+  直接往后切会吃到评论区文字）
+- 两种图片结构都支持：`<img src>` 与 `<picture><source srcset>`
+- 支持 `<h1>/<h2>` 小标题按文字保留
+- 缩略图后缀 `@1192w.avif` / `@412w_560h.webp` 统一还原成原图
+
+### 验证结果
+
+| 动态 | 解析 blocks | 图 |
+| --- | --- | --- |
+| KARDS x 闪魂（长文多图） | 19 | 15 |
+| 战火号召加密电报 | 2 | 1 |
+

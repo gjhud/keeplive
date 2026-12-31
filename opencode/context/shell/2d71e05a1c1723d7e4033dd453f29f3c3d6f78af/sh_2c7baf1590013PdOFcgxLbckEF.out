@@ -1,0 +1,81 @@
+1656:                 chosen = candidate
+1657:                 break
+1658:             except asyncio.TimeoutError:
+1659:                 last_error = f"{candidate} 识别超时"
+1660:             except Exception as exc:
+1661:                 last_error = f"{candidate}：{exc}"
+1662:         if not chosen:
+1663:             error_message = (
+1664:                 f"第 {tile.get('row', 0) + 1} 行第 {tile.get('col', 0) + 1} 列卡格视觉识别失败"
+1665:                 + (f"（{last_error}）" if last_error else "")
+1666:             )
+1667:             return None, "", error_message, warnings
+1668:         name = _pick_vision_name(fields)
+1669:         import_id = map_card_name(name)
+1670:         if not import_id:
+1671:             name_en = str(fields.get("name_en") or "").strip()
+1672:             if name_en and name_en != name:
+1673:                 import_id = map_card_name(name_en)
+1674:         if not import_id:
+1675:             return None, "", f"视觉模型返回的卡名“{name}”无法唯一对应本地卡表，拒绝猜测", warnings
+1676:         templates = _load_templates()
+1677:         verify = _score_for_iid(templates, image.crop(tuple(int(round(v)) for v in box)), import_id)
+1678:         if verify is not None and verify < VISION_VERIFY_MIN:
+1679:             return None, "", (
+1680:                 f"第 {tile.get('row', 0) + 1} 行第 {tile.get('col', 0) + 1} 列卡格视觉结果"
+1681:                 f"与本地卡图复核分数过低（{verify:.3f}），拒绝采用"
+1682:             ), warnings
+1683:         tile["kind"] = "card"
+1684:         tile["import_id"] = import_id
+1685:         tile["source"] = "vision"
+1686:         tile["score"] = float(verify) if verify is not None else 0.0
+1687:         tile.pop("reason", None)
+1688:         tile.pop("candidates", None)
+1689:         if not warnings or "视觉模型补齐" not in " ".join(warnings):
+1690:             warnings.append(f"部分卡格由视觉模型 {chosen} 兜底识别，请核对卡组码")
+1691:     return tiles, chosen, "", warnings
+1692: 
+1693: 
+1694: async def _vision_full_image(
+1695:     image: Image.Image, provider: str
+1696: ) -> tuple[dict[str, Any] | None, str, str]:
+1697:     """Read the whole image with vision when no regular card grid is found."""
+1698:     last_error = ""
+1699:     for candidate in _vision_candidates(provider):
+1700:         try:
+1701:             fields = await _call_vision_json(candidate, _full_prompt(), image)
+1702:         except asyncio.TimeoutError:
+1703:             last_error = f"{candidate} 识别超时"
+1704:             continue
+1705:         except Exception as exc:
+1706:             last_error = f"{candidate}：{exc}"
+1707:             continue
+1708:         if str(fields.get("error") or "").strip():
+1709:             last_error = f"{candidate}：模型判断图片不可读或不是卡组图"
+1710:             continue
+1711:         raw_cards = fields.get("cards")
+1712:         if not isinstance(raw_cards, list):
+1713:             last_error = f"{candidate}：返回结果缺少 cards 列表"
+1714:             continue
+1715:         counts: collections.Counter[str] = collections.Counter()
+1716:         failed_name = ""
+1717:         for item in raw_cards:
+1718:             if not isinstance(item, dict):
+1719:                 continue
+1720:             count = item.get("count", 1)
+1721:             try:
+1722:                 count = int(count)
+1723:             except (TypeError, ValueError):
+1724:                 count = 1
+1725:             if count <= 0:
+1726:                 continue
+1727:             name = str(item.get("name_zh") or item.get("name_en") or item.get("name") or "").strip()
+1728:             import_id = map_card_name(name)
+1729:             if not import_id:
+1730:                 name_en = str(item.get("name_en") or "").strip()
+1731:                 if name_en and name_en != name:
+1732:                     import_id = map_card_name(name_en)
+1733:             if not import_id:
+1734:                 failed_name = name or "(空卡名)"
+1735:                 break
+1736:             counts[import_id] += count

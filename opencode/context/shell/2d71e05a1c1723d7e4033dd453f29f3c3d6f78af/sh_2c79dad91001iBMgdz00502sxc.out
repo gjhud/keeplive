@@ -1,0 +1,35 @@
+1090         "step_x": round(FAST_TILE_W * sx, 2),
+1091         "step_y": round(FAST_TILE_H * sy, 2),
+1092         "box_count": len(non_empty),
+1093     }
+1094     result = _finalize_local(normal_tiles, layout, hq, warnings)
+1095     if result.get("ok") or result.get("error_code") in {"UNRESOLVED_TILES", "INCOMPLETE_DECK"}:
+1096         return result
+1097     return None
+1098 
+1099 
+1100 def _analyze_generic(
+1101     image: Image.Image, templates: dict[str, Any]
+1102 ) -> dict[str, Any] | None:
+1103     boxes = _detect_card_boxes(image)
+1104     grid = _reconstruct_grid(boxes)
+1105     if not grid:
+1106         return None
+1107 
+1108     rows, cols = grid["rows"], grid["cols"]
+1109     row_centers, col_centers = grid["row_centers"], grid["col_centers"]
+1110     cell_w, cell_h = grid["cell_w"], grid["cell_h"]
+1111     grid_boxes = grid["grid_boxes"]
+1112     tiles: list[dict[str, Any]] = []
+1113     for r, cy in enumerate(row_centers):
+1114         for c, cx in enumerate(col_centers):
+1115             slot = r * cols + c
+1116             detected = grid_boxes.get((r, c))
+1117             if detected:
+1118                 box = (
+1119                     detected["x"], detected["y"],
+1120                     detected["x"] + detected["w"], detected["y"] + detected["h"],
+1121                 )
+1122                 apply_inset = True
+1123             else:
+1124                 # A card missed by contour detection may still be recoverable

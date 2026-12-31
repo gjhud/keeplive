@@ -1,0 +1,80 @@
+"""WebUI bridge routes for the manual KARDS deck builder."""
+
+from __future__ import annotations
+
+import asyncio
+import base64
+import io
+import json
+import os
+import re
+import secrets
+from pathlib import Path
+
+from PIL import Image
+
+from astrbot.api import logger
+from astrbot.api.web import error_response, file_response, json_response, request
+
+from . import card_crop, data_paths, deck_code, deck_image, diy_card, manual_deck
+
+THUMB_DIR = data_paths.THUMB_DIR
+
+ROUTE_PREFIXES = ("astrbot_plugin_bili_kards", "bilikards")
+
+# Filled in by :func:`register` so the image-import route can call the
+# configured vision provider through the plugin context.
+_context = None
+_plugin_config: dict = {}
+
+# Prefer a fast, reliable image model.  Reasoning-heavy models can exceed the
+# provider request timeout and make the whole import look broken.
+DEFAULT_VISION_PROVIDER = "openai-responses/Sage-S2.1-Flash"
+# Tried in order when the configured provider is missing, times out, or does
+# not return usable card data.  Every entry must accept image input.
+#
+# Kept empty on purpose: `_vision_candidates()` appends every image-capable
+# provider AstrBot knows about after the preferred/default entries, so all
+# available vision models act as fallbacks and a newly added provider is picked
+# up without editing this module.
+VISION_FALLBACK_PROVIDERS = ()
+# Agents-A1 is declared image-capable but the current gateway rejects its
+# multimodal requests (HTTP 400, invalid message content).  Skip it for card
+# recognition instead of wasting time on a request that cannot succeed.
+VISION_EXCLUDED_PROVIDERS = {"openai-responses/Agents-A1"}
+VISION_TIMEOUT = 75
+VISION_MAX_ATTEMPTS = 3
+MAX_IMAGE_SIDE = 1600
+
+
+def _faction_name(value: object) -> str:
+    """Map an English or Chinese faction name to the English key."""
+    text = str(value or "").strip()
+    if text in deck_code.FACTION_CODE:
+        return text
+    for english, chinese in deck_code.FACTION_CN.items():
+        if text == chinese:
+            return english
+    return ""
+
+
+name: bilikards
+display_name: bilikards · KARDS 助手
+short_desc: KARDS 动态、卡组解析、手动组卡与新卡识别
+desc: |
+  KARDS 插件：查询官方 B 站动态和相关视频，解析卡组导入码并生成卡组图片。
+  支持网页手动卡组、卡牌搜索与别名库、卡图识别导入新卡、衍生牌拦截和按用户隔离卡组。
+version: 2.0.0
+author: "Fma"
+repo: https://github.com/gjhud/astrbot_plugin_bili_kards
+astrbot_version: ">=4.25.0"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - webchat
+social_link: https://github.com/gjhud
+tags:
+  - kards
+  - bilibili
+  - deck
+  - card
