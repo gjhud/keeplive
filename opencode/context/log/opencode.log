@@ -21620,3 +21620,112 @@ timestamp=2026-12-31T13:50:43.641Z level=INFO run=8e56e1f2 message=event event.i
 timestamp=2026-12-31T13:50:43.682Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc5e05e2001Lb36Czx8fxSzSq event.created=1798725043682 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=2914022 role=server
 timestamp=2026-12-31T13:50:43.761Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc5e0631001EGUtA3Hz94CDOR event.created=1798725043761 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={}
 timestamp=2026-12-31T13:50:43.786Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc5e064a001U6oauJGHjqZDaF event.created=1798725043786 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=2912261 role=server
+timestamp=2026-12-31T14:00:50.952Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc674a080019kjWlN64tDMbeG event.created=1798725650952 event.type=provider.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T14:00:51.005Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc674a3d001ygJCyuv9cEJNsB event.created=1798725651005 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=3521345 role=server
+timestamp=2026-12-31T14:00:51.130Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc674aba0017GuPGzRvxr72Qs event.created=1798725651130 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T14:00:51.172Z level=INFO run=8e56e1f2 message=event event.id=evt_2cc674ae4001dYGib5SQfIoSxN event.created=1798725651172 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=3519647 role=server
+timestamp=2026-12-31T14:02:10.137Z level=INFO run=8e56e1f2 message="location services evicted" directory="C:\\Users\\Administrator\\Documents\\默认项目" workspaceID=undefined role=server
+timestamp=2026-12-31T14:02:10.259Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T14:02:10.261Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T14:02:10.264Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T14:02:10.267Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T14:02:10.395Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents" type=entries http.span=3600735 role=server
+timestamp=2026-12-31T14:02:10.395Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目" type=entries http.span=3600735 role=server
+timestamp=2026-12-31T14:03:10.401Z level=INFO run=8e56e1f2 message="location services evicted" directory="C:\\Users\\Administrator" workspaceID=undefined role=server
+timestamp=2026-12-31T14:03:10.468Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\skill" type=file role=server
+timestamp=2026-12-31T14:03:10.469Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\skills" type=file role=server
+timestamp=2026-12-31T14:03:10.485Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T14:03:10.487Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T14:03:10.490Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T14:03:10.552Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\ProgramData" type=entries http.span=3660892 role=server
+timestamp=2026-12-31T14:03:10.553Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\" type=entries http.span=3660893 role=server
+timestamp=2026-12-31T14:03:10.553Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users" type=entries http.span=3660893 role=server
+timestamp=2026-12-31T14:03:10.553Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator" type=entries http.span=3660893 role=server
+timestamp=2026-12-31T14:03:10.557Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode" type=directory http.span=3660897 role=server
+timestamp=2026-12-31T15:31:02.631Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode" type=directory ignores=6 http.span=1301 role=server
+timestamp=2026-12-31T15:31:02.733Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\ProgramData" type=entries ignores=0 http.span=1403 role=server
+timestamp=2026-12-31T15:31:02.736Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\ProgramData" type=entries backend=node ignores=0 http.span=1406 role=server
+timestamp=2026-12-31T15:31:02.737Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\" type=entries ignores=0 http.span=1407 role=server
+timestamp=2026-12-31T15:31:02.739Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\" type=entries backend=node ignores=0 http.span=1409 role=server
+timestamp=2026-12-31T15:31:02.826Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users" type=entries ignores=0 http.span=1496 role=server
+timestamp=2026-12-31T15:31:02.829Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users" type=entries backend=node ignores=0 http.span=1499 role=server
+timestamp=2026-12-31T15:31:02.831Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator" type=entries ignores=0 http.span=1501 role=server
+timestamp=2026-12-31T15:31:02.832Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator" type=entries backend=node ignores=0 http.span=1502 role=server
+timestamp=2026-12-31T15:31:02.834Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents" type=entries ignores=0 http.span=1504 role=server
+timestamp=2026-12-31T15:31:02.836Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents" type=entries backend=node ignores=0 http.span=1506 role=server
+timestamp=2026-12-31T15:31:02.838Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents\\默认项目" type=entries ignores=0 http.span=1508 role=server
+timestamp=2026-12-31T15:31:02.841Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents\\默认项目" type=entries backend=node ignores=0 http.span=1511 role=server
+timestamp=2026-12-31T15:31:03.057Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\.config\\opencode" type=directory backend=windows ignores=6 http.span=1727 role=server
+timestamp=2026-12-31T15:31:03.218Z level=INFO run=8e56e1f2 message="location services booted" directory="C:\\Users\\Administrator\\Documents\\默认项目" workspaceID=undefined durationMs=1880 http.span=1888 role=server
+timestamp=2026-12-31T15:31:03.236Z level=INFO run=8e56e1f2 message="Sent HTTP response" http.span=1906 role=server http.method=POST http.url=/api/rpc/experimental.browser/attach http.status=400
+timestamp=2026-12-31T15:31:05.138Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.141Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\.config\\opencode\\AGENTS.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.142Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.claude\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.144Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents\\默认项目\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.146Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents\\默认项目\\AGENTS.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.147Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents\\默认项目\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.148Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents\\默认项目\\CLAUDE.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.148Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.149Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents\\AGENTS.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.150Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\Documents\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.151Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\Documents\\CLAUDE.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.151Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.153Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\AGENTS.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.154Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:05.156Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\CLAUDE.md" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.232Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\skill" type=file ignores=0
+timestamp=2026-12-31T15:31:05.234Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\.config\\opencode\\skill" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.237Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\skills" type=file ignores=0
+timestamp=2026-12-31T15:31:05.240Z level=INFO run=8e56e1f2 message="watcher started" path="C:\\Users\\Administrator\\.config\\opencode\\skills" type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T15:31:05.331Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9e7f30010I7O73Pvu36Mr4 event.created=1798731065331 event.type=provider.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=4001 role=server
+timestamp=2026-12-31T15:31:05.382Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9e82500108sSJ2fI0UK87j event.created=1798731065381 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=4052 role=server
+timestamp=2026-12-31T15:31:05.408Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9e840001MU2fdGZ0eYbR4E event.created=1798731065408 event.type=agent.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=4078 role=server
+timestamp=2026-12-31T15:31:05.410Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9e842001B1Ud8i9XVCmG6T event.created=1798731065410 event.type=command.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=4080 role=server
+timestamp=2026-12-31T15:31:06.565Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode" type=directory ignores=6 http.span=913 role=server
+timestamp=2026-12-31T15:31:06.567Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\ProgramData" type=entries ignores=0 http.span=915 role=server
+timestamp=2026-12-31T15:31:06.570Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\" type=entries ignores=0 http.span=918 role=server
+timestamp=2026-12-31T15:31:06.572Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users" type=entries ignores=0 http.span=920 role=server
+timestamp=2026-12-31T15:31:06.576Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator" type=entries ignores=0 http.span=924 role=server
+timestamp=2026-12-31T15:31:06.761Z level=INFO run=8e56e1f2 message="location services booted" directory="C:\\Users\\Administrator" workspaceID=undefined durationMs=1097 http.span=1109 role=server
+timestamp=2026-12-31T15:31:07.511Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:07.512Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.claude\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:07.514Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\AGENTS.md" type=file ignores=0
+timestamp=2026-12-31T15:31:07.515Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\CLAUDE.md" type=file ignores=0
+timestamp=2026-12-31T15:31:07.846Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\skill" type=file ignores=0
+timestamp=2026-12-31T15:31:07.853Z level=INFO run=8e56e1f2 message="watcher subscribe" path="C:\\Users\\Administrator\\.config\\opencode\\skills" type=file ignores=0
+timestamp=2026-12-31T15:31:07.950Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9f22d001aQxTPwXS1Ey9Br event.created=1798731067949 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=2298 role=server
+timestamp=2026-12-31T15:31:08.009Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9f268001Jc7J11MpbXjITB event.created=1798731068009 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=2357 role=server
+timestamp=2026-12-31T15:31:08.044Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9f28c00138CqkJjQXLFq9s event.created=1798731068044 event.type=agent.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=2392 role=server
+timestamp=2026-12-31T15:31:08.050Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccb9f291001qfPZhijNETf6XA event.created=1798731068049 event.type=command.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=2398 role=server
+timestamp=2026-12-31T16:21:32.924Z level=INFO run=8e56e1f2 message=event event.id=evt_2cce81a7c001sejaGDwJR17Tzj event.created=1798734092924 event.type=provider.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:21:32.978Z level=INFO run=8e56e1f2 message=event event.id=evt_2cce81ab2001hsycp0EvB55EEr event.created=1798734092978 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=3031648 role=server
+timestamp=2026-12-31T16:21:33.101Z level=INFO run=8e56e1f2 message=event event.id=evt_2cce81b2d001P9MyScJgciEN4h event.created=1798734093101 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:21:33.144Z level=INFO run=8e56e1f2 message=event event.id=evt_2cce81b57001h0UceRUYDfris0 event.created=1798734093143 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=3027492 role=server
+timestamp=2026-12-31T16:26:39.023Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccecc62e001q24iHFaHhGjwDY event.created=1798734399022 event.type=provider.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:26:39.061Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccecc655001CcK0NAK2PGLo0d event.created=1798734399061 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=3337731 role=server
+timestamp=2026-12-31T16:26:39.142Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccecc6a6001543JaPXkjbrTiD event.created=1798734399142 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:26:39.167Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccecc6bf001E1hpmfxgGTnpyf event.created=1798734399167 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=3333515 role=server
+timestamp=2026-12-31T16:31:45.523Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccf17373001hbfBpiN9Zf0htc event.created=1798734705523 event.type=provider.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:31:45.558Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccf17396001BKEvpuo7HdKYyc event.created=1798734705558 event.type=model.updated event.location.directory="C:\\Users\\Administrator\\Documents\\默认项目" event.location.workspaceID=undefined event.data={} http.span=3644228 role=server
+timestamp=2026-12-31T16:31:45.637Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccf173e4001nqIopIvIdWCXIN event.created=1798734705636 event.type=provider.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={}
+timestamp=2026-12-31T16:31:45.664Z level=INFO run=8e56e1f2 message=event event.id=evt_2ccf173ff001kR5O2r0t7vIFF5 event.created=1798734705663 event.type=model.updated event.location.directory="C:\\Users\\Administrator" event.location.workspaceID=undefined event.data={} http.span=3640012 role=server
+timestamp=2026-12-31T16:32:01.816Z level=INFO run=8e56e1f2 message="location services evicted" directory="C:\\Users\\Administrator" workspaceID=undefined role=server
+timestamp=2026-12-31T16:33:01.977Z level=INFO run=8e56e1f2 message="location services evicted" directory="C:\\Users\\Administrator\\Documents\\默认项目" workspaceID=undefined role=server
+timestamp=2026-12-31T16:33:02.024Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\skill" type=file role=server
+timestamp=2026-12-31T16:33:02.024Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\skills" type=file role=server
+timestamp=2026-12-31T16:33:02.059Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T16:33:02.060Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T16:33:02.062Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T16:33:02.063Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T16:33:02.064Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目\\CLAUDE.md" type=file role=server
+timestamp=2026-12-31T16:33:02.065Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T16:33:02.067Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode\\AGENTS.md" type=file role=server
+timestamp=2026-12-31T16:33:02.127Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\ProgramData" type=entries http.span=3720797 role=server
+timestamp=2026-12-31T16:33:02.128Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\" type=entries http.span=3720798 role=server
+timestamp=2026-12-31T16:33:02.128Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users" type=entries http.span=3720798 role=server
+timestamp=2026-12-31T16:33:02.129Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator" type=entries http.span=3720799 role=server
+timestamp=2026-12-31T16:33:02.129Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents" type=entries http.span=3720799 role=server
+timestamp=2026-12-31T16:33:02.129Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\Documents\\默认项目" type=entries http.span=3720799 role=server
+timestamp=2026-12-31T16:33:02.134Z level=INFO run=8e56e1f2 message="watcher stopped" path="C:\\Users\\Administrator\\.config\\opencode" type=directory http.span=3720804 role=server
+timestamp=2026-12-31T16:33:02.140Z level=INFO run=8e56e1f2 message="Sent HTTP response" http.span=3716412 role=server http.method=POST http.url=/api/rpc/experimental.browser/attach http.status=400
+timestamp=2026-12-31T16:33:02.151Z level=INFO run=8e56e1f2 message="Sent HTTP response" http.span=3720838 role=server http.method=GET http.url=/api/event http.status=200
