@@ -1,0 +1,17 @@
+[14:39:44] 跳过备份（-NoBackup）
+[14:39:44] 待清理 pycache 目录：1 个
+[14:39:45] 停止 AstrBot 进程：7920, 11136, 5340
+[14:39:48] 已清理 16 个 .pyc 文件
+[14:39:48] 等待 keepalive 拉起 AstrBot（最长 180s）...
+[14:40:31] AstrBot 已恢复，WebUI 6185 端口可用
+Exception calling "ReadAllLines" with "2" argument(s): "The process cannot access the file 'C:\Users\Administrator\Docu
+ments\默认项目\astrbot.log' because it is being used by another process."
+At C:\Users\Administrator\Documents\默认项目\restart_astrbot.ps1:170 char:1
++ $raw = [System.IO.File]::ReadAllLines($Log, [System.Text.Encoding]::G ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : IOException
+ 
+[14:40:32] astrbot.log 里没找到插件加载记录（可能还没加载，或插件名不叫 bilikards）
+[14:40:32] 完成。备份在 C:\Users\Administrator\Desktop\备份
+RESTART_EXIT=0

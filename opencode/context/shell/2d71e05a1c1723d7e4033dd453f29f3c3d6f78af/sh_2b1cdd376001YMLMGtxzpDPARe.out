@@ -1,5 +1,0 @@
-尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
-syntax_errors=0
-Register-SelfRestart refs=0
-self-restart task exists=False
-script_sha256_after=ACB825819D0DEA189AF67E6543C267762A3F42399A65AA4330BD90A84F0E0EAB

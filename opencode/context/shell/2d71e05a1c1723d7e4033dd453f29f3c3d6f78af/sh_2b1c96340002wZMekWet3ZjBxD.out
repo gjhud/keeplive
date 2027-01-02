@@ -1,9 +1,0 @@
-尝试对“FileSystem”提供程序执行 InitializeDefaultDrives 操作失败。
-=== System events 12-26 00:00-00:20 ===
-
-TimeCreated           Id ProviderName Msg                                                                                                        
------------           -- ------------ ---                                                                                                        
-2026/12/26 0:06:32 36874 Schannel     从远程客户端应用程序收到 TLS 1.0 连接请求，但该服务器不支持客户端应用程序支持的任何密码套件。TLS 连接请求失败。 SSPI 客户端进程 svchost[TermService] （PID： 980）。 
-
-
-

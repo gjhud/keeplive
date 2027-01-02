@@ -1,0 +1,30 @@
+
+
+ProcessId       : 6316
+ParentProcessId : 1476
+Name            : powershell.exe
+CommandLine     : "powershell.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\Administrator\Documents\默认项目\keepalive_astrbot.ps1"
+
+ProcessId       : 7920
+ParentProcessId : 6316
+Name            : astrbot.exe
+CommandLine     : "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId       : 11136
+ParentProcessId : 7920
+Name            : python.exe
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId       : 5340
+ParentProcessId : 11136
+Name            : python.exe
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId       : 9500
+ParentProcessId : 5500
+Name            : powershell.exe
+CommandLine     : "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python|astrbot|cmd|powershell|wscript|cscript' -and ($_.CommandLine -match 'astrbot|AstrBot|keepalive|keeplive|main\.py') } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-List | Out-String -Width 500"
+
+
+
+

@@ -1,0 +1,9 @@
+--- bilikards errors ---
+NONE
+--- last lines ---
+[14:40:30.551] [Core] [INFO] [core.core_lifecycle:370]: AstrBot started.
+[14:40:30.568] [Core] [INFO] [utils.temp_dir_cleaner:127]: TempDirCleaner started. interval=600s cleanup_ratio=0.3
+[14:40:30.955] [Core] [INFO] [aiocqhttp.aiocqhttp_platform_adapter:107]: aiocqhttp(OneBot v11) �����������ӡ�
+[14:40:31.605] [Core] [INFO] [qqofficial.qqofficial_platform_adapter:304]: [QQOfficial] Websocket session starting.
+[14:40:35.487] [Core] [INFO] [utils.llm_metadata:79]: Successfully fetched metadata for 4579 LLMs from https://models.dev/api.json.
+

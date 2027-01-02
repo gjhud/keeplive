@@ -1,0 +1,14 @@
+
+LocalAddress LocalPort    State OwningProcess
+------------ ---------    ----- -------------
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185   Listen          5340
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185 FinWait2          5340
+127.0.0.1         6185 FinWait2          5340
+
+
+

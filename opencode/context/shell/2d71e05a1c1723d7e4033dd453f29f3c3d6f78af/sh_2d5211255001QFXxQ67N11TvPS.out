@@ -1,0 +1,8 @@
+--- bilikards markers ---
+[14:40:20.104] [Core] [INFO] [star.star_manager:1131]: Loading plugin bilikards ...
+[14:40:21.844] [Core] [INFO] [bilikards.main:36]: [���] bilikards.main �Ѽ��أ��ļ�=C:\Users\Administrator\Documents\Ĭ����Ŀ\data\plugins\bilikards\main.py �ֽ�=199548
+[14:40:21.913] [Core] [INFO] [provider.func_tool_manager:390]: Added llm tool: kards_deck_image_to_code
+[14:40:22.180] [Core] [INFO] [star.star_manager:1215]: Plugin bilikards (2.0.0) by Fma: KARDS �������ѯ�ٷ� B վ��̬�������Ƶ���������鵼���벢���ɿ���ͼƬ��
+[14:40:22.180] [Core] [INFO] [star.base:44]: Plugin bilikards log level: INFO.
+--- errors/warnings after 14:39:51 ---
+[14:40:19.974] [astrbot_plugin_playwright_tools] [WARN] [v4.29.4] [astrbot_plugin_playwright_tools.main:171]: [PlaywrightTool] ��ǰ�����ԴΪ AstrBot �ٷ��г�Դ, ��Ϊ�ٷ�����г��ڲ����˹����ж���ԭ���޸������ĵķ�ʽ������ͬ, �ʹٷ�����г�Դ���޷�ʹ��������ѹ������. ������������ĵ��޸ĶԻ����Ӱ��, ����ȥ GITHUB �ֿ�����ԭʼ�汾.

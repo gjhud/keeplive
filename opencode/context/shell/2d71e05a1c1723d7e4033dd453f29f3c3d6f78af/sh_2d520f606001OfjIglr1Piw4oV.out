@@ -1,0 +1,30 @@
+
+
+ProcessId       : 8516
+ParentProcessId : 6316
+Name            : astrbot.exe
+CreationDate    : 2027/1/2 14:39:51
+CommandLine     : "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId       : 9584
+ParentProcessId : 8516
+Name            : python.exe
+CreationDate    : 2027/1/2 14:39:51
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\tools\astrbot\Scripts\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+ProcessId       : 6696
+ParentProcessId : 9584
+Name            : python.exe
+CreationDate    : 2027/1/2 14:39:51
+CommandLine     : "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe" "C:\Users\Administrator\.local\bin\astrbot.exe" run 
+
+
+
+
+
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+127.0.0.1         6185 Listen          6696
+
+
+
