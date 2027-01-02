@@ -174,6 +174,7 @@ class DeckCard:
     attack: int | None
     defense: int | None
     count: int
+    host_factions: list[str] = field(default_factory=list)
 
     @property
     def display_name(self) -> str:
@@ -419,6 +420,7 @@ def decode_deck_code(text: str, allow_partial: bool = True) -> DecodedDeck:
                 attack=info[8],
                 defense=info[9],
                 count=copies,
+                host_factions=list(info[13]) if len(info) > 13 and isinstance(info[13], list) else [],
             )
         )
 
@@ -468,16 +470,22 @@ def decode_deck_code(text: str, allow_partial: bool = True) -> DecodedDeck:
                 removed_non_main_elite.append(card.display_name)
                 continue  # 移除非主国的精英牌（包括盟国的精英牌）
         
+        # 流亡牌：卡组里有它流亡到的国家就能带（波兰精英牌已排除在外）
+        
         # 检查卡牌所属国家是否在卡组中（主国或盟国）
+        # 流亡牌：只要卡组里有它流亡到的国家，就允许携带
         if card.faction not in ("neutral", main_faction, ally_faction):
-            removed_other_nations.append(card.display_name)
-            continue  # 移除其他国家的牌
+            hosts = set(card.host_factions or [])
+            hosts.discard(card.faction)
+            if not (hosts & deck_nations):
+                removed_other_nations.append(card.display_name)
+                continue  # 移除其他国家的牌
         
         if ally_faction and card.faction == ally_faction:
             ally_cards += card.count
         
-        # 记录卡组中出现的国家
-        if card.faction not in ("neutral",):
+        # 记录卡组中出现的国家（流亡牌不改写卡组国家）
+        if card.faction not in ("neutral",) and card.faction in (main_faction, ally_faction):
             deck_nations.add(card.faction)
         
         cap = MAX_COPIES.get(card.rarity)
